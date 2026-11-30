@@ -1,0 +1,18 @@
+{
+  "_comment": "token 单价（每百万 token）。填你实际的账单单价；input/output 都为 null 时只报用量不报钱，不猜。cache_hit 留空则按 input 单价计（无缓存折扣）。",
+  "currency": "CNY",
+  "unit": "per_1m_tokens",
+  "models": {
+    "deepseek-v4-flash": {
+      "input": null,
+      "output": null,
+      "cache_hit": null
+    }
+  },
+  "default": {
+    "input": null,
+    "output": null,
+    "cache_hit": null
+  },
+  "note": "数值请以供应商账单为准。改完即时生效（按文件 mtime 热加载，无需重启）。单价为空时，用量页正常显示 Token 与请求数，费用统一按 0 计并标注「未配置」。"
+}

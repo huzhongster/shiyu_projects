@@ -1,0 +1,51 @@
+# 峰梅 MES 数据智能体 · 运行依赖
+# 安装：/root/anaconda3/envs/shiyu/bin/pip install -r requirements.txt
+# 注意：本文件由 conda 环境 shiyu 的实际版本固定，升级请成组升级并在 CI 跑 pytest。
+
+# ---- Agent 框架 ----
+deepagents==0.6.7
+langchain==1.3.2
+langchain-core==1.4.0
+langgraph==1.2.2
+langchain-openai==1.2.2
+
+# ---- Web 服务 ----
+fastapi==0.115.6
+uvicorn==0.34.0
+pydantic==2.10.4
+python-dotenv==1.2.2
+httpx==0.28.1
+# 附件上传（POST /api/v1/portal/upload）需要它。FastAPI 在**定义路由**时就检查，
+# 缺包会让整个应用起不来，所以 routes/api_v1/portal.py 做了条件注册：
+# 缺包时该路径退化成 501 并给出安装提示，不会拖垮其它接口。
+# 版本未在本机核实过（终端受限），故用下限而不是精确锁版本。
+python-multipart>=0.0.18
+
+# ---- 附件解析（问答上传 docx/xlsx/xls/pdf/图片）----
+# 全部惰性导入：缺包只会让对应格式解析失败，不会拖垮服务启动。
+markdown2==2.5.5
+playwright==1.60.0
+python-docx==1.2.0
+python-pptx==1.0.2
+olefile==0.47
+openpyxl==3.1.5
+pypdf==7.1.1
+xlrd==2.0.2
+pypdfium2==5.10.1
+pillow==12.2.0
+
+# ---- 数据处理 ----
+pandas==3.0.3
+numpy==2.4.6
+
+# ---- 定时调度（例行化巡检中心）----
+# core/scheduler.py 用它跑「按 cron 执行巡检 + 每分钟对账 DB 里的计划」。
+# 缺包时调度器整个不启动（巡检页面退化成「只能手工触发」），不会拖垮服务。
+APScheduler==3.11.2
+
+# ---- SQL Server 只读访问（二选一即可，两个都装以便自动回退） ----
+pymssql==2.4.6
+pyodbc==5.5.0
+
+# ---- 测试 ----
+pytest==8.3.4

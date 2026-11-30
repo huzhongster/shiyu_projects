@@ -1,0 +1,9 @@
+{"at": "2026-11-26 12:57:30", "by": "smoke", "id": "*", "title": "", "before": {"status": "-"}, "after": {"status": "-"}, "revision": 1, "action": "reset"}
+{"at": "2026-11-26 12:57:30", "by": "smoke", "id": "repeat_fault:C1100A:MAC_SCREW_FAULT", "title": "", "before": {"status": "new", "note": ""}, "after": {"status": "accepted", "note": "本周立项"}, "revision": 2}
+{"at": "2026-11-26 12:58:05", "by": "smoke", "id": "*", "title": "", "before": {"status": "-"}, "after": {"status": "-"}, "revision": 4, "action": "reset"}
+{"at": "2026-11-26 12:58:05", "by": "smoke", "id": "repeat_fault:C1100A:MAC_SCREW_FAULT", "title": "", "before": {"status": "new", "note": ""}, "after": {"status": "accepted", "note": "本周立项"}, "revision": 5}
+{"at": "2026-11-26 12:58:05", "by": "smoke", "id": "repeat_fault:C1100A:MAC_SCREW_FAULT", "title": "", "before": {"status": "accepted", "note": "本周立项"}, "after": {"status": "doing", "note": "本周立项"}, "revision": 7}
+{"at": "2026-11-26 12:58:05", "by": "smoke", "id": "repeat_fault:C1100A:MAC_SCREW_FAULT", "title": "", "before": {"status": "doing", "note": "本周立项"}, "after": {"status": "done", "note": "已完成 3 项动作"}, "revision": 8}
+{"at": "2026-11-26 12:58:05", "by": "smoke", "id": "*", "title": "", "before": {"status": "-"}, "after": {"status": "-"}, "revision": 9, "action": "reset"}
+{"at": "2026-11-26 13:00:40", "by": "curl", "id": "repeat_fault:C1100A:MAC_SCREW_FAULT", "title": "smoke", "before": {"status": "new", "note": ""}, "after": {"status": "accepted", "note": "http smoke"}, "revision": 10}
+{"at": "2026-11-26 13:00:48", "by": "setup", "id": "*", "title": "", "before": {"status": "-"}, "after": {"status": "-"}, "revision": 12, "action": "reset"}

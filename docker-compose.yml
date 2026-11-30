@@ -1,0 +1,65 @@
+# =============================================================================
+# 华翔 · 峰梅 MES 数据智能体 —— Docker Compose 部署
+# =============================================================================
+# 用法：
+#   docker compose up -d          # 启动（镜像需已 build 或 load）
+#   docker compose logs -f        # 跟踪日志
+#   docker compose down           # 停止并删除容器（数据卷仍保留在宿主机目录）
+#
+# 与 run_docker_container.sh 等价；二选一即可。
+# 注意：本项目不内置数据库，SQL Server 请部署在宿主机或内网，由 MES_DB_SERVER 指定。
+# =============================================================================
+services:
+  huaxiang-mes-agent:
+    image: ${IMAGE_NAME:-huaxiang-mes-agent}:${IMAGE_TAG:-latest}
+    container_name: ${CONTAINER_NAME:-huaxiang-mes-agent}
+    restart: unless-stopped
+
+    ports:
+      - "${HOST_PORT:-8080}:80"
+
+    # .env 里的 LLM_API_KEY / MES_DB_* 全部注入；下面 environment 的项优先级更高。
+    # 数据库目标由标记位决定：MES_DB_PROFILE 选 config/db_config.json 的
+    # profiles[profile]（local / production），两边 server/port 不同。
+    #   DB_PROFILE=production docker compose up -d                        # 连生产库
+    #   DB_PROFILE=production MES_DB_SERVER_CONTAINER= docker compose up -d   # 生产且清掉本地地址改写
+    env_file:
+      - .env
+    environment:
+      TZ: Asia/Shanghai
+      MES_HOST: 0.0.0.0
+      MES_PORT: "8021"
+      MES_DB_PROFILE: ${DB_PROFILE:-local}
+      # 本地库在宿主机上，容器里的 127.0.0.1 指向容器自身，所以要改写。
+      # 这里用 `${VAR-默认}`（单破折号）而不是 `:-`：显式传空值时不取默认值，
+      # 后端把空串当作「未设置」，profiles.production.server 才能生效。
+      MES_DB_SERVER: ${MES_DB_SERVER_CONTAINER-host.docker.internal}
+
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+    volumes:
+      - ./data:/app/data
+      - ./log:/app/log
+      - ./tmp:/app/tmp
+      - ./conversation_history:/app/conversation_history
+      # 含真实口令 / api-key 的配置不打进镜像（见 .dockerignore），运行时只读挂载
+      - ./config:/app/config:ro
+      - ./.secrets:/app/.secrets:ro
+
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import sys,urllib.request; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1/health', timeout=5).status == 200 else 1)"
+      interval: 30s
+      timeout: 6s
+      start_period: 60s
+      retries: 3
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "5"

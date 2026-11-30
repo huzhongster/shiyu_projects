@@ -1,0 +1,25 @@
+{
+  "_comment": "LLM 连接模板。复制成 llm_config.json 后填写 api_key；真正的 llm_config.json 含密钥，不入库、不入镜像。优先级：环境变量 LLM_* > 本文件 > 内置默认值。",
+  "model": "deepseek-v4-flash",
+  "api_key": "<api-key>",
+  "base_url": "https://api.deepseek.com/v1",
+  "temperature": 0.1,
+  "max_tokens": 4096,
+  "timeout_s": 120,
+  "max_retries": 2,
+  "stream_usage": true,
+  "disable_thinking": true,
+  "seed": 20261112,
+  "multimodal": {
+    "_comment": "图片/扫描件视觉解析。缺省全部继承主 LLM（model/base_url/api_key 留空即可）；环境变量 MM_* 优先级最高。",
+    "enabled": true,
+    "model": "",
+    "base_url": "",
+    "api_key": "",
+    "timeout_s": 60,
+    "max_tokens": 800,
+    "max_image_mb": 10,
+    "pdf_vision_pages": 3,
+    "disable_thinking": true
+  }
+}

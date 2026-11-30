@@ -1,0 +1,173 @@
+// Element Plus ←→ 华翔设计令牌 的桥接层。
+//
+// ## 只映射变量，不重写样式
+//
+// EP 2.x 全部组件都从 `--el-*` 这组 CSS 变量取色/取圆角/取字号，所以把
+// `--el-*` 指到既有的 `--c-*` 上，**组件自动变成长城同款的蓝白风**，不需要
+// 一个个覆写 `.el-button` 之类的选择器（那种写法升级 EP 必挂）。
+//
+// `light-3/5/7/8/9` 与 `dark-2` 是 EP 自己算出来的「主色混白/混黑」档位，
+// 无法用 CSS 变量表达（`color-mix` 兼容性不足），因此在下面按
+// `mix(主色, #fff, N%)` 手工算好固定值。第一行为真源，改主色时整列重算：
+//
+//   主色 #409EFF → light-3 #79BBFF  light-5 #A0CFFF  light-7 #C6E2FF
+//                  light-8 #D9ECFF  light-9 #ECF5FF  dark-2  #337ECC
+//
+// 注：长城项目本身**不覆盖** `--el-color-primary`（保持 EP 默认 #409eff），
+// 只把 brand red 用在菜单/Logo/语言切换上；这里把 `--c-primary` 定为同一个
+// 蓝色，两套系统的按钮、输入框、分页器因此像素级一致。
+
+:root {
+  // ── 主色族（= Element Plus 默认蓝的完整色阶） ───────────────────────
+  --el-color-primary: var(--c-primary);
+  --el-color-primary-light-3: #79bbff;
+  --el-color-primary-light-5: #a0cfff;
+  --el-color-primary-light-7: #c6e2ff;
+  --el-color-primary-light-8: #d9ecff;
+  --el-color-primary-light-9: var(--c-primary-100);
+  --el-color-primary-dark-2: #337ecc;
+
+  // ── 语义色：成功 / 警告 / 危险 / 信息（取长城 --green/--orange/--red） ──
+  --el-color-success: var(--c-success);
+  --el-color-success-light-3: #64d68e;
+  --el-color-success-light-5: #91e2af;
+  --el-color-success-light-7: #bdeecf;
+  --el-color-success-light-8: #d3f3df;
+  --el-color-success-light-9: var(--c-success-bg);
+  --el-color-success-dark-2: #1b9e4b;
+
+  --el-color-warning: var(--c-warning);
+  --el-color-warning-light-3: #ffb74d;
+  --el-color-warning-light-5: #ffcc80;
+  --el-color-warning-light-7: #ffe0b3;
+  --el-color-warning-light-8: #ffeacc;
+  --el-color-warning-light-9: var(--c-warning-bg);
+  --el-color-warning-dark-2: #cc7a00;
+
+  --el-color-danger: var(--c-danger);
+  --el-color-danger-light-3: #f07b72;
+  --el-color-danger-light-5: #f5a19a;
+  --el-color-danger-light-7: #f9c7c2;
+  --el-color-danger-light-8: #fbd9d7;
+  --el-color-danger-light-9: var(--c-danger-bg);
+  --el-color-danger-dark-2: #bb362a;
+
+  --el-color-error: var(--el-color-danger);
+  --el-color-error-light-3: var(--el-color-danger-light-3);
+  --el-color-error-light-5: var(--el-color-danger-light-5);
+  --el-color-error-light-7: var(--el-color-danger-light-7);
+  --el-color-error-light-8: var(--el-color-danger-light-8);
+  --el-color-error-light-9: var(--el-color-danger-light-9);
+  --el-color-error-dark-2: var(--el-color-danger-dark-2);
+
+  --el-color-info: #909399;
+  --el-color-info-light-3: #b1b3b8;
+  --el-color-info-light-5: #c8c9cc;
+  --el-color-info-light-7: #dedfe0;
+  --el-color-info-light-8: #e9e9eb;
+  --el-color-info-light-9: #f4f4f5;
+  --el-color-info-dark-2: #73767a;
+
+  // ── 文字 ────────────────────────────────────────────────────────
+  --el-text-color-primary: var(--c-text-1);
+  --el-text-color-regular: var(--c-text-2);
+  --el-text-color-secondary: #909399;
+  --el-text-color-placeholder: #a8abb2;
+  --el-text-color-disabled: #c0c4cc;
+
+  // ── 边框 / 填充 / 背景 ────────────────────────────────────────────
+  --el-border-color: var(--c-line-strong);
+  --el-border-color-light: var(--c-line-strong);
+  --el-border-color-lighter: var(--c-line);
+  --el-border-color-extra-light: var(--c-line);
+  --el-border-color-dark: #dcdcdc;
+  --el-border-color-darker: #d0d0d0;
+
+  --el-fill-color: var(--c-bg-fill);
+  --el-fill-color-light: var(--c-canvas);
+  --el-fill-color-lighter: #fafafa;
+  --el-fill-color-extra-light: #fdfdfd;
+  --el-fill-color-dark: #ededed;
+  --el-fill-color-darker: #e6e6e6;
+  --el-fill-color-blank: var(--c-bg);
+
+  --el-bg-color: var(--c-bg);
+  --el-bg-color-page: var(--c-canvas);
+  --el-bg-color-overlay: var(--c-bg);
+
+  // ── 字体 / 圆角 / 阴影 ────────────────────────────────────────────
+  --el-font-family: var(--ff-body);
+  --el-font-size-extra-large: var(--fs-lg);
+  --el-font-size-large: var(--fs-md);
+  --el-font-size-medium: var(--fs-body);
+  --el-font-size-base: var(--fs-body);
+  --el-font-size-small: var(--fs-sm);
+  --el-font-size-extra-small: var(--fs-xs);
+
+  --el-border-radius-base: var(--r-md);
+  --el-border-radius-small: var(--r-sm);
+  --el-border-radius-round: 999px;
+
+  --el-box-shadow: 0 4px 16px rgb(23 32 51 / 8%);
+  --el-box-shadow-light: 0 2px 8px rgb(23 32 51 / 6%);
+  --el-box-shadow-lighter: 0 1px 4px rgb(23 32 51 / 4%);
+  --el-box-shadow-dark: 0 8px 24px rgb(23 32 51 / 12%);
+
+  --el-disabled-bg-color: var(--c-bg-fill);
+  --el-disabled-text-color: #c0c4cc;
+  --el-disabled-border-color: var(--c-line);
+  --el-mask-color: rgb(255 255 255 / 78%);
+  --el-mask-color-extra-light: rgb(255 255 255 / 40%);
+}
+
+// ── 少量必要的形状/密度修正 ──────────────────────────────────────────
+// 这些是「变量表达不了」的：长城给 .el-table 覆写了当前行底色（选中行用浅品牌
+// 红），表头字色固定成 EP 默认的 #909399；对话框圆角对齐卡片的 8px。
+.el-table {
+  --el-table-header-bg-color: var(--c-bg-fill);
+  --el-table-header-text-color: #909399;
+  --el-table-text-color: #606266;
+  --el-table-row-hover-bg-color: #f5f7fa;
+  --el-table-current-row-bg-color: var(--c-brand-light);
+  --el-table-border-color: var(--c-line);
+
+  th.el-table__cell {
+    font-weight: 600;
+  }
+
+  .cell {
+    line-height: 20px;
+  }
+}
+
+.el-dialog {
+  border-radius: var(--r-lg);
+}
+
+.el-drawer {
+  --el-drawer-padding-primary: 20px;
+}
+
+.el-button {
+  font-weight: 500;
+}
+
+// 主按钮使用明确的对比前景色（EP 默认取 --el-color-white，这里保持一致但显式写出）
+.el-button--primary {
+  --el-button-text-color: var(--c-on-primary);
+  --el-button-hover-text-color: var(--c-on-primary);
+  --el-button-active-text-color: var(--c-on-primary);
+}
+
+.el-tag {
+  --el-tag-border-radius: var(--r-sm);
+}
+
+// 消息提示：华翔的通知统一走卡片右上角，边距收紧一点
+.el-message {
+  border-radius: var(--r-md);
+}
+
+.el-popper.is-light {
+  border-color: var(--c-line);
+}

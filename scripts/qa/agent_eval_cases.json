@@ -1,0 +1,128 @@
+[
+  {
+    "id": "quality-overview",
+    "question": "最近 7 天 EOL、拧紧、焊接、涂胶质量怎么样？",
+    "agent": "mes-test-quality-analyst",
+    "tools": ["quality_ops_overview", "data_source_status"],
+    "skill": "fmg-mes-quality-ops"
+  },
+  {
+    "id": "eol-fpy",
+    "question": "EOL 首测通过率和最终良率差多少，复测救回了多少包？",
+    "agent": "mes-test-quality-analyst",
+    "tools": ["eol_quality"],
+    "skill": "fmg-mes-quality-ops"
+  },
+  {
+    "id": "quality-ng-rootcause",
+    "question": "这批焊接 NG 是参数漂移还是来料问题？",
+    "agent": "mes-ng-rootcause-analyst",
+    "tools": ["welding_quality", "quality_ops_overview", "build_parameter_drift_query"],
+    "skill": "fmg-mes-ng-rootcause"
+  },
+  {
+    "id": "screw-first-pass",
+    "question": "哪个拧紧工位首测 NG 最多，重试后有没有救回来？",
+    "agent": "mes-ng-rootcause-analyst",
+    "tools": ["screw_quality"],
+    "skill": "fmg-mes-quality-ops"
+  },
+  {
+    "id": "glue-window",
+    "question": "涂胶规格限是不是配错了，为什么越界很多但结果都是 OK？",
+    "agent": "mes-ng-rootcause-analyst",
+    "tools": ["glue_window"],
+    "skill": "fmg-mes-quality-ops"
+  },
+  {
+    "id": "oee-readiness",
+    "question": "P0260A 的 OEE 为什么只有二十几个点？",
+    "agent": "mes-oee-analyst",
+    "tools": ["oee_readiness", "oee_loss_tree", "oee_downtime_summary"],
+    "skill": "fmg-mes-oee"
+  },
+  {
+    "id": "oee-loss-tree",
+    "question": "六大损失里哪一项最大，哪些是算不出来的？",
+    "agent": "mes-oee-analyst",
+    "tools": ["oee_loss_tree"],
+    "skill": "fmg-mes-oee"
+  },
+  {
+    "id": "downtime-pareto",
+    "question": "停机时间主要花在哪些报警码上？",
+    "agent": "mes-ops-analyst",
+    "tools": ["downtime_pareto", "data_source_status"],
+    "skill": "fmg-mes-ops-board"
+  },
+  {
+    "id": "plan-attainment",
+    "question": "本周计划达成多少，欠产在哪几个工位？",
+    "agent": "mes-ops-analyst",
+    "tools": ["plan_achievement_board"],
+    "skill": "fmg-mes-ops-board"
+  },
+  {
+    "id": "empty-alarm",
+    "question": "停机分析页为什么没有数据？",
+    "agent": "mes-data-steward",
+    "tools": ["data_source_status"],
+    "skill": "fmg-mes-equipment"
+  },
+  {
+    "id": "device-list",
+    "question": "现在数据底座里有哪些设备和点位？",
+    "agent": "mes-equipment-analyst",
+    "tools": ["list_mes_devices", "list_device_points", "data_source_status"],
+    "skill": "fmg-mes-equipment"
+  },
+  {
+    "id": "point-trend",
+    "question": "P0260A 的扭矩最近 7 天趋势怎么样？",
+    "agent": "mes-equipment-analyst",
+    "tools": ["device_point_series", "device_point_stats"],
+    "skill": "fmg-mes-equipment"
+  },
+  {
+    "id": "pack-trace",
+    "question": "客户投诉这个电池包，帮我拉完整履历。",
+    "agent": "mes-traceability",
+    "tools": ["trace_pack_profile", "build_pack_trace_queries"],
+    "skill": "fmg-mes-trace"
+  },
+  {
+    "id": "module-trace",
+    "question": "这个模组用了哪些电芯，可能流到哪些包？",
+    "agent": "mes-traceability",
+    "tools": ["trace_module_profile", "build_module_trace_queries"],
+    "skill": "fmg-mes-trace"
+  },
+  {
+    "id": "dictionary",
+    "question": "扭矩字段在哪张表，改它会影响谁？",
+    "agent": "mes-data-steward",
+    "tools": ["search_mes_dictionary", "describe_mes_table", "assess_mes_column_impact"],
+    "skill": "fmg-mes-dict"
+  },
+  {
+    "id": "spc-cpk",
+    "question": "焊接功率的 Cpk 是多少，样本够不够？",
+    "agent": "mes-spc-cpk-analyst",
+    "tools": ["analyze_csv_cpk", "summarize_csv"],
+    "skill": "fmg-mes-spc-cpk"
+  },
+  {
+    "id": "sql-review",
+    "question": "帮我审一下这条 MES 查询能不能上线。",
+    "agent": "mes-sql-reviewer",
+    "tools": ["review_mes_sql", "validate_mes_sql"],
+    "skill": "fmg-mes-sql-review"
+  },
+  {
+    "id": "shift-handover",
+    "question": "给我一份交接班摘要：产量、直通率、NG Top、卡站。",
+    "agent": "mes-shift-handover",
+    "tools": ["build_oee_queries", "build_test_event_query", "analyze_csv_pareto"],
+    "skill": "fmg-mes-ops-board"
+  }
+]

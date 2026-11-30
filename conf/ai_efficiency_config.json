@@ -1,0 +1,84 @@
+{
+  "_comment": "AI 人效核算口径。改这里即改 /api/ai-efficiency/* 的折算规则，**不回溯历史记录**（历史记录已按当时的系数落库）。",
+  "_formula": "saved_hours = ai_elapsed_ms / 3600000 * multiplier；saved_value = saved_hours * hourly_rate。",
+  "_matching": "multiplier 优先 by_skill → by_intent → by_endpoint → default；hourly_rate 优先 by_intent → by_skill → default（顺序与 multiplier 相反）。",
+
+  "enabled": true,
+  "currency": "CNY",
+  "default_multiplier": 10,
+  "min_elapsed_ms": 3000,
+  "max_saved_hours": 40,
+
+  "multipliers": {
+    "default": 10,
+    "by_intent": {
+      "general_chat": 3,
+      "data_query": 12,
+      "dict_lookup": 8,
+      "capability_analysis": 45,
+      "spc_control": 40,
+      "rca_analysis": 60,
+      "report_generation": 30,
+      "sql_review": 25,
+      "data_quality": 35
+    },
+    "by_endpoint": {
+      "/chat": 8,
+      "/chat/stream": 10
+    },
+    "by_skill": {
+      "fmg-mes-analysis-codegen": 45,
+      "fmg-mes-barcode-rule": 20,
+      "fmg-mes-csv-export": 12,
+      "fmg-mes-dashboard": 30,
+      "fmg-mes-data-audit": 35,
+      "fmg-mes-db-read": 10,
+      "fmg-mes-ddl-impact": 40,
+      "fmg-mes-dict": 8,
+      "fmg-mes-equipment": 25,
+      "fmg-mes-gluing": 30,
+      "fmg-mes-integration": 35,
+      "fmg-mes-lifecycle": 30,
+      "fmg-mes-material-bind": 25,
+      "fmg-mes-module-cell": 30,
+      "fmg-mes-ng-rootcause": 60,
+      "fmg-mes-ocv-recipe": 40,
+      "fmg-mes-oee": 35,
+      "fmg-mes-onboarding": 20,
+      "fmg-mes-permission": 25,
+      "fmg-mes-print-label": 15,
+      "fmg-mes-route-config": 30,
+      "fmg-mes-scaffold": 50,
+      "fmg-mes-spc-cpk": 45,
+      "fmg-mes-sql-forge": 60,
+      "fmg-mes-sql-review": 25,
+      "fmg-mes-test-quality": 30,
+      "fmg-mes-tightening": 30,
+      "fmg-mes-trace": 25,
+      "fmg-mes-welding": 30,
+      "fmg-mes-workorder-bom": 25
+    }
+  },
+
+  "skill_whitelist": [],
+  "skill_blacklist": [],
+
+  "labor_rate": {
+    "default_hourly_rate": 80,
+    "rates": {
+      "general_chat": 60,
+      "data_query": 80,
+      "dict_lookup": 70,
+      "capability_analysis": 100,
+      "spc_control": 100,
+      "rca_analysis": 120,
+      "report_generation": 90,
+      "sql_review": 110,
+      "data_quality": 95
+    }
+  },
+
+  "aggregation": {
+    "dedupe_tool_under_conversation": true
+  }
+}

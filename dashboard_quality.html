@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>质量看板 · 峰梅 MES</title>
+<style>
+:root{--bg:#f5f7fa;--card:#fff;--line:#e3e8ef;--ink:#1f2937;--sub:#6b7280;--brand:#1d4ed8;--warn:#b45309;--ok:#047857;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 "Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif}
+header{padding:22px 32px;background:var(--card);border-bottom:1px solid var(--line)}
+h1{margin:0;font-size:20px;font-weight:600}
+header p{margin:4px 0 0;color:var(--sub);font-size:13px}
+main{padding:24px 32px;max-width:1240px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-bottom:26px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+.card .k{font-size:13px;color:var(--sub)}
+.card .v{font-size:15px;font-weight:600;margin-top:6px;color:var(--brand)}
+.card .src{font-size:12px;color:var(--sub);margin-top:8px;font-family:Consolas,monospace}
+h2{font-size:15px;margin:0 0 10px}
+pre{background:#0f172a;color:#e2e8f0;padding:16px;border-radius:10px;overflow:auto;font:12.5px/1.7 Consolas,"Cascadia Code",monospace}
+.note{background:#fffbeb;border-left:3px solid var(--warn);padding:10px 14px;border-radius:6px;font-size:13px;color:#7c2d12}
+</style></head><body>
+<header><h1>质量看板</h1><p>下线直通率与 NG 分布｜数据源：HSMES_FengMei_SH_MP（153 表 / 2862 字段）｜生成时间 2026-11-30 11:36</p></header>
+<main>
+<div class="grid"><div class="card"><div class="k">当日下线包数</div><div class="v">待取数</div><div class="src">Pack_BatteryPackInfo</div><div class="src">PackStatus = 1 且 EndTime 落在当日</div></div><div class="card"><div class="k">EOL 直通率</div><div class="v">待取数</div><div class="src">Pack_TestEOL</div><div class="src">UPPER(TestResult) = &#x27;OK&#x27; / 总测试次数</div></div><div class="card"><div class="k">气密直通率</div><div class="v">待取数</div><div class="src">Pack_TestBoxAir</div><div class="src">同上；首检单独统计</div></div><div class="card"><div class="k">返修包数</div><div class="v">待取数</div><div class="src">Pack_BatteryPackInfo</div><div class="src">PackStatus = 3（返修上线）或 RepairTime 非空</div></div><div class="card"><div class="k">NG 工站 TOP3</div><div class="v">待取数</div><div class="src">Pack_TestEOL 等 7 表 UNION</div><div class="src">按 StationCode 分组的 NG 计数</div></div><div class="card"><div class="k">复测率</div><div class="v">待取数</div><div class="src">Pack_TestEOL</div><div class="src">同包 attempts &gt; 1 的占比</div></div></div>
+<h2>取数 SQL（在 SSMS 执行后回填上方指标）</h2>
+<pre>-- 当日直通率（7 张测试表汇总）
+WITH t AS (
+    SELECT &#x27;EOL&#x27; AS N, BatteryPackCode, StationCode, TestResult, StartTime, ReworkStatus FROM Pack_TestEOL WHERE IsDeleted = 0
+    UNION ALL SELECT &#x27;AIR&#x27;, BatteryPackCode, StationCode, TestResult, StartTime, ReworkStatus FROM Pack_TestBoxAir WHERE IsDeleted = 0
+    UNION ALL SELECT &#x27;DCR&#x27;, BatteryPackCode, StationCode, TestResult, StartTime, ReworkStatus FROM Pack_TestDCR WHERE IsDeleted = 0
+)
+SELECT N, COUNT(*) AS 次数,
+       SUM(CASE WHEN UPPER(TestResult) = &#x27;OK&#x27; THEN 1 ELSE 0 END) AS OK次数,
+       CAST(100.0 * SUM(CASE WHEN UPPER(TestResult) = &#x27;OK&#x27; THEN 1 ELSE 0 END) / COUNT(*) AS decimal(5,2)) AS 直通率
+FROM t
+WHERE StartTime &gt;= CAST(GETDATE() AS date) AND StartTime &lt; DATEADD(DAY, 1, CAST(GETDATE() AS date))
+GROUP BY N;</pre>
+<div class="note">看板口径提醒：截图前确认时间范围与 <code>IsDeleted = 0</code> 条件；测试结果判定统一用 <code>UPPER(TestResult) = 'OK'</code>；节拍统计需限定 <code>StepLevel = 0</code>。</div>
+</main></body></html>

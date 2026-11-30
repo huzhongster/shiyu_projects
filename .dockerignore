@@ -1,0 +1,62 @@
+# =============================================================================
+# Docker 构建上下文过滤规则
+# 目标：把上下文从 ~240MB 压到 ~20MB，同时**确保任何密钥都不进镜像**。
+# 语法同 .gitignore；`!` 前缀表示例外放行。
+# =============================================================================
+
+# ── 1. 密钥与本地环境配置 ──────────────────────────────────────────────
+# .env 里有真实 LLM_API_KEY；.secrets/ 里有 SQL Server 只读口令。
+# 运行时用 `--env-file .env` 与 `-v ./.secrets:/app/.secrets:ro` 注入，**不入镜像**。
+.env
+.env.local
+.env.*.local
+.secrets/
+frontend/.env
+frontend/.env.local
+
+# ⚠️ 例外：下面三个 config 文件**故意打进镜像**（不放行前面的排除规则）。
+# 取舍：好处是 `docker run <镜像>` 裸跑即可用，不依赖挂载；代价是镜像层里
+# 含有真实 LLM api-key 与数据库口令，凡是拿到 tar.gz 的人都读得到
+# （docker save 的层不做加密，`docker run --rm <img> cat /app/config/llm_config.json`
+# 即可打印）。
+#   如需换成"不带凭据"的镜像：把下面三行**开头的 `!` 去掉**（就变成普通排除规则），
+#   改为运行时挂载 `-v ./config:/app/config:ro`。两条路都被
+#   run_docker_container.sh / docker-compose.yml 支持 —— 挂载存在时会覆盖镜像里的同名文件。
+!config/db_config.json
+!config/llm_config.json
+!config/notify_config.json
+
+# ── 2. 前端依赖与历史归档（镜像只用已构建好的 frontend/dist）───────────
+frontend/node_modules/
+frontend/_archive/
+
+# ── 3. Python 缓存与虚拟环境 ────────────────────────────────────────────
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# ── 4. 运行期数据（由容器卷在运行时提供，镜像内自建空目录）─────────────
+log/
+tmp/
+data/
+conversation_history/
+*.log
+
+# ── 5. 本地产物、归档与临时文件 ─────────────────────────────────────────
+docker-dist/
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+
+# ── 6. 版本控制与编辑器 ─────────────────────────────────────────────────
+.git/
+.gitignore
+.vscode/
+.idea/
+*.swp

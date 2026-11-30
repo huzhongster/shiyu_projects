@@ -1,0 +1,36 @@
+{
+  "_comment": "停机分类口径。改这里即生效（服务端按 mtime 缓存，无需重启）。",
+  "_disclaimer": "库里没有「计划停机 / 非计划停机」这个字段。本文件是**声明式口径**：报警码在 planned 里就算计划停机，其余一律算非计划。换口径会等比例改变 /api/v1/downtime/board 的非计划停机时长与占比，页面必须显式标注「声明口径，非实测」。",
+  "version": 1,
+  "planned": [
+    {
+      "code": "MET_CHANGEOVER",
+      "name": "换型调机",
+      "reason": "计划内的产品切换动作，损失时长由排产决定，可主动压缩",
+      "owner": "工艺"
+    },
+    {
+      "code": "MET_FIRST_ARTICLE",
+      "name": "首件确认停机",
+      "reason": "换型后必须的首件检验，属于质量门",
+      "owner": "质量"
+    },
+    {
+      "code": "MEA_CALIB",
+      "name": "计量校准",
+      "reason": "计量器具周期性校准，属例行保养",
+      "owner": "质量"
+    },
+    {
+      "code": "MAN_SHIFT_HANDOVER",
+      "name": "交接班未就绪",
+      "reason": "班次交接的标准动作，属计划内等待",
+      "owner": "生产"
+    }
+  ],
+  "unplanned_hint": "未列在上面的报警码全部按非计划停机统计，包括 PWR_*（市电波动、压缩空气、冷却水）与 MAT_*（待料）。",
+  "notes": [
+    "MET_PARAM_ADJUST（工艺参数调整）刻意留在非计划侧：调参本身多为纠偏动作。",
+    "MAN_ABSENT（人员离岗待援）留在非计划侧：计划内不会有离岗。"
+  ]
+}

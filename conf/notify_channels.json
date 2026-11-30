@@ -1,0 +1,55 @@
+{
+  "_doc": "例行化巡检中心 —— 告警通知的业务路由。本文件【进仓库】：只描述「什么级别的事、发给谁」，不含任何口令。真实凭据在 config/notify_config.json（已 gitignore）。环境变量优先级最高，见文件末尾 _doc_env。",
+  "_doc_levels": "等级从低到高：预警 < 判异 < 红灯。min_level 意思是「达到这个等级才发」。",
+  "_doc_kinds": "kind 取值：spc / cpk / plan / downtime / alarm_repeat / spec_gap。channels.<ch>.kinds 留空 = 该通道接收所有种类。",
+  "_doc_routes": "routes 是按种类覆盖等级阈值：[{kind, channels, min_level}]。例如把「停机阈值」的红灯降到预警就发短信，把「规格限缺失」这类数据治理项只发邮件。按数组顺序取第一条命中项。",
+  "_doc_dedupe": "dedupe_minutes：同一条告警在窗口内只通知一次（读 inspect_alarm.last_notify_at）。max_per_run：单轮巡检最多通知多少条，防止一轮刷出几十条把短信额度打光。",
+  "_doc_safety": "已静默 / 已闭环 / 静默期(mute_until)未到期 的告警，所有通道一律不发 —— 这一层在扇出到通道之前判断，不会出现「邮件停了短信还在响」。",
+  "_doc_env": "环境变量（优先级高于本文件）：INSPECT_NOTIFY=0 关闭全部通知；NOTIFY_SMTP_HOST / NOTIFY_SMTP_PORT / NOTIFY_SMTP_USER / NOTIFY_SMTP_PASSWORD / NOTIFY_SMTP_FROM / NOTIFY_SMTP_SSL / NOTIFY_SMTP_STARTTLS；NOTIFY_SMS_PROVIDER / NOTIFY_SMS_ACCESS_KEY_ID / NOTIFY_SMS_ACCESS_KEY_SECRET / NOTIFY_SMS_SIGN_NAME / NOTIFY_SMS_TEMPLATE_CODE / NOTIFY_SMS_URL / NOTIFY_SMS_TOKEN；NOTIFY_WEBHOOK_URL / NOTIFY_WEBHOOK_TOKEN。",
+  "_doc_test": "配完用 POST /api/v1/inspect/notify/test?channel=email 发一条测试，返回 sent=true 才算通。各通道的不可用原因在 GET /api/v1/inspect/notify/channels 里能看到原话。",
+
+  "enabled": true,
+  "dedupe_minutes": 60,
+  "max_per_run": 20,
+
+  "channels": {
+    "email": {
+      "enabled": true,
+      "min_level": "判异",
+      "kinds": [],
+      "recipients": [
+        "quality-engineer@huaxiang.example.com",
+        "equipment-manager@huaxiang.example.com"
+      ],
+      "cc": [
+        "mes-admin@huaxiang.example.com"
+      ]
+    },
+    "sms": {
+      "enabled": false,
+      "min_level": "红灯",
+      "kinds": ["alarm_repeat", "downtime"],
+      "recipients": [
+        "13800000000"
+      ]
+    },
+    "webhook": {
+      "enabled": false,
+      "min_level": "判异",
+      "kinds": []
+    }
+  },
+
+  "routes": [
+    {
+      "kind": "downtime",
+      "channels": ["sms"],
+      "min_level": "红灯"
+    },
+    {
+      "kind": "spec_gap",
+      "channels": ["sms"],
+      "min_level": "红灯"
+    }
+  ]
+}

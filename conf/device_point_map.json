@@ -1,0 +1,2844 @@
+{
+  "_doc": [
+    "华翔电池包产线「设备 / 点位」目录（由 tools/gen_device_point_map.py 生成，勿手改）。",
+    "device = 库内真实工位（StationCode）；param = 业务表里的数值列名。",
+    "工位名/设备编码来自 Pack_EquipmentStatus，工序来自 Pack_RouteProcess。",
+    "timeColumn 为空时用 timeJoin 指定的表按电池包 + 工位回填测量时刻。"
+  ],
+  "version": 1,
+  "generatedAt": "2026-11-30T10:24:35",
+  "generatedBy": "tools/gen_device_point_map.py",
+  "deviceGranularity": "station",
+  "line": {
+    "code": "LINE-PACK-01",
+    "name": "电池包装配线",
+    "workshop": "上海工厂",
+    "timezone": "Asia/Shanghai",
+    "dayAnchorHour": 8,
+    "taktSeconds": 720,
+    "shifts": [
+      {
+        "code": "A",
+        "name": "白班",
+        "startMinute": 0,
+        "endMinute": 720
+      },
+      {
+        "code": "B",
+        "name": "夜班",
+        "startMinute": 720,
+        "endMinute": 1440
+      }
+    ]
+  },
+  "devices": [
+    {
+      "deviceId": "P0010A",
+      "deviceName": "壳体上线",
+      "deviceKind": "assembly",
+      "deviceKindName": "装配",
+      "workstationCode": "P0010A",
+      "lineCode": "LINE-PACK-01",
+      "workshop": "上海工厂",
+      "vendor": "峰梅",
+      "lineSide": "",
+      "equipment": [
+        {
+          "code": "DEV-0010P",
+          "name": "壳体上线设备"
+        }
+      ],
+      "processes": [
+        {
+          "code": "",
+          "name": "扫描 电池托盘总成 * 1"
+        },
+        {
+          "code": "",
+          "name": "打印Pack总成二维码"
+        },
+        {
+          "code": "",
+          "name": "一维码校验"
+        },
+        {
+          "code": "",
+          "name": "粘贴Pack总成标签"
+        },
+        {
+          "code": "",
+          "name": "二维码校验"
+        },
+        {
+          "code": "",
+          "name": "完成出站"
+        }
+      ],
+      "pointCount": 4,
+      "rowCount": 24013,
+      "points": [
+        {
+          "param": "ConsumeNum",
+          "propertyName": "物料消耗数",
+          "table": "Pack_BatteryMaterial",
+          "column": "ConsumeNum",
+          "filter": "StationCode = 'P0010A'",
+          "timeColumn": "FinishTime",
+          "timeJoin": null,
+          "unit": "PCS",
+          "rowCount": 4682,
+          "valueMin": 1.0,
+          "valueMax": 1.0,
+          "analyzable": false,
+          "reason": "整列同值，只能看趋势，不能做能力分析"
+        },
+        {
+          "param": "MaterialNum",
+          "propertyName": "物料投入数",
+          "table": "Pack_BatteryMaterial",
+          "column": "MaterialNum",
+          "filter": "StationCode = 'P0010A'",
+          "timeColumn": "FinishTime",
+          "timeJoin": null,
+          "unit": "PCS",
+          "rowCount": 4682,
+          "valueMin": 0.0,
+          "valueMax": 0.0,
+          "analyzable": false,
+          "reason": "整列同值，只能看趋势，不能做能力分析"
+        },
+        {
+          "param": "Quantity",
+          "propertyName": "物料数量",
+          "table": "Pack_BatteryMaterial",
+          "column": "Quantity",
+          "filter": "StationCode = 'P0010A'",
+          "timeColumn": "FinishTime",
+          "timeJoin": null,
+          "unit": "PCS",
+          "rowCount": 4682,
+          "valueMin": 0.0,
+          "valueMax": 0.0,
+          "analyzable": false,
+          "reason": "整列同值，只能看趋势，不能做能力分析"
+        },
+        {
+          "param": "CycleSeconds",
+          "propertyName": "工位循环时长",
+          "table": "Pack_RouteProcessLifeCycle",
+          "column": "CycleSeconds",
+          "filter": "StationCode = 'P0010A'",
+          "timeColumn": "EndTime",
+          "timeJoin": null,
+          "unit": "s",
+          "rowCount": 9967,
+          "valueMin": 0.0,
+          "valueMax": 2288.0,
+          "analyzable": true,
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "deviceId": "P0020A",
+      "deviceName": "接插件安装",
+      "deviceKind": "assembly",
+      "deviceKindName": "装配",
+      "workstationCode": "P0020A",
+      "lineCode": "LINE-PACK-01",
+      "workshop": "上海工厂",
+      "vendor": "峰梅",
+      "lineSide": "",
+      "equipment": [
+        {
+          "code": "DEV-0020P",
+          "name": "接插件安装设备"
+        }
+      ],
+      "processes": [
+        {
+          "code": "",
+          "name": "扫码进站"
+        },
+        {
+          "code": "",
+          "name": "扫描 增程器高压接插件"
+        },
+        {
+          "code": "",
+          "name": "拧紧 增程器高压接插件 6.5N * 4"
+        },
+        {
+          "code": "",
+          "name": "扫描 快充高压接插件"
+        },
+        {
+          "code": "",
+          "name": "拧紧 快充高压接插件 6.5N * 4"
+        },
+        {
+          "code": "",
+          "name": "扫描 ACP/PTC高压接插件"
+        },
+        {
+          "code": "",
+          "name": "拧紧 ACP/PTC接插件 2.5N * 4"
+        },
+        {
+          "code": "",
+          "name": "扫描 慢充高压接插件（CCU）"
+        },
+        {
+          "code": "",
+          "name": "拧紧 慢充高压接插件（CCU）2.5N * 4"
+        },
+        {
+          "code": "",
+          "name": "扫描 PyroFuse"
+        },
+        {
+          "code": "",
+          "name": "拧紧 PyroFuse 8.5N * 4"
+        },
+        {
+          "code": "",
+          "name": "完成出站"
+        }
+      ],
+      "pointCount": 7,
+      "rowCount": 289512,
+      "points": [
+        {
+          "param": "ConsumeNum",
+          "propertyName": "物料消耗数",
+          "table": "Pack_BatteryMaterial",
+          "column": "ConsumeNum",
+          "filter": "StationCode = 'P0020A'",
+          "timeColumn": "FinishTime",
+          "timeJoin": null,
+          "unit": "PCS",
+          "rowCount": 23380,
+          "valueMin": 1.0,
+          "valueMax": 1.0,
+          "analyzable": false,
+          "reason": "整列同值，只能看趋势，不能做能力分析"
+        },
+        {
+          "param": "MaterialNum",
+          "propertyName": "物料投入数",
+          "table": "Pack_BatteryMaterial",
+          "column": "MaterialNum",
+          "filter": "StationCode = 'P0020A'",
+          "timeColumn": "FinishTime",
+          "timeJoin": null,
+          "unit": "PCS",
+          "rowCount": 23380,
+          "valueMin": 0.0,
+          "valueMax": 0.0,
+          "analyzable": false,
+          "reason": "整列同值，只能看趋势，不能做能力分析"
+        },
+        {
+          "param": "Quantity",
+          "propertyName": "物料数量",
+          "table": "Pack_BatteryMaterial",
+          "column": "Quantity",
+          "filter": "StationCode = 'P0020A'",
+          "timeColumn": "FinishTime",
+          "timeJoin": null,
+          "unit": "PCS",
+          "rowCount": 23380,
+          "valueMin": 0.0,
+          "valueMax": 0.0,
+          "analyzable": false,
+          "reason": "整列同值，只能看趋势，不能做能力分析"
+        },
+        {
+          "param": "Angle",
+          "propertyName": "拧紧角度",
+          "table": "Pack_BatteryScrew",
+          "column": "Angle",
+          "filter": "StationCode = 'P0020A'",
+          "timeColumn": "FinishTime",
+          "timeJoin": null,
+          "unit": "°",
+          "rowCount": 55393,
+          "valueMin": 0.0,
+          "valueMax": 3940.3,
+          "analyzable": true,
+          "reason": ""
+        },
+        {
+          "param": "Electric",
+          "propertyName": "拧紧电动力矩",
+          "table": "Pack_BatteryScrew",
+          "column": "Electric",
+          "filter": "StationCode = 'P0020A'",
+          "timeColumn": "FinishTime",
+          "timeJoin": null,
+          "unit": "N·m",
+          "rowCount": 55393,
+          "valueMin": 0.0,
+          "valueMax": 0.0,
+          "analyzable": false,
+          "reason": "整列同值，只能看趋势，不能做能力分析"
+        },
+        {
+          "param": "Torque",
+          "propertyName": "拧紧扭矩",
+          "table": "Pack_BatteryScrew",
+          "column": "Torque",
+          "filter": "StationCode = 'P0020A'",
+          "timeColumn": "FinishTime",
+          "timeJoin": null,
+          "unit": "N·m",
+          "rowCount": 55393,
+          "valueMin": 0.0,
+          "valueMax": 8.66,
+          "analyzable": true,
+          "reason": ""
+        },
+        {
+          "param": "CycleSeconds",
+          "propertyName": "工位循环时长",
+          "table": "Pack_RouteProcessLifeCycle",
+          "column": "CycleSeconds",
+          "filter": "StationCode = 'P0020A'",
+          "timeColumn": "EndTime",
+          "timeJoin": null,
+          "unit": "s",
+          "rowCount": 53193,
+          "valueMin": 0.0,
+          "valueMax": 2262.0,
+          "analyzable": true,
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "deviceId": "P0050A",
+      "deviceName": "水冷板清洗",
+      "deviceKind": "cleaning",
+      "deviceKindName": "清洗",
+      "workstationCode": "P0050A",
+      "lineCode": "LINE-PACK-01",
+      "workshop": "上海工厂",
+      "vendor": "峰梅",
+      "lineSide": "",
+      "equipment": [
+        {
+          "code": "DEV-0050P",
+          "name": "水冷板清洗设备"
+        }
+      ],
+      "processes": [
+        {
+          "code": "",
+          "name": "扫码进站"
+        },
+        {
+          "code": "",
+          "name": "水冷板清洗收数"
+        },
+        {
+          "code": "",
+          "name": "完成出站"
+        }
+      ],
+      "pointCount": 3,
+      "rowCount": 14040,
+      "points": [
+        {
+          "param": "CleanDistance",
+          "propertyName": "水洗距离",
+          "table": "Pack_WaterCleaningData",
+          "column": "CleanDistance",
+          "filter": "StationCode = 'P0050A'",
+          "timeColumn": "CreateTime",
+          "timeJoin": null,
+          "unit": "mm",
+          "rowCount": 4680,
+          "valueMin": 10.0,
+          "valueMax": 10.0,
+          "analyzable": false,
+          "reason": "整列同值，只能看趋势，不能做能力分析"
+        },
+        {
+          "param": "CleanPosition",
+          "propertyName": "水洗位置",
+          "table": "Pack_WaterCleaningData",
+          "column": "CleanPosition",
+          "filter": "StationCode = 'P0050A'",
+          "timeColumn": "CreateTime",
+          "timeJoin": null,
+          "unit": "mm",
+          "rowCount": 4680,
+          "valueMin": 2.0,
+          "valueMax": 2.0,
+          "analyzable": false,
+          "reason": "整列同值，只能看趋势，不能做能力分析"
+        },
+        {
+          "param": "CleanSpeed",
+          "propertyName": "清洗线速",
+          "table": "Pack_WaterCleaningData",
+          "column": "CleanSpeed",
+          "filter": "StationCode = 'P0050A'",
+          "timeColumn": "CreateTime",
+          "timeJoin": null,
+          "unit": "mm/s",
+          "rowCount": 4680,
+          "valueMin": 200.0,
+          "valueMax": 200.0,
+          "analyzable": false,
+          "reason": "整列同值，只能看趋势，不能做能力分析"
+        }
+      ]
+    },
+    {
+      "deviceId": "P0060A",
+      "deviceName": "底部涂胶",
+      "deviceKind": "glue",
+      "deviceKindName": "涂胶",
+      "workstationCode": "P0060A",
+      "lineCode": "LINE-PACK-01",
+      "workshop": "上海工厂",
+      "vendor": "峰梅",
+      "lineSide": "",
+      "equipment": [
+        {
+          "code": "DEV-0060P",
+          "name": "底部涂胶设备"
+        }
+      ],
+      "processes": [
+        {
+          "code": "",
+          "name": "进站"
+        },
+        {
+          "code": "P0060A",
+          "name": "底部涂胶"
+        },
+        {
+          "code": "",
+          "name": "出站"
+        }
+      ],
+      "pointCount": 14,
+      "rowCount": 130480,
+      "points": [
+        {
+          "param": "GelPortTemperature",
+          "propertyName": "胶口温度",
+          "table": "Pack_GlueData",
+          "column": "GelPortTemperature",
+          "filter": "StationCode = 'P0060A'",
+          "timeColumn": "GlueEndTime",
+          "timeJoin": null,
+          "unit": "℃",
+          "rowCount": 9320,
+          "valueMin": 25.0,
+          "valueMax": 25.0,
+          "analyzable": false,
+          "reason": "整列同值，只能看趋势，不能做能力分析"
+        },
+        {
+          "param": "GlueAmountA",
+          "propertyName": "A 胶出胶率",
+          "table": "Pack_GlueData",
+          "column": "GlueAmountA",
+          "filter": "StationCode = 'P0060A'",
+          "timeColumn": "GlueEndTime",
+          "timeJoin": null,
+          "unit": "mg/s",
+          "rowCount": 9320,
+          "valueMin": 438.0,
+          "valueMax": 1726.0,
+          "analyzable": true,
+          "reason": ""
+        },
+        {
+          "param": "GlueAmountB",
+          "propertyName": "B 胶出胶率",
+          "table": "Pack_GlueData",
+          "column": "GlueAmountB",
+          "filter": "StationCode = 'P0060A'",
+          "timeColumn": "GlueEndTime",
+          "timeJoin": null,
+          "unit": "mg/s",
+          "rowCount": 9320,
+          "valueMin": 672.0,
+          "valueMax": 2955.0,
+          "analyzable": true,
+          "reason": ""
+        },
+        {
+          "param": "GluePressureA",
+          "propertyName": "A 胶压力",
+          "table": "Pack_GlueData",
+          "column": "GluePressureA",
+          "filter": "StationCode = 'P0060A'",
+          "timeColumn": "GlueEndTime",
+          "timeJoin": null,
+          "unit": "bar",
+          "rowCount": 9320,
+          "valueMin": 0.41,
+          "valueMax": 49.0,
+          "analyzable": true,
+          "reason": ""
+        },
+        {
+          "param": "GluePressureB",
+          "propertyName": "B 胶压力",
+          "table": "Pack_GlueData",
+          "column": "GluePressureB",
+          "filter": "StationCode = 'P0060A'",
+          "timeColumn": "GlueEndTime",
+          "timeJoin": null,
+          "unit": "bar",
+          "rowCount": 9320,
+          "valueMin": 0.43,
+          "valueMax": 42.0,
+          "analyzable": true,
+          "reason": ""
+        },
+        {
+          "param": "GlueRatio",
+          "propertyName": "胶型比（高/宽）",
+          "table": "Pack_GlueData",
+          "column": "GlueRatio",
+          "filter": "StationCode = 'P0060A'",
+          "timeColumn": "GlueEndTime",
+          "timeJoin": null,
+          "unit": "体积比",
+          "rowCount": 9320,
+          "valueMin": 0.968,
+          "valueMax": 1.021,
+          "analyzable": true,
+          "reason": ""
+        },
+        {
+          "param": "GlueSpacing",
+          "propertyName": "胶道间距",
+          "table": "Pack_GlueData",
+          "column": "GlueSpacing",
+          "filter": "StationCode = 'P0060A'",
+          "timeColumn": "GlueEndTime",
+          "timeJoin": null,
+          "unit": "mm",
+          "rowCount": 9320,
+          "valueMin": 0.0,
+          "valueMax": 6.03,
+          "analyzable": true,
+          "reason": ""
+        },
+        {
+          "param": "GlueSpeed",
+          "propertyName": "涂胶线速",
+          "table": "Pack_GlueData",
+          "column": "GlueSpeed",
+          "filter": "StationCode = 'P0060A'",
+          "timeColumn": "GlueEndTime",
+          "timeJoin": null,
+          "unit": "mm/s",
+          "rowCount": 9320,
+          "valueMin": 12.0,
+          "valueMax": 105.0,
+          "analyzable": true,
+          "reason": ""
+        },
+        {
+          "param": "GlueSpeedA",
+          "propertyName": "A 胶线速",
+          "table": "Pack_GlueData",
+          "column": "GlueSpeedA",
+          "filter": "StationCode = 'P0060A'",
+          "timeColumn": "GlueEndTime",
+          "timeJoin": null,
+          "unit": "mm/s",
+          "rowCount": 9320,
+          "valueMin": 12.0,
+          "valueMax": 13.0,
+          "analyzable": true,
+          "reason": ""
+        },
+        {
+          "param": "GlueSpeedB",
+          "propertyName": "B 胶线速",
+          "table": "Pack_GlueData",
+          "column": "GlueSpeedB",
+          "filter": "StationCode = 'P0060A'",
+          "timeColumn": "GlueEndTime",
+          "timeJoin": null,
+          "unit": "mm/s",
+          "rowCount": 9320,
+          "valueMin": 12.0,
+          "valueMax": 13.0,
+          "analyzable": true,
+          "reason": ""
+        },
+        {
+          "param": "GlueWidth",
+          "propertyName": "涂胶宽度",
+          "table": "Pack_GlueData",
+          "column": "GlueWidth",
+          "filter": "StationCode = 'P0060A'",
+          "timeColumn": "GlueEndTime",
+          "timeJoin": null,
+          "unit": "mm",
+          "rowCount": 9320,
+          "valueMin": 0.0,
+          "valueMax": 48.81,
+          "analyzable": true,
+          "reason": ""
+        },
+        {
+          "param": "LeftMargin",
+          "propertyName": "左边界余量",
+          "table": "Pack_GlueData",
+          "column": "LeftMargin",
+          "filter": "StationCode = 'P0060A'",
+          "timeColumn": "GlueEndTime",
+          "timeJoin": null,
+          "unit": "mm",
+          "rowCount": 9320,
+          "valueMin": 7.78,
+          "valueMax": 99999.0,
+          "analyzable": true,
+          "reason": ""
+        },
+        {
+          "param": "RightMargin",
+          "propertyName": "右边界余量",
+          "table": "Pack_GlueData",
+          "column": "RightMargin",
+          "filter": "StationCode = 'P0060A'",
+          "timeColumn": "GlueEndTime",
+          "timeJoin": null,
+          "unit": "mm",
+          "rowCount": 9320,
+          "valueMin": 9.65,
+          "valueMax": 99999.0,
+          "analyzable": true,
+          "reason": ""
+        },
+        {
+          "param": "TemperatureControl",
+          "propertyName": "控胶温度",
+          "table": "Pack_GlueData",
+          "column": "TemperatureControl",
+          "filter": "StationCode = 'P0060A'",
+          "timeColumn": "GlueEndTime",
+          "timeJoin": null,
+          "unit": "℃",
+          "rowCount": 9320,
+          "valueMin": 30.0,
+          "valueMax": 30.0,
+          "analyzable": false,
+          "reason": "整列同值，只能看趋势，不能做能力分析"
+        }
+      ]
+    },
+    {
+      "deviceId": "P0080A",
+      "deviceName": "模组加压静置",
+      "deviceKind": "station",
+      "deviceKindName": "工位",
+      "workstationCode": "P0080A",
+      "lineCode": "LINE-PACK-01",
+      "workshop": "上海工厂",
+      "vendor": "峰梅",
+      "lineSide": "",
+      "equipment": [
+        {
+          "code": "DEV-0080P",
+          "name": "模组加压静置设备"
+        }
+      ],
+      "processes": [
+        {
+          "code": "",
+          "name": "扫码进站"
+        },
+        {
+          "code": "",
+          "name": "收数"
+        },
+        {
+          "code": "",
+          "name": "完成出站"
+        }
+      ],
+      "pointCount": 4,
+      "rowCount": 37688,
+      "points": [
+        {
+          "param": "Pressure",
+          "propertyName": "Pressure",
+          "table": "Pack_ModulePressurizationData",
+          "column": "Pressure",
+          "filter": "StationCode = 'P0080A'",
+          "timeColumn": "CreateTime",
+          "timeJoin": null,
+          "unit": "",
+          "rowCount": 9422,
+          "valueMin": 0.0,
+          "valueMax": 3.87,
+          "analyzable": true,
+          "reason": ""
+        },
+        {
+          "param": "PressureSpeed",
+          "propertyName": "PressureSpeed",
+          "table": "Pack_ModulePressurizationData",
+          "column": "PressureSpeed",
+          "filter": "StationCode = 'P0080A'",
+          "timeColumn": "CreateTime",
+          "timeJoin": null,
+          "unit": "",
+          "rowCount": 9422,
+          "valueMin": 0.0,
+          "valueMax": 1.0,
+          "analyzable": true,
+          "reason": ""
+        },
+        {
+          "param": "PressureStroke",
+          "propertyName": "PressureStroke",
+          "table": "Pack_ModulePressurizationData",
+          "column": "PressureStroke",
+          "filter": "StationCode = 'P0080A'",
+          "timeColumn": "CreateTime",
+          "timeJoin": null,
+          "unit": "",
+          "rowCount": 9422,
+          "valueMin": 0.0,
+          "valueMax": 191.94,
+          "analyzable": true,
+          "reason": ""
+        },
+        {
+          "param": "PressureTime",
+          "propertyName": "PressureTime",
+          "table": "Pack_ModulePressurizationData",
+          "column": "PressureTime",
+          "filter": "StationCode = 'P0080A'",
+          "timeColumn": "CreateTime",
+          "timeJoin": null,
+          "unit": "",
+          "rowCount": 9422,
+          "valueMin": 0.0,
+          "valueMax": 210.0,
+          "analyzable": true,
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "deviceId": "P0120A",
+      "deviceName": "肩部涂胶",
+      "deviceKind": "glue",
+      "deviceKindName": "涂胶",
+      "workstationCode": "P0120A",
+      "lineCode": "LINE-PACK-01",
+      "workshop": "上海工厂",
+      "vendor": "峰梅",
+      "lineSide": "",
+      "equipment": [
+        {
+          "code": "DEV-0120P",
+          "name": "肩部涂胶设备"
+        }
+      ],
+      "processes": [
+        {
+          "code": "",
+          "name": "进站"
+        },
+        {
+          "code": "",
+          "name": "肩部涂胶"
+        },
+        {
+          "code": "",
+          "name": "出站"
+        }
+      ],
+      "pointCount": 12,
+      "rowCount": 133858,
+      "points": [
+        {
+          "param": "GelPortTemperature",
+          "propertyName": "胶口温度",
+          "table": "Pack_GlueData",
+          "column": "GelPortTemperature",
+          "filter": "StationCode = 'P0120A'",
+          "timeColumn": "GlueEndTime",
+          "timeJoin": null,
+          "unit": "℃",
+          "rowCount": 13932,
+          "valueMin": 25.0,
+          "valueMax": 25.0,
+          "analyzable": false,
+          "reason": "整列同值，只能看趋势，不能做能力分析"
+        },
+        {
+          "param": "GlueAmountB",
+          "propertyName": "B 胶出胶率",
+          "table": "Pack_GlueData",
+          "column": "GlueAmountB",
+          "filter": "StationCode = 'P0120A'",
+          "timeColumn": "GlueEndTime",
+          "timeJoin": null,
+          "unit": "mg/s",
+          "rowCount": 5082,
+          "valueMin": 0.0,
+          "valueMax": 0.0,
+          "analyzable": false,
+          "reason": "整列同值，只能看趋势，不能做能力分析"
+        },
+        {
+          "param": "GluePressureA",
+          "propertyName": "A 胶压力",
+          "table": "Pack_GlueData",
+          "column": "GluePressureA",
+          "filter": "StationCode = 'P0120A'",
+          "timeColumn": "GlueEndTime",
+          "timeJoin": null,
+          "unit": "bar",
+          "rowCount": 13932,
+          "valueMin": 0.31,
+          "valueMax": 38.0,
+          "analyzable": true,
+          "reason": ""
+        },
+        {
+          "param": "GluePressureB",
+          "propertyName": "B 胶压力",
+          "table": "Pack_GlueData",
+          "column": "GluePressureB",
+          "filter": "StationCode = 'P0120A'",
+          "timeColumn": "GlueEndTime",
+          "timeJoin": null,
+          "unit": "bar",
+          "rowCount": 13932,
+          "valueMin": 0.32,
+          "valueMax": 36.0,
+          "analyzable": true,
+          "reason": ""
+        },
+        {
+          "param": "GlueRatio",
+          "propertyName": "胶型比（高/宽）",
+          "table": "Pack_GlueData",
+          "column": "GlueRatio",
+          "filter": "StationCode = 'P0120A'",
+          "timeColumn": "GlueEndTime",
+          "timeJoin": null,
+          "unit": "体积比",
+          "rowCount": 13932,
+          "valueMin": 0.07,
+          "valueMax": 1.042,
+          "analyzable": true,
+          "reason": ""
+        },
+        {
+          "param": "GlueSpeed",
+          "propertyName": "涂胶线速",
+          "table": "Pack_GlueData",
+          "column": "GlueSpeed",
+          "filter": "StationCode = 'P0120A'",
+          "timeColumn": "GlueEndTime",
+          "timeJoin": null,
+          "unit": "mm/s",
+          "rowCount": 13932,
+          "valueMin": 0.0,
+          "valueMax": 100.0,
+          "analyzable": true,
+          "reason": ""
+        },
+        {
+          "param": "GlueSpeedA",
+          "propertyName": "A 胶线速",
+          "table": "Pack_GlueData",
+          "column": "GlueSpeedA",
+          "filter": "StationCode = 'P0120A'",
+          "timeColumn": "GlueEndTime",
+          "timeJoin": null,
+          "unit": "mm/s",
+          "rowCount": 13932,
+          "valueMin": 4.0,
+          "valueMax": 4.0,
+          "analyzable": false,
+          "reason": "整列同值，只能看趋势，不能做能力分析"
+        },
+        {
+          "param": "GlueSpeedB",
+          "propertyName": "B 胶线速",
+          "table": "Pack_GlueData",
+          "column": "GlueSpeedB",
+          "filter": "StationCode = 'P0120A'",
+          "timeColumn": "GlueEndTime",
+          "timeJoin": null,
+          "unit": "mm/s",
+          "rowCount": 13932,
+          "valueMin": 4.0,
+          "valueMax": 4.0,
+          "analyzable": false,
+          "reason": "整列同值，只能看趋势，不能做能力分析"
+        },
+        {
+          "param": "GlueSpeedL",
+          "propertyName": "下胶道线速",
+          "table": "Pack_GlueData",
+          "column": "GlueSpeedL",
+          "filter": "StationCode = 'P0120A'",
+          "timeColumn": "GlueEndTime",
+          "timeJoin": null,
+          "unit": "mm/s",
+          "rowCount": 1694,
+          "valueMin": 100.0,
+          "valueMax": 100.0,
+          "analyzable": false,
+          "reason": "整列同值，只能看趋势，不能做能力分析"
+        },
+        {
+          "param": "GlueSpeedU",
+          "propertyName": "上胶道线速",
+          "table": "Pack_GlueData",
+          "column": "GlueSpeedU",
+          "filter": "StationCode = 'P0120A'",
+          "timeColumn": "GlueEndTime",
+          "timeJoin": null,
+          "unit": "mm/s",
+          "rowCount": 1694,
+          "valueMin": 100.0,
+          "valueMax": 100.0,
+          "analyzable": false,
+          "reason": "整列同值，只能看趋势，不能做能力分析"
+        },
+        {
+          "param": "GlueVolume",
+          "propertyName": "出胶量",
+          "table": "Pack_GlueData",
+          "column": "GlueVolume",
+          "filter": "StationCode = 'P0120A'",
+          "timeColumn": "GlueEndTime",
+          "timeJoin": null,
+          "unit": "mm³",
+          "rowCount": 13932,
+          "valueMin": 56.0,
+          "valueMax": 1298.0,
+          "analyzable": true,
+          "reason": ""
+        },
+        {
+          "param": "TemperatureControl",
+          "propertyName": "控胶温度",
+          "table": "Pack_GlueData",
+          "column": "TemperatureControl",
+          "filter": "StationCode = 'P0120A'",
+          "timeColumn": "GlueEndTime",
+          "timeJoin": null,
+          "unit": "℃",
+          "rowCount": 13932,
+          "valueMin": 30.0,
+          "valueMax": 30.0,
+          "analyzable": false,
+          "reason": "整列同值，只能看趋势，不能做能力分析"
+        }
+      ]
+    },
+    {
+      "deviceId": "P0130A",
+      "deviceName": "压条安装",
+      "deviceKind": "tightening",
+      "deviceKindName": "拧紧",
+      "workstationCode": "P0130A",
+      "lineCode": "LINE-PACK-01",
+      "workshop": "上海工厂",
+      "vendor": "峰梅",
+      "lineSide": "",
+      "equipment": [
+        {
+          "code": "DEV-0130P",
+          "name": "压条安装设备"
+        }
+      ],
+      "processes": [
+        {
+          "code": "",
+          "name": "扫码进站"
+        },
+        {
+          "code": "",
+          "name": "拧紧 压条-窄（T型） 8.5N * 9"
+        },
+        {
+          "code": "",
+          "name": "拧紧 压条-左右（L型） 8.5N * 6"
+        },
+        {
+          "code": "",
+          "name": "拧紧 压条-宽（U型） 8.5N * 3"
+        },
+        {
+          "code": "",
+          "name": "完成出站"
+        }
+      ],
+      "pointCount": 4,
+      "rowCount": 188225,
+      "points": [
+        {
+          "param": "Angle",
+          "propertyName": "拧紧角度",
+          "table": "Pack_BatteryScrew",
+          "column": "Angle",
+          "filter": "StationCode = 'P0130A'",
+          "timeColumn": "FinishTime",
+          "timeJoin": null,
+          "unit": "°",
+          "rowCount": 49999,
+          "valueMin": 0.0,
+          "valueMax": 4477.6,
+          "analyzable": true,
+          "reason": ""
+        },
+        {
+          "param": "Electric",
+          "propertyName": "拧紧电动力矩",
+          "table": "Pack_BatteryScrew",
+          "column": "Electric",
+          "filter": "StationCode = 'P0130A'",
+          "timeColumn": "FinishTime",
+          "timeJoin": null,
+          "unit": "N·m",
+          "rowCount": 49999,
+          "valueMin": 0.0,
+          "valueMax": 0.0,
+          "analyzable": false,
+          "reason": "整列同值，只能看趋势，不能做能力分析"
+        },
+        {
+          "param": "Torque",
+          "propertyName": "拧紧扭矩",
+          "table": "Pack_BatteryScrew",
+          "column": "Torque",
+          "filter": "StationCode = 'P0130A'",
+          "timeColumn": "FinishTime",
+          "timeJoin": null,
+          "unit": "N·m",
+          "rowCount": 49999,
+          "valueMin": 0.0,
+          "valueMax": 8.98,
+          "analyzable": true,
+          "reason": ""
+        },
+        {
+          "param": "CycleSeconds",
+          "propertyName": "工位循环时长",
+          "table": "Pack_RouteProcessLifeCycle",
+          "column": "CycleSeconds",
+          "filter": "StationCode = 'P0130A'",
+          "timeColumn": "EndTime",
+          "timeJoin": null,
+          "unit": "s",
+          "rowCount": 38228,
+          "valueMin": 0.0,
+          "valueMax": 636.0,
+          "analyzable": true,
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "deviceId": "P0140A",
+      "deviceName": "极柱寻址",
+      "deviceKind": "assembly",
+      "deviceKindName": "装配",
+      "workstationCode": "P0140A",
+      "lineCode": "LINE-PACK-01",
+      "workshop": "上海工厂",
+      "vendor": "峰梅",
+      "lineSide": "",
+      "equipment": [
+        {
+          "code": "DEV-0140P",
+          "name": "极柱寻址设备"
+        }
+      ],
+      "processes": [
+        {
+          "code": "",
+          "name": "进站"
+        },
+        {
+          "code": "",
+          "name": "极柱寻址"
+        },
+        {
+          "code": "",
+          "name": "出站"
+        }
+      ],
+      "pointCount": 1,
+      "rowCount": 500000,
+      "points": [
+        {
+          "param": "TermZDev",
+          "propertyName": "极柱 Z 向偏差",
+          "table": "Pack_PoleAddressing",
+          "column": "TermZDev",
+          "filter": "StationCode = 'P0140A'",
+          "timeColumn": "CreateTime",
+          "timeJoin": null,
+          "unit": "mm",
+          "rowCount": 500000,
+          "valueMin": -1.29,
+          "valueMax": 1.33,
+          "analyzable": true,
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "deviceId": "P0150A",
+      "deviceName": "激光清洗",
+      "deviceKind": "cleaning",
+      "deviceKindName": "清洗",
+      "workstationCode": "P0150A",
+      "lineCode": "LINE-PACK-01",
+      "workshop": "上海工厂",
+      "vendor": "峰梅",
+      "lineSide": "",
+      "equipment": [
+        {
+          "code": "DEV-0150P",
+          "name": "激光清洗设备"
+        }
+      ],
+      "processes": [
+        {
+          "code": "",
+          "name": "进站"
+        },
+        {
+          "code": "",
+          "name": "激光清洗"
+        },
+        {
+          "code": "",
+          "name": "出站"
+        }
+      ],
+      "pointCount": 4,
+      "rowCount": 524880,
+      "points": [
+        {
+          "param": "CleanDist",
+          "propertyName": "清洗距离",
+          "table": "Pack_PoleCleaning",
+          "column": "CleanDist",
+          "filter": "StationCode = 'P0150A'",
+          "timeColumn": "CreateTime",
+          "timeJoin": null,
+          "unit": "mm",
+          "rowCount": 131220,
+          "valueMin": 0.0,
+          "valueMax": 398.0,
+          "analyzable": true,
+          "reason": ""
+        },
+        {
+          "param": "CleanFreq",
+          "propertyName": "超声波频率",
+          "table": "Pack_PoleCleaning",
+          "column": "CleanFreq",
+          "filter": "StationCode = 'P0150A'",
+          "timeColumn": "CreateTime",
+          "timeJoin": null,
+          "unit": "kHz",
+          "rowCount": 131220,
+          "valueMin": 200.0,
+          "valueMax": 200.0,
+          "analyzable": false,
+          "reason": "整列同值，只能看趋势，不能做能力分析"
+        },
+        {
+          "param": "CleanPower",
+          "propertyName": "等离子清洗功率",
+          "table": "Pack_PoleCleaning",
+          "column": "CleanPower",
+          "filter": "StationCode = 'P0150A'",
+          "timeColumn": "CreateTime",
+          "timeJoin": null,
+          "unit": "W",
+          "rowCount": 131220,
+          "valueMin": 80.0,
+          "valueMax": 800.0,
+          "analyzable": true,
+          "reason": ""
+        },
+        {
+          "param": "CleanSpeed",
+          "propertyName": "清洗线速",
+          "table": "Pack_PoleCleaning",
+          "column": "CleanSpeed",
+          "filter": "StationCode = 'P0150A'",
+          "timeColumn": "CreateTime",
+          "timeJoin": null,
+          "unit": "mm/s",
+          "rowCount": 131220,
+          "valueMin": 13000.0,
+          "valueMax": 13000.0,
+          "analyzable": false,
+          "reason": "整列同值，只能看趋势，不能做能力分析"
+        }
+      ]
+    },
+    {
+      "deviceId": "P0160A",
+      "deviceName": "CCS安装",
+      "deviceKind": "assembly",
+      "deviceKindName": "装配",
+      "workstationCode": "P0160A",
+      "lineCode": "LINE-PACK-01",
+      "workshop": "上海工厂",
+      "vendor": "峰梅",
+      "lineSide": "",
+      "equipment": [
+        {
+          "code": "DEV-0160P",
+          "name": "CCS安装设备"
+        }
+      ],
+      "processes": [
+        {
+          "code": "",
+          "name": "扫码进站"
+        },
+        {
+          "code": "",
+          "name": "扫描 CCS-A 1"
+        },
+        {
+          "code": "",
+          "name": "扫描 CCS-A 2"
+        },
+        {
+          "code": "",
+          "name": "扫描 CCS-B 1"
+        },
+        {
+          "code": "",
+          "name": "扫描 CCS-B 2"
+        },
+        {
+          "code": "",
+          "name": "扫描 CCS-C"
+        },
+        {
+          "code": "",
+          "name": "扫描 连接铝巴-2 1#"
+        },
+        {
+          "code": "",
+          "name": "扫描 连接铝巴-2 2#"
+        },
+        {
+          "code": "",
+          "name": "扫描 连接铝巴-2 3#"
+        },
+        {
+          "code": "",
+          "name": "扫描 连接铝巴-1"
+        },
+        {
+          "code": "",
+          "name": "扫描 电芯输出极1"
+        },
+        {
+          "code": "",
+          "name": "扫描 电芯输出极2"
+        },
+        {
+          "code": "",
+          "name": "完成出站"
+        }
+      ],
+      "pointCount": 4,
+      "rowCount": 175473,
+      "points": [
+        {
+          "param": "ConsumeNum",
+          "propertyName": "物料消耗数",
+          "table": "Pack_BatteryMaterial",
+          "column": "ConsumeNum",
+          "filter": "StationCode = 'P0160A'",
+          "timeColumn": "FinishTime",
+          "timeJoin": null,
+          "unit": "PCS",
+          "rowCount": 51290,
+          "valueMin": 1.0,
+          "valueMax": 1.0,
+          "analyzable": false,
+          "reason": "整列同值，只能看趋势，不能做能力分析"
+        },
+        {
+          "param": "MaterialNum",
+          "propertyName": "物料投入数",
+          "table": "Pack_BatteryMaterial",
+          "column": "MaterialNum",
+          "filter": "StationCode = 'P0160A'",
+          "timeColumn": "FinishTime",
+          "timeJoin": null,
+          "unit": "PCS",
+          "rowCount": 51290,
+          "valueMin": 0.0,
+          "valueMax": 0.0,
+          "analyzable": false,
+          "reason": "整列同值，只能看趋势，不能做能力分析"
+        },
+        {
+          "param": "Quantity",
+          "propertyName": "物料数量",
+          "table": "Pack_BatteryMaterial",
+          "column": "Quantity",
+          "filter": "StationCode = 'P0160A'",
+          "timeColumn": "FinishTime",
+          "timeJoin": null,
+          "unit": "PCS",
+          "rowCount": 51290,
+          "valueMin": 0.0,
+          "valueMax": 0.0,
+          "analyzable": false,
+          "reason": "整列同值，只能看趋势，不能做能力分析"
+        },
+        {
+          "param": "CycleSeconds",
+          "propertyName": "工位循环时长",
+          "table": "Pack_RouteProcessLifeCycle",
+          "column": "CycleSeconds",
+          "filter": "StationCode = 'P0160A'",
+          "timeColumn": "EndTime",
+          "timeJoin": null,
+          "unit": "s",
+          "rowCount": 21603,
+          "valueMin": 0.0,
+          "valueMax": 1112.0,
+          "analyzable": true,
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "deviceId": "P0170A",
+      "deviceName": "激光焊接",
+      "deviceKind": "welding",
+      "deviceKindName": "焊接",
+      "workstationCode": "P0170A",
+      "lineCode": "LINE-PACK-01",
+      "workshop": "上海工厂",
+      "vendor": "峰梅",
+      "lineSide": "",
+      "equipment": [
+        {
+          "code": "DEV-0170P",
+          "name": "激光焊接设备"
+        }
+      ],
+      "processes": [
+        {
+          "code": "",
+          "name": "进站"
+        },
+        {
+          "code": "",
+          "name": "激光焊接"
+        },
+        {
+          "code": "",
+          "name": "出站"
+        }
+      ],
+      "pointCount": 10,
+      "rowCount": 5000000,
+      "points": [
+        {
+          "param": "WeldAmp",
+          "propertyName": "激光电流",
+          "table": "Pack_Welding",
+          "column": "WeldAmp",
+          "filter": "StationCode = 'P0170A'",
+          "timeColumn": "CreateTime",
+          "timeJoin": null,
+          "unit": "A",
+          "rowCount": 500000,
+          "valueMin": 1.8,
+          "valueMax": 1.8,
+          "analyzable": false,
+          "reason": "整列同值，只能看趋势，不能做能力分析"
+        },
+        {
+          "param": "WeldDefocus",
+          "propertyName": "离焦量（熔深换算）",
+          "table": "Pack_Welding",
+          "column": "WeldDefocus",
+          "filter": "StationCode = 'P0170A'",
+          "timeColumn": "CreateTime",
+          "timeJoin": null,
+          "unit": "mm",
+          "rowCount": 500000,
+          "valueMin": 607.0,
+          "valueMax": 607.0,
+          "analyzable": false,
+          "reason": "整列同值，只能看趋势，不能做能力分析"
+        },
+        {
+          "param": "WeldDefocusComp",
+          "propertyName": "离焦补偿量",
+          "table": "Pack_Welding",
+          "column": "WeldDefocusComp",
+          "filter": "StationCode = 'P0170A'",
+          "timeColumn": "CreateTime",
+          "timeJoin": null,
+          "unit": "mm",
+          "rowCount": 500000,
+          "valueMin": -2.71,
+          "valueMax": 3.3,
+          "analyzable": true,
+          "reason": ""
+        },
+        {
+          "param": "WeldFreq",
+          "propertyName": "激光频率",
+          "table": "Pack_Welding",
+          "column": "WeldFreq",
+          "filter": "StationCode = 'P0170A'",
+          "timeColumn": "CreateTime",
+          "timeJoin": null,
+          "unit": "Hz",
+          "rowCount": 500000,
+          "valueMin": 155.0,
+          "valueMax": 155.0,
+          "analyzable": false,
+          "reason": "整列同值，只能看趋势，不能做能力分析"
+        },
+        {
+          "param": "WeldInnerPower",
+          "propertyName": "内环激光功率",
+          "table": "Pack_Welding",
+          "column": "WeldInnerPower",
+          "filter": "StationCode = 'P0170A'",
+          "timeColumn": "CreateTime",
+          "timeJoin": null,
+          "unit": "W",
+          "rowCount": 500000,
+          "valueMin": 3539.0,
+          "valueMax": 3896.0,
+          "analyzable": true,
+          "reason": ""
+        },
+        {
+          "param": "WeldOuterPower",
+          "propertyName": "外环激光功率",
+          "table": "Pack_Welding",
+          "column": "WeldOuterPower",
+          "filter": "StationCode = 'P0170A'",
+          "timeColumn": "CreateTime",
+          "timeJoin": null,
+          "unit": "W",
+          "rowCount": 500000,
+          "valueMin": 1608.0,
+          "valueMax": 1638.0,
+          "analyzable": true,
+          "reason": ""
+        },
+        {
+          "param": "WeldPressure",
+          "propertyName": "焊接压紧力",
+          "table": "Pack_Welding",
+          "column": "WeldPressure",
+          "filter": "StationCode = 'P0170A'",
+          "timeColumn": "CreateTime",
+          "timeJoin": null,
+          "unit": "MPa",
+          "rowCount": 500000,
+          "valueMin": 0.0,
+          "valueMax": 268.06,
+          "analyzable": true,
+          "reason": ""
+        },
+        {
+          "param": "WeldShieldGasFlow",
+          "propertyName": "保护气流量",
+          "table": "Pack_Welding",
+          "column": "WeldShieldGasFlow",
+          "filter": "StationCode = 'P0170A'",
+          "timeColumn": "CreateTime",
+          "timeJoin": null,
+          "unit": "L/min",
+          "rowCount": 500000,
+          "valueMin": 1.79,
+          "valueMax": 5.02,
+          "analyzable": true,
+          "reason": ""
+        },
+        {
+          "param": "WeldSpeed",
+          "propertyName": "焊接速度",
+          "table": "Pack_Welding",
+          "column": "WeldSpeed",
+          "filter": "StationCode = 'P0170A'",
+          "timeColumn": "CreateTime",
+          "timeJoin": null,
+          "unit": "mm/s",
+          "rowCount": 500000,
+          "valueMin": 95.0,
+          "valueMax": 105.0,
+          "analyzable": true,
+          "reason": ""
+        },
+        {
+          "param": "WeldType",
+          "propertyName": "焊缝类型编码",
+          "table": "Pack_Welding",
+          "column": "WeldType",
+          "filter": "StationCode = 'P0170A'",
+          "timeColumn": "CreateTime",
+          "timeJoin": null,
+          "unit": "",
+          "rowCount": 500000,
+          "valueMin": 1.0,
+          "valueMax": 2.0,
+          "analyzable": true,
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "deviceId": "P0190A",
+      "deviceName": "焊后清洗",
+      "deviceKind": "cleaning",
+      "deviceKindName": "清洗",
+      "workstationCode": "P0190A",
+      "lineCode": "LINE-PACK-01",
+      "workshop": "上海工厂",
+      "vendor": "峰梅",
+      "lineSide": "",
+      "equipment": [
+        {
+          "code": "DEV-0190P",
+          "name": "焊后清洗设备"
+        }
+      ],
+      "processes": [
+        {
+          "code": "",
+          "name": "进站"
+        },
+        {
+          "code": "",
+          "name": "目视总确认"
+        },
+        {
+          "code": "",
+          "name": "出站"
+        }
+      ],
+      "pointCount": 1,
+      "rowCount": 4980,
+      "points": [
+        {
+          "param": "CycleSeconds",
+          "propertyName": "工位循环时长",
+          "table": "Pack_RouteProcessLifeCycle",
+          "column": "CycleSeconds",
+          "filter": "StationCode = 'P0190A'",
+          "timeColumn": "EndTime",
+          "timeJoin": null,
+          "unit": "s",
+          "rowCount": 4980,
+          "valueMin": 0.0,
+          "valueMax": 69069.0,
+          "analyzable": true,
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "deviceId": "P0200A",
+      "deviceName": "接插件安装",
+      "deviceKind": "assembly",
+      "deviceKindName": "装配",
+      "workstationCode": "P0200A",
+      "lineCode": "LINE-PACK-01",
+      "workshop": "上海工厂",
+      "vendor": "峰梅",
+      "lineSide": "",
+      "equipment": [
+        {
+          "code": "DEV-0200P",
+          "name": "接插件安装设备"
+        }
+      ],
+      "processes": [
+        {
+          "code": "",
+          "name": "扫码进站"
+        },
+        {
+          "code": "",
+          "name": "扫描 CMU 1"
+        },
+        {
+          "code": "",
+          "name": "扫描 CMU 2"
+        },
+        {
+          "code": "",
+          "name": "拧紧 CMU 6.5N * 2"
+        },
+        {
+          "code": "",
+          "name": "扫描 CMU 3"
+        },
+        {
+          "code": "",
+          "name": "扫描 CMU 4"
+        },
+        {
+          "code": "",
+          "name": "扫描 CMU 5"
+        },
+        {
+          "code": "",
+          "name": "拧紧 CMU 6.5N * 10"
+        },
+        {
+          "code": "",
+          "name": "扫描 BDU"
+        },
+        {
+          "code": "",
+          "name": "拧紧 BDU 8.5N * 4"
+        },
+        {
+          "code": "",
+          "name": "扫描 EDM＋"
+        },
+        {
+          "code": "",
+          "name": "拧紧 EDM+ 8.5N * 4"
+        },
+        {
+          "code": "",
+          "name": "扫描 EDM -"
+        },
+        {
+          "code": "",
+          "name": "拧紧 EDM- 8.5N * 4"
+        },
+        {
+          "code": "",
+          "name": "扫描ACP/PTC高压接插件"
+        },
+        {
+          "code": "",
+          "name": "拧紧ACP/PTC高压接插件"
+        },
+        {
+          "code": "",
+          "name": "完成出站"
+        }
+      ],
+      "pointCount": 7,
+      "rowCount": 360890,
+      "points": [
+        {
+          "param": "ConsumeNum",
+          "propertyName": "物料消耗数",
+          "table": "Pack_BatteryMaterial",
+          "column": "ConsumeNum",
+          "filter": "StationCode = 'P0200A'",
+          "timeColumn": "FinishTime",
+          "timeJoin": null,
+          "unit": "PCS",
+          "rowCount": 37142,
+          "valueMin": 1.0,
+          "valueMax": 1.0,
+          "analyzable": false,
+          "reason": "整列同值，只能看趋势，不能做能力分析"
+        },
+        {
+          "param": "MaterialNum",
+          "propertyName": "物料投入数",
+          "table": "Pack_BatteryMaterial",
+          "column": "MaterialNum",
+          "filter": "StationCode = 'P0200A'",
+          "timeColumn": "FinishTime",
+          "timeJoin": null,
+          "unit": "PCS",
+          "rowCount": 37142,
+          "valueMin": 0.0,
+          "valueMax": 0.0,
+          "analyzable": false,
+          "reason": "整列同值，只能看趋势，不能做能力分析"
+        },
+        {
+          "param": "Quantity",
+          "propertyName": "物料数量",
+          "table": "Pack_BatteryMaterial",
+          "column": "Quantity",
+          "filter": "StationCode = 'P0200A'",
+          "timeColumn": "FinishTime",
+          "timeJoin": null,
+          "unit": "PCS",
+          "rowCount": 37142,
+          "valueMin": 0.0,
+          "valueMax": 0.0,
+          "analyzable": false,
+          "reason": "整列同值，只能看趋势，不能做能力分析"
+        },
+        {
+          "param": "Angle",
+          "propertyName": "拧紧角度",
+          "table": "Pack_BatteryScrew",
+          "column": "Angle",
+          "filter": "StationCode = 'P0200A'",
+          "timeColumn": "FinishTime",
+          "timeJoin": null,
+          "unit": "°",
+          "rowCount": 61013,
+          "valueMin": 0.0,
+          "valueMax": 4477.5,
+          "analyzable": true,
+          "reason": ""
+        },
+        {
+          "param": "Electric",
+          "propertyName": "拧紧电动力矩",
+          "table": "Pack_BatteryScrew",
+          "column": "Electric",
+          "filter": "StationCode = 'P0200A'",
+          "timeColumn": "FinishTime",
+          "timeJoin": null,
+          "unit": "N·m",
+          "rowCount": 61013,
+          "valueMin": 0.0,
+          "valueMax": 0.0,
+          "analyzable": false,
+          "reason": "整列同值，只能看趋势，不能做能力分析"
+        },
+        {
+          "param": "Torque",
+          "propertyName": "拧紧扭矩",
+          "table": "Pack_BatteryScrew",
+          "column": "Torque",
+          "filter": "StationCode = 'P0200A'",
+          "timeColumn": "FinishTime",
+          "timeJoin": null,
+          "unit": "N·m",
+          "rowCount": 61013,
+          "valueMin": 0.0,
+          "valueMax": 9.47,
+          "analyzable": true,
+          "reason": ""
+        },
+        {
+          "param": "CycleSeconds",
+          "propertyName": "工位循环时长",
+          "table": "Pack_RouteProcessLifeCycle",
+          "column": "CycleSeconds",
+          "filter": "StationCode = 'P0200A'",
+          "timeColumn": "EndTime",
+          "timeJoin": null,
+          "unit": "s",
+          "rowCount": 66425,
+          "valueMin": 0.0,
+          "valueMax": 158276.0,
+          "analyzable": true,
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "deviceId": "P0210A",
+      "deviceName": "低压线束安装",
+      "deviceKind": "assembly",
+      "deviceKindName": "装配",
+      "workstationCode": "P0210A",
+      "lineCode": "LINE-PACK-01",
+      "workshop": "上海工厂",
+      "vendor": "峰梅",
+      "lineSide": "",
+      "equipment": [
+        {
+          "code": "DEV-0210P",
+          "name": "低压线束安装设备"
+        }
+      ],
+      "processes": [
+        {
+          "code": "",
+          "name": "扫码进站"
+        },
+        {
+          "code": "",
+          "name": "扫描 快充汇流排 -"
+        },
+        {
+          "code": "",
+          "name": "拧紧 快充汇流排- 8.5N * 2"
+        },
+        {
+          "code": "",
+          "name": "扫描 快充汇流排+"
+        },
+        {
+          "code": "",
+          "name": "拧紧 快充汇流排+ 8.5N * 2"
+        },
+        {
+          "code": "",
+          "name": "扫描 BMU"
+        },
+        {
+          "code": "",
+          "name": "拧紧 BMU 6.5N * 3"
+        },
+        {
+          "code": "",
+          "name": "扫描 低压线束"
+        },
+        {
+          "code": "",
+          "name": "拧紧 低压线束 2N * 4"
+        },
+        {
+          "code": "",
+          "name": "拧紧  低压线束接地线 4.5N * 1"
+        },
+        {
+          "code": "",
+          "name": "完成出站"
+        }
+      ],
+      "pointCount": 7,
+      "rowCount": 196055,
+      "points": [
+        {
+          "param": "ConsumeNum",
+          "propertyName": "物料消耗数",
+          "table": "Pack_BatteryMaterial",
+          "column": "ConsumeNum",
+          "filter": "StationCode = 'P0210A'",
+          "timeColumn": "FinishTime",
+          "timeJoin": null,
+          "unit": "PCS",
+          "rowCount": 18600,
+          "valueMin": 1.0,
+          "valueMax": 1.0,
+          "analyzable": false,
+          "reason": "整列同值，只能看趋势，不能做能力分析"
+        },
+        {
+          "param": "MaterialNum",
+          "propertyName": "物料投入数",
+          "table": "Pack_BatteryMaterial",
+          "column": "MaterialNum",
+          "filter": "StationCode = 'P0210A'",
+          "timeColumn": "FinishTime",
+          "timeJoin": null,
+          "unit": "PCS",
+          "rowCount": 18600,
+          "valueMin": 0.0,
+          "valueMax": 0.0,
+          "analyzable": false,
+          "reason": "整列同值，只能看趋势，不能做能力分析"
+        },
+        {
+          "param": "Quantity",
+          "propertyName": "物料数量",
+          "table": "Pack_BatteryMaterial",
+          "column": "Quantity",
+          "filter": "StationCode = 'P0210A'",
+          "timeColumn": "FinishTime",
+          "timeJoin": null,
+          "unit": "PCS",
+          "rowCount": 18600,
+          "valueMin": 0.0,
+          "valueMax": 0.0,
+          "analyzable": false,
+          "reason": "整列同值，只能看趋势，不能做能力分析"
+        },
+        {
+          "param": "Angle",
+          "propertyName": "拧紧角度",
+          "table": "Pack_BatteryScrew",
+          "column": "Angle",
+          "filter": "StationCode = 'P0210A'",
+          "timeColumn": "FinishTime",
+          "timeJoin": null,
+          "unit": "°",
+          "rowCount": 34028,
+          "valueMin": 0.0,
+          "valueMax": 4476.5,
+          "analyzable": true,
+          "reason": ""
+        },
+        {
+          "param": "Electric",
+          "propertyName": "拧紧电动力矩",
+          "table": "Pack_BatteryScrew",
+          "column": "Electric",
+          "filter": "StationCode = 'P0210A'",
+          "timeColumn": "FinishTime",
+          "timeJoin": null,
+          "unit": "N·m",
+          "rowCount": 34028,
+          "valueMin": 0.0,
+          "valueMax": 0.0,
+          "analyzable": false,
+          "reason": "整列同值，只能看趋势，不能做能力分析"
+        },
+        {
+          "param": "Torque",
+          "propertyName": "拧紧扭矩",
+          "table": "Pack_BatteryScrew",
+          "column": "Torque",
+          "filter": "StationCode = 'P0210A'",
+          "timeColumn": "FinishTime",
+          "timeJoin": null,
+          "unit": "N·m",
+          "rowCount": 34028,
+          "valueMin": 0.0,
+          "valueMax": 8.73,
+          "analyzable": true,
+          "reason": ""
+        },
+        {
+          "param": "CycleSeconds",
+          "propertyName": "工位循环时长",
+          "table": "Pack_RouteProcessLifeCycle",
+          "column": "CycleSeconds",
+          "filter": "StationCode = 'P0210A'",
+          "timeColumn": "EndTime",
+          "timeJoin": null,
+          "unit": "s",
+          "rowCount": 38171,
+          "valueMin": 0.0,
+          "valueMax": 679.0,
+          "analyzable": true,
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "deviceId": "P0220A",
+      "deviceName": "铜排安装1",
+      "deviceKind": "assembly",
+      "deviceKindName": "装配",
+      "workstationCode": "P0220A",
+      "lineCode": "LINE-PACK-01",
+      "workshop": "上海工厂",
+      "vendor": "峰梅",
+      "lineSide": "",
+      "equipment": [
+        {
+          "code": "DEV-0220P",
+          "name": "铜排安装1设备"
+        }
+      ],
+      "processes": [
+        {
+          "code": "",
+          "name": "扫码进站"
+        },
+        {
+          "code": "",
+          "name": "扫描 后驱接插件"
+        },
+        {
+          "code": "",
+          "name": "拧紧 后驱接插件 6.5N * 4"
+        },
+        {
+          "code": "",
+          "name": "扫描 电驱汇流排-"
+        },
+        {
+          "code": "",
+          "name": "拧紧 电驱汇流排- 8.5N * 2"
+        },
+        {
+          "code": "",
+          "name": "扫描 电驱汇流排+"
+        },
+        {
+          "code": "",
+          "name": "拧紧 电驱汇流排+ 8.5N * 2"
+        },
+        {
+          "code": "",
+          "name": "拧紧 CCU端子 6.5N * 2"
+        },
+        {
+          "code": "",
+          "name": "拧紧 CCU端子 6.5N * 4"
+        },
+        {
+          "code": "",
+          "name": "扫描 BDU-EDM+铜排"
+        },
+        {
+          "code": "",
+          "name": "扫描 PDU-EDM+铜排"
+        },
+        {
+          "code": "",
+          "name": "拧紧 BDU-EDM+铜排 8.5N * 2"
+        },
+        {
+          "code": "",
+          "name": "扫描 BDU-Pyrofuse铜排"
+        },
+        {
+          "code": "",
+          "name": "扫描汇流排 PyroFuse-EDM"
+        },
+        {
+          "code": "",
+          "name": "拧紧 BDU-Pyrofuse铜排 8.5N * 2"
+        },
+        {
+          "code": "",
+          "name": "扫描 Pyrofuse-Pack接地线铜排"
+        },
+        {
+          "code": "",
+          "name": "拧紧 Pyrofuse-Pack接地线铜排 8.5N * 2"
+        },
+        {
+          "code": "",
+          "name": "扫描 接地线"
+        },
+        {
+          "code": "",
+          "name": "拧紧 接地螺栓 8.5N * 1"
+        },
+        {
+          "code": "",
+          "name": "扫描 阻湿平衡阀"
+        },
+        {
+          "code": "",
+          "name": "拧紧 阻湿平衡阀3N * 1"
+        },
+        {
+          "code": "",
+          "name": "完成出站"
+        }
+      ],
+      "pointCount": 7,
+      "rowCount": 323624,
+      "points": [
+        {
+          "param": "ConsumeNum",
+          "propertyName": "物料消耗数",
+          "table": "Pack_BatteryMaterial",
+          "column": "ConsumeNum",
+          "filter": "StationCode = 'P0220A'",
+          "timeColumn": "FinishTime",
+          "timeJoin": null,
+          "unit": "PCS",
+          "rowCount": 37194,
+          "valueMin": 1.0,
+          "valueMax": 1.0,
+          "analyzable": false,
+          "reason": "整列同值，只能看趋势，不能做能力分析"
+        },
+        {
+          "param": "MaterialNum",
+          "propertyName": "物料投入数",
+          "table": "Pack_BatteryMaterial",
+          "column": "MaterialNum",
+          "filter": "StationCode = 'P0220A'",
+          "timeColumn": "FinishTime",
+          "timeJoin": null,
+          "unit": "PCS",
+          "rowCount": 37194,
+          "valueMin": 0.0,
+          "valueMax": 0.0,
+          "analyzable": false,
+          "reason": "整列同值，只能看趋势，不能做能力分析"
+        },
+        {
+          "param": "Quantity",
+          "propertyName": "物料数量",
+          "table": "Pack_BatteryMaterial",
+          "column": "Quantity",
+          "filter": "StationCode = 'P0220A'",
+          "timeColumn": "FinishTime",
+          "timeJoin": null,
+          "unit": "PCS",
+          "rowCount": 37194,
+          "valueMin": 0.0,
+          "valueMax": 0.0,
+          "analyzable": false,
+          "reason": "整列同值，只能看趋势，不能做能力分析"
+        },
+        {
+          "param": "Angle",
+          "propertyName": "拧紧角度",
+          "table": "Pack_BatteryScrew",
+          "column": "Angle",
+          "filter": "StationCode = 'P0220A'",
+          "timeColumn": "FinishTime",
+          "timeJoin": null,
+          "unit": "°",
+          "rowCount": 50205,
+          "valueMin": 0.0,
+          "valueMax": 4152.9,
+          "analyzable": true,
+          "reason": ""
+        },
+        {
+          "param": "Electric",
+          "propertyName": "拧紧电动力矩",
+          "table": "Pack_BatteryScrew",
+          "column": "Electric",
+          "filter": "StationCode = 'P0220A'",
+          "timeColumn": "FinishTime",
+          "timeJoin": null,
+          "unit": "N·m",
+          "rowCount": 50205,
+          "valueMin": 0.0,
+          "valueMax": 0.0,
+          "analyzable": false,
+          "reason": "整列同值，只能看趋势，不能做能力分析"
+        },
+        {
+          "param": "Torque",
+          "propertyName": "拧紧扭矩",
+          "table": "Pack_BatteryScrew",
+          "column": "Torque",
+          "filter": "StationCode = 'P0220A'",
+          "timeColumn": "FinishTime",
+          "timeJoin": null,
+          "unit": "N·m",
+          "rowCount": 50205,
+          "valueMin": 0.0,
+          "valueMax": 9.41,
+          "analyzable": true,
+          "reason": ""
+        },
+        {
+          "param": "CycleSeconds",
+          "propertyName": "工位循环时长",
+          "table": "Pack_RouteProcessLifeCycle",
+          "column": "CycleSeconds",
+          "filter": "StationCode = 'P0220A'",
+          "timeColumn": "EndTime",
+          "timeJoin": null,
+          "unit": "s",
+          "rowCount": 61427,
+          "valueMin": 0.0,
+          "valueMax": 871.0,
+          "analyzable": true,
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "deviceId": "P0225A",
+      "deviceName": "铜排安装2",
+      "deviceKind": "assembly",
+      "deviceKindName": "装配",
+      "workstationCode": "P0225A",
+      "lineCode": "LINE-PACK-01",
+      "workshop": "上海工厂",
+      "vendor": "峰梅",
+      "lineSide": "",
+      "equipment": [
+        {
+          "code": "DEV-0225P",
+          "name": "铜排安装2设备"
+        }
+      ],
+      "processes": [
+        {
+          "code": "",
+          "name": "扫码进站"
+        },
+        {
+          "code": "",
+          "name": "扫描 增程铜排+"
+        },
+        {
+          "code": "",
+          "name": "拧紧 增程铜排+ 8.5N * 2"
+        },
+        {
+          "code": "",
+          "name": "扫描 增程铜排-"
+        },
+        {
+          "code": "",
+          "name": "拧紧 增程铜排- 8.5N * 2"
+        },
+        {
+          "code": "",
+          "name": "扫描 主正汇流排"
+        },
+        {
+          "code": "",
+          "name": "拧紧 主正汇流排 8.5N * 3"
+        },
+        {
+          "code": "",
+          "name": "扫描 主负汇流排"
+        },
+        {
+          "code": "",
+          "name": "拧紧 主负汇流排 8.5N * 3"
+        },
+        {
+          "code": "",
+          "name": "扫描 防爆阀"
+        },
+        {
+          "code": "",
+          "name": "拧紧 防爆阀 6.5N * 2"
+        },
+        {
+          "code": "",
+          "name": "扫描 压力报警阀"
+        },
+        {
+          "code": "",
+          "name": "拧紧 压力报警阀 6.5N * 2"
+        },
+        {
+          "code": "",
+          "name": "完成出站"
+        }
+      ],
+      "pointCount": 7,
+      "rowCount": 247720,
+      "points": [
+        {
+          "param": "ConsumeNum",
+          "propertyName": "物料消耗数",
+          "table": "Pack_BatteryMaterial",
+          "column": "ConsumeNum",
+          "filter": "StationCode = 'P0225A'",
+          "timeColumn": "FinishTime",
+          "timeJoin": null,
+          "unit": "PCS",
+          "rowCount": 27889,
+          "valueMin": 1.0,
+          "valueMax": 1.0,
+          "analyzable": false,
+          "reason": "整列同值，只能看趋势，不能做能力分析"
+        },
+        {
+          "param": "MaterialNum",
+          "propertyName": "物料投入数",
+          "table": "Pack_BatteryMaterial",
+          "column": "MaterialNum",
+          "filter": "StationCode = 'P0225A'",
+          "timeColumn": "FinishTime",
+          "timeJoin": null,
+          "unit": "PCS",
+          "rowCount": 27889,
+          "valueMin": 0.0,
+          "valueMax": 0.0,
+          "analyzable": false,
+          "reason": "整列同值，只能看趋势，不能做能力分析"
+        },
+        {
+          "param": "Quantity",
+          "propertyName": "物料数量",
+          "table": "Pack_BatteryMaterial",
+          "column": "Quantity",
+          "filter": "StationCode = 'P0225A'",
+          "timeColumn": "FinishTime",
+          "timeJoin": null,
+          "unit": "PCS",
+          "rowCount": 27889,
+          "valueMin": 0.0,
+          "valueMax": 0.0,
+          "analyzable": false,
+          "reason": "整列同值，只能看趋势，不能做能力分析"
+        },
+        {
+          "param": "Angle",
+          "propertyName": "拧紧角度",
+          "table": "Pack_BatteryScrew",
+          "column": "Angle",
+          "filter": "StationCode = 'P0225A'",
+          "timeColumn": "FinishTime",
+          "timeJoin": null,
+          "unit": "°",
+          "rowCount": 39191,
+          "valueMin": 0.0,
+          "valueMax": 4477.5,
+          "analyzable": true,
+          "reason": ""
+        },
+        {
+          "param": "Electric",
+          "propertyName": "拧紧电动力矩",
+          "table": "Pack_BatteryScrew",
+          "column": "Electric",
+          "filter": "StationCode = 'P0225A'",
+          "timeColumn": "FinishTime",
+          "timeJoin": null,
+          "unit": "N·m",
+          "rowCount": 39191,
+          "valueMin": 0.0,
+          "valueMax": 0.0,
+          "analyzable": false,
+          "reason": "整列同值，只能看趋势，不能做能力分析"
+        },
+        {
+          "param": "Torque",
+          "propertyName": "拧紧扭矩",
+          "table": "Pack_BatteryScrew",
+          "column": "Torque",
+          "filter": "StationCode = 'P0225A'",
+          "timeColumn": "FinishTime",
+          "timeJoin": null,
+          "unit": "N·m",
+          "rowCount": 39191,
+          "valueMin": 0.0,
+          "valueMax": 10.16,
+          "analyzable": true,
+          "reason": ""
+        },
+        {
+          "param": "CycleSeconds",
+          "propertyName": "工位循环时长",
+          "table": "Pack_RouteProcessLifeCycle",
+          "column": "CycleSeconds",
+          "filter": "StationCode = 'P0225A'",
+          "timeColumn": "EndTime",
+          "timeJoin": null,
+          "unit": "s",
+          "rowCount": 46480,
+          "valueMin": 0.0,
+          "valueMax": 875.0,
+          "analyzable": true,
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "deviceId": "P0240A",
+      "deviceName": "密封圈安装",
+      "deviceKind": "assembly",
+      "deviceKindName": "装配",
+      "workstationCode": "P0240A",
+      "lineCode": "LINE-PACK-01",
+      "workshop": "上海工厂",
+      "vendor": "峰梅",
+      "lineSide": "",
+      "equipment": [
+        {
+          "code": "DEV-0240P",
+          "name": "密封圈安装设备"
+        }
+      ],
+      "processes": [
+        {
+          "code": "",
+          "name": "扫码进站"
+        },
+        {
+          "code": "",
+          "name": "防火毯贴前确认"
+        },
+        {
+          "code": "",
+          "name": "防火毯前视觉检测"
+        },
+        {
+          "code": "",
+          "name": "防火毯安装确认"
+        },
+        {
+          "code": "",
+          "name": "防火毯后视觉检测"
+        },
+        {
+          "code": "",
+          "name": "软件刷写"
+        },
+        {
+          "code": "",
+          "name": "完成出站"
+        }
+      ],
+      "pointCount": 4,
+      "rowCount": 11602,
+      "points": [
+        {
+          "param": "ConsumeNum",
+          "propertyName": "物料消耗数",
+          "table": "Pack_BatteryMaterial",
+          "column": "ConsumeNum",
+          "filter": "StationCode = 'P0240A'",
+          "timeColumn": "FinishTime",
+          "timeJoin": null,
+          "unit": "PCS",
+          "rowCount": 1,
+          "valueMin": 1.0,
+          "valueMax": 1.0,
+          "analyzable": false,
+          "reason": "整列同值，只能看趋势，不能做能力分析"
+        },
+        {
+          "param": "MaterialNum",
+          "propertyName": "物料投入数",
+          "table": "Pack_BatteryMaterial",
+          "column": "MaterialNum",
+          "filter": "StationCode = 'P0240A'",
+          "timeColumn": "FinishTime",
+          "timeJoin": null,
+          "unit": "PCS",
+          "rowCount": 1,
+          "valueMin": 0.0,
+          "valueMax": 0.0,
+          "analyzable": false,
+          "reason": "整列同值，只能看趋势，不能做能力分析"
+        },
+        {
+          "param": "Quantity",
+          "propertyName": "物料数量",
+          "table": "Pack_BatteryMaterial",
+          "column": "Quantity",
+          "filter": "StationCode = 'P0240A'",
+          "timeColumn": "FinishTime",
+          "timeJoin": null,
+          "unit": "PCS",
+          "rowCount": 1,
+          "valueMin": 0.0,
+          "valueMax": 0.0,
+          "analyzable": false,
+          "reason": "整列同值，只能看趋势，不能做能力分析"
+        },
+        {
+          "param": "CycleSeconds",
+          "propertyName": "工位循环时长",
+          "table": "Pack_RouteProcessLifeCycle",
+          "column": "CycleSeconds",
+          "filter": "StationCode = 'P0240A'",
+          "timeColumn": "EndTime",
+          "timeJoin": null,
+          "unit": "s",
+          "rowCount": 11599,
+          "valueMin": 0.0,
+          "valueMax": 63242.0,
+          "analyzable": true,
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "deviceId": "P0250A",
+      "deviceName": "上盖安装",
+      "deviceKind": "assembly",
+      "deviceKindName": "装配",
+      "workstationCode": "P0250A",
+      "lineCode": "LINE-PACK-01",
+      "workshop": "上海工厂",
+      "vendor": "峰梅",
+      "lineSide": "",
+      "equipment": [
+        {
+          "code": "DEV-0250P",
+          "name": "上盖安装设备"
+        }
+      ],
+      "processes": [
+        {
+          "code": "",
+          "name": "扫码进站"
+        },
+        {
+          "code": "",
+          "name": "扫描电池包上盖"
+        },
+        {
+          "code": "",
+          "name": "完成出站"
+        }
+      ],
+      "pointCount": 4,
+      "rowCount": 18891,
+      "points": [
+        {
+          "param": "ConsumeNum",
+          "propertyName": "物料消耗数",
+          "table": "Pack_BatteryMaterial",
+          "column": "ConsumeNum",
+          "filter": "StationCode = 'P0250A'",
+          "timeColumn": "FinishTime",
+          "timeJoin": null,
+          "unit": "PCS",
+          "rowCount": 4638,
+          "valueMin": 1.0,
+          "valueMax": 1.0,
+          "analyzable": false,
+          "reason": "整列同值，只能看趋势，不能做能力分析"
+        },
+        {
+          "param": "MaterialNum",
+          "propertyName": "物料投入数",
+          "table": "Pack_BatteryMaterial",
+          "column": "MaterialNum",
+          "filter": "StationCode = 'P0250A'",
+          "timeColumn": "FinishTime",
+          "timeJoin": null,
+          "unit": "PCS",
+          "rowCount": 4638,
+          "valueMin": 0.0,
+          "valueMax": 0.0,
+          "analyzable": false,
+          "reason": "整列同值，只能看趋势，不能做能力分析"
+        },
+        {
+          "param": "Quantity",
+          "propertyName": "物料数量",
+          "table": "Pack_BatteryMaterial",
+          "column": "Quantity",
+          "filter": "StationCode = 'P0250A'",
+          "timeColumn": "FinishTime",
+          "timeJoin": null,
+          "unit": "PCS",
+          "rowCount": 4638,
+          "valueMin": 0.0,
+          "valueMax": 0.0,
+          "analyzable": false,
+          "reason": "整列同值，只能看趋势，不能做能力分析"
+        },
+        {
+          "param": "CycleSeconds",
+          "propertyName": "工位循环时长",
+          "table": "Pack_RouteProcessLifeCycle",
+          "column": "CycleSeconds",
+          "filter": "StationCode = 'P0250A'",
+          "timeColumn": "EndTime",
+          "timeJoin": null,
+          "unit": "s",
+          "rowCount": 4977,
+          "valueMin": 0.0,
+          "valueMax": 649.0,
+          "analyzable": true,
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "deviceId": "P0260A",
+      "deviceName": "上盖拧紧",
+      "deviceKind": "tightening",
+      "deviceKindName": "拧紧",
+      "workstationCode": "P0260A",
+      "lineCode": "LINE-PACK-01",
+      "workshop": "上海工厂",
+      "vendor": "峰梅",
+      "lineSide": "",
+      "equipment": [
+        {
+          "code": "DEV-0260P",
+          "name": "上盖拧紧设备"
+        }
+      ],
+      "processes": [
+        {
+          "code": "",
+          "name": "扫码进站"
+        },
+        {
+          "code": "",
+          "name": "拧紧 上盖 6.5N * 74"
+        },
+        {
+          "code": "",
+          "name": "拧紧 中间吊挂点 100N * 2"
+        },
+        {
+          "code": "",
+          "name": "完成出站"
+        }
+      ],
+      "pointCount": 4,
+      "rowCount": 763316,
+      "points": [
+        {
+          "param": "Angle",
+          "propertyName": "拧紧角度",
+          "table": "Pack_BatteryScrew",
+          "column": "Angle",
+          "filter": "StationCode = 'P0260A'",
+          "timeColumn": "FinishTime",
+          "timeJoin": null,
+          "unit": "°",
+          "rowCount": 210171,
+          "valueMin": 0.0,
+          "valueMax": 3940.6,
+          "analyzable": true,
+          "reason": ""
+        },
+        {
+          "param": "Electric",
+          "propertyName": "拧紧电动力矩",
+          "table": "Pack_BatteryScrew",
+          "column": "Electric",
+          "filter": "StationCode = 'P0260A'",
+          "timeColumn": "FinishTime",
+          "timeJoin": null,
+          "unit": "N·m",
+          "rowCount": 210171,
+          "valueMin": 0.0,
+          "valueMax": 0.0,
+          "analyzable": false,
+          "reason": "整列同值，只能看趋势，不能做能力分析"
+        },
+        {
+          "param": "Torque",
+          "propertyName": "拧紧扭矩",
+          "table": "Pack_BatteryScrew",
+          "column": "Torque",
+          "filter": "StationCode = 'P0260A'",
+          "timeColumn": "FinishTime",
+          "timeJoin": null,
+          "unit": "N·m",
+          "rowCount": 210171,
+          "valueMin": 0.0,
+          "valueMax": 103.87,
+          "analyzable": true,
+          "reason": ""
+        },
+        {
+          "param": "CycleSeconds",
+          "propertyName": "工位循环时长",
+          "table": "Pack_RouteProcessLifeCycle",
+          "column": "CycleSeconds",
+          "filter": "StationCode = 'P0260A'",
+          "timeColumn": "EndTime",
+          "timeJoin": null,
+          "unit": "s",
+          "rowCount": 132803,
+          "valueMin": 0.0,
+          "valueMax": 2539.0,
+          "analyzable": true,
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "deviceId": "P0290A",
+      "deviceName": "标签安装",
+      "deviceKind": "assembly",
+      "deviceKindName": "装配",
+      "workstationCode": "P0290A",
+      "lineCode": "LINE-PACK-01",
+      "workshop": "上海工厂",
+      "vendor": "峰梅",
+      "lineSide": "",
+      "equipment": [
+        {
+          "code": "DEV-0290P",
+          "name": "标签安装设备"
+        }
+      ],
+      "processes": [
+        {
+          "code": "",
+          "name": "扫码进站"
+        },
+        {
+          "code": "",
+          "name": "人工确认"
+        },
+        {
+          "code": "",
+          "name": "完成出站"
+        }
+      ],
+      "pointCount": 1,
+      "rowCount": 4989,
+      "points": [
+        {
+          "param": "CycleSeconds",
+          "propertyName": "工位循环时长",
+          "table": "Pack_RouteProcessLifeCycle",
+          "column": "CycleSeconds",
+          "filter": "StationCode = 'P0290A'",
+          "timeColumn": "EndTime",
+          "timeJoin": null,
+          "unit": "s",
+          "rowCount": 4989,
+          "valueMin": 0.0,
+          "valueMax": 989.0,
+          "analyzable": true,
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "deviceId": "P0300A",
+      "deviceName": "外观检测",
+      "deviceKind": "inspection",
+      "deviceKindName": "检测",
+      "workstationCode": "P0300A",
+      "lineCode": "LINE-PACK-01",
+      "workshop": "上海工厂",
+      "vendor": "峰梅",
+      "lineSide": "",
+      "equipment": [
+        {
+          "code": "DEV-0300P",
+          "name": "外观检测设备"
+        }
+      ],
+      "processes": [
+        {
+          "code": "",
+          "name": "扫码进站"
+        },
+        {
+          "code": "",
+          "name": "外观检测"
+        },
+        {
+          "code": "",
+          "name": "完成出站"
+        }
+      ],
+      "pointCount": 2,
+      "rowCount": 9284,
+      "points": [
+        {
+          "param": "Length",
+          "propertyName": "外观长度",
+          "table": "Pack_AppearanceTesting",
+          "column": "Length",
+          "filter": "StationCode = 'P0300A'",
+          "timeColumn": "CreateTime",
+          "timeJoin": null,
+          "unit": "mm",
+          "rowCount": 4642,
+          "valueMin": 0.0,
+          "valueMax": 1651.44,
+          "analyzable": true,
+          "reason": ""
+        },
+        {
+          "param": "Width",
+          "propertyName": "外观宽度",
+          "table": "Pack_AppearanceTesting",
+          "column": "Width",
+          "filter": "StationCode = 'P0300A'",
+          "timeColumn": "CreateTime",
+          "timeJoin": null,
+          "unit": "mm",
+          "rowCount": 4642,
+          "valueMin": 0.0,
+          "valueMax": 1582.68,
+          "analyzable": true,
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "deviceId": "P0310A",
+      "deviceName": "整包下线",
+      "deviceKind": "eol_test",
+      "deviceKindName": "EOL/下线",
+      "workstationCode": "P0310A",
+      "lineCode": "LINE-PACK-01",
+      "workshop": "上海工厂",
+      "vendor": "峰梅",
+      "lineSide": "",
+      "equipment": [
+        {
+          "code": "DEV-0310P",
+          "name": "整包下线设备"
+        }
+      ],
+      "processes": [
+        {
+          "code": "",
+          "name": "扫码进站"
+        },
+        {
+          "code": "",
+          "name": "称重"
+        },
+        {
+          "code": "",
+          "name": "完成出站（下线）"
+        }
+      ],
+      "pointCount": 2,
+      "rowCount": 6641,
+      "points": [
+        {
+          "param": "Weight",
+          "propertyName": "整包称重",
+          "table": "Pack_BatteryWeigh",
+          "column": "Weight",
+          "filter": "StationCode = 'P0310A'",
+          "timeColumn": "",
+          "timeJoin": {
+            "table": "Pack_RouteProcessLifeCycle",
+            "column": "EndTime",
+            "agg": "MAX",
+            "on": [
+              "BatteryPackCode",
+              "StationCode"
+            ],
+            "filter": "StationCode = 'P0310A'"
+          },
+          "unit": "kg",
+          "rowCount": 1660,
+          "valueMin": 355.34,
+          "valueMax": 393.19,
+          "analyzable": true,
+          "reason": ""
+        },
+        {
+          "param": "CycleSeconds",
+          "propertyName": "工位循环时长",
+          "table": "Pack_RouteProcessLifeCycle",
+          "column": "CycleSeconds",
+          "filter": "StationCode = 'P0310A'",
+          "timeColumn": "EndTime",
+          "timeJoin": null,
+          "unit": "s",
+          "rowCount": 4981,
+          "valueMin": 0.0,
+          "valueMax": 2793.0,
+          "analyzable": true,
+          "reason": ""
+        }
+      ]
+    }
+  ],
+  "skippedTables": [
+    {
+      "table": "Pack_ModuleCheckRecord",
+      "reason": "行数 136 < 200"
+    },
+    {
+      "table": "Pack_TestOCV",
+      "reason": "行数 4 < 200"
+    }
+  ]
+}

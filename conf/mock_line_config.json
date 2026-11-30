@@ -1,0 +1,929 @@
+{
+  "_doc": [
+    "华翔电池包产线业务模型配置（mock 数据生成器 tools/line_mock.py 的唯一输入）。",
+    "本文件只描述「产线怎么运转」，不含随机数、不含 SQL、不含数据库连接。",
+    "时间以「生产日」为单位，生产日从 08:00 开始、到次日 08:00 结束；",
+    "work_minutes 的数值是相对生产日 08:00 的分钟偏移，闭开区间 [start, end)。",
+    "改动本文件后必须重跑 tools/line_mock.py --plan-only 检查是否有排不进产出的日子。"
+  ],
+  "version": 1,
+  "meta": {
+    "line_code": "LINE-PACK-01",
+    "line_name": "电池包装配线",
+    "factory_code": "SH",
+    "factory_name": "上海工厂",
+    "timezone": "Asia/Shanghai",
+    "customer_name": "上海汽车",
+    "note": "一条四工位串行产线：上料合拼 → 涂胶焊接 → 装配拧紧 → 测试下线"
+  },
+  "window": {
+    "days": 62,
+    "packs_per_day": 95,
+    "end_at": "now",
+    "_doc_packs": "节拍 720s、日可用 1290min 的理论产能约 107 包；取 95 包/天，让工位利用率落在 85% 左右，排队时间与真实产线一致（100 包/天时利用率 93%，仿真会出现明显积压）"
+  },
+  "shifts": [
+    {
+      "code": "A",
+      "name": "白班",
+      "start_minute": 0,
+      "end_minute": 720,
+      "operator_prefix": "A"
+    },
+    {
+      "code": "B",
+      "name": "夜班",
+      "start_minute": 720,
+      "end_minute": 1440,
+      "operator_prefix": "B"
+    }
+  ],
+  "day_template": {
+    "work_minutes": [
+      [
+        0,
+        240
+      ],
+      [
+        285,
+        540
+      ],
+      [
+        585,
+        930
+      ],
+      [
+        960,
+        1200
+      ],
+      [
+        1230,
+        1440
+      ]
+    ],
+    "break_minutes": [
+      [
+        240,
+        285
+      ],
+      [
+        540,
+        585
+      ],
+      [
+        930,
+        960
+      ],
+      [
+        1200,
+        1230
+      ]
+    ],
+    "break_names": [
+      "午休",
+      "晚休",
+      "夜宵",
+      "晨休"
+    ]
+  },
+  "calendar": {
+    "rest_weekday": 6,
+    "rest_work_minutes": [
+      [
+        0,
+        240
+      ]
+    ],
+    "stocktake_day_of_month": 25,
+    "stocktake_work_minutes": [
+      [
+        0,
+        240
+      ],
+      [
+        285,
+        540
+      ],
+      [
+        585,
+        720
+      ]
+    ],
+    "holidays": [
+      "2026-10-01",
+      "2026-10-02",
+      "2026-10-03"
+    ],
+    "holiday_work_minutes": [
+      [
+        0,
+        240
+      ],
+      [
+        285,
+        540
+      ]
+    ],
+    "changeover_every_days": 3,
+    "changeover_minutes": 35
+  },
+  "products": [
+    {
+      "code": "F51",
+      "name": "F51 电池包",
+      "pack_type": "F51",
+      "customer_part_no": "F5126102300",
+      "share": 0.45,
+      "modules": 4,
+      "cells_per_module": 12,
+      "cell_series": 3,
+      "cell_parallel": 4,
+      "nominal_kwh": 15.4,
+      "weight_kg": 128.5,
+      "route_code": "RT-01",
+      "recipe_code": "RCP-F51-A",
+      "program_no": "PG-F51-01",
+      "module_type": 1
+    },
+    {
+      "code": "F64",
+      "name": "F64 电池包",
+      "pack_type": "F64",
+      "customer_part_no": "F6426102300",
+      "share": 0.35,
+      "modules": 5,
+      "cells_per_module": 12,
+      "cell_series": 3,
+      "cell_parallel": 4,
+      "nominal_kwh": 19.2,
+      "weight_kg": 165.0,
+      "route_code": "RT-01",
+      "recipe_code": "RCP-F64-A",
+      "program_no": "PG-F64-01",
+      "module_type": 1
+    },
+    {
+      "code": "C64",
+      "name": "C64 商用车电池包",
+      "pack_type": "C64",
+      "customer_part_no": "C6426102300",
+      "share": 0.2,
+      "modules": 6,
+      "cells_per_module": 12,
+      "cell_series": 3,
+      "cell_parallel": 4,
+      "nominal_kwh": 23.0,
+      "weight_kg": 245.0,
+      "route_code": "RT-02",
+      "recipe_code": "RCP-C64-A",
+      "program_no": "PG-C64-01",
+      "module_type": 2
+    }
+  ],
+  "routes": [
+    {
+      "code": "RT-01",
+      "name": "乘用车电池包装配路线",
+      "type": "PACK",
+      "version": "V1.2",
+      "production_code": "LINE-PACK-01",
+      "production_name": "电池包装配线",
+      "product_type": "PACK"
+    },
+    {
+      "code": "RT-02",
+      "name": "商用车电池包装配路线",
+      "type": "PACK",
+      "version": "V1.0",
+      "production_code": "LINE-PACK-01",
+      "production_name": "电池包装配线",
+      "product_type": "PACK"
+    }
+  ],
+  "stations": [
+    {
+      "code": "C0200A",
+      "name": "上料合拼工位",
+      "name_en": "Loading & Pre-assembly",
+      "line_side": "L1",
+      "equipment": [
+        {
+          "code": "EQ001",
+          "name": "上料视觉相机",
+          "model": 1,
+          "auto": 1,
+          "mes_control": 1
+        },
+        {
+          "code": "EQ002",
+          "name": "箱体扫码枪",
+          "model": 2,
+          "auto": 1,
+          "mes_control": 1
+        },
+        {
+          "code": "EQ003",
+          "name": "上料AGV对接站",
+          "model": 3,
+          "auto": 1,
+          "mes_control": 0
+        }
+      ],
+      "processes": [
+        {
+          "code": "P010",
+          "name": "电池箱体上料扫码",
+          "name_en": "Box loading and scan",
+          "process_type": 1,
+          "seconds": 180,
+          "equipment": "EQ002",
+          "ng_rate": 0.0015,
+          "ng_codes": [
+            "BOX_DENT",
+            "CODE_UNREAD"
+          ],
+          "tables": {
+            "LOG_OperationLog": 1
+          }
+        },
+        {
+          "code": "P020",
+          "name": "箱体定位夹紧",
+          "name_en": "Box positioning and clamping",
+          "process_type": 1,
+          "seconds": 150,
+          "equipment": "EQ001",
+          "ng_rate": 0.0012,
+          "ng_codes": [
+            "POS_OFFSET"
+          ],
+          "tables": {}
+        },
+        {
+          "code": "P030",
+          "name": "极柱寻址",
+          "name_en": "Pole addressing",
+          "process_type": 6,
+          "seconds": 200,
+          "equipment": "EQ001",
+          "ng_rate": 0.004,
+          "ng_codes": [
+            "POLE_MISS",
+            "POLE_OFFSET"
+          ],
+          "tables": {
+            "Pack_PoleAddressing": 1
+          }
+        },
+        {
+          "code": "P040",
+          "name": "极柱清洗",
+          "name_en": "Pole cleaning",
+          "process_type": 1,
+          "seconds": 170,
+          "equipment": "EQ001",
+          "ng_rate": 0.003,
+          "ng_codes": [
+            "CLEAN_RESIDUE"
+          ],
+          "tables": {
+            "Pack_PoleCleaning": 1
+          }
+        }
+      ]
+    },
+    {
+      "code": "C0700A",
+      "name": "涂胶焊接工位",
+      "name_en": "Glue & Welding",
+      "line_side": "L1",
+      "equipment": [
+        {
+          "code": "EQ004",
+          "name": "水冷板清洗机",
+          "model": 4,
+          "auto": 1,
+          "mes_control": 1
+        },
+        {
+          "code": "EQ005",
+          "name": "导热胶涂胶机",
+          "model": 5,
+          "auto": 1,
+          "mes_control": 1
+        },
+        {
+          "code": "EQ006",
+          "name": "光纤激光焊机",
+          "model": 6,
+          "auto": 1,
+          "mes_control": 1
+        },
+        {
+          "code": "EQ007",
+          "name": "焊缝视觉检测",
+          "model": 7,
+          "auto": 1,
+          "mes_control": 1
+        }
+      ],
+      "processes": [
+        {
+          "code": "P110",
+          "name": "水冷板清洗",
+          "name_en": "Cold plate cleaning",
+          "process_type": 1,
+          "seconds": 120,
+          "equipment": "EQ004",
+          "ng_rate": 0.0035,
+          "ng_codes": [
+            "CLEAN_RESIDUE",
+            "CLEAN_SCRATCH"
+          ],
+          "tables": {
+            "Pack_WaterCleaningData": 1
+          }
+        },
+        {
+          "code": "P120",
+          "name": "导热胶涂覆",
+          "name_en": "Thermal glue coating",
+          "process_type": 5,
+          "seconds": 180,
+          "equipment": "EQ005",
+          "ng_rate": 0.006,
+          "ng_codes": [
+            "GLUE_GAP",
+            "GLUE_WIDTH",
+            "GLUE_WEIGHT",
+            "GLUE_BUBBLE"
+          ],
+          "tables": {
+            "Pack_GlueData": 3
+          },
+          "sub": {
+            "count": 3,
+            "seconds": 55,
+            "name": "第{index}条胶道"
+          }
+        },
+        {
+          "code": "P130",
+          "name": "模组入箱",
+          "name_en": "Module into box",
+          "process_type": 1,
+          "seconds": 140,
+          "equipment": "EQ004",
+          "ng_rate": 0.0025,
+          "ng_codes": [
+            "MODULE_SEAT",
+            "MODULE_MISS"
+          ],
+          "tables": {
+            "Pack_BlockIntoBoxData": "@modules"
+          }
+        },
+        {
+          "code": "P140",
+          "name": "极柱激光焊接",
+          "name_en": "Pole laser welding",
+          "process_type": 4,
+          "seconds": 160,
+          "equipment": "EQ006",
+          "ng_rate": 0.008,
+          "ng_codes": [
+            "WELD_POROSITY",
+            "WELD_COLD",
+            "WELD_BLOWHOLE",
+            "WELD_OFFSET"
+          ],
+          "tables": {
+            "Pack_Welding": 8,
+            "Pack_WeldingTest": 8
+          },
+          "sub": {
+            "count": 8,
+            "seconds": 18,
+            "name": "第{index}焊点"
+          }
+        },
+        {
+          "code": "P150",
+          "name": "焊缝外观检测",
+          "name_en": "Weld appearance inspection",
+          "process_type": 6,
+          "seconds": 100,
+          "equipment": "EQ007",
+          "ng_rate": 0.0035,
+          "ng_codes": [
+            "APPEAR_DENT",
+            "APPEAR_SCRATCH",
+            "WELD_UNDERCUT"
+          ],
+          "tables": {
+            "Pack_AppearanceTesting": 1
+          }
+        }
+      ]
+    },
+    {
+      "code": "C1100A",
+      "name": "装配拧紧工位",
+      "name_en": "Assembly & Tightening",
+      "line_side": "L1",
+      "equipment": [
+        {
+          "code": "EQ008",
+          "name": "电动拧紧枪",
+          "model": 8,
+          "auto": 1,
+          "mes_control": 1
+        },
+        {
+          "code": "EQ009",
+          "name": "整包电子秤",
+          "model": 9,
+          "auto": 1,
+          "mes_control": 1
+        },
+        {
+          "code": "EQ010",
+          "name": "装配视觉相机",
+          "model": 10,
+          "auto": 1,
+          "mes_control": 1
+        },
+        {
+          "code": "EQ011",
+          "name": "箱体气密测试仪",
+          "model": 11,
+          "auto": 1,
+          "mes_control": 1
+        },
+        {
+          "code": "EQ012",
+          "name": "拧紧控制器",
+          "model": 12,
+          "auto": 1,
+          "mes_control": 1
+        }
+      ],
+      "processes": [
+        {
+          "code": "P210",
+          "name": "上盖装配拧紧",
+          "name_en": "Cover tightening",
+          "process_type": 3,
+          "seconds": 220,
+          "equipment": "EQ008",
+          "ng_rate": 0.005,
+          "ng_codes": [
+            "TORQUE_LOW",
+            "TORQUE_HIGH",
+            "ANGLE_OVER",
+            "SCREW_MISS"
+          ],
+          "tables": {
+            "Pack_BatteryScrew": 8
+          },
+          "sub": {
+            "count": 8,
+            "seconds": 26,
+            "name": "第{index}颗螺栓"
+          }
+        },
+        {
+          "code": "P220",
+          "name": "整包称重",
+          "name_en": "Pack weighing",
+          "process_type": 1,
+          "seconds": 90,
+          "equipment": "EQ009",
+          "ng_rate": 0.0025,
+          "ng_codes": [
+            "WEIGHT_HIGH",
+            "WEIGHT_LOW"
+          ],
+          "tables": {
+            "Pack_BatteryWeigh": 1
+          }
+        },
+        {
+          "code": "P230",
+          "name": "装配相机检测",
+          "name_en": "Assembly camera inspection",
+          "process_type": 6,
+          "seconds": 90,
+          "equipment": "EQ010",
+          "ng_rate": 0.004,
+          "ng_codes": [
+            "APPEAR_DIRT",
+            "APPEAR_DEFORM",
+            "LABEL_MISS"
+          ],
+          "tables": {
+            "Pack_BatteryCamera": 3
+          },
+          "sub": {
+            "count": 3,
+            "seconds": 28,
+            "name": "第{index}视角"
+          }
+        },
+        {
+          "code": "P240",
+          "name": "箱体气密测试",
+          "name_en": "Box air-tightness test",
+          "process_type": 2,
+          "seconds": 240,
+          "equipment": "EQ011",
+          "ng_rate": 0.025,
+          "ng_codes": [
+            "AIR_LEAK",
+            "AIR_PRESSURE_DROP"
+          ],
+          "tables": {
+            "Pack_TestBoxAir": 1
+          }
+        },
+        {
+          "code": "P250",
+          "name": "气密首检确认",
+          "name_en": "Air-tightness first article",
+          "process_type": 2,
+          "seconds": 60,
+          "equipment": "EQ011",
+          "ng_rate": 0.0,
+          "ng_codes": [],
+          "tables": {
+            "Pack_BoxAirFirstCheck": 1
+          },
+          "sample_every": 20
+        }
+      ]
+    },
+    {
+      "code": "P0170A",
+      "name": "测试下线工位",
+      "name_en": "Test & End-of-Line",
+      "line_side": "L1",
+      "equipment": [
+        {
+          "code": "EQ013",
+          "name": "绝缘耐压仪",
+          "model": 13,
+          "auto": 1,
+          "mes_control": 1
+        },
+        {
+          "code": "EQ014",
+          "name": "DCR测试仪",
+          "model": 14,
+          "auto": 1,
+          "mes_control": 1
+        },
+        {
+          "code": "EQ015",
+          "name": "容量测试柜",
+          "model": 15,
+          "auto": 1,
+          "mes_control": 1
+        },
+        {
+          "code": "EQ016",
+          "name": "软件刷写台",
+          "model": 16,
+          "auto": 1,
+          "mes_control": 1
+        },
+        {
+          "code": "EQ017",
+          "name": "模组OCV测试仪",
+          "model": 17,
+          "auto": 1,
+          "mes_control": 1
+        },
+        {
+          "code": "EQ018",
+          "name": "EOL终检台",
+          "model": 18,
+          "auto": 1,
+          "mes_control": 1
+        }
+      ],
+      "processes": [
+        {
+          "code": "P310",
+          "name": "过程绝缘耐压",
+          "name_en": "Hipot insulation test",
+          "process_type": 2,
+          "seconds": 45,
+          "equipment": "EQ013",
+          "ng_rate": 0.018,
+          "ng_codes": [
+            "IR_LOW",
+            "HIPOT_FAIL"
+          ],
+          "tables": {
+            "Pack_TestProcessInsulate": 1
+          }
+        },
+        {
+          "code": "P320",
+          "name": "DCR直流内阻测试",
+          "name_en": "DCIR test",
+          "process_type": 2,
+          "seconds": 70,
+          "equipment": "EQ014",
+          "ng_rate": 0.018,
+          "ng_codes": [
+            "DCR_HIGH",
+            "DCR_UNSTABLE"
+          ],
+          "tables": {
+            "Pack_TestDCR": 1
+          }
+        },
+        {
+          "code": "P330",
+          "name": "容量测试",
+          "name_en": "Capacity test",
+          "process_type": 2,
+          "seconds": 250,
+          "equipment": "EQ015",
+          "ng_rate": 0.022,
+          "ng_codes": [
+            "CAP_LOW",
+            "CAP_DROP_FAST"
+          ],
+          "tables": {
+            "Pack_TestCapacity": 1
+          }
+        },
+        {
+          "code": "P340",
+          "name": "软件刷写",
+          "name_en": "Software flashing",
+          "process_type": 1,
+          "seconds": 95,
+          "equipment": "EQ016",
+          "ng_rate": 0.015,
+          "ng_codes": [
+            "FLASH_FAIL",
+            "FLASH_VERSION"
+          ],
+          "tables": {
+            "Pack_TestSoftFlashing": 1
+          }
+        },
+        {
+          "code": "P350",
+          "name": "模组OCV复测",
+          "name_en": "Module OCV retest",
+          "process_type": 2,
+          "seconds": 65,
+          "equipment": "EQ017",
+          "ng_rate": 0.009,
+          "ng_codes": [
+            "OCV_DIFF",
+            "OCV_LOW"
+          ],
+          "tables": {
+            "Pack_TestOCV": "@modules"
+          }
+        },
+        {
+          "code": "P360",
+          "name": "EOL终检",
+          "name_en": "End of line test",
+          "process_type": 2,
+          "seconds": 145,
+          "equipment": "EQ018",
+          "ng_rate": 0.03,
+          "ng_codes": [
+            "EOL_COMM_FAIL",
+            "EOL_ITEM_NG",
+            "EOL_VERSION"
+          ],
+          "tables": {
+            "Pack_TestEOL": 1
+          }
+        },
+        {
+          "code": "P370",
+          "name": "下线贴标",
+          "name_en": "Offline and labelling",
+          "process_type": 7,
+          "seconds": 30,
+          "equipment": "EQ018",
+          "ng_rate": 0.001,
+          "ng_codes": [
+            "PRINT_FAIL"
+          ],
+          "tables": {
+            "Print_Job": 1,
+            "Print_JobReceipt": 2,
+            "Factory_BhTraceLog": 1
+          }
+        }
+      ]
+    }
+  ],
+  "takt": {
+    "seconds": 720,
+    "sigma_log": 0.12,
+    "min_factor": 0.72,
+    "max_factor": 1.45,
+    "bottleneck_station": "P0170A"
+  },
+  "reliability": {
+    "mtbf_minutes_start": 360,
+    "mtbf_minutes_full": 780,
+    "ramp_days": 10,
+    "mttr_minutes_min": 6,
+    "mttr_minutes_max": 40,
+    "short_stop_rate": 0.05,
+    "short_stop_minutes_min": 1,
+    "short_stop_minutes_max": 3,
+    "power_outage_per_week": 0.6,
+    "power_outage_minutes_min": 12,
+    "power_outage_minutes_max": 40
+  },
+  "quality": {
+    "scrap_share_of_ng": 0.4,
+    "repair_queue_share_of_ng": 0.35,
+    "rework_success": 0.74,
+    "retest_share_of_ng": 0.85,
+    "max_attempts": 2,
+    "timeout_rate": 0.002,
+    "incoming_lot_anomaly_day": 38,
+    "incoming_lot_anomaly_ng_multiplier": 3.0,
+    "_doc": "scrap_share_of_ng / repair_queue_share_of_ng 是「返修仍不合格」之后的处置占比（报废 / 转入返修区待修），余额为让步接收继续流线；retest_share_of_ng 是返修合格后补写复测记录的比例。"
+  },
+  "supplier": [
+    {
+      "code": "CATL",
+      "name": "宁德时代",
+      "material_code": "MAT-CELL-001",
+      "material_name": "磷酸铁锂电芯 3.2V 100Ah",
+      "lot_prefix": "CATL",
+      "share": 0.6
+    },
+    {
+      "code": "EVE",
+      "name": "亿纬锂能",
+      "material_code": "MAT-CELL-002",
+      "material_name": "磷酸铁锂电芯 3.2V 100Ah",
+      "lot_prefix": "EVE",
+      "share": 0.4
+    }
+  ],
+  "materials": [
+    {
+      "code": "MAT-BOX-001",
+      "name": "铝合金下箱体",
+      "type": "箱体",
+      "unit": "PCS",
+      "per_pack": 1
+    },
+    {
+      "code": "MAT-COVER-001",
+      "name": "上盖总成",
+      "type": "上盖",
+      "unit": "PCS",
+      "per_pack": 1
+    },
+    {
+      "code": "MAT-GLUE-001",
+      "name": "双组分导热结构胶",
+      "type": "辅料",
+      "unit": "KG",
+      "per_pack": 0.85
+    },
+    {
+      "code": "MAT-BOLT-001",
+      "name": "M8 高强度螺栓",
+      "type": "标准件",
+      "unit": "PCS",
+      "per_pack": 8
+    },
+    {
+      "code": "MAT-BMS-001",
+      "name": "电池管理系统BMS",
+      "type": "电控件",
+      "unit": "PCS",
+      "per_pack": 1
+    },
+    {
+      "code": "MAT-HV-001",
+      "name": "高压线束总成",
+      "type": "线束",
+      "unit": "PCS",
+      "per_pack": 1
+    },
+    {
+      "code": "MAT-CLTP-001",
+      "name": "水冷板总成",
+      "type": "热管理",
+      "unit": "PCS",
+      "per_pack": 1
+    },
+    {
+      "code": "MAT-SEAL-001",
+      "name": "密封胶条",
+      "type": "辅料",
+      "unit": "M",
+      "per_pack": 4.2
+    }
+  ],
+  "operators": [
+    {
+      "code": "OP1001",
+      "name": "张伟",
+      "station": "C0200A",
+      "shift": "A"
+    },
+    {
+      "code": "OP1002",
+      "name": "王芳",
+      "station": "C0200A",
+      "shift": "B"
+    },
+    {
+      "code": "OP1003",
+      "name": "李强",
+      "station": "C0700A",
+      "shift": "A"
+    },
+    {
+      "code": "OP1004",
+      "name": "刘敏",
+      "station": "C0700A",
+      "shift": "B"
+    },
+    {
+      "code": "OP1005",
+      "name": "陈杰",
+      "station": "C1100A",
+      "shift": "A"
+    },
+    {
+      "code": "OP1006",
+      "name": "杨帆",
+      "station": "C1100A",
+      "shift": "B"
+    },
+    {
+      "code": "OP1007",
+      "name": "赵磊",
+      "station": "P0170A",
+      "shift": "A"
+    },
+    {
+      "code": "OP1008",
+      "name": "周涛",
+      "station": "P0170A",
+      "shift": "B"
+    },
+    {
+      "code": "OP1009",
+      "name": "吴静",
+      "station": "C0700A",
+      "shift": "A"
+    },
+    {
+      "code": "OP1010",
+      "name": "徐鹏",
+      "station": "P0170A",
+      "shift": "B"
+    }
+  ],
+  "agv": [
+    {
+      "code": "AGV-01",
+      "trolley": "TRL-001"
+    },
+    {
+      "code": "AGV-02",
+      "trolley": "TRL-002"
+    },
+    {
+      "code": "AGV-03",
+      "trolley": "TRL-003"
+    },
+    {
+      "code": "AGV-04",
+      "trolley": "TRL-004"
+    },
+    {
+      "code": "AGV-05",
+      "trolley": "TRL-005"
+    },
+    {
+      "code": "AGV-06",
+      "trolley": "TRL-006"
+    }
+  ],
+  "_doc_quality": "ng_rate 按工序配置在 processes[].ng_rate，测试表 TestResult 与该工序结果强制一致。",
+  "_doc_calendar_stocktake": "盘点日（每月 25 日）只开白班：08:00-12:00、12:45-17:00、17:45-20:00，合计 630 分钟 ≈ 52 包；当晚 A/B 班交接后由仓储做全库盘点。"
+}

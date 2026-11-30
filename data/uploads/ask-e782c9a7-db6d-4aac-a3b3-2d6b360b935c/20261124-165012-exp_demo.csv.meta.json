@@ -1,0 +1,23 @@
+{
+  "name": "exp_demo.csv",
+  "stored_name": "20261124-165012-exp_demo.csv",
+  "ext": ".csv",
+  "bytes": 28,
+  "sha256": "c7ab66293dc8fa2163e52f1bfff36cdbd0aeeedd0a2de6bb8657cde44aecfbaf",
+  "thread_id": "ask-e782c9a7-db6d-4aac-a3b3-2d6b360b935c",
+  "created_at": "2026-11-24T16:50:12",
+  "path": "/root/projects/huaxiang_project/data/uploads/ask-e782c9a7-db6d-4aac-a3b3-2d6b360b935c/20261124-165012-exp_demo.csv",
+  "kind": "table",
+  "chars": 86,
+  "truncated": false,
+  "encoding": "utf-8-sig",
+  "stats": {
+    "rows": 2,
+    "columns": 2,
+    "column_names": [
+      "Id",
+      "Defect"
+    ],
+    "delimiter": ","
+  }
+}

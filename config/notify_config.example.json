@@ -1,0 +1,34 @@
+{
+  "_doc": "告警通知的【投递凭据】。真实文件 config/notify_config.json 已 gitignore / dockerignore，容器里用 -v ./config:/app/config:ro 挂进去。环境变量优先级最高。业务路由（发给谁、什么级别）在 conf/notify_channels.json。",
+  "_doc_env": "对应环境变量：NOTIFY_SMTP_HOST/PORT/USER/PASSWORD/FROM/SSL/STARTTLS、NOTIFY_SMS_PROVIDER/ACCESS_KEY_ID/ACCESS_KEY_SECRET/REGION/SIGN_NAME/TEMPLATE_CODE/URL/TOKEN、NOTIFY_WEBHOOK_URL/TOKEN。",
+
+  "email": {
+    "host": "",
+    "port": 465,
+    "ssl": true,
+    "starttls": false,
+    "user": "",
+    "password": "",
+    "from": "",
+    "from_name": "华翔例行化巡检",
+    "timeout_s": 15
+  },
+
+  "sms": {
+    "provider": "aliyun",
+    "access_key_id": "",
+    "access_key_secret": "",
+    "region": "cn-hangzhou",
+    "sign_name": "",
+    "template_code": "",
+    "url": "",
+    "method": "POST",
+    "token": ""
+  },
+
+  "webhook": {
+    "url": "",
+    "token": "",
+    "provider": "wecom"
+  }
+}

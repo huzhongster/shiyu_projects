@@ -1,0 +1,102 @@
+{
+  "_doc": "例行化巡检计划种子。首次启动（或 inspect_task 表为空时）由 services.inspect_service.seed_plans() 写入数据库；**之后数据库才是运行时真源，本文件不再覆盖已有配置**（只补缺不回滚）。改频率 / 启停 / 阈值请走 PATCH /api/v1/inspect/plans/{task_id} 或前端「巡检计划与调度」页，改完重启不会被这里冲掉。",
+  "_doc_params": "params 是该任务的扫描阈值，扫描器逐项读取并带代码默认值，缺项即用默认。**规格上下限不在这里**，仍是 conf/spec_limits.json 那唯一一份（限值归限值、灵敏度归灵敏度，两套东西不混一处）。下列阈值已按华翔实测数据（62 天 / 140 万行）校准过：真实工单良品达成率落在 93%~100%，所以欠产预警线取 2%、红线取 8%；设备报警 72 小时内同站同码重复 2~3 次是常态，所以预警线 2 次、红线 3 次。",
+  "_doc_kinds": "kind 取值见 services.inspect_service.KINDS：spc=SPC 判异 / cpk=过程能力 / plan=计划达成 / downtime=停机阈值 / alarm_repeat=设备报警重复 / spec_gap=规格限缺失。",
+  "_doc_status": "enabled 为 1 表示启用调度；0 表示只保留计划、不自动跑（仍可在页面上「立即执行」）。",
+  "plans": [
+    {
+      "task_id": "INS-SPC-30M",
+      "kind": "spc",
+      "name": "SPC 判异巡检（I-MR 控制图）",
+      "cron": "*/30 * * * *",
+      "enabled": 1,
+      "params": {
+        "window_hours": 24,
+        "min_points": 15,
+        "max_points": 400,
+        "sigma_k": 3,
+        "max_targets": 12,
+        "targets": [
+          { "table": "Pack_BatteryScrew", "column": "Torque" },
+          { "table": "Pack_GlueData", "column": "GlueWidth" },
+          { "table": "Pack_Welding", "column": "WeldDefocus" }
+        ]
+      }
+    },
+    {
+      "task_id": "INS-CPK-DAY",
+      "kind": "cpk",
+      "name": "过程能力巡检（Cpk 评级）",
+      "cron": "45 7 * * *",
+      "enabled": 1,
+      "params": {
+        "window_hours": 168,
+        "min_samples": 30,
+        "warn_below": 1.33,
+        "alarm_below": 1.0,
+        "max_targets": 12,
+        "targets": [
+          { "table": "Pack_BatteryScrew", "column": "Torque" },
+          { "table": "Pack_GlueData", "column": "GlueWidth" },
+          { "table": "Pack_Welding", "column": "WeldDefocus" }
+        ]
+      }
+    },
+    {
+      "task_id": "INS-PLAN-30M",
+      "kind": "plan",
+      "name": "生产计划达成巡检（拖期 / 缺口）",
+      "cron": "*/30 * * * *",
+      "enabled": 1,
+      "params": {
+        "window_hours": 168,
+        "shortfall_warn": 0.02,
+        "shortfall_alarm": 0.08,
+        "max_orders": 200
+      }
+    },
+    {
+      "task_id": "INS-DT-10M",
+      "kind": "downtime",
+      "name": "停机阈值巡检（单事件 / 单班）",
+      "cron": "*/10 * * * *",
+      "enabled": 1,
+      "params": {
+        "window_hours": 24,
+        "event_warn_minutes": 30,
+        "event_alarm_minutes": 120,
+        "shift_warn_minutes": 60,
+        "shift_alarm_minutes": 240,
+        "include_planned": true,
+        "max_events": 2000
+      }
+    },
+    {
+      "task_id": "INS-ALM-2H",
+      "kind": "alarm_repeat",
+      "name": "设备报警重复巡检",
+      "cron": "10 */2 * * *",
+      "enabled": 1,
+      "params": {
+        "window_hours": 72,
+        "repeat_warn": 2,
+        "repeat_alarm": 3,
+        "critical_groups": ["MAC", "MET"],
+        "include_planned": false,
+        "max_groups": 200
+      }
+    },
+    {
+      "task_id": "INS-SPEC-DAY",
+      "kind": "spec_gap",
+      "name": "规格限缺失巡检（数据治理）",
+      "cron": "20 7 * * *",
+      "enabled": 1,
+      "params": {
+        "stale_days": 180,
+        "max_items": 200,
+        "tables": []
+      }
+    }
+  ]
+}

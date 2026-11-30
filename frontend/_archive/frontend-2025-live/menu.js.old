@@ -1,0 +1,102 @@
+/**
+ * 华翔 · 峰梅 MES 数据智能体 —— 菜单树与页面标题。
+ *
+ * 与 JAC 版最大的区别：**导航直接对齐后端能力**，不再有「无后端支撑的演示模块」。
+ * 五个一级入口分别对应 server.py 上真实存在的一组接口：
+ *
+ *   平台总览   /health、/api/v1/meta、/api/v1/dashboard/overview
+ *   产线实时   /api/v1/live/*
+ *   数据底座   /api/v1/live/*（工位设备页）
+ *   质量中心   /api/v1/quality/{overview,specifications,capability,spc}
+ *   智能问答   /chat/stream、/api/v1/{skills,subagents,tools}
+ *   运营分析   /api/usage/*、/api/ai-efficiency/*（与长城同名同形）
+ *
+ * 「数据字典」「关系推断」「SQL 工作台」三个入口已按需求下线（后端
+ * ``/api/v1/dict/*``、``/api/v1/sql/*`` 同步删除）；表结构元数据仍在 agent 侧的
+ * 工具目录里（``/api/v1/tools``），不再单独提供页面。
+ *
+ * 文案策略：直接写中文原文当 key（`i18n/translate.js` 的第二章策略），
+ * 中文环境原样输出，英文环境缺译时也不会露出裸露的 `menu.xxx`。
+ */
+
+export const MENU = [
+  { id: 'overview', icon: '◆', titleKey: '平台总览' },
+  {
+    // 紧跟总览：用户看完静态汇总之后第一件想做的事就是「现在产线上什么情况」。
+    // 子项是 4 个实时应用，跟长城 realtimedata 的「先选应用再进应用」一致。
+    id: 'live', icon: '◈', titleKey: '产线实时', children: [
+      { id: 'board', titleKey: '实时看板' },
+      { id: 'stations', titleKey: '工位状态' },
+      { id: 'equipment', titleKey: '设备状态' },
+      { id: 'events', titleKey: '事件流' },
+    ],
+  },
+  {
+    // 原「数据底座」下的字典与关系推断页面已下线，只剩工位设备一个页面，
+    // 于是不再保留可折叠的一级入口，直接指向 `/data/devices`。
+    id: 'data', icon: '▣', titleKey: '数据底座', path: '/data/devices',
+  },
+  {
+    id: 'quality', icon: '◎', titleKey: '质量中心', children: [
+      { id: 'overview', titleKey: '质量总览' },
+      { id: 'specs', titleKey: '规格限' },
+      { id: 'capability', titleKey: '过程能力' },
+      { id: 'spc', titleKey: '控制图' },
+    ],
+  },
+  {
+    // 一级入口名跟用户的话走：用户找的是「能问问题的地方」，而不是抽象的「智能体」。
+    // 子项保持原样：技能目录 / 子代理 / 工具目录 / 附件与导出 仍然是这个能力的配置面。
+    id: 'agent', icon: '❖', titleKey: '智能问答', children: [
+      // 智能问答有自己的整页布局（历史侧栏 + 粘底消息流），走独立路由 /ask，
+      // 不和「目录类」的 agent 子页共用同一个容器组件。
+      { id: 'chat', titleKey: '智能问答', path: '/ask' },
+      // 附件与导出同样是整页（左右两栏），单独路由 /exports
+      { id: 'exports', titleKey: '附件与导出', path: '/exports' },
+      { id: 'skills', titleKey: '技能目录' },
+      { id: 'subagents', titleKey: '子代理' },
+      { id: 'tools', titleKey: '工具目录' },
+    ],
+  },
+  {
+    // 子项名对齐长城：用量统计 → Agent 用量；人效分析 → AI 人效。
+    // 页面内容也是照长城逐屏复刻的（含口径说明与估算免责），改名前请先确认
+    // 两边接口仍然同名同形，否则文案会承诺不存在的字段。
+    id: 'ops', icon: '◑', titleKey: '运营分析', children: [
+      { id: 'usage', titleKey: 'Agent 用量' },
+      { id: 'efficiency', titleKey: 'AI 人效' },
+    ],
+  },
+];
+
+/** 一级页面大标题（顶栏面包屑与内容区标题共用） */
+export const TITLES = {
+  overview: '平台总览',
+  live: '产线实时',
+  data: '数据底座',
+  quality: '质量中心',
+  agent: '智能问答',
+  ask: '智能问答',
+  exports: '附件与导出',
+  ops: '运营分析',
+};
+
+/** 二级页面标题 */
+export const SUB_TITLES = {
+  overview: '质量总览',
+  board: '实时看板',
+  stations: '工位状态',
+  equipment: '设备状态',
+  events: '事件流',
+  devices: '工位设备',
+  chat: '智能问答',
+  exports: '附件与导出',
+  skills: '技能目录',
+  subagents: '子代理',
+  tools: '工具目录',
+  specs: '规格限',
+  capability: '过程能力',
+  spc: '控制图',
+  usage: 'Agent 用量',
+  efficiency: 'AI 人效',
+};

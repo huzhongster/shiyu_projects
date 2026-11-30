@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mes-deepagents"
+version = "0.1.0"
+description = "峰梅集团 MES 数据字典驱动的 Deep Agents 多子代理集合"
+requires-python = ">=3.11"
+dependencies = [
+  "deepagents>=0.7.13,<1.0",
+  "langchain>=1.0,<2.0",
+  "langchain-openai>=1.0,<2.0",
+  "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+db = ["pyodbc>=5.0"]
+deepseek = ["langchain-deepseek>=1.0"]
+
+[project.scripts]
+mes-deepagents = "subagents.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["subagents*"]
+
+[tool.setuptools.package-data]
+subagents = ["assets/*.json", "*.md", "agents/*/prompt.md"]

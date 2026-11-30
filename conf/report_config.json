@@ -1,0 +1,26 @@
+{
+  "_comment": "问答报告产物配置。改这里即生效（服务端按 mtime 缓存，无需重启）。",
+  "_formats": "当前固定生成 Markdown + PDF；HTML 只作为 PDF 渲染的中间文件，不下发。",
+  "enabled": true,
+  "min_answer_chars": 200,
+  "title_max_chars": 60,
+  "trigger_keywords": [
+    "报告",
+    "报表",
+    "日报",
+    "周报",
+    "月报",
+    "年报",
+    "导出",
+    "生成文档",
+    "生成一份",
+    "汇总文档",
+    "pdf",
+    "word",
+    "markdown"
+  ],
+  "pdf_enabled": true,
+  "pdf_timeout_s": 60,
+  "pdf_format": "A4",
+  "pdf_margin_mm": 14
+}

@@ -1,0 +1,9 @@
+{
+  "_comment": "人效换算口径。这些是**假设**，不是实测；改这里就能改 /efficiency/summary 的口径。",
+  "_disclaimer": "saved_minutes = 成功请求数 × minutes_saved_per_success，是等效工时的估算，不等于真实省下的时间。对外汇报请连同假设一起给出。",
+  "currency": "CNY",
+  "hourly_rate": 80,
+  "minutes_saved_per_success": 6,
+  "minutes_saved_per_tool_call": 0.5,
+  "counted_kinds": ["chat", "chat_sync"]
+}

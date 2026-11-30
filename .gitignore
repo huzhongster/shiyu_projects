@@ -1,0 +1,47 @@
+# 真实密钥与环境配置（禁止入库）
+.env
+.env.local
+.secrets/
+# 含真实口令 / api-key 的运行时配置；模板是 config/*.example.json，模板可以入库
+config/db_config.json
+config/llm_config.json
+config/notify_config.json
+# 任意层级的副本（如 docker-dist/ 下的部署包）同样禁止入库
+**/db_config.json
+**/llm_config.json
+**/notify_config.json
+!**/*.example.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# 运行期产物
+log/
+tmp/
+data/uploads/tmp/
+# 元技能落盘目录：CSV / .meta.json / manifest.json / 生成的 analyze.py 都是运行期产物
+data/exports/
+# 数据库备份（tools/dump_db.py 的默认输出目录，体积大且含业务数据）
+backups/
+*.rows.txt
+*.log
+
+# Node / 前端构建产物（体积大，按需 npm install 还原）
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/dist_e2e/
+frontend/.env
+
+# 会话历史（应用运行期数据，含用户对话内容）
+conversation_history/
+
+# 工具内部工作目录
+.zcode/
+.pytest_cache/
+

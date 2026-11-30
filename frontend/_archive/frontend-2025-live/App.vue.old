@@ -1,0 +1,226 @@
+<template>
+  <!-- Element Plus 的内建文案（分页器、空表格、日期面板）跟随当前界面语言 -->
+  <el-config-provider :locale="epLocale">
+    <div class="layout">
+      <div class="sidebar-mask" :class="{ show: sidebarOpen }" @click="sidebarOpen = false"></div>
+      <aside class="sidebar" :class="{ open: sidebarOpen }">
+        <div class="brand">
+          <div class="brand-logo">HX</div>
+          <div>
+            <div class="brand-name">{{ t('峰梅-草莓🍓智能工厂底座') }}</div>
+            <div class="brand-sub">{{ t('数据底座 · 追溯 · 智能问答') }}</div>
+          </div>
+        </div>
+        <nav class="menu" aria-label="主菜单">
+          <div class="menu-item" v-for="m in MENU" :key="m.id">
+            <div class="menu-title" :class="{ active: view === m.id && !m.children }" @click="clickMenu(m)"
+                 role="button" tabindex="0" @keyup.enter="clickMenu(m)">
+              <span class="menu-icon">{{ m.icon }}</span><span class="menu-label">{{ t(m.titleKey) }}</span>
+              <span v-if="m.children" class="menu-arrow" :class="{ open: openMenus.has(m.id) }">▶</span>
+            </div>
+            <div class="submenu" v-if="m.children && openMenus.has(m.id)">
+              <div class="submenu-item" v-for="c in m.children" :key="c.id"
+                   :class="{ active: isSubActive(m, c) }" @click="clickSub(m, c)"
+                   role="button" tabindex="0" @keyup.enter="clickSub(m, c)">
+                <span class="dot"></span>{{ t(c.titleKey) }}
+              </div>
+            </div>
+          </div>
+        </nav>
+        <div class="hx-side-foot">
+          <span class="hx-dot" :class="healthOk ? 'is-ok' : 'is-bad'"></span>
+          <span>{{ healthLabel }}</span>
+        </div>
+      </aside>
+
+      <div class="main">
+        <header class="topbar">
+          <button class="menu-toggle" @click="sidebarOpen = true" aria-label="展开菜单">☰</button>
+          <h1 class="topbar-title">{{ t(TITLES[view] || view) }}</h1>
+          <span v-if="crumbSub" class="topbar-sub">{{ crumbSub }}</span>
+          <div class="topbar-spacer"></div>
+          <span v-if="meta" class="hx-chip" :title="meta.llm && meta.llm.model">
+            {{ meta.tables }} 表 · {{ meta.tools }} 工具 · {{ meta.subagents }} 子代理
+          </span>
+          <LangSwitch />
+          <div class="topbar-clock">{{ clock }}</div>
+        </header>
+        <main class="content" :class="{ 'content--full': view === 'ask' }">
+          <router-view />
+        </main>
+      </div>
+    </div>
+  </el-config-provider>
+</template>
+
+<script setup>
+/**
+ * 应用外壳：侧栏导航 + 50px 顶栏（左：页面标题，右：能力画像 / 语言 / 时钟）+ 内容区。
+ * 与长城一致——页面名放在顶栏，内容区不再重复一个大标题。
+ *
+ * JAC 版的「报警中心角标」依赖 `/api/v1/alarm/*` 与 `/inspect/stats`，华翔后端
+ * 没有这两个接口，这里换成**服务健康 + 能力画像**（`/health` 与 `/api/v1/meta`），
+ * 保留同样的可视化位与刷新节奏（15 秒）。
+ */
+import { ref, computed, onMounted, onUnmounted, watch } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
+import zhCnLocale from 'element-plus/es/locale/lang/zh-cn.mjs';
+import enLocale from 'element-plus/es/locale/lang/en.mjs';
+import { MENU, TITLES, SUB_TITLES } from '@/config/menu';
+import { getHealth, getMeta } from '@/api/system';
+import LangSwitch from '@/components/LangSwitch.vue';
+import { useLocale } from '@/i18n';
+
+const { t, lang } = useLocale();
+const route = useRoute();
+const router = useRouter();
+
+/** EP 组件内建文案跟随界面语言（切换时 config-provider 会自动更新子树） */
+const epLocale = computed(() => (String(lang.value).toLowerCase().startsWith('zh') ? zhCnLocale : enLocale));
+
+const openMenus = ref(new Set(['data']));
+const sidebarOpen = ref(false);
+const clock = ref('');
+const healthOk = ref(false);
+const healthLabel = ref('连接中…');
+const meta = ref(null);
+let timer = null;
+let clockTimer = null;
+
+const view = computed(() => route.path.split('/')[1] || 'overview');
+const sub = computed(() => route.path.split('/')[2] || '');
+/**
+ * 顶栏副标题（长城顶栏只有主标题，这里把二级页名放在后面作补充）。
+ *
+ * 只在「二级段真的是一个子页面」时显示：`/ask/<threadId>` 的第三段是会话 id，
+ * 把它当标题显示就是往用户眼前糊一串 UUID。有字典项用字典项，没有则不显示。
+ */
+const crumbSub = computed(() => {
+  if (!sub.value) return '';
+  const title = SUB_TITLES[sub.value];
+  if (title) return t(title);
+  return /^[0-9a-zA-Z-]{8,}$/.test(sub.value) ? '' : t(sub.value);
+});
+
+function tick() {
+  const d = new Date();
+  const p = (n) => String(n).padStart(2, '0');
+  clock.value = d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' '
+    + p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
+}
+
+function clickMenu(m) {
+  if (m.children) {
+    const s = new Set(openMenus.value);
+    if (s.has(m.id)) s.delete(m.id); else s.add(m.id);
+    openMenus.value = s;
+  }
+  sidebarOpen.value = false;
+  router.push('/' + m.id);
+}
+function clickSub(m, c) {
+  sidebarOpen.value = false;
+  router.push(childPath(m, c));
+}
+
+/** 子菜单项的目标路径：自带 `path` 的直接用（如智能问答 → /ask） */
+const childPath = (m, c) => c.path || '/' + m.id + '/' + c.id;
+
+/** 子菜单高亮：带 `path` 的按路径前缀匹配，其余按「一级 + 二级」组合匹配 */
+function isSubActive(m, c) {
+  if (c.path) return route.path === c.path || route.path.startsWith(c.path + '/');
+  return view.value === m.id && sub.value === c.id;
+}
+
+// 路由变化时自动展开所属一级菜单
+watch(view, (v) => {
+  const m = MENU.find((x) => x.id === v);
+  if (m && m.children && !openMenus.value.has(v)) {
+    const s = new Set(openMenus.value);
+    s.add(v);
+    openMenus.value = s;
+  }
+}, { immediate: true });
+
+async function loadStatus() {
+  try {
+    const h = await getHealth();
+    healthOk.value = !!h && h.ok !== false;
+    healthLabel.value = healthOk.value
+      ? t('后端已连接 · {n} 项技能', { n: Number(h && h.skills) || 0 })
+      : t('后端异常');
+  } catch (e) {
+    healthOk.value = false;
+    healthLabel.value = t('后端未连接');
+  }
+  try {
+    meta.value = await getMeta();
+  } catch (e) {
+    meta.value = null;
+  }
+}
+
+onMounted(() => {
+  tick();
+  clockTimer = setInterval(tick, 1000);
+  loadStatus();
+  timer = setInterval(loadStatus, 15000);
+});
+onUnmounted(() => {
+  if (timer) clearInterval(timer);
+  if (clockTimer) clearInterval(clockTimer);
+});
+</script>
+
+<style scoped lang="scss">
+@use '@/styles/mixins' as *;
+
+.hx-chip {
+  display: inline-flex;
+  align-items: center;
+  max-width: 320px;
+  height: 24px;
+  padding: 0 8px;
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-md);
+  background: var(--c-bg-fill);
+  font-size: var(--fs-sm);
+  color: var(--c-text-3);
+  white-space: nowrap;
+
+  @include ellipsis;
+}
+
+.hx-side-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  margin-top: auto;
+  border-top: 1px solid var(--c-line);
+  color: var(--c-text-2);
+  font-size: var(--fs-sm);
+
+  span:last-child {
+    @include ellipsis;
+  }
+}
+
+.hx-dot {
+  flex-shrink: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--c-text-3);
+
+  &.is-ok { background: var(--c-success); }
+  &.is-bad { background: var(--c-danger); }
+}
+
+// 中等屏以下顶栏让位给内容：能力画像与时钟先退出，语言切换保留
+@include down($bp-md) {
+  .hx-chip {
+    display: none;
+  }
+}
+</style>

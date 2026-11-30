@@ -1,0 +1,179 @@
+/**
+ * 生产运营两张页面共用的版式。
+ *
+ * 为什么单独一个 scss 而不是每页抄一遍：
+ *
+ * - **Bug #3 的教训要一次性写死**：滚动容器（`overflow-y: auto`）里的隐式网格
+ *   列按 `auto` 解析时取的是「内容最大宽度」，宽表会把整列撑开、右侧被裁掉。
+ *   所以 `.prod-grid` 显式写 `minmax(0, 1fr)`，并且 `.prod-panel` **不设
+ *   overflow** —— 面板自己变成滚动容器时，网格会把它的自动行高算成 0，
+ *   卡片被压成只剩 padding（就是「详情页底部展示不完整」那个现象）。
+ * - 「无法计算」的占位样式统一成 `.prod-dash`：`—` 必须是灰的、和真实数字
+ *   视觉上分得开，否则用户会把 `—` 当成 0 读。
+ *
+ * 用法：`<style scoped lang="scss">@use '@/views/production/shared' as *;</style>`
+ * （scoped 会把这里的选择器加上本组件的属性选择器，所以不会外泄。）
+ */
+
+.prod-page {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #f4f7fb;
+}
+
+/* ==================== 筛选条 ==================== */
+
+.prod-filter-bar {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  min-width: 0;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--el-border-color-lighter);
+  background: #fff;
+
+  .filter-label {
+    font-size: 12px;
+    color: #6b7785;
+    white-space: nowrap;
+  }
+
+  .filter-spacer {
+    flex: 1;
+  }
+}
+
+/* ==================== 内容列 ==================== */
+
+.prod-grid {
+  display: grid;
+  /* 必须显式：滚动容器里的隐式列按内容宽度算，宽表会把整页撑开再裁掉 */
+  grid-template-columns: minmax(0, 1fr);
+  flex: 1;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  margin: 0 auto;
+  padding: 12px;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+/* 两列布局；窄屏退化成单列 */
+.prod-split {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 12px;
+  min-width: 0;
+
+  @media (max-width: 1100px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ==================== 面板 ==================== */
+
+.prod-panel {
+  /* 刻意不写 overflow：写成 auto/scroll 会让父级网格把它的行高算成 0 */
+  min-width: 0;
+  padding: 12px 14px 14px;
+  border: 1px solid var(--el-border-color-lighter);
+  border-radius: 6px;
+  background: #fff;
+}
+
+.prod-panel__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+
+  h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: #1f2d3d;
+  }
+
+  p {
+    margin: 4px 0 0;
+    font-size: 12px;
+    line-height: 1.6;
+    color: #6b7785;
+  }
+}
+
+.prod-panel__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ==================== 单元格 ==================== */
+
+/* `—` 的统一写法：灰、等宽，与真实数字区分 */
+.prod-dash {
+  color: #b3bcc6;
+}
+
+.mono {
+  font-family: var(--font-num, ui-monospace, 'SFMono-Regular', Menlo, monospace);
+  font-variant-numeric: tabular-nums;
+}
+
+.muted {
+  color: #6b7785;
+}
+
+.prod-unit {
+  margin-left: 2px;
+  font-size: 11px;
+  color: #9aa4ad;
+}
+
+/* ==================== 说明条 ==================== */
+
+.prod-notice {
+  padding: 12px 14px;
+  border: 1px solid #f0d6a7;
+  border-left: 3px solid #d48a17;
+  border-radius: 5px;
+  background: #fffaf1;
+  color: #775019;
+  font-size: 13px;
+  line-height: 1.75;
+
+  code {
+    padding: 0 3px;
+    border-radius: 3px;
+    background: rgb(0 0 0 / 6%);
+  }
+
+  p {
+    margin: 0 0 4px;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+}
+
+/* ==================== 空态 ==================== */
+
+.prod-empty {
+  padding: 24px 0;
+  text-align: center;
+  font-size: 13px;
+  color: #9aa4ad;
+}

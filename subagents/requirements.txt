@@ -1,0 +1,10 @@
+deepagents>=0.7.13,<1.0
+langchain>=1.0,<2.0
+langchain-openai>=1.0,<2.0
+python-dotenv>=1.0
+pyodbc>=5.0
+
+# 可选模型适配器，按实际供应商安装其中一个：
+# langchain-deepseek>=1.0
+# langchain-anthropic>=1.0
+# langchain-google-genai>=1.0

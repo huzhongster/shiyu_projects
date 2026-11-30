@@ -1,0 +1,126 @@
+// 华翔前端 —— SCSS 侧设计令牌与混入。
+//
+// ## 为什么这里全是 `var(--c-*)` 而不是十六进制
+//
+// 设计令牌的唯一真源是 `src/assets/css/dashboard.css` 的 `:root`（取值对齐长城
+// 项目 changcheng_project 的 variables.scss）。SCSS 变量在这里只做**别名**：颜色、
+// 圆角、字号都指向那个 CSS 变量，于是改主题只需要改一处，不会出现「SCSS 里
+// #409EFF、CSS 里 #337ECC」的分叉。
+//
+// 需要**参与计算**的量（断点、间距、层级）才写成真正的 SCSS 标量 —— 它们不
+// 属于配色体系。
+
+// ── 颜色别名 ────────────────────────────────────────────────────────
+$c-primary: var(--c-primary);
+$c-primary-dark: var(--c-primary-dark);
+$c-primary-light: var(--c-primary-light);
+$c-primary-100: var(--c-primary-100);
+$c-primary-050: var(--c-primary-050);
+$c-brand: var(--c-brand);
+$c-bg: var(--c-bg);
+$c-canvas: var(--c-canvas);
+$c-bg-fill: var(--c-bg-fill);
+$c-line: var(--c-line);
+$c-line-strong: var(--c-line-strong);
+$c-text-1: var(--c-text-1);
+$c-text-2: var(--c-text-2);
+$c-text-3: var(--c-text-3);
+$c-danger: var(--c-danger);
+$c-success: var(--c-success);
+$c-warning: var(--c-warning);
+$c-danger-bg: var(--c-danger-bg);
+$c-success-bg: var(--c-success-bg);
+$c-warning-bg: var(--c-warning-bg);
+
+// ── 圆角 / 字体 ─────────────────────────────────────────────────────
+$r-sm: var(--r-sm);
+$r-md: var(--r-md);
+$r-lg: var(--r-lg);
+$ff-body: var(--ff-body);
+$ff-mono: var(--ff-mono);
+
+// ── 断点（dashboard.css 里已有的 960 / 900 / 560 三档，保持一致）──────
+$bp-xl: 1280px;
+$bp-lg: 1100px;
+$bp-md: 960px;
+$bp-sm: 900px;
+$bp-xs: 560px;
+
+/// 小于等于该宽度生效（移动优先的反向写法）
+@mixin down($width) {
+  @media (max-width: $width) {
+    @content;
+  }
+}
+
+/// 单行 / 多行省略
+@mixin ellipsis($lines: 1) {
+  @if $lines == 1 {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  } @else {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: $lines;
+    line-clamp: $lines;
+    overflow: hidden;
+  }
+}
+
+/// 细滚动条：长列表（会话历史、表清单）用，避免默认滚动条把侧栏撑脏
+@mixin scroll-thin($size: 6px) {
+  scrollbar-width: thin;
+
+  &::-webkit-scrollbar {
+    width: $size;
+    height: $size;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: var(--c-line-strong);
+    border-radius: $size;
+
+    &:hover {
+      background: var(--c-text-3);
+    }
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+/// 标准白卡片（等价于 dashboard.css 里的 `.panel`，但可带参数）
+@mixin card($pad: 16px, $radius: var(--r-lg)) {
+  background: var(--c-bg);
+  border: 1px solid var(--c-line);
+  border-radius: $radius;
+  padding: $pad;
+}
+
+/// 双行卡片头（左标题右操作）
+@mixin card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 32px;
+}
+
+/// 键盘可达性：只在键盘聚焦时描边，鼠标点击不出现光晕
+@mixin focus-ring($color: var(--c-primary)) {
+  &:focus-visible {
+    outline: 2px solid $color;
+    outline-offset: 2px;
+  }
+}
+
+/// 流式光标后面的「思考中」条纹（问答/画像加载共用）
+@mixin skeleton($h: 12px) {
+  height: $h;
+  border-radius: $h;
+  background: linear-gradient(90deg, var(--c-bg-fill) 25%, var(--c-line) 37%, var(--c-bg-fill) 63%);
+  background-size: 400% 100%;
+  animation: hx-skeleton 1.4s ease infinite;
+}

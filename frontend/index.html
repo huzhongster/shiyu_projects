@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>峰梅 MES 数据智能工厂 · 华翔</title>
+  <style>
+    /* 首屏加载底色与画布一致（#F8F9FA，对齐长城 --bg-page），避免白闪。
+       html/body 的高度在 JS 包加载前也要定好：否则首屏按 auto 高度渲染，
+       样式表到位瞬间会跳一下。 */
+    html, body { height: 100%; margin: 0; background: #F8F9FA; color-scheme: light; }
+    #app { height: 100%; }
+    #boot-loading {
+      height: 100%; display: flex; align-items: center; justify-content: center;
+      color: #6B7280; letter-spacing: 2px;
+      font: 14px/1.6 "Microsoft YaHei UI", "PingFang SC", "Noto Sans SC",
+        "Helvetica Neue", Arial, sans-serif;
+    }
+  </style>
+</head>
+<body>
+  <div id="app"><div id="boot-loading" data-zh="峰梅 MES 数据智能工厂加载中…"
+    data-en="Loading Fengmei MES Smart Factory…">峰梅 MES 数据智能工厂加载中…</div></div>
+  <script>
+    // 首屏语言在 JS 包加载前就要生效：读 localStorage 决定 <html lang>、标题与加载文案
+    (function () {
+      try {
+        var en = String(localStorage.getItem('appLanguage') || '').toLowerCase().indexOf('en') === 0;
+        if (en) {
+          document.documentElement.lang = 'en-US';
+          document.title = 'Fengmei MES Data Agent · Huaxiang';
+          var boot = document.getElementById('boot-loading');
+          if (boot) boot.textContent = boot.getAttribute('data-en');
+        }
+      } catch (e) { /* 隐私模式忽略 */ }
+    })();
+  </script>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

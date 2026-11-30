@@ -1,0 +1,68 @@
+import { createRouter, createWebHashHistory } from 'vue-router';
+
+/**
+ * hash 路由（`#/data/devices`）：静态托管 / 端口转发场景都不需要服务端 rewrite。
+ *
+ * 路径与 `config/menu.js` 一一对应；带子页的一级入口用 `:sub?` 承接，
+ * 访问父路径时 redirect 到第一个子页。
+ */
+const routes = [
+  { path: '/', redirect: '/overview' },
+  { path: '/overview', component: () => import('@/views/Overview.vue') },
+
+  // 产线实时：入口态 `/live` 给 4 张应用卡，`/live/:sub` 进具体应用。
+  // 未知子路径回落到入口态（由组件内部判空），不 404。
+  { path: '/live/:sub?', component: () => import('@/views/live/index.vue') },
+
+  // 数据底座：只剩「工位设备」一个页面。数据字典 / 关系推断已下线，
+  // 旧书签（`#/data/dict`、`#/data/relations`）落到兜底路由回总览，不 404。
+  { path: '/data', redirect: '/data/devices' },
+  { path: '/data/devices', component: () => import('@/views/data/Devices.vue') },
+
+  // 旧入口兼容：场景分析已从导航撤下（接口能力仍在 `@/api/analysis`，需要时
+  // 再由页面调用），历史书签统一回到总览而不是 404。
+  { path: '/analysis/:sub?', redirect: '/overview' },
+
+  // 质量中心：总览 / 规格限账本 / 过程能力 / I-MR 控制图
+  { path: '/quality', redirect: '/quality/overview' },
+  {
+    path: '/quality/:sub', component: () => import('@/views/quality/index.vue'),
+    props: (r) => ({ sub: r.params.sub }),
+  },
+
+  // 运营分析：Agent 用量（真实计数）与 AI 人效（估算，口径可见）。
+  // 两个子页各自成页（不再在同一个组件里 v-if 切分支），路径与长城一致；
+  // 未知子路径回落用量页，历史书签不会 404。
+  { path: '/ops', redirect: '/ops/usage' },
+  {
+    path: '/ops/usage',
+    component: () => import('@/views/ops/usage/index.vue'),
+  },
+  {
+    path: '/ops/efficiency',
+    component: () => import('@/views/ops/efficiency/index.vue'),
+  },
+  { path: '/ops/:sub', redirect: '/ops/usage' },
+
+  // 智能问答独立成一级路由：会话 id 进 URL，刷新 / 分享都能回到同一个会话
+  { path: '/ask/:threadId?', component: () => import('@/views/ask/index.vue') },
+
+  // 附件与导出：问答用过的文件 + 取数导出的 CSV，集中管理（可下载 / 删除 / 清理）
+  { path: '/exports', component: () => import('@/views/exports/index.vue') },
+
+  // 旧入口兼容：智能问答已独立成 `#/ask`（带 threadId，可直接回到某个会话）
+  { path: '/agent/chat', redirect: '/ask' },
+  { path: '/agent', redirect: '/agent/skills' },
+  {
+    path: '/agent/:sub', component: () => import('@/views/AgentCenter.vue'),
+    props: (r) => ({ sub: r.params.sub }),
+  },
+
+  { path: '/:pathMatch(.*)*', redirect: '/overview' },
+];
+
+export default createRouter({
+  history: createWebHashHistory(),
+  routes,
+  scrollBehavior: () => ({ top: 0 }),
+});
