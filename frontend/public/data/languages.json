@@ -1,0 +1,4493 @@
+{
+  "success": true,
+  "data": [
+    {
+      "code": "common.save",
+      "sort": 1,
+      "text_zh": "保存",
+      "text_en": "Save"
+    },
+    {
+      "code": "common.save_success",
+      "sort": 2,
+      "text_zh": "保存成功",
+      "text_en": "Saved successfully"
+    },
+    {
+      "code": "common.save_failed",
+      "sort": 3,
+      "text_zh": "保存失败",
+      "text_en": "Save failed"
+    },
+    {
+      "code": "common.cancel",
+      "sort": 4,
+      "text_zh": "取消",
+      "text_en": "Cancel"
+    },
+    {
+      "code": "common.confirm",
+      "sort": 5,
+      "text_zh": "确认",
+      "text_en": "Confirm"
+    },
+    {
+      "code": "common.delete",
+      "sort": 6,
+      "text_zh": "删除",
+      "text_en": "Delete"
+    },
+    {
+      "code": "common.delete_success",
+      "sort": 7,
+      "text_zh": "删除成功",
+      "text_en": "Deleted successfully"
+    },
+    {
+      "code": "common.delete_failed",
+      "sort": 8,
+      "text_zh": "删除失败",
+      "text_en": "Delete failed"
+    },
+    {
+      "code": "common.edit",
+      "sort": 9,
+      "text_zh": "编辑",
+      "text_en": "Edit"
+    },
+    {
+      "code": "common.add",
+      "sort": 10,
+      "text_zh": "添加",
+      "text_en": "Add"
+    },
+    {
+      "code": "common.search",
+      "sort": 11,
+      "text_zh": "查询",
+      "text_en": "Search"
+    },
+    {
+      "code": "common.all",
+      "sort": 12,
+      "text_zh": "全部",
+      "text_en": "All"
+    },
+    {
+      "code": "common.filter",
+      "sort": 13,
+      "text_zh": "筛选",
+      "text_en": "Filter"
+    },
+    {
+      "code": "common.refresh",
+      "sort": 14,
+      "text_zh": "刷新",
+      "text_en": "Refresh"
+    },
+    {
+      "code": "common.close",
+      "sort": 15,
+      "text_zh": "关闭",
+      "text_en": "Close"
+    },
+    {
+      "code": "common.reset",
+      "sort": 16,
+      "text_zh": "重置",
+      "text_en": "Reset"
+    },
+    {
+      "code": "common.action",
+      "sort": 17,
+      "text_zh": "操作",
+      "text_en": "Actions"
+    },
+    {
+      "code": "common.index",
+      "sort": 18,
+      "text_zh": "序号",
+      "text_en": "No."
+    },
+    {
+      "code": "common.description",
+      "sort": 19,
+      "text_zh": "描述",
+      "text_en": "Description"
+    },
+    {
+      "code": "common.type",
+      "sort": 20,
+      "text_zh": "类型",
+      "text_en": "Type"
+    },
+    {
+      "code": "common.status",
+      "sort": 21,
+      "text_zh": "状态",
+      "text_en": "Status"
+    },
+    {
+      "code": "common.path",
+      "sort": 22,
+      "text_zh": "路径",
+      "text_en": "Path"
+    },
+    {
+      "code": "common.sort",
+      "sort": 23,
+      "text_zh": "排序",
+      "text_en": "Sort"
+    },
+    {
+      "code": "common.icon",
+      "sort": 24,
+      "text_zh": "图标",
+      "text_en": "Icon"
+    },
+    {
+      "code": "common.enabled",
+      "sort": 25,
+      "text_zh": "启用",
+      "text_en": "Enabled"
+    },
+    {
+      "code": "common.disabled",
+      "sort": 26,
+      "text_zh": "停用",
+      "text_en": "Disabled"
+    },
+    {
+      "code": "common.created_at",
+      "sort": 27,
+      "text_zh": "创建时间",
+      "text_en": "Created At"
+    },
+    {
+      "code": "common.updated_at",
+      "sort": 28,
+      "text_zh": "更新时间",
+      "text_en": "Updated At"
+    },
+    {
+      "code": "common.start_date",
+      "sort": 29,
+      "text_zh": "开始日期",
+      "text_en": "Start Date"
+    },
+    {
+      "code": "common.end_date",
+      "sort": 30,
+      "text_zh": "结束日期",
+      "text_en": "End Date"
+    },
+    {
+      "code": "common.loading",
+      "sort": 31,
+      "text_zh": "加载中...",
+      "text_en": "Loading..."
+    },
+    {
+      "code": "common.no_more",
+      "sort": 32,
+      "text_zh": "没有更多了",
+      "text_en": "No more data"
+    },
+    {
+      "code": "common.no_data",
+      "sort": 33,
+      "text_zh": "暂无数据",
+      "text_en": "No data"
+    },
+    {
+      "code": "common.placeholder_input",
+      "sort": 34,
+      "text_zh": "请输入",
+      "text_en": "Please enter"
+    },
+    {
+      "code": "common.placeholder_select",
+      "sort": 35,
+      "text_zh": "请选择",
+      "text_en": "Please select"
+    },
+    {
+      "code": "common.max_chars",
+      "sort": 36,
+      "text_zh": "请输入{max}以内个字符",
+      "text_en": "Enter up to {max} characters"
+    },
+    {
+      "code": "common.confirm_delete_record",
+      "sort": 37,
+      "text_zh": "确认删除？",
+      "text_en": "Delete?"
+    },
+    {
+      "code": "common.batch_delete",
+      "sort": 38,
+      "text_zh": "批量删除",
+      "text_en": "Batch delete"
+    },
+    {
+      "code": "common.upload",
+      "sort": 39,
+      "text_zh": "上传",
+      "text_en": "Upload"
+    },
+    {
+      "code": "common.file_format_unsupported",
+      "sort": 40,
+      "text_zh": "文件格式不支持，仅支持：{accept}",
+      "text_en": "Unsupported file format. Supported: {accept}"
+    },
+    {
+      "code": "common.file_size_limit",
+      "sort": 41,
+      "text_zh": "文件大小不能超过 {size}M",
+      "text_en": "File size cannot exceed {size}M"
+    },
+    {
+      "code": "common.back",
+      "sort": 42,
+      "text_zh": "返回",
+      "text_en": "Back"
+    },
+    {
+      "code": "error.content_load_failed",
+      "sort": 100,
+      "text_zh": "内容加载失败",
+      "text_en": "Content Load Failed"
+    },
+    {
+      "code": "error.content_load_retry",
+      "sort": 101,
+      "text_zh": "当前内容暂时无法打开，请稍后重试。",
+      "text_en": "This content cannot be opened right now. Please try again later."
+    },
+    {
+      "code": "error.page_not_found",
+      "sort": 102,
+      "text_zh": "页面不存在",
+      "text_en": "Page Not Found"
+    },
+    {
+      "code": "error.page_not_found_desc",
+      "sort": 103,
+      "text_zh": "当前链接缺少可打开的页面地址。",
+      "text_en": "The current link does not point to an available page."
+    },
+    {
+      "code": "error.back_home",
+      "sort": 104,
+      "text_zh": "返回首页",
+      "text_en": "Back Home"
+    },
+    {
+      "code": "error.no_preview_content",
+      "sort": 105,
+      "text_zh": "暂无可预览内容",
+      "text_en": "No preview content"
+    },
+    {
+      "code": "error.file_fetch_failed",
+      "sort": 106,
+      "text_zh": "文件获取失败：HTTP {status}",
+      "text_en": "Failed to fetch file: HTTP {status}"
+    },
+    {
+      "code": "error.file_empty",
+      "sort": 107,
+      "text_zh": "文件内容为空",
+      "text_en": "The file is empty"
+    },
+    {
+      "code": "error.markdown_loading",
+      "sort": 108,
+      "text_zh": "Markdown加载中...",
+      "text_en": "Loading Markdown..."
+    },
+    {
+      "code": "error.pdf_loading",
+      "sort": 109,
+      "text_zh": "PDF加载中...",
+      "text_en": "Loading PDF..."
+    },
+    {
+      "code": "error.login_expired",
+      "sort": 110,
+      "text_zh": "登录已过期，请重新登录",
+      "text_en": "Your session has expired. Please sign in again."
+    },
+    {
+      "code": "error.request_params",
+      "sort": 111,
+      "text_zh": "请求参数错误",
+      "text_en": "Invalid request parameters"
+    },
+    {
+      "code": "error.unauthorized",
+      "sort": 112,
+      "text_zh": "未授权",
+      "text_en": "Unauthorized"
+    },
+    {
+      "code": "error.unauthorized_title",
+      "sort": 113,
+      "text_zh": "无权限访问",
+      "text_en": "Access Not Allowed"
+    },
+    {
+      "code": "error.unauthorized_desc",
+      "sort": 114,
+      "text_zh": "当前账号没有此菜单权限，请联系管理员开通后再访问。",
+      "text_en": "Your account does not have permission for this menu. Contact an administrator for access."
+    },
+    {
+      "code": "error.forbidden",
+      "sort": 115,
+      "text_zh": "拒绝访问",
+      "text_en": "Access denied"
+    },
+    {
+      "code": "error.request_url",
+      "sort": 116,
+      "text_zh": "请求地址出错: {url}",
+      "text_en": "Request URL error: {url}"
+    },
+    {
+      "code": "error.server_error",
+      "sort": 117,
+      "text_zh": "服务器内部错误",
+      "text_en": "Internal server error"
+    },
+    {
+      "code": "error.unknown",
+      "sort": 118,
+      "text_zh": "未知错误",
+      "text_en": "Unknown error"
+    },
+    {
+      "code": "error.load_failed",
+      "sort": 119,
+      "text_zh": "获取数据失败",
+      "text_en": "Failed to load data"
+    },
+    {
+      "code": "login.title",
+      "sort": 200,
+      "text_zh": "长城汽车压铸 AI",
+      "text_en": "GWM Die Casting AI"
+    },
+    {
+      "code": "login.welcome",
+      "sort": 201,
+      "text_zh": "欢迎使用",
+      "text_en": "Welcome"
+    },
+    {
+      "code": "login.create_account",
+      "sort": 202,
+      "text_zh": "创建账号",
+      "text_en": "Create Account"
+    },
+    {
+      "code": "login.login",
+      "sort": 204,
+      "text_zh": "登录",
+      "text_en": "Sign In"
+    },
+    {
+      "code": "login.register",
+      "sort": 205,
+      "text_zh": "注册",
+      "text_en": "Register"
+    },
+    {
+      "code": "login.account_placeholder",
+      "sort": 206,
+      "text_zh": "请输入账号",
+      "text_en": "Please enter account"
+    },
+    {
+      "code": "login.password_placeholder",
+      "sort": 207,
+      "text_zh": "请输入密码",
+      "text_en": "Please enter password"
+    },
+    {
+      "code": "login.name_placeholder",
+      "sort": 208,
+      "text_zh": "请输入姓名",
+      "text_en": "Please enter name"
+    },
+    {
+      "code": "login.company_name_placeholder",
+      "sort": 209,
+      "text_zh": "请输入企业名称",
+      "text_en": "Please enter company name"
+    },
+    {
+      "code": "login.phone_placeholder",
+      "sort": 210,
+      "text_zh": "请输入手机号",
+      "text_en": "Please enter phone number"
+    },
+    {
+      "code": "login.code_placeholder",
+      "sort": 211,
+      "text_zh": "请输入验证码",
+      "text_en": "Please enter verification code"
+    },
+    {
+      "code": "login.confirm_password_placeholder",
+      "sort": 212,
+      "text_zh": "请输入确认密码",
+      "text_en": "Please enter confirm password"
+    },
+    {
+      "code": "login.get_code",
+      "sort": 213,
+      "text_zh": "获取验证码",
+      "text_en": "Get code"
+    },
+    {
+      "code": "login.no_account",
+      "sort": 214,
+      "text_zh": "还没有账号？",
+      "text_en": "No account yet?"
+    },
+    {
+      "code": "login.has_account",
+      "sort": 215,
+      "text_zh": "已有账号？",
+      "text_en": "Already have an account?"
+    },
+    {
+      "code": "login.register_now",
+      "sort": 216,
+      "text_zh": "立即注册",
+      "text_en": "Register now"
+    },
+    {
+      "code": "login.back_login",
+      "sort": 217,
+      "text_zh": "返回登录",
+      "text_en": "Back to sign in"
+    },
+    {
+      "code": "login.tip",
+      "sort": 218,
+      "text_zh": "登录成功后即可进入系统",
+      "text_en": "You can enter the system after signing in."
+    },
+    {
+      "code": "login.sms_sent",
+      "sort": 219,
+      "text_zh": "验证码已发送",
+      "text_en": "Verification code sent"
+    },
+    {
+      "code": "login.sms_send_failed",
+      "sort": 220,
+      "text_zh": "验证码发送失败",
+      "text_en": "Failed to send verification code"
+    },
+    {
+      "code": "login.success_menu_failed",
+      "sort": 221,
+      "text_zh": "登录成功，菜单加载失败，请稍后刷新",
+      "text_en": "Signed in, but menus failed to load. Please refresh later."
+    },
+    {
+      "code": "login.success",
+      "sort": 222,
+      "text_zh": "登录成功",
+      "text_en": "Signed in"
+    },
+    {
+      "code": "login.failed",
+      "sort": 223,
+      "text_zh": "账号或密码错误",
+      "text_en": "Incorrect account or password"
+    },
+    {
+      "code": "login.register_success",
+      "sort": 224,
+      "text_zh": "注册成功，请使用账号密码登录",
+      "text_en": "Registration successful. Please sign in with your account and password."
+    },
+    {
+      "code": "login.register_failed",
+      "sort": 225,
+      "text_zh": "注册失败",
+      "text_en": "Registration failed"
+    },
+    {
+      "code": "login.password_login",
+      "sort": 226,
+      "text_zh": "密码登录",
+      "text_en": "Password"
+    },
+    {
+      "code": "login.sms_login",
+      "sort": 227,
+      "text_zh": "验证码登录",
+      "text_en": "SMS code"
+    },
+    {
+      "code": "login.sms_login_failed",
+      "sort": 228,
+      "text_zh": "手机号或验证码错误",
+      "text_en": "Incorrect phone number or verification code"
+    },
+    {
+      "code": "user.account",
+      "sort": 300,
+      "text_zh": "账号",
+      "text_en": "Account"
+    },
+    {
+      "code": "user.enterprise",
+      "sort": 301,
+      "text_zh": "企业/公司",
+      "text_en": "Enterprise"
+    },
+    {
+      "code": "user.search_placeholder",
+      "sort": 302,
+      "text_zh": "搜索用户名/手机/邮箱/企业",
+      "text_en": "Search username, phone, email, enterprise"
+    },
+    {
+      "code": "user.phone",
+      "sort": 303,
+      "text_zh": "手机号",
+      "text_en": "Phone"
+    },
+    {
+      "code": "user.email",
+      "sort": 304,
+      "text_zh": "邮箱",
+      "text_en": "Email"
+    },
+    {
+      "code": "user.default_role",
+      "sort": 305,
+      "text_zh": "默认角色",
+      "text_en": "Default Role"
+    },
+    {
+      "code": "user.new_password",
+      "sort": 306,
+      "text_zh": "新密码",
+      "text_en": "New Password"
+    },
+    {
+      "code": "user.enabled_question",
+      "sort": 307,
+      "text_zh": "是否启用",
+      "text_en": "Enabled"
+    },
+    {
+      "code": "user.link_role",
+      "sort": 308,
+      "text_zh": "关联角色",
+      "text_en": "Assign Roles"
+    },
+    {
+      "code": "user.no_password_change_placeholder",
+      "sort": 309,
+      "text_zh": "不修改请留空",
+      "text_en": "Leave blank to keep unchanged"
+    },
+    {
+      "code": "user.delete_confirm",
+      "sort": 310,
+      "text_zh": "确认删除“{name}”？删除后该用户将无法登录。",
+      "text_en": "Delete \"{name}\"? This user will no longer be able to sign in."
+    },
+    {
+      "code": "user.role_dialog_title",
+      "sort": 311,
+      "text_zh": "关联角色：{name}",
+      "text_en": "Assign Roles: {name}"
+    },
+    {
+      "code": "user.no_description",
+      "sort": 312,
+      "text_zh": "暂无描述",
+      "text_en": "No description"
+    },
+    {
+      "code": "user.no_roles",
+      "sort": 313,
+      "text_zh": "暂无角色",
+      "text_en": "No roles"
+    },
+    {
+      "code": "user.validation.phone_invalid",
+      "sort": 314,
+      "text_zh": "请输入正确的中国大陆手机号",
+      "text_en": "Enter a valid mainland China phone number"
+    },
+    {
+      "code": "user.validation.password_mismatch",
+      "sort": 315,
+      "text_zh": "两次输入的密码不一致",
+      "text_en": "The two passwords do not match"
+    },
+    {
+      "code": "user.validation.new_password_mismatch",
+      "sort": 316,
+      "text_zh": "两次输入的新密码不一致",
+      "text_en": "The two new passwords do not match"
+    },
+    {
+      "code": "settings.title",
+      "sort": 400,
+      "text_zh": "用户设置",
+      "text_en": "User Settings"
+    },
+    {
+      "code": "settings.basic_info",
+      "sort": 401,
+      "text_zh": "基本信息",
+      "text_en": "Profile"
+    },
+    {
+      "code": "settings.change_password",
+      "sort": 402,
+      "text_zh": "修改密码",
+      "text_en": "Change Password"
+    },
+    {
+      "code": "settings.current_password",
+      "sort": 403,
+      "text_zh": "当前密码",
+      "text_en": "Current Password"
+    },
+    {
+      "code": "settings.confirm_password",
+      "sort": 404,
+      "text_zh": "确认密码",
+      "text_en": "Confirm Password"
+    },
+    {
+      "code": "settings.logout",
+      "sort": 405,
+      "text_zh": "退出登录",
+      "text_en": "Sign Out"
+    },
+    {
+      "code": "settings.login_first",
+      "sort": 406,
+      "text_zh": "请先登录",
+      "text_en": "Please sign in first"
+    },
+    {
+      "code": "settings.logout_success",
+      "sort": 407,
+      "text_zh": "已退出登录",
+      "text_en": "Signed out"
+    },
+    {
+      "code": "settings.menu_settings",
+      "sort": 408,
+      "text_zh": "设置",
+      "text_en": "Settings"
+    },
+    {
+      "code": "ask.default_title",
+      "sort": 500,
+      "text_zh": "长城压铸 AI 大模型 · 智能分析助手",
+      "text_en": "GWM Die Casting AI Model · Intelligent Analysis Assistant"
+    },
+    {
+      "code": "ask.input_placeholder",
+      "sort": 501,
+      "text_zh": "输入你的分析需求，例如：分析XXXX时段的数据报告。shift+enter换行",
+      "text_en": "Enter your analysis request, for example: analyze the data report for the XXXX period. Shift+Enter for a new line"
+    },
+    {
+      "code": "ask.pause_generation",
+      "sort": 502,
+      "text_zh": "暂停生成",
+      "text_en": "Pause generation"
+    },
+    {
+      "code": "ask.send_question",
+      "sort": 503,
+      "text_zh": "发送问题",
+      "text_en": "Send question"
+    },
+    {
+      "code": "ask.upload.tip",
+      "sort": 503.1,
+      "text_zh": "上传附件",
+      "text_en": "Upload attachment"
+    },
+    {
+      "code": "ask.upload.failed",
+      "sort": 503.2,
+      "text_zh": "文件上传失败",
+      "text_en": "File upload failed"
+    },
+    {
+      "code": "ask.upload.parsing",
+      "sort": 1946,
+      "text_zh": "解析中",
+      "text_en": "Parsing"
+    },
+    {
+      "code": "ask.upload.failed_short",
+      "sort": 1947,
+      "text_zh": "上传失败",
+      "text_en": "Upload failed"
+    },
+    {
+      "code": "ask.upload.parse_failed",
+      "sort": 1948,
+      "text_zh": "解析失败（仍可发送，AI 会看到失败原因）",
+      "text_en": "Parse failed (still sendable; the AI is told why)"
+    },
+    {
+      "code": "ask.upload.parse_failed_short",
+      "sort": 1949,
+      "text_zh": "未解析",
+      "text_en": "Not parsed"
+    },
+    {
+      "code": "ask.upload.busy",
+      "sort": 1950,
+      "text_zh": "回答生成中，暂不能上传附件",
+      "text_en": "Please wait until the current answer finishes"
+    },
+    {
+      "code": "ask.upload.drop_hint",
+      "sort": 1951,
+      "text_zh": "松开即上传：图片走多模态识别，文档自动解析",
+      "text_en": "Drop to upload: images are read by the vision model, documents are parsed"
+    },
+    {
+      "code": "ask.upload.default_query",
+      "sort": 1952,
+      "text_zh": "请分析我上传的附件",
+      "text_en": "Please analyze the files I uploaded"
+    },
+    {
+      "code": "ask.upload.reject_ext",
+      "sort": 1953,
+      "text_zh": "不支持的格式 {ext}",
+      "text_en": "Unsupported format {ext}"
+    },
+    {
+      "code": "ask.upload.reject_size",
+      "sort": 1954,
+      "text_zh": "超过 {size}MB 上限",
+      "text_en": "Exceeds the {size}MB limit"
+    },
+    {
+      "code": "ask.upload.reject_count",
+      "sort": 1955,
+      "text_zh": "单次最多 {max} 个附件",
+      "text_en": "At most {max} attachments per message"
+    },
+    {
+      "code": "ask.upload.reject_count_image",
+      "sort": 1955.1,
+      "text_zh": "单次最多 {max} 张图片",
+      "text_en": "At most {max} images per message"
+    },
+    {
+      "code": "ask.upload.reject_count_doc",
+      "sort": 1955.2,
+      "text_zh": "单次最多 {max} 个文档",
+      "text_en": "At most {max} documents per message"
+    },
+    {
+      "code": "ask.stream.attach_parsed",
+      "sort": 1956,
+      "text_zh": "已解析附件 {name}",
+      "text_en": "Parsed attachment {name}"
+    },
+    {
+      "code": "ask.upload.uploading",
+      "sort": 503.3,
+      "text_zh": "上传中",
+      "text_en": "Uploading"
+    },
+    {
+      "code": "ask.recommended_questions",
+      "sort": 504,
+      "text_zh": "推荐问题",
+      "text_en": "Recommended questions"
+    },
+    {
+      "code": "ask.help_title",
+      "sort": 505,
+      "text_zh": "有什么我能帮你的吗？",
+      "text_en": "How can I help?"
+    },
+    {
+      "code": "ask.service.model",
+      "sort": 506,
+      "text_zh": "模型：{model}",
+      "text_en": "Model: {model}"
+    },
+    {
+      "code": "ask.service.version",
+      "sort": 507,
+      "text_zh": "版本：{version}",
+      "text_en": "Version: {version}"
+    },
+    {
+      "code": "ask.service.checking",
+      "sort": 508,
+      "text_zh": "正在检查 DeepAgent",
+      "text_en": "Checking DeepAgent"
+    },
+    {
+      "code": "ask.service.not_ready",
+      "sort": 509,
+      "text_zh": "服务未就绪：{error}",
+      "text_en": "Service not ready: {error}"
+    },
+    {
+      "code": "ask.report.download",
+      "sort": 510,
+      "text_zh": "下载分析报告",
+      "text_en": "Download Analysis Report"
+    },
+    {
+      "code": "ask.report.filename_missing",
+      "sort": 511,
+      "text_zh": "缺少报告文件名",
+      "text_en": "Missing report file name"
+    },
+    {
+      "code": "ask.report.download_failed",
+      "sort": 512,
+      "text_zh": "下载失败！",
+      "text_en": "Failed to download！"
+    },
+    {
+      "code": "ask.artifact.download",
+      "sort": 512.1,
+      "text_zh": "下载报告",
+      "text_en": "Download report"
+    },
+    {
+      "code": "ask.artifact.preview",
+      "sort": 512.2,
+      "text_zh": "在线预览",
+      "text_en": "Preview"
+    },
+    {
+      "code": "ask.artifact.download_failed",
+      "sort": 512.3,
+      "text_zh": "下载失败",
+      "text_en": "Download failed"
+    },
+    {
+      "code": "ask.artifact.preview_failed",
+      "sort": 512.4,
+      "text_zh": "预览失败",
+      "text_en": "Preview failed"
+    },
+    {
+      "code": "ask.artifact.popup_blocked",
+      "sort": 512.5,
+      "text_zh": "浏览器拦截了新窗口，请允许弹窗后重试",
+      "text_en": "The browser blocked the new tab. Please allow pop-ups and retry."
+    },
+    {
+      "code": "ask.attachment.download",
+      "sort": 512.6,
+      "text_zh": "下载该附件",
+      "text_en": "Download this attachment"
+    },
+    {
+      "code": "ask.attachment.missing",
+      "sort": 512.7,
+      "text_zh": "附件路径缺失，无法下载",
+      "text_en": "Attachment path is missing, cannot download"
+    },
+    {
+      "code": "ask.artifact.kind.report",
+      "sort": 512.11,
+      "text_zh": "PDF 报告",
+      "text_en": "PDF report"
+    },
+    {
+      "code": "ask.artifact.kind.html",
+      "sort": 512.12,
+      "text_zh": "网页报告",
+      "text_en": "HTML report"
+    },
+    {
+      "code": "ask.artifact.kind.md",
+      "sort": 512.13,
+      "text_zh": "Markdown 文档",
+      "text_en": "Markdown document"
+    },
+    {
+      "code": "ask.artifact.kind.image",
+      "sort": 512.14,
+      "text_zh": "图片",
+      "text_en": "Image"
+    },
+    {
+      "code": "ask.artifact.kind.data",
+      "sort": 512.15,
+      "text_zh": "数据表",
+      "text_en": "Data table"
+    },
+    {
+      "code": "ask.artifact.kind.log",
+      "sort": 512.16,
+      "text_zh": "文本 / 日志",
+      "text_en": "Text / log"
+    },
+    {
+      "code": "ask.artifact.kind.file",
+      "sort": 512.17,
+      "text_zh": "文件",
+      "text_en": "File"
+    },
+    {
+      "code": "ask.stream.service_busy",
+      "sort": 513,
+      "text_zh": "服务繁忙，请稍后再试...",
+      "text_en": "The service is busy. Please try again later..."
+    },
+    {
+      "code": "ask.stream.no_readable_content",
+      "sort": 514,
+      "text_zh": "暂无可读取内容",
+      "text_en": "No readable content"
+    },
+    {
+      "code": "ask.stream.paused",
+      "sort": 515,
+      "text_zh": "已暂停生成。",
+      "text_en": "Generation paused."
+    },
+    {
+      "code": "ask.stream.service_exception",
+      "sort": 516,
+      "text_zh": "服务异常，请稍后再试。",
+      "text_en": "Service error. Please try again later."
+    },
+    {
+      "code": "ask.stream.tool_calling",
+      "sort": 517,
+      "text_zh": "正在调用{tool}",
+      "text_en": "Calling {tool}"
+    },
+    {
+      "code": "ask.interrupt.approval",
+      "sort": 518,
+      "text_zh": "审批",
+      "text_en": "Approval"
+    },
+    {
+      "code": "ask.interrupt.reason_label",
+      "sort": 520,
+      "text_zh": "原因",
+      "text_en": "Reason"
+    },
+    {
+      "code": "ask.interrupt.agree",
+      "sort": 521,
+      "text_zh": "同意",
+      "text_en": "Agree"
+    },
+    {
+      "code": "ask.interrupt.reject",
+      "sort": 522,
+      "text_zh": "拒绝",
+      "text_en": "Reject"
+    },
+    {
+      "code": "ask.interrupt.countdown",
+      "sort": 523,
+      "text_zh": "剩余 {time}",
+      "text_en": "{time} remaining"
+    },
+    {
+      "code": "ask.interrupt.detail_title",
+      "sort": 524,
+      "text_zh": "详情信息",
+      "text_en": "Details"
+    },
+    {
+      "code": "ask.interrupt.timeout_reason",
+      "sort": 525,
+      "text_zh": "审批超时，已自动拒绝",
+      "text_en": "Approval timed out, auto-rejected"
+    },
+    {
+      "code": "ask.intro.title",
+      "sort": 550,
+      "text_zh": "长城汽车压铸智能工厂运营管理工作台",
+      "text_en": "GWM Die Casting Smart Factory Operations Workbench"
+    },
+    {
+      "code": "ask.intro.subtitle",
+      "sort": 549,
+      "text_zh": "新一代工业AI大模型驱动的智能工厂运营中枢",
+      "text_en": "An intelligent factory operations hub powered by the new-generation industrial AI model"
+    },
+    {
+      "code": "ask.intro.desc",
+      "sort": 550,
+      "text_zh": "我专注工业数据分析，可解析多模态数据，实时分析、推理 生产运营业务状态和趋势，快速生成辅助决策建议和整改措施，直达任务负责人，10倍以上提升运营管理效率，展示实时运营数据",
+      "text_en": "I specialize in industrial data analytics, leveraging multi-modal data parsing to perform real-time analysis and inference of production operations' status and trends. I rapidly generate actionable decision-support recommendations and corrective measures, directly assigning them to task owners, thereby enhancing operational management efficiency by over 10x while providing real-time operational data visibility."
+    },
+    {
+      "code": "ask.intro.empty_modules",
+      "sort": 552,
+      "text_zh": "暂无可用分析模块",
+      "text_en": "No available analysis modules"
+    },
+    {
+      "code": "ask.intro.card.root.title",
+      "sort": 553,
+      "text_zh": "企业AI工业数据底座",
+      "text_en": "Enterprise AI Industrial Data Foundation"
+    },
+    {
+      "code": "ask.intro.card.root.desc",
+      "sort": 554,
+      "text_zh": "工业非结构化数据智能分析，提取关键信息",
+      "text_en": "Analyze industrial unstructured data and extract key information."
+    },
+    {
+      "code": "ask.intro.card.production.title",
+      "sort": 555,
+      "text_zh": "实时智能产线分析",
+      "text_en": "Real-Time Production Line Analysis"
+    },
+    {
+      "code": "ask.intro.card.production.desc",
+      "sort": 556,
+      "text_zh": "对产线运行状态智能诊断，自动生成可视化分析报告",
+      "text_en": "Diagnose production status and generate visual analysis reports."
+    },
+    {
+      "code": "ask.intro.card.capacity.title",
+      "sort": 557,
+      "text_zh": "OEE 实时分析",
+      "text_en": "Real-Time OEE Analysis"
+    },
+    {
+      "code": "ask.intro.card.capacity.desc",
+      "sort": 558,
+      "text_zh": "支持按日、周、月生成产能和设备利用率视图，直观展示趋势",
+      "text_en": "Generate daily, weekly, and monthly OEE views with clear trends."
+    },
+    {
+      "code": "ask.intro.card.factory.title",
+      "sort": 559,
+      "text_zh": "工厂实时数据",
+      "text_en": "Factory Real-Time Data"
+    },
+    {
+      "code": "ask.intro.card.factory.desc",
+      "sort": 560,
+      "text_zh": "实时采集、实时计算、实时展示工厂整体运营指标",
+      "text_en": "Collect, compute, and present factory operation metrics in real time."
+    },
+    {
+      "code": "ask.prompt.root_1",
+      "sort": 561,
+      "text_zh": "昨天夜班期间，3号工站的传感器频繁报警，能帮我追溯一下是哪台设备引起的吗？",
+      "text_en": "During yesterday's night shift, the sensor at Station 3 alarmed frequently. Can you trace which equipment caused it?"
+    },
+    {
+      "code": "ask.prompt.root_2",
+      "sort": 562,
+      "text_zh": "对比一下本周一和上周一的报警记录，看看有没有重复出现的故障模式",
+      "text_en": "Compare the alarm records from this Monday and last Monday to see whether any fault patterns repeated."
+    },
+    {
+      "code": "ask.prompt.root_3",
+      "sort": 563,
+      "text_zh": "最近一周内，哪个报警代码出现的次数最多，主要集中在哪个时段？",
+      "text_en": "In the past week, which alarm code appeared most often, and during which time period did it mainly occur?"
+    },
+    {
+      "code": "ask.prompt.root_4",
+      "sort": 564,
+      "text_zh": "4月2号下午2点左右整条线突然停机了，帮我查一下报警信号链条，定位根因",
+      "text_en": "The whole line stopped suddenly around 2 PM on April 2. Check the alarm signal chain and identify the root cause."
+    },
+    {
+      "code": "ask.prompt.root_5",
+      "sort": 565,
+      "text_zh": "过去三天，输送带电机过载报警越来越频繁，帮我分析一下是不是同一问题导致的",
+      "text_en": "Over the past three days, conveyor motor overload alarms have become more frequent. Analyze whether they come from the same issue."
+    },
+    {
+      "code": "ask.prompt.root_6",
+      "sort": 566,
+      "text_zh": "帮我查一下5号包装工站最近24小时的所有故障，看看有没有因为上游设备异常引发",
+      "text_en": "Check all faults at Packaging Station 5 in the past 24 hours and see whether any were caused by upstream equipment issues."
+    },
+    {
+      "code": "ask.prompt.root_7",
+      "sort": 567,
+      "text_zh": "这个月紧急停机报警响了8次，帮我统计一下这些报警的根因分布，哪些问题最常见",
+      "text_en": "Emergency stop alarms occurred 8 times this month. Summarize the root cause distribution and identify the most common issues."
+    },
+    {
+      "code": "ask.prompt.oee_1",
+      "sort": 568,
+      "text_zh": "昨天A线整体OEE是多少？时间开动率、性能开动率和合格品率分别是多少？",
+      "text_en": "What was Line A's overall OEE yesterday? What were availability, performance, and quality rate?"
+    },
+    {
+      "code": "ask.prompt.oee_2",
+      "sort": 569,
+      "text_zh": "这个月哪台设备的OEE最低？帮我做个设备OEE排名",
+      "text_en": "Which equipment had the lowest OEE this month? Create an equipment OEE ranking."
+    },
+    {
+      "code": "ask.prompt.oee_3",
+      "sort": 570,
+      "text_zh": "过去7天B线的OEE趋势是怎样的？有没有明显下降的时段？",
+      "text_en": "What was Line B's OEE trend over the past 7 days? Were there any clear decline periods?"
+    },
+    {
+      "code": "ask.prompt.oee_4",
+      "sort": 571,
+      "text_zh": "上周C线OEE损失主要来自哪类六大损失？是设备故障还是换型调整影响更大？",
+      "text_en": "Which of the six big losses drove Line C's OEE loss last week? Did equipment failures or changeovers have a larger impact?"
+    },
+    {
+      "code": "ask.prompt.oee_5",
+      "sort": 572,
+      "text_zh": "本月造成停机时间最长的前5个原因是什么？帮我做个帕累托分析",
+      "text_en": "What were the top 5 causes of downtime this month? Create a Pareto analysis."
+    },
+    {
+      "code": "ask.prompt.oee_6",
+      "sort": 573,
+      "text_zh": "最近一周质量缺陷主要集中在哪些类型？哪条线的缺陷率最高？",
+      "text_en": "Which quality defect types were most common in the past week? Which line had the highest defect rate?"
+    },
+    {
+      "code": "ask.workmate.title",
+      "sort": 580,
+      "text_zh": "你好，我是通用办公Agent",
+      "text_en": "Hi, I'm the General Office Agent"
+    },
+    {
+      "code": "ask.workmate.desc",
+      "sort": 581,
+      "text_zh": "我可以帮你处理办公任务，比如排日程、起草文案等。从下面的任务开始，或直接描述你的需求。",
+      "text_en": "I can help with office tasks such as scheduling and drafting documents. Start with a task below or just describe what you need."
+    },
+    {
+      "code": "ask.workmate.card.survey.title",
+      "sort": 582,
+      "text_zh": "问卷调查",
+      "text_en": "Survey"
+    },
+    {
+      "code": "ask.workmate.card.survey.desc",
+      "sort": 583,
+      "text_zh": "自动生成指定内容的调查问卷链接",
+      "text_en": "Generate a survey link for given content automatically"
+    },
+    {
+      "code": "ask.workmate.card.survey.prompt",
+      "sort": 584,
+      "text_zh": "帮我分析指定内容，并生成一份调查问卷的html文件",
+      "text_en": "Analyze the given content and generate a survey HTML file"
+    },
+    {
+      "code": "ask.workmate.card.draft.title",
+      "sort": 585,
+      "text_zh": "起草文案",
+      "text_en": "Draft Copywriting"
+    },
+    {
+      "code": "ask.workmate.card.draft.desc",
+      "sort": 586,
+      "text_zh": "汇总指定内容，生成pdf文件",
+      "text_en": "Summarize the given content into a PDF file"
+    },
+    {
+      "code": "ask.workmate.card.draft.prompt",
+      "sort": 587,
+      "text_zh": "帮我根据指定内容起草文案，并生成一份pdf文件",
+      "text_en": "Draft copywriting based on the given content and generate a PDF file"
+    },
+    {
+      "code": "ask.workmate.card.schedule.title",
+      "sort": 588,
+      "text_zh": "查看本周日程",
+      "text_en": "This Week's Schedule"
+    },
+    {
+      "code": "ask.workmate.card.schedule.desc",
+      "sort": 589,
+      "text_zh": "汇总日历日程并找出空闲时段",
+      "text_en": "Summarize calendar events and find free time slots"
+    },
+    {
+      "code": "ask.workmate.card.schedule.prompt",
+      "sort": 590,
+      "text_zh": "帮我分析本周日程，汇总日历日程并找出空闲时段",
+      "text_en": "Analyze this week's schedule, summarize calendar events, and find free time slots"
+    },
+    {
+      "code": "ask.workmate.card.analysis.title",
+      "sort": 591,
+      "text_zh": "数据分析",
+      "text_en": "Data Analysis"
+    },
+    {
+      "code": "ask.workmate.card.analysis.desc",
+      "sort": 592,
+      "text_zh": "自动分析指定数据，生成pdf文件",
+      "text_en": "Analyze the given data and generate a PDF file"
+    },
+    {
+      "code": "ask.workmate.card.analysis.prompt",
+      "sort": 593,
+      "text_zh": "帮我分析指定数据，并生成一份pdf文件",
+      "text_en": "Analyze the given data and generate a PDF file"
+    },
+    {
+      "code": "history.title",
+      "sort": 600,
+      "text_zh": "历史分析记录",
+      "text_en": "Analysis History"
+    },
+    {
+      "code": "history.unnamed",
+      "sort": 601,
+      "text_zh": "未命名对话",
+      "text_en": "Untitled conversation"
+    },
+    {
+      "code": "history.empty",
+      "sort": 602,
+      "text_zh": "暂无历史记录",
+      "text_en": "No history"
+    },
+    {
+      "code": "history.batch_delete_confirm",
+      "sort": 603,
+      "text_zh": "确认删除选中的 {count} 条历史记录？该操作不可恢复。",
+      "text_en": "Delete the selected {count} history records? This action cannot be undone."
+    },
+    {
+      "code": "role.name",
+      "sort": 700,
+      "text_zh": "角色名称",
+      "text_en": "Role Name"
+    },
+    {
+      "code": "role.system",
+      "sort": 701,
+      "text_zh": "内置角色",
+      "text_en": "Built-in Role"
+    },
+    {
+      "code": "role.custom",
+      "sort": 702,
+      "text_zh": "自定义",
+      "text_en": "Custom"
+    },
+    {
+      "code": "role.permission",
+      "sort": 703,
+      "text_zh": "权限",
+      "text_en": "Permissions"
+    },
+    {
+      "code": "role.delete_confirm",
+      "sort": 704,
+      "text_zh": "确认删除“{name}”？删除后会同步影响用户角色、资产权限和菜单关联。",
+      "text_en": "Delete \"{name}\"? This will affect user roles, asset permissions, and menu links."
+    },
+    {
+      "code": "role.fallback_title",
+      "sort": 705,
+      "text_zh": "角色 {id}",
+      "text_en": "Role {id}"
+    },
+    {
+      "code": "role.permission_title",
+      "sort": 706,
+      "text_zh": "{name} 权限",
+      "text_en": "{name} Permissions"
+    },
+    {
+      "code": "role.tab_menus",
+      "sort": 707,
+      "text_zh": "菜单",
+      "text_en": "Menus"
+    },
+    {
+      "code": "role.tab_users",
+      "sort": 708,
+      "text_zh": "用户",
+      "text_en": "Users"
+    },
+    {
+      "code": "role.tab_assets",
+      "sort": 709,
+      "text_zh": "资产",
+      "text_en": "Assets"
+    },
+    {
+      "code": "role.confirm_remove_user",
+      "sort": 710,
+      "text_zh": "确认将 {name} 从该角色中移除？",
+      "text_en": "Remove {name} from this role?"
+    },
+    {
+      "code": "menu.core",
+      "sort": 900,
+      "text_zh": "核心功能",
+      "text_en": "Core Features"
+    },
+    {
+      "code": "menu.system",
+      "sort": 901,
+      "text_zh": "系统管理",
+      "text_en": "System Management"
+    },
+    {
+      "code": "menu.item_ask",
+      "sort": 902,
+      "text_zh": "智能问答",
+      "text_en": "AI Assistant"
+    },
+    {
+      "code": "menu.item_agent_center",
+      "sort": 903,
+      "text_zh": "Agent 用量",
+      "text_en": "Agent Usage"
+    },
+    {
+      "code": "menu.item_ai_efficiency",
+      "sort": 904,
+      "text_zh": "AI 人效",
+      "text_en": "AI Efficiency"
+    },
+    {
+      "code": "menu.item_realtimedata",
+      "sort": 905,
+      "text_zh": "产线实时数据",
+      "text_en": "Line Realtime Data"
+    },
+    {
+      "code": "menu.fallback_name",
+      "sort": 902,
+      "text_zh": "未命名菜单",
+      "text_en": "Untitled Menu"
+    },
+    {
+      "code": "menu.other_group",
+      "sort": 903,
+      "text_zh": "其他菜单",
+      "text_en": "Other Menus"
+    },
+    {
+      "code": "menu.code",
+      "sort": 904,
+      "text_zh": "菜单编码",
+      "text_en": "Menu Code"
+    },
+    {
+      "code": "menu.name_zh",
+      "sort": 905,
+      "text_zh": "中文名",
+      "text_en": "Chinese Name"
+    },
+    {
+      "code": "menu.name_en",
+      "sort": 906,
+      "text_zh": "英文名",
+      "text_en": "English Name"
+    },
+    {
+      "code": "menu.desc_zh",
+      "sort": 907,
+      "text_zh": "中文描述",
+      "text_en": "Chinese Description"
+    },
+    {
+      "code": "menu.desc_en",
+      "sort": 908,
+      "text_zh": "英文描述",
+      "text_en": "English Description"
+    },
+    {
+      "code": "menu.group",
+      "sort": 909,
+      "text_zh": "分组",
+      "text_en": "Group"
+    },
+    {
+      "code": "menu.delete_confirm",
+      "sort": 910,
+      "text_zh": "确认删除“{name}”？会同步移除角色菜单关联，是否继续？",
+      "text_en": "Delete \"{name}\"? This will also remove role-menu links. Continue?"
+    },
+    {
+      "code": "menu.icon_select_title",
+      "sort": 911,
+      "text_zh": "选择图标",
+      "text_en": "Select Icon"
+    },
+    {
+      "code": "menu.icon_count",
+      "sort": 912,
+      "text_zh": "{count} 个图标",
+      "text_en": "{count} icons"
+    },
+    {
+      "code": "menu.icon_empty",
+      "sort": 913,
+      "text_zh": "未找到图标",
+      "text_en": "No icons found"
+    },
+    {
+      "code": "menu.validation.route_start_slash",
+      "sort": 914,
+      "text_zh": "路由路径必须以 / 开头",
+      "text_en": "Route path must start with /"
+    },
+    {
+      "code": "asset.name",
+      "sort": 1000,
+      "text_zh": "资产名称",
+      "text_en": "Asset Name"
+    },
+    {
+      "code": "asset.type",
+      "sort": 1001,
+      "text_zh": "资产类型",
+      "text_en": "Asset Type"
+    },
+    {
+      "code": "asset.identifier",
+      "sort": 1002,
+      "text_zh": "标识",
+      "text_en": "Identifier"
+    },
+    {
+      "code": "asset.asset_identifier",
+      "sort": 1003,
+      "text_zh": "资产标识",
+      "text_en": "Asset Identifier"
+    },
+    {
+      "code": "asset.sensitive",
+      "sort": 1004,
+      "text_zh": "敏感",
+      "text_en": "Sensitive"
+    },
+    {
+      "code": "asset.normal",
+      "sort": 1005,
+      "text_zh": "普通",
+      "text_en": "Normal"
+    },
+    {
+      "code": "asset.sensitive_asset",
+      "sort": 1006,
+      "text_zh": "敏感资产",
+      "text_en": "Sensitive Asset"
+    },
+    {
+      "code": "asset.database_table",
+      "sort": 1007,
+      "text_zh": "数据库表",
+      "text_en": "Database Table"
+    },
+    {
+      "code": "asset.file_directory",
+      "sort": 1008,
+      "text_zh": "文件目录",
+      "text_en": "File Directory"
+    },
+    {
+      "code": "asset.file_path",
+      "sort": 1009,
+      "text_zh": "文件路径",
+      "text_en": "File Path"
+    },
+    {
+      "code": "asset.all_types",
+      "sort": 1010,
+      "text_zh": "全部资产类型",
+      "text_en": "All asset types"
+    },
+    {
+      "code": "asset.delete_confirm",
+      "sort": 1011,
+      "text_zh": "确认删除“{name}”？会同步移除所有角色对该资产的权限，是否继续？",
+      "text_en": "Delete \"{name}\"? This will also remove all role permissions for it. Continue?"
+    },
+    {
+      "code": "asset.read",
+      "sort": 1012,
+      "text_zh": "读 Read",
+      "text_en": "Read"
+    },
+    {
+      "code": "asset.write",
+      "sort": 1013,
+      "text_zh": "写 Write",
+      "text_en": "Write"
+    },
+    {
+      "code": "asset.admin",
+      "sort": 1014,
+      "text_zh": "管理 Admin",
+      "text_en": "Admin"
+    },
+    {
+      "code": "asset.role_id_invalid",
+      "sort": 1015,
+      "text_zh": "角色 ID 无效",
+      "text_en": "Invalid role ID"
+    },
+    {
+      "code": "knowledge.all_status",
+      "sort": 1100,
+      "text_zh": "全部状态",
+      "text_en": "All statuses"
+    },
+    {
+      "code": "knowledge.status_queued",
+      "sort": 1101,
+      "text_zh": "等待处理",
+      "text_en": "Queued"
+    },
+    {
+      "code": "knowledge.status_processing",
+      "sort": 1102,
+      "text_zh": "处理中",
+      "text_en": "Processing"
+    },
+    {
+      "code": "knowledge.status_completed",
+      "sort": 1103,
+      "text_zh": "已完成",
+      "text_en": "Completed"
+    },
+    {
+      "code": "knowledge.status_failed",
+      "sort": 1104,
+      "text_zh": "处理失败",
+      "text_en": "Failed"
+    },
+    {
+      "code": "knowledge.filename",
+      "sort": 1105,
+      "text_zh": "文件名",
+      "text_en": "Filename"
+    },
+    {
+      "code": "knowledge.process_status",
+      "sort": 1106,
+      "text_zh": "处理状态",
+      "text_en": "Processing Status"
+    },
+    {
+      "code": "knowledge.total_pages",
+      "sort": 1107,
+      "text_zh": "页数",
+      "text_en": "Pages"
+    },
+    {
+      "code": "knowledge.total_chunks",
+      "sort": 1108,
+      "text_zh": "切片数",
+      "text_en": "Chunks"
+    },
+    {
+      "code": "knowledge.uploaded_at",
+      "sort": 1109,
+      "text_zh": "上传时间",
+      "text_en": "Uploaded At"
+    },
+    {
+      "code": "knowledge.error_message",
+      "sort": 1110,
+      "text_zh": "错误信息",
+      "text_en": "Error Message"
+    },
+    {
+      "code": "knowledge.keyword_placeholder",
+      "sort": 1111,
+      "text_zh": "搜索文件名、任务 ID",
+      "text_en": "Search filename or task ID"
+    },
+    {
+      "code": "knowledge.search",
+      "sort": 1112,
+      "text_zh": "检索",
+      "text_en": "Search"
+    },
+    {
+      "code": "knowledge.upload",
+      "sort": 1113,
+      "text_zh": "上传",
+      "text_en": "Upload"
+    },
+    {
+      "code": "knowledge.summary",
+      "sort": 1114,
+      "text_zh": "摘要",
+      "text_en": "Summary"
+    },
+    {
+      "code": "knowledge.chunks",
+      "sort": 1115,
+      "text_zh": "切片",
+      "text_en": "Chunks"
+    },
+    {
+      "code": "knowledge.upload_success",
+      "sort": 1116,
+      "text_zh": "文档已上传，正在后台处理中",
+      "text_en": "Document uploaded and is being processed"
+    },
+    {
+      "code": "knowledge.upload_failed",
+      "sort": 1117,
+      "text_zh": "文档上传失败",
+      "text_en": "Failed to upload document"
+    },
+    {
+      "code": "knowledge.delete_confirm",
+      "sort": 1118,
+      "text_zh": "确认删除“{name}”？删除后会同步清理原文件、索引和向量数据。",
+      "text_en": "Delete \"{name}\"? This will also remove the original file, index, and vector data."
+    },
+    {
+      "code": "knowledge.search_dialog_title",
+      "sort": 1119,
+      "text_zh": "知识库混合检索",
+      "text_en": "Knowledge Hybrid Search"
+    },
+    {
+      "code": "knowledge.search_placeholder",
+      "sort": 1120,
+      "text_zh": "输入文件名/文件中的关键信息",
+      "text_en": "Enter filename or key information in the file"
+    },
+    {
+      "code": "knowledge.top_k",
+      "sort": 1121,
+      "text_zh": "返回数量",
+      "text_en": "Result Count"
+    },
+    {
+      "code": "knowledge.whoosh_weight",
+      "sort": 1122,
+      "text_zh": "全文权重",
+      "text_en": "Full-text Weight"
+    },
+    {
+      "code": "knowledge.vector_weight",
+      "sort": 1123,
+      "text_zh": "向量权重",
+      "text_en": "Vector Weight"
+    },
+    {
+      "code": "knowledge.search_query_required",
+      "sort": 1124,
+      "text_zh": "请输入检索内容",
+      "text_en": "Enter search content"
+    },
+    {
+      "code": "knowledge.search_failed",
+      "sort": 1125,
+      "text_zh": "知识库检索失败",
+      "text_en": "Knowledge search failed"
+    },
+    {
+      "code": "knowledge.search_empty",
+      "sort": 1126,
+      "text_zh": "暂无检索结果",
+      "text_en": "No search results"
+    },
+    {
+      "code": "knowledge.untitled_document",
+      "sort": 1127,
+      "text_zh": "未命名文档",
+      "text_en": "Untitled Document"
+    },
+    {
+      "code": "knowledge.source_whoosh",
+      "sort": 1128,
+      "text_zh": "全文",
+      "text_en": "Full-text"
+    },
+    {
+      "code": "knowledge.source_vector",
+      "sort": 1129,
+      "text_zh": "向量",
+      "text_en": "Vector"
+    },
+    {
+      "code": "knowledge.source_hybrid",
+      "sort": 1130,
+      "text_zh": "混合",
+      "text_en": "Hybrid"
+    },
+    {
+      "code": "knowledge.summary_title",
+      "sort": 1131,
+      "text_zh": "文档摘要 - {name}",
+      "text_en": "Document Summary - {name}"
+    },
+    {
+      "code": "knowledge.summary_empty",
+      "sort": 1132,
+      "text_zh": "暂无摘要",
+      "text_en": "No summary"
+    },
+    {
+      "code": "knowledge.summary_field_title",
+      "sort": 1133,
+      "text_zh": "标题",
+      "text_en": "Title"
+    },
+    {
+      "code": "knowledge.device_type",
+      "sort": 1134,
+      "text_zh": "设备类型",
+      "text_en": "Device Type"
+    },
+    {
+      "code": "knowledge.device_name",
+      "sort": 1135,
+      "text_zh": "设备名称",
+      "text_en": "Device Name"
+    },
+    {
+      "code": "knowledge.device_id",
+      "sort": 1136,
+      "text_zh": "设备编号",
+      "text_en": "Device ID"
+    },
+    {
+      "code": "knowledge.summary_content_empty",
+      "sort": 1137,
+      "text_zh": "暂无摘要内容",
+      "text_en": "No summary content"
+    },
+    {
+      "code": "knowledge.chunks_title",
+      "sort": 1138,
+      "text_zh": "文本切片 - {name}",
+      "text_en": "Text Chunks - {name}"
+    },
+    {
+      "code": "knowledge.chunks_empty",
+      "sort": 1139,
+      "text_zh": "暂无文本切片",
+      "text_en": "No text chunks"
+    },
+    {
+      "code": "datasource.source_id",
+      "sort": 1200,
+      "text_zh": "数据源编码",
+      "text_en": "Source ID"
+    },
+    {
+      "code": "datasource.tenant_id",
+      "sort": 1201,
+      "text_zh": "租户/企业编码",
+      "text_en": "Tenant ID"
+    },
+    {
+      "code": "datasource.label",
+      "sort": 1202,
+      "text_zh": "数据源名称",
+      "text_en": "Asset Name"
+    },
+    {
+      "code": "datasource.source_type",
+      "sort": 1203,
+      "text_zh": "数据源类型",
+      "text_en": "Source Type"
+    },
+    {
+      "code": "datasource.register",
+      "sort": 1204,
+      "text_zh": "注册",
+      "text_en": "Register"
+    },
+    {
+      "code": "datasource.test",
+      "sort": 1206,
+      "text_zh": "连接",
+      "text_en": "Connected"
+    },
+    {
+      "code": "datasource.schema",
+      "sort": 1207,
+      "text_zh": "Schema",
+      "text_en": "Schema"
+    },
+    {
+      "code": "datasource.search_placeholder",
+      "sort": 1208,
+      "text_zh": "搜索编码、名称、描述",
+      "text_en": "Search ID, name, description"
+    },
+    {
+      "code": "datasource.basic_info",
+      "sort": 1209,
+      "text_zh": "基础信息",
+      "text_en": "Basic Info"
+    },
+    {
+      "code": "datasource.connection_params",
+      "sort": 1210,
+      "text_zh": "连接参数",
+      "text_en": "Connection Params"
+    },
+    {
+      "code": "datasource.file_mode",
+      "sort": 1211,
+      "text_zh": "模式",
+      "text_en": "Mode"
+    },
+    {
+      "code": "datasource.directory",
+      "sort": 1212,
+      "text_zh": "目录模式",
+      "text_en": "Directory"
+    },
+    {
+      "code": "datasource.single",
+      "sort": 1213,
+      "text_zh": "单文件模式",
+      "text_en": "Single File"
+    },
+    {
+      "code": "datasource.file_path",
+      "sort": 1214,
+      "text_zh": "文件路径",
+      "text_en": "File Path"
+    },
+    {
+      "code": "datasource.dir_path",
+      "sort": 1215,
+      "text_zh": "目录路径",
+      "text_en": "Directory Path"
+    },
+    {
+      "code": "datasource.file_glob",
+      "sort": 1216,
+      "text_zh": "文件匹配",
+      "text_en": "File Glob"
+    },
+    {
+      "code": "datasource.encoding",
+      "sort": 1217,
+      "text_zh": "编码",
+      "text_en": "Encoding"
+    },
+    {
+      "code": "datasource.max_files",
+      "sort": 1218,
+      "text_zh": "最大文件数",
+      "text_en": "Max Files"
+    },
+    {
+      "code": "datasource.max_parse_lines",
+      "sort": 1219,
+      "text_zh": "最大解析行",
+      "text_en": "Max Parse Lines"
+    },
+    {
+      "code": "datasource.recursive",
+      "sort": 1220,
+      "text_zh": "递归",
+      "text_en": "Recursive"
+    },
+    {
+      "code": "datasource.db_config_name",
+      "sort": 1221,
+      "text_zh": "配置名称",
+      "text_en": "Config Name"
+    },
+    {
+      "code": "datasource.host",
+      "sort": 1222,
+      "text_zh": "主机",
+      "text_en": "Host"
+    },
+    {
+      "code": "datasource.port",
+      "sort": 1223,
+      "text_zh": "端口",
+      "text_en": "Port"
+    },
+    {
+      "code": "datasource.database",
+      "sort": 1224,
+      "text_zh": "数据库",
+      "text_en": "Database"
+    },
+    {
+      "code": "datasource.user",
+      "sort": 1225,
+      "text_zh": "用户",
+      "text_en": "User"
+    },
+    {
+      "code": "datasource.password",
+      "sort": 1226,
+      "text_zh": "密码",
+      "text_en": "Password"
+    },
+    {
+      "code": "datasource.uri",
+      "sort": 1227,
+      "text_zh": "URI",
+      "text_en": "URI"
+    },
+    {
+      "code": "datasource.collection",
+      "sort": 1228,
+      "text_zh": "集合",
+      "text_en": "Collection"
+    },
+    {
+      "code": "datasource.base_url",
+      "sort": 1229,
+      "text_zh": "根地址",
+      "text_en": "Base URL"
+    },
+    {
+      "code": "datasource.auth_type",
+      "sort": 1230,
+      "text_zh": "认证",
+      "text_en": "Auth Type"
+    },
+    {
+      "code": "datasource.token",
+      "sort": 1231,
+      "text_zh": "Token",
+      "text_en": "Token"
+    },
+    {
+      "code": "datasource.username",
+      "sort": 1232,
+      "text_zh": "用户名",
+      "text_en": "Username"
+    },
+    {
+      "code": "datasource.headers",
+      "sort": 1233,
+      "text_zh": "Headers",
+      "text_en": "Headers"
+    },
+    {
+      "code": "datasource.endpoint",
+      "sort": 1234,
+      "text_zh": "Endpoint",
+      "text_en": "Endpoint"
+    },
+    {
+      "code": "datasource.namespace",
+      "sort": 1235,
+      "text_zh": "Namespace",
+      "text_en": "Namespace"
+    },
+    {
+      "code": "datasource.schema_title",
+      "sort": 1236,
+      "text_zh": "Schema - {name}",
+      "text_en": "Schema - {name}"
+    },
+    {
+      "code": "datasource.sample_title",
+      "sort": 1237,
+      "text_zh": "查看样例 - {name}",
+      "text_en": "Sample - {name}"
+    },
+    {
+      "code": "datasource.view_sample",
+      "sort": 1238,
+      "text_zh": "查看样例",
+      "text_en": "View Sample"
+    },
+    {
+      "code": "datasource.field_name",
+      "sort": 1239,
+      "text_zh": "字段",
+      "text_en": "Field"
+    },
+    {
+      "code": "datasource.field_type",
+      "sort": 1240,
+      "text_zh": "类型",
+      "text_en": "Type"
+    },
+    {
+      "code": "datasource.nullable",
+      "sort": 1241,
+      "text_zh": "可空",
+      "text_en": "Nullable"
+    },
+    {
+      "code": "datasource.business_meaning",
+      "sort": 1242,
+      "text_zh": "业务含义",
+      "text_en": "Business Meaning"
+    },
+    {
+      "code": "datasource.yes",
+      "sort": 1243,
+      "text_zh": "是",
+      "text_en": "Yes"
+    },
+    {
+      "code": "datasource.no",
+      "sort": 1244,
+      "text_zh": "否",
+      "text_en": "No"
+    },
+    {
+      "code": "datasource.columns_count",
+      "sort": 1245,
+      "text_zh": "{n} 列",
+      "text_en": "{n} columns"
+    },
+    {
+      "code": "datasource.register_success",
+      "sort": 1247,
+      "text_zh": "注册成功",
+      "text_en": "Registered successfully"
+    },
+    {
+      "code": "datasource.register_failed",
+      "sort": 1248,
+      "text_zh": "注册失败",
+      "text_en": "Registration failed"
+    },
+    {
+      "code": "datasource.connection_success",
+      "sort": 1249,
+      "text_zh": "连接成功",
+      "text_en": "Connected successfully"
+    },
+    {
+      "code": "datasource.connection_failed",
+      "sort": 1250,
+      "text_zh": "连接失败",
+      "text_en": "Connection failed"
+    },
+    {
+      "code": "datasource.delete_confirm",
+      "sort": 1251,
+      "text_zh": "确认注销数据源\"{name}\"？注销后对应连接器和缓存将不可用。",
+      "text_en": "Delete \"{name}\"? Associated connectors and caches will become unavailable."
+    },
+    {
+      "code": "datasource.schema_refresh_success",
+      "sort": 1252,
+      "text_zh": "Schema 刷新成功",
+      "text_en": "Schema refreshed"
+    },
+    {
+      "code": "datasource.schema_refresh_failed",
+      "sort": 1253,
+      "text_zh": "Schema 刷新失败",
+      "text_en": "Schema refresh failed"
+    },
+    {
+      "code": "datasource.file_path_required",
+      "sort": 1254,
+      "text_zh": "请输入文件绝对路径",
+      "text_en": "Please enter the absolute file path"
+    },
+    {
+      "code": "datasource.dir_path_required",
+      "sort": 1255,
+      "text_zh": "请输入目录绝对路径",
+      "text_en": "Please enter the absolute directory path"
+    },
+    {
+      "code": "datasource.db_params_required",
+      "sort": 1256,
+      "text_zh": "请输入配置名称，或填写主机和数据库名",
+      "text_en": "Enter config name, or host and database"
+    },
+    {
+      "code": "datasource.uri_db_required",
+      "sort": 1257,
+      "text_zh": "请输入 URI 和数据库名",
+      "text_en": "Enter URI and database name"
+    },
+    {
+      "code": "datasource.base_url_required",
+      "sort": 1258,
+      "text_zh": "请输入 API 根地址",
+      "text_en": "Please enter the API base URL"
+    },
+    {
+      "code": "datasource.endpoint_required",
+      "sort": 1259,
+      "text_zh": "请输入 OPC-UA Endpoint",
+      "text_en": "Please enter the OPC-UA endpoint"
+    },
+    {
+      "code": "datasource.headers_invalid",
+      "sort": 1260,
+      "text_zh": "Headers 需为合法 JSON 对象",
+      "text_en": "Headers must be a valid JSON object"
+    },
+    {
+      "code": "datasource.source_id_pattern",
+      "sort": 1261,
+      "text_zh": "仅允许字母、数字、下划线、中划线、点号",
+      "text_en": "Only letters, numbers, underscores, dashes, and dots allowed"
+    },
+    {
+      "code": "datasource.min_max_chars",
+      "sort": 1262,
+      "text_zh": "{min}-{max} 个字符",
+      "text_en": "{min}-{max} characters"
+    },
+    {
+      "code": "datasource.type_file",
+      "sort": 1263,
+      "text_zh": "文件/日志目录",
+      "text_en": "File/Log Directory"
+    },
+    {
+      "code": "datasource.type_mysql",
+      "sort": 1264,
+      "text_zh": "MySQL",
+      "text_en": "MySQL"
+    },
+    {
+      "code": "datasource.type_postgresql",
+      "sort": 1265,
+      "text_zh": "PostgreSQL",
+      "text_en": "PostgreSQL"
+    },
+    {
+      "code": "datasource.type_mongodb",
+      "sort": 1266,
+      "text_zh": "MongoDB",
+      "text_en": "MongoDB"
+    },
+    {
+      "code": "datasource.type_api",
+      "sort": 1267,
+      "text_zh": "REST API",
+      "text_en": "REST API"
+    },
+    {
+      "code": "datasource.type_opcua",
+      "sort": 1268,
+      "text_zh": "OPC-UA",
+      "text_en": "OPC-UA"
+    },
+    {
+      "code": "datasource.auth_none",
+      "sort": 1269,
+      "text_zh": "无认证",
+      "text_en": "None"
+    },
+    {
+      "code": "datasource.auth_bearer",
+      "sort": 1270,
+      "text_zh": "Bearer Token",
+      "text_en": "Bearer Token"
+    },
+    {
+      "code": "datasource.auth_basic",
+      "sort": 1271,
+      "text_zh": "Basic Auth",
+      "text_en": "Basic Auth"
+    },
+    {
+      "code": "datasource.auth_api_key",
+      "sort": 1272,
+      "text_zh": "API Key / 自定义 Header",
+      "text_en": "API Key / Custom Header"
+    },
+    {
+      "code": "audit.user_id",
+      "sort": 1300,
+      "text_zh": "用户 ID",
+      "text_en": "User ID"
+    },
+    {
+      "code": "audit.all_actions",
+      "sort": 1301,
+      "text_zh": "全部动作",
+      "text_en": "All actions"
+    },
+    {
+      "code": "audit.read_label",
+      "sort": 1302,
+      "text_zh": "READ 读取",
+      "text_en": "READ Read"
+    },
+    {
+      "code": "audit.write_label",
+      "sort": 1303,
+      "text_zh": "WRITE 写入",
+      "text_en": "WRITE Write"
+    },
+    {
+      "code": "audit.admin_label",
+      "sort": 1304,
+      "text_zh": "ADMIN 管理",
+      "text_en": "ADMIN Admin"
+    },
+    {
+      "code": "audit.denied_label",
+      "sort": 1305,
+      "text_zh": "DENIED 拒绝",
+      "text_en": "DENIED Denied"
+    },
+    {
+      "code": "audit.time",
+      "sort": 1306,
+      "text_zh": "时间",
+      "text_en": "Time"
+    },
+    {
+      "code": "audit.user",
+      "sort": 1307,
+      "text_zh": "用户",
+      "text_en": "User"
+    },
+    {
+      "code": "audit.asset",
+      "sort": 1308,
+      "text_zh": "资产",
+      "text_en": "Asset"
+    },
+    {
+      "code": "audit.action",
+      "sort": 1309,
+      "text_zh": "动作",
+      "text_en": "Action"
+    },
+    {
+      "code": "audit.ip_address",
+      "sort": 1310,
+      "text_zh": "IP 地址",
+      "text_en": "IP Address"
+    },
+    {
+      "code": "audit.detail",
+      "sort": 1311,
+      "text_zh": "详情",
+      "text_en": "Details"
+    },
+    {
+      "code": "language.entry_code",
+      "sort": 1400,
+      "text_zh": "词条编码",
+      "text_en": "Entry Code"
+    },
+    {
+      "code": "language.text_zh",
+      "sort": 1401,
+      "text_zh": "中文",
+      "text_en": "Chinese"
+    },
+    {
+      "code": "language.text_en",
+      "sort": 1402,
+      "text_zh": "英文",
+      "text_en": "English"
+    },
+    {
+      "code": "language.delete_confirm",
+      "sort": 1403,
+      "text_zh": "确认删除“{code}”？",
+      "text_en": "Delete \"{code}\"?"
+    },
+    {
+      "code": "AgentCenter.overview",
+      "sort": 1900,
+      "text_zh": "用量概览",
+      "text_en": "Usage Overview"
+    },
+    {
+      "code": "AgentCenter.detail",
+      "sort": 1901,
+      "text_zh": "用量明细",
+      "text_en": "Usage Details"
+    },
+    {
+      "code": "AgentCenter.audit",
+      "sort": 1902,
+      "text_zh": "请求审计",
+      "text_en": "Request Audit"
+    },
+    {
+      "code": "AgentCenter.pricing",
+      "sort": 1903,
+      "text_zh": "计费规则",
+      "text_en": "Pricing Rules"
+    },
+    {
+      "code": "AgentCenter.quota_title",
+      "sort": 1904,
+      "text_zh": "今日配额水位",
+      "text_en": "Today's Quota"
+    },
+    {
+      "code": "AgentCenter.api_calls",
+      "sort": 1905,
+      "text_zh": "API 调用次数",
+      "text_en": "API Calls"
+    },
+    {
+      "code": "AgentCenter.token_usage",
+      "sort": 1906,
+      "text_zh": "Token 消耗",
+      "text_en": "Token Usage"
+    },
+    {
+      "code": "AgentCenter.remaining_tokens",
+      "sort": 1907,
+      "text_zh": "剩余 {tokens} tokens",
+      "text_en": "{tokens} tokens remaining"
+    },
+    {
+      "code": "AgentCenter.request_count",
+      "sort": 1908,
+      "text_zh": "请求次数",
+      "text_en": "Requests"
+    },
+    {
+      "code": "AgentCenter.total_tokens",
+      "sort": 1909,
+      "text_zh": "总 Token",
+      "text_en": "Total Tokens"
+    },
+    {
+      "code": "AgentCenter.total_cost",
+      "sort": 1910,
+      "text_zh": "总费用",
+      "text_en": "Total Cost"
+    },
+    {
+      "code": "AgentCenter.top_users",
+      "sort": 1911,
+      "text_zh": "Token 消耗 Top 用户",
+      "text_en": "Top Users by Token Usage"
+    },
+    {
+      "code": "AgentCenter.trend_title",
+      "sort": 1912,
+      "text_zh": "近 30 天消耗趋势",
+      "text_en": "30-Day Consumption Trend"
+    },
+    {
+      "code": "AgentCenter.mode_cost",
+      "sort": 1913,
+      "text_zh": "费用",
+      "text_en": "Cost"
+    },
+    {
+      "code": "AgentCenter.requests",
+      "sort": 1914,
+      "text_zh": "请求数",
+      "text_en": "Requests"
+    },
+    {
+      "code": "AgentCenter.unit_count",
+      "sort": 1915,
+      "text_zh": "次",
+      "text_en": "times"
+    },
+    {
+      "code": "AgentCenter.unit_yuan",
+      "sort": 1916,
+      "text_zh": "元",
+      "text_en": "¥"
+    },
+    {
+      "code": "AgentCenter.by_day",
+      "sort": 1917,
+      "text_zh": "按天",
+      "text_en": "By Day"
+    },
+    {
+      "code": "AgentCenter.by_week",
+      "sort": 1918,
+      "text_zh": "按周",
+      "text_en": "By Week"
+    },
+    {
+      "code": "AgentCenter.by_month",
+      "sort": 1919,
+      "text_zh": "按月",
+      "text_en": "By Month"
+    },
+    {
+      "code": "AgentCenter.period",
+      "sort": 1920,
+      "text_zh": "周期",
+      "text_en": "Period"
+    },
+    {
+      "code": "AgentCenter.success_fail",
+      "sort": 1921,
+      "text_zh": "成功/失败",
+      "text_en": "Success/Failure"
+    },
+    {
+      "code": "AgentCenter.llm_calls",
+      "sort": 1922,
+      "text_zh": "LLM 调用",
+      "text_en": "LLM Calls"
+    },
+    {
+      "code": "AgentCenter.input_tokens",
+      "sort": 1923,
+      "text_zh": "输入 Token",
+      "text_en": "Input Tokens"
+    },
+    {
+      "code": "AgentCenter.output_tokens",
+      "sort": 1924,
+      "text_zh": "输出 Token",
+      "text_en": "Output Tokens"
+    },
+    {
+      "code": "AgentCenter.cache_hit",
+      "sort": 1925,
+      "text_zh": "缓存命中",
+      "text_en": "Cache Hit"
+    },
+    {
+      "code": "AgentCenter.cost",
+      "sort": 1926,
+      "text_zh": "费用(元)",
+      "text_en": "Cost (¥)"
+    },
+    {
+      "code": "AgentCenter.time",
+      "sort": 1927,
+      "text_zh": "时间",
+      "text_en": "Time"
+    },
+    {
+      "code": "AgentCenter.request_id",
+      "sort": 1928,
+      "text_zh": "请求 ID",
+      "text_en": "Request ID"
+    },
+    {
+      "code": "AgentCenter.user",
+      "sort": 1929,
+      "text_zh": "用户",
+      "text_en": "User"
+    },
+    {
+      "code": "AgentCenter.endpoint",
+      "sort": 1930,
+      "text_zh": "入口",
+      "text_en": "Endpoint"
+    },
+    {
+      "code": "AgentCenter.model",
+      "sort": 1931,
+      "text_zh": "模型",
+      "text_en": "Model"
+    },
+    {
+      "code": "AgentCenter.intent",
+      "sort": 1932,
+      "text_zh": "意图",
+      "text_en": "Intent"
+    },
+    {
+      "code": "AgentCenter.tokens_in_out",
+      "sort": 1933,
+      "text_zh": "Token(入/出)",
+      "text_en": "Tokens (In/Out)"
+    },
+    {
+      "code": "AgentCenter.elapsed_ms",
+      "sort": 1934,
+      "text_zh": "耗时(ms)",
+      "text_en": "Elapsed (ms)"
+    },
+    {
+      "code": "AgentCenter.all_endpoint",
+      "sort": 1935,
+      "text_zh": "全部入口",
+      "text_en": "All Endpoints"
+    },
+    {
+      "code": "AgentCenter.all_status",
+      "sort": 1936,
+      "text_zh": "全部状态",
+      "text_en": "All Statuses"
+    },
+    {
+      "code": "AgentCenter.rule_title",
+      "sort": 1937,
+      "text_zh": "计费规则说明",
+      "text_en": "Billing Rules"
+    },
+    {
+      "code": "AgentCenter.rule_1",
+      "sort": 1938,
+      "text_zh": "费用按请求实际消耗的 Token 计费，单位价格以「元 / 1M tokens」为准，缓存命中 token 按缓存单价计费。",
+      "text_en": "Fees are billed by the actual tokens consumed per request. Unit prices are in ¥ / 1M tokens, and cache-hit tokens are billed at the cache-hit rate."
+    },
+    {
+      "code": "AgentCenter.rule_2",
+      "sort": 1939,
+      "text_zh": "输入费用 = (输入 Token − 缓存命中) × 输入单价 + 缓存命中 × 缓存单价；输出费用 = 输出 Token × 输出单价；总费用 = 输入费用 + 输出费用。",
+      "text_en": "Input cost = (input tokens − cache hits) × input rate + cache hits × cache rate; output cost = output tokens × output rate; total cost = input cost + output cost."
+    },
+    {
+      "code": "AgentCenter.rule_3",
+      "sort": 1940,
+      "text_zh": "同一请求内可能包含多次 LLM 调用，最终费用为该请求所有调用费用之和。",
+      "text_en": "A single request may contain multiple LLM calls; the final cost is the sum of all calls in that request."
+    },
+    {
+      "code": "AgentCenter.table_title",
+      "sort": 1941,
+      "text_zh": "模型单价表",
+      "text_en": "Model Pricing"
+    },
+    {
+      "code": "AgentCenter.input_price",
+      "sort": 1942,
+      "text_zh": "输入价格(¥/1M)",
+      "text_en": "Input Price (¥/1M)"
+    },
+    {
+      "code": "AgentCenter.output_price",
+      "sort": 1943,
+      "text_zh": "输出价格(¥/1M)",
+      "text_en": "Output Price (¥/1M)"
+    },
+    {
+      "code": "AgentCenter.cache_hit_price",
+      "sort": 1944,
+      "text_zh": "缓存命中(¥/1M)",
+      "text_en": "Cache Hit (¥/1M)"
+    },
+    {
+      "code": "AgentCenter.default_model",
+      "sort": 1945,
+      "text_zh": "默认(default)",
+      "text_en": "Default"
+    },
+    {
+      "code": "realtimedata.category.manufacturing",
+      "sort": 1500,
+      "text_zh": "生产制造管理",
+      "text_en": "Manufacturing Management"
+    },
+    {
+      "code": "realtimedata.category.quality",
+      "sort": 1501,
+      "text_zh": "质量管理",
+      "text_en": "Quality Management"
+    },
+    {
+      "code": "realtimedata.category.supply",
+      "sort": 1502,
+      "text_zh": "供应链管理",
+      "text_en": "Supply Chain Management"
+    },
+    {
+      "code": "realtimedata.item.m1",
+      "sort": 1503,
+      "text_zh": "生产计划",
+      "text_en": "Production Planning"
+    },
+    {
+      "code": "realtimedata.item.m2",
+      "sort": 1504,
+      "text_zh": "设备管理",
+      "text_en": "Equipment Management"
+    },
+    {
+      "code": "realtimedata.item.m3",
+      "sort": 1505,
+      "text_zh": "工艺参数",
+      "text_en": "Process Parameters"
+    },
+    {
+      "code": "realtimedata.item.m4",
+      "sort": 1506,
+      "text_zh": "产线监控",
+      "text_en": "Line Monitoring"
+    },
+    {
+      "code": "realtimedata.item.m5",
+      "sort": 1507,
+      "text_zh": "物料流转",
+      "text_en": "Material Flow"
+    },
+    {
+      "code": "realtimedata.item.m6",
+      "sort": 1508,
+      "text_zh": "人员管理",
+      "text_en": "Personnel Management"
+    },
+    {
+      "code": "realtimedata.item.m7",
+      "sort": 1509,
+      "text_zh": "系统数据",
+      "text_en": "System Data"
+    },
+    {
+      "code": "realtimedata.item.q1",
+      "sort": 1511,
+      "text_zh": "质量检测",
+      "text_en": "Quality Inspection"
+    },
+    {
+      "code": "realtimedata.item.q2",
+      "sort": 1512,
+      "text_zh": "不良品分析",
+      "text_en": "Defect Analysis"
+    },
+    {
+      "code": "realtimedata.item.q3",
+      "sort": 1513,
+      "text_zh": "过程控制",
+      "text_en": "Process Control"
+    },
+    {
+      "code": "realtimedata.item.q4",
+      "sort": 1514,
+      "text_zh": "标准管理",
+      "text_en": "Standards Management"
+    },
+    {
+      "code": "realtimedata.item.q5",
+      "sort": 1515,
+      "text_zh": "追溯管理",
+      "text_en": "Traceability Management"
+    },
+    {
+      "code": "realtimedata.item.q6",
+      "sort": 1516,
+      "text_zh": "变更管理",
+      "text_en": "Change Management"
+    },
+    {
+      "code": "realtimedata.item.q8",
+      "sort": 1518,
+      "text_zh": "产线总览",
+      "text_en": "Line Overview"
+    },
+    {
+      "code": "realtimedata.item.oee",
+      "sort": 1517,
+      "text_zh": "OEE 与停机",
+      "text_en": "OEE & Downtime"
+    },
+    {
+      "code": "realtimedata.item.s1",
+      "sort": 1519,
+      "text_zh": "采购管理",
+      "text_en": "Procurement Management"
+    },
+    {
+      "code": "realtimedata.item.s2",
+      "sort": 1520,
+      "text_zh": "库存管理",
+      "text_en": "Inventory Management"
+    },
+    {
+      "code": "realtimedata.item.s3",
+      "sort": 1521,
+      "text_zh": "物流追踪",
+      "text_en": "Logistics Tracking"
+    },
+    {
+      "code": "realtimedata.item.s4",
+      "sort": 1522,
+      "text_zh": "供应商管理",
+      "text_en": "Supplier Management"
+    },
+    {
+      "code": "realtimedata.item.s5",
+      "sort": 1523,
+      "text_zh": "需求预测",
+      "text_en": "Demand Forecasting"
+    },
+    {
+      "code": "realtimedata.item.s6",
+      "sort": 1524,
+      "text_zh": "外协",
+      "text_en": "Outsourcing"
+    },
+    {
+      "code": "realtimedata.item.s7",
+      "sort": 1525,
+      "text_zh": "交付风险",
+      "text_en": "Delivery Risk"
+    },
+    {
+      "code": "realtimedata.back",
+      "sort": 1527,
+      "text_zh": "返回",
+      "text_en": "Back"
+    },
+    {
+      "code": "realtimedata.seat_line_title",
+      "sort": 1528,
+      "text_zh": "汽车座椅焊装产线 · 实时监控台",
+      "text_en": "Automotive Seat Welding Line · Real-time Console"
+    },
+    {
+      "code": "realtimedata.seat_rail_title",
+      "sort": 1529,
+      "text_zh": "第二排座椅骨架装配线 · 实时监控台",
+      "text_en": "Second-row Seat Frame Assembly Line · Real-time Console"
+    },
+    {
+      "code": "realtimedata.seat_rail_sub_title",
+      "sort": 1530,
+      "text_zh": "第二排40外滑轨装配线 · 子视图",
+      "text_en": "Second-row 40 Outer Slide Rail Assembly Line · Subview"
+    },
+    {
+      "code": "realtimedata.seat_line_alt",
+      "sort": 1533,
+      "text_zh": "汽车座椅焊装产线",
+      "text_en": "Automotive Seat Welding Line"
+    },
+    {
+      "code": "realtimedata.seat_rail_alt",
+      "sort": 1534,
+      "text_zh": "第二排座椅骨架装配线",
+      "text_en": "Second-row Seat Frame Assembly Line"
+    },
+    {
+      "code": "realtimedata.seat_rail_layout_alt",
+      "sort": 1535,
+      "text_zh": "第二排40外滑轨装配线布局图",
+      "text_en": "Second-row 40 Outer Slide Rail Assembly Line Layout"
+    },
+    {
+      "code": "realtimedata.total_output",
+      "sort": 1538,
+      "text_zh": "累计产出",
+      "text_en": "Total Output"
+    },
+    {
+      "code": "realtimedata.total_ng",
+      "sort": 1539,
+      "text_zh": "累计不良",
+      "text_en": "Total NG"
+    },
+    {
+      "code": "realtimedata.ng_rate",
+      "sort": 1540,
+      "text_zh": "不良率 {rate}",
+      "text_en": "NG Rate {rate}"
+    },
+    {
+      "code": "realtimedata.wip",
+      "sort": 1541,
+      "text_zh": "在制 WIP",
+      "text_en": "WIP"
+    },
+    {
+      "code": "realtimedata.low_stock_alarm",
+      "sort": 1542,
+      "text_zh": "低库存报警",
+      "text_en": "Low Stock Alarm"
+    },
+    {
+      "code": "realtimedata.view_realtime_data",
+      "sort": 1545,
+      "text_zh": "查看实时数据",
+      "text_en": "View Real-time Data"
+    },
+    {
+      "code": "realtimedata.set_threshold_metrics",
+      "sort": 1546,
+      "text_zh": "设置阈值指标",
+      "text_en": "Set Threshold Metrics"
+    },
+    {
+      "code": "realtimedata.trace_upstream",
+      "sort": 1547,
+      "text_zh": "追溯上游链路",
+      "text_en": "Trace Upstream"
+    },
+    {
+      "code": "realtimedata.trace_downstream",
+      "sort": 1548,
+      "text_zh": "追溯下游链路",
+      "text_en": "Trace Downstream"
+    },
+    {
+      "code": "realtimedata.history_trend",
+      "sort": 1549,
+      "text_zh": "历史趋势",
+      "text_en": "History Trend"
+    },
+    {
+      "code": "realtimedata.upstream",
+      "sort": 1552,
+      "text_zh": "上游",
+      "text_en": "Upstream"
+    },
+    {
+      "code": "realtimedata.downstream",
+      "sort": 1553,
+      "text_zh": "下游",
+      "text_en": "Downstream"
+    },
+    {
+      "code": "realtimedata.upstream_summary",
+      "sort": 1554,
+      "text_zh": "{name} ← 上游（共 {count} 个节点）",
+      "text_en": "{name} <- Upstream ({count} nodes)"
+    },
+    {
+      "code": "realtimedata.downstream_summary",
+      "sort": 1555,
+      "text_zh": "{name} → 下游（共 {count} 个节点）",
+      "text_en": "{name} -> Downstream ({count} nodes)"
+    },
+    {
+      "code": "realtimedata.no_upstream_nodes",
+      "sort": 1556,
+      "text_zh": "暂无上游节点",
+      "text_en": "No upstream nodes"
+    },
+    {
+      "code": "realtimedata.no_downstream_nodes",
+      "sort": 1557,
+      "text_zh": "暂无下游节点",
+      "text_en": "No downstream nodes"
+    },
+    {
+      "code": "realtimedata.history_trend_title",
+      "sort": 1558,
+      "text_zh": "历史趋势-{id}",
+      "text_en": "History Trend - {id}"
+    },
+    {
+      "code": "realtimedata.start_time",
+      "sort": 1559,
+      "text_zh": "开始时间",
+      "text_en": "Start Time"
+    },
+    {
+      "code": "realtimedata.end_time",
+      "sort": 1560,
+      "text_zh": "结束时间",
+      "text_en": "End Time"
+    },
+    {
+      "code": "realtimedata.window",
+      "sort": 1561,
+      "text_zh": "窗口",
+      "text_en": "Window"
+    },
+    {
+      "code": "realtimedata.aggregate_function",
+      "sort": 1562,
+      "text_zh": "聚合函数",
+      "text_en": "Aggregate Function"
+    },
+    {
+      "code": "realtimedata.no_history_trend",
+      "sort": 1564,
+      "text_zh": "暂无历史趋势",
+      "text_en": "No history trend"
+    },
+    {
+      "code": "realtimedata.window_5m",
+      "sort": 1565,
+      "text_zh": "5 分钟",
+      "text_en": "5 minutes"
+    },
+    {
+      "code": "realtimedata.window_10m",
+      "sort": 1566,
+      "text_zh": "10 分钟",
+      "text_en": "10 minutes"
+    },
+    {
+      "code": "realtimedata.window_1h",
+      "sort": 1567,
+      "text_zh": "1 小时",
+      "text_en": "1 hour"
+    },
+    {
+      "code": "realtimedata.window_1d",
+      "sort": 1568,
+      "text_zh": "1 天",
+      "text_en": "1 day"
+    },
+    {
+      "code": "realtimedata.fn_mean",
+      "sort": 1569,
+      "text_zh": "mean（均值）",
+      "text_en": "mean (Average)"
+    },
+    {
+      "code": "realtimedata.fn_sum",
+      "sort": 1570,
+      "text_zh": "sum（求和）",
+      "text_en": "sum (Sum)"
+    },
+    {
+      "code": "realtimedata.fn_max",
+      "sort": 1571,
+      "text_zh": "max（最大）",
+      "text_en": "max (Maximum)"
+    },
+    {
+      "code": "realtimedata.fn_min",
+      "sort": 1572,
+      "text_zh": "min（最小）",
+      "text_en": "min (Minimum)"
+    },
+    {
+      "code": "realtimedata.fn_count",
+      "sort": 1573,
+      "text_zh": "count（计数）",
+      "text_en": "count (Count)"
+    },
+    {
+      "code": "realtimedata.fn_last",
+      "sort": 1574,
+      "text_zh": "last（最新）",
+      "text_en": "last (Latest)"
+    },
+    {
+      "code": "realtimedata.threshold_title",
+      "sort": 1575,
+      "text_zh": "阈值指标 - {id}",
+      "text_en": "Threshold Metrics - {id}"
+    },
+    {
+      "code": "realtimedata.metric_field",
+      "sort": 1578,
+      "text_zh": "指标字段",
+      "text_en": "Metric Field"
+    },
+    {
+      "code": "realtimedata.mode",
+      "sort": 1579,
+      "text_zh": "模式",
+      "text_en": "Mode"
+    },
+    {
+      "code": "realtimedata.lower_limit",
+      "sort": 1580,
+      "text_zh": "下限",
+      "text_en": "Lower Limit"
+    },
+    {
+      "code": "realtimedata.upper_limit",
+      "sort": 1581,
+      "text_zh": "上限",
+      "text_en": "Upper Limit"
+    },
+    {
+      "code": "realtimedata.target_value",
+      "sort": 1582,
+      "text_zh": "目标值",
+      "text_en": "Target Value"
+    },
+    {
+      "code": "realtimedata.enabled",
+      "sort": 1583,
+      "text_zh": "启用",
+      "text_en": "Enabled"
+    },
+    {
+      "code": "realtimedata.action",
+      "sort": 1584,
+      "text_zh": "操作",
+      "text_en": "Action"
+    },
+    {
+      "code": "realtimedata.chinese_name",
+      "sort": 1585,
+      "text_zh": "中文名",
+      "text_en": "Chinese Name"
+    },
+    {
+      "code": "realtimedata.range",
+      "sort": 1586,
+      "text_zh": "区间",
+      "text_en": "Range"
+    },
+    {
+      "code": "realtimedata.no_metric_fields",
+      "sort": 1587,
+      "text_zh": "该设备暂无可用指标字段",
+      "text_en": "No available metric fields for this device"
+    },
+    {
+      "code": "realtimedata.load_failed",
+      "sort": 1588,
+      "text_zh": "加载失败",
+      "text_en": "Load failed"
+    },
+    {
+      "code": "realtimedata.limit_required",
+      "sort": 1589,
+      "text_zh": "请至少填写上限或下限",
+      "text_en": "Enter at least upper or lower limit"
+    },
+    {
+      "code": "realtimedata.lower_greater_than_upper",
+      "sort": 1590,
+      "text_zh": "下限不能大于上限",
+      "text_en": "Lower limit cannot be greater than upper limit"
+    },
+    {
+      "code": "realtimedata.target_required",
+      "sort": 1591,
+      "text_zh": "请填写目标值",
+      "text_en": "Enter target value"
+    },
+    {
+      "code": "realtimedata.update_success",
+      "sort": 1592,
+      "text_zh": "{field} 更新成功",
+      "text_en": "{field} updated successfully"
+    },
+    {
+      "code": "realtimedata.create_success",
+      "sort": 1593,
+      "text_zh": "{field} 创建成功",
+      "text_en": "{field} created successfully"
+    },
+    {
+      "code": "realtimedata.save_failed",
+      "sort": 1594,
+      "text_zh": "{field} 保存失败",
+      "text_en": "Failed to save {field}"
+    },
+    {
+      "code": "realtimedata.upstream_downstream_links",
+      "sort": 1599,
+      "text_zh": "上下游链路",
+      "text_en": "Upstream/Downstream Links"
+    },
+    {
+      "code": "realtimedata.link.process",
+      "sort": 1635,
+      "text_zh": "工艺",
+      "text_en": "Process"
+    },
+    {
+      "code": "realtimedata.link.material",
+      "sort": 1636,
+      "text_zh": "物料",
+      "text_en": "Material"
+    },
+    {
+      "code": "realtimedata.link.defect",
+      "sort": 1637,
+      "text_zh": "缺陷",
+      "text_en": "Defect"
+    },
+    {
+      "code": "realtimedata.link.rework",
+      "sort": 1638,
+      "text_zh": "返修",
+      "text_en": "Rework"
+    },
+    {
+      "code": "realtimedata.link.equipment",
+      "sort": 1639,
+      "text_zh": "安装",
+      "text_en": "Mounting"
+    },
+    {
+      "code": "realtimedata.realtime_data",
+      "sort": 1670,
+      "text_zh": "实时数据",
+      "text_en": "Real-time Data"
+    },
+    {
+      "code": "realtimedata.no_data",
+      "sort": 1671,
+      "text_zh": "暂无数据",
+      "text_en": "No data"
+    },
+    {
+      "code": "realtimedata.search",
+      "sort": 1672,
+      "text_zh": "查询",
+      "text_en": "Search"
+    },
+    {
+      "code": "realtimedata.reset",
+      "sort": 1673,
+      "text_zh": "重置",
+      "text_en": "Reset"
+    },
+    {
+      "code": "realtimedata.save",
+      "sort": 1675,
+      "text_zh": "保存",
+      "text_en": "Save"
+    },
+    {
+      "code": "realtimedata.add",
+      "sort": 1676,
+      "text_zh": "新增",
+      "text_en": "Add"
+    },
+    {
+      "code": "realtimedata.lineStatus.alarm",
+      "sort": 1677,
+      "text_zh": "异常",
+      "text_en": "Alarm"
+    },
+    {
+      "code": "realtimedata.lineStatus.waiting",
+      "sort": 1678,
+      "text_zh": "部分工位待料/待分流",
+      "text_en": "Partially Waiting"
+    },
+    {
+      "code": "realtimedata.lineStatus.running",
+      "sort": 1679,
+      "text_zh": "正常",
+      "text_en": "Running"
+    },
+    {
+      "code": "realtimedata.lineStatus.unknown",
+      "sort": 1680,
+      "text_zh": "无状态",
+      "text_en": "Unknown"
+    },
+    {
+      "code": "realtimedata.cpk_metrics",
+      "sort": 1681,
+      "text_zh": "CPK 指标",
+      "text_en": "CPK Metrics"
+    },
+    {
+      "code": "realtimedata.mean",
+      "sort": 1682,
+      "text_zh": "均值 μ",
+      "text_en": "Mean μ"
+    },
+    {
+      "code": "realtimedata.sigma",
+      "sort": 1683,
+      "text_zh": "标准差 σ",
+      "text_en": "Std Dev σ"
+    },
+    {
+      "code": "realtimedata.sample_size",
+      "sort": 1684,
+      "text_zh": "样本量",
+      "text_en": "Sample Size"
+    },
+    {
+      "code": "realtimedata.spec_limit",
+      "sort": 1685,
+      "text_zh": "规格限",
+      "text_en": "Spec Limits"
+    },
+    {
+      "code": "realtimedata.target",
+      "sort": 1686,
+      "text_zh": "目标",
+      "text_en": "Target"
+    },
+    {
+      "code": "realtimedata.unit",
+      "sort": 1687,
+      "text_zh": "单位",
+      "text_en": "Unit"
+    },
+    {
+      "code": "realtimedata.control_limit",
+      "sort": 1688,
+      "text_zh": "控制限",
+      "text_en": "Control Limits"
+    },
+    {
+      "code": "realtimedata.recent_alarms",
+      "sort": 1689,
+      "text_zh": "最近告警",
+      "text_en": "Recent Alarms"
+    },
+    {
+      "code": "realtimedata.no_alarms",
+      "sort": 1690,
+      "text_zh": "暂无告警",
+      "text_en": "No alarms"
+    },
+    {
+      "code": "realtimedata.seatLine2.title",
+      "sort": 1718,
+      "text_zh": "第二排座椅骨架装配线",
+      "text_en": "Second-row Seat Frame Assembly Line"
+    },
+    {
+      "code": "realtimedata.seatLine2.subtitle",
+      "sort": 1719,
+      "text_zh": "SPC / CPK 实时质量监控 · 质量报告 + 控制图接口",
+      "text_en": "SPC / CPK Real-time Quality Monitoring · Reports + Control Charts"
+    },
+    {
+      "code": "realtimedata.seatLine2.summary.monitored",
+      "sort": 1720,
+      "text_zh": "监控参数",
+      "text_en": "Monitored Params"
+    },
+    {
+      "code": "realtimedata.seatLine2.summary.monitoredDetail",
+      "sort": 1721,
+      "text_zh": "第二排关键质量参数",
+      "text_en": "Second-row Key Quality Params"
+    },
+    {
+      "code": "realtimedata.seatLine2.summary.calculated",
+      "sort": 1722,
+      "text_zh": "已算能力",
+      "text_en": "Calculated"
+    },
+    {
+      "code": "realtimedata.seatLine2.summary.calculatedDetail",
+      "sort": 1723,
+      "text_zh": "质量报告返回能力指数",
+      "text_en": "Capability Indices from Quality Reports"
+    },
+    {
+      "code": "realtimedata.seatLine2.summary.avg",
+      "sort": 1724,
+      "text_zh": "平均 {type}",
+      "text_en": "Avg {type}"
+    },
+    {
+      "code": "realtimedata.seatLine2.summary.avgDetail",
+      "sort": 1725,
+      "text_zh": "已计算参数平均值",
+      "text_en": "Average of Calculated Params"
+    },
+    {
+      "code": "realtimedata.seatLine2.summary.capable",
+      "sort": 1726,
+      "text_zh": "能力达标",
+      "text_en": "Capable"
+    },
+    {
+      "code": "realtimedata.seatLine2.summary.capableDetail",
+      "sort": 1727,
+      "text_zh": "一般件 Cpk ≥ 1.33",
+      "text_en": "General Parts Cpk ≥ 1.33"
+    },
+    {
+      "code": "realtimedata.seatLine2.summary.alarms",
+      "sort": 1728,
+      "text_zh": "当前告警",
+      "text_en": "Current Alarms"
+    },
+    {
+      "code": "realtimedata.seatLine2.summary.alarmsDetail",
+      "sort": 1729,
+      "text_zh": "当前参数未确认告警",
+      "text_en": "Unacknowledged Alarms for Current Param"
+    },
+    {
+      "code": "realtimedata.seatLine2.unit.items",
+      "sort": 1730,
+      "text_zh": "项",
+      "text_en": "items"
+    },
+    {
+      "code": "realtimedata.seatLine2.unit.count",
+      "sort": 1731,
+      "text_zh": "条",
+      "text_en": "alarms"
+    },
+    {
+      "code": "realtimedata.seatLine2.level.excellent",
+      "sort": 1732,
+      "text_zh": "优秀",
+      "text_en": "Excellent"
+    },
+    {
+      "code": "realtimedata.seatLine2.level.qualified",
+      "sort": 1733,
+      "text_zh": "合格",
+      "text_en": "Qualified"
+    },
+    {
+      "code": "realtimedata.seatLine2.level.unqualified",
+      "sort": 1734,
+      "text_zh": "不合格",
+      "text_en": "Unqualified"
+    },
+    {
+      "code": "realtimedata.seatLine2.level.unknown",
+      "sort": 1735,
+      "text_zh": "未计算",
+      "text_en": "Not Calculated"
+    },
+    {
+      "code": "realtimedata.seatLine2.trend",
+      "sort": 1736,
+      "text_zh": "{type}趋势",
+      "text_en": "{type} Trend"
+    },
+    {
+      "code": "realtimedata.seatLine2.markline.safety",
+      "sort": 1737,
+      "text_zh": "安全件 1.67",
+      "text_en": "Safety Part 1.67"
+    },
+    {
+      "code": "realtimedata.seatLine2.markline.general",
+      "sort": 1738,
+      "text_zh": "一般件 1.33",
+      "text_en": "General Part 1.33"
+    },
+    {
+      "code": "realtimedata.seatLine2.series.measured",
+      "sort": 1739,
+      "text_zh": "实测值",
+      "text_en": "Measured"
+    },
+    {
+      "code": "realtimedata.seatLine2.series.subgroupMean",
+      "sort": 1740,
+      "text_zh": "子组均值",
+      "text_en": "Subgroup Mean"
+    },
+    {
+      "code": "realtimedata.seatLine2.series.range",
+      "sort": 1741,
+      "text_zh": "极差 R",
+      "text_en": "Range R"
+    },
+    {
+      "code": "realtimedata.seatLine2.series.z",
+      "sort": 1742,
+      "text_zh": "Z 值",
+      "text_en": "Z Value"
+    },
+    {
+      "code": "realtimedata.seatLine2.series.frequency",
+      "sort": 1743,
+      "text_zh": "频数",
+      "text_en": "Frequency"
+    },
+    {
+      "code": "realtimedata.seatLine2.series.normalFit",
+      "sort": 1744,
+      "text_zh": "正态拟合",
+      "text_en": "Normal Fit"
+    },
+    {
+      "code": "realtimedata.seatLine2.panel.levelDist",
+      "sort": 1745,
+      "text_zh": "能力等级分布",
+      "text_en": "Capability Level Distribution"
+    },
+    {
+      "code": "realtimedata.seatLine2.panel.matrix",
+      "sort": 1746,
+      "text_zh": "关键参数矩阵",
+      "text_en": "Key Parameter Matrix"
+    },
+    {
+      "code": "realtimedata.seatLine2.panel.report",
+      "sort": 1747,
+      "text_zh": "当前参数报告",
+      "text_en": "Current Parameter Report"
+    },
+    {
+      "code": "realtimedata.seatLine2.panel.spc",
+      "sort": 1748,
+      "text_zh": "SPC 控制图",
+      "text_en": "SPC Control Chart"
+    },
+    {
+      "code": "realtimedata.seatLine2.panel.distribution",
+      "sort": 1749,
+      "text_zh": "能力分布",
+      "text_en": "Capability Distribution"
+    },
+    {
+      "code": "realtimedata.seatLine2.panel.flow",
+      "sort": 1750,
+      "text_zh": "工位拓扑状态",
+      "text_en": "Station Topology Status"
+    },
+    {
+      "code": "realtimedata.seatLine2.metric.count",
+      "sort": 1751,
+      "text_zh": "{count} 项",
+      "text_en": "{count} items"
+    },
+    {
+      "code": "realtimedata.seatLine2.metric.target",
+      "sort": 1752,
+      "text_zh": "{type} / 目标 {target}",
+      "text_en": "{type} / Target {target}"
+    },
+    {
+      "code": "realtimedata.seatLine2.sample",
+      "sort": 1753,
+      "text_zh": "样本 {count}",
+      "text_en": "Sample {count}"
+    },
+    {
+      "code": "realtimedata.seatLine2.metric.alarms",
+      "sort": 1754,
+      "text_zh": "告警 {count} 条",
+      "text_en": "{count} Alarms"
+    },
+    {
+      "code": "realtimedata.seatLine2.limit.spec",
+      "sort": 1755,
+      "text_zh": "规格限 USL / LSL",
+      "text_en": "Spec Limit USL / LSL"
+    },
+    {
+      "code": "realtimedata.seatLine2.limit.control",
+      "sort": 1756,
+      "text_zh": "控制限 UCL / LCL",
+      "text_en": "Control Limit UCL / LCL"
+    },
+    {
+      "code": "realtimedata.seatLine2.limit.center",
+      "sort": 1757,
+      "text_zh": "中心线 CL",
+      "text_en": "Center Line CL"
+    },
+    {
+      "code": "realtimedata.seatLine2.spc.xbar",
+      "sort": 1758,
+      "text_zh": "Xbar-R 子组 n={n} · 子组 {groups} 组",
+      "text_en": "Xbar-R Subgroups n={n} · {groups} Groups"
+    },
+    {
+      "code": "realtimedata.seatLine2.spc.z",
+      "sort": 1759,
+      "text_zh": "Z 值稳定图 · 基线 μ={mean} · σ={sigma}",
+      "text_en": "Z Stable Chart · Baseline μ={mean} · σ={sigma}"
+    },
+    {
+      "code": "realtimedata.seatLine2.alarm.acknowledged",
+      "sort": 1760,
+      "text_zh": "已确认",
+      "text_en": "Acknowledged"
+    },
+    {
+      "code": "realtimedata.seatLine2.alarm.unacknowledged",
+      "sort": 1761,
+      "text_zh": "未确认",
+      "text_en": "Unacknowledged"
+    },
+    {
+      "code": "realtimedata.seatLine2.station.ok",
+      "sort": 1762,
+      "text_zh": "运行",
+      "text_en": "Running"
+    },
+    {
+      "code": "realtimedata.seatLine2.station.wait",
+      "sort": 1763,
+      "text_zh": "待数据",
+      "text_en": "Awaiting Data"
+    },
+    {
+      "code": "realtimedata.seatLine2.station.alarm",
+      "sort": 1764,
+      "text_zh": "报警",
+      "text_en": "Alarm"
+    },
+    {
+      "code": "realtimedata.seatLine2.station.warn",
+      "sort": 1765,
+      "text_zh": "关注",
+      "text_en": "Attention"
+    },
+    {
+      "code": "realtimedata.seatLine2.tier.red",
+      "sort": 1766,
+      "text_zh": "红灯",
+      "text_en": "Red"
+    },
+    {
+      "code": "realtimedata.seatLine2.tier.yellow",
+      "sort": 1767,
+      "text_zh": "黄灯",
+      "text_en": "Yellow"
+    },
+    {
+      "code": "realtimedata.seatLine2.spc.group",
+      "sort": 1768,
+      "text_zh": "组{index}",
+      "text_en": "Group {index}"
+    },
+    {
+      "code": "realtimedata.seatLine2.chartType.individual",
+      "sort": 1769,
+      "text_zh": "单值 I 图",
+      "text_en": "Individual I Chart"
+    },
+    {
+      "code": "realtimedata.seatLine2.chartType.xbarR",
+      "sort": 1770,
+      "text_zh": "Xbar-R 子组图",
+      "text_en": "Xbar-R Subgroup Chart"
+    },
+    {
+      "code": "realtimedata.seatLine2.chartType.stabilized",
+      "sort": 1771,
+      "text_zh": "Z 值稳定图",
+      "text_en": "Z Stable Chart"
+    },
+    {
+      "code": "realtimedata.foam.title",
+      "sort": 1772,
+      "text_zh": "延锋座椅发泡线",
+      "text_en": "Yanfeng Seat Foam Line"
+    },
+    {
+      "code": "realtimedata.foam.subtitle",
+      "sort": 1773,
+      "text_zh": "HK1 / HK2 高压发泡机 + 干部环形线",
+      "text_en": "HK1 / HK2 High-pressure Foaming Machines + Loop Line"
+    },
+    {
+      "code": "realtimedata.foam.kpi_takt",
+      "sort": 1774,
+      "text_zh": "线节拍",
+      "text_en": "Takt Time"
+    },
+    {
+      "code": "realtimedata.foam.kpi_daily_output",
+      "sort": 1775,
+      "text_zh": "目标日产量",
+      "text_en": "Target Daily Output"
+    },
+    {
+      "code": "realtimedata.foam.kpi_annual_output",
+      "sort": 1776,
+      "text_zh": "目标年产量",
+      "text_en": "Target Annual Output"
+    },
+    {
+      "code": "realtimedata.foam.kpi_working_days",
+      "sort": 1777,
+      "text_zh": "年工作日",
+      "text_en": "Working Days per Year"
+    },
+    {
+      "code": "realtimedata.foam.run_status",
+      "sort": 1778,
+      "text_zh": "运行状态",
+      "text_en": "Run Status"
+    },
+    {
+      "code": "realtimedata.foam.alarm_code",
+      "sort": 1779,
+      "text_zh": "报警码",
+      "text_en": "Alarm Code"
+    },
+    {
+      "code": "realtimedata.foam.latest_time",
+      "sort": 1780,
+      "text_zh": "最新时间",
+      "text_en": "Latest Time"
+    },
+    {
+      "code": "realtimedata.foam.alarm_normal",
+      "sort": 1782,
+      "text_zh": "正常",
+      "text_en": "Normal"
+    },
+    {
+      "code": "realtimedata.foam.alarm_unknown",
+      "sort": 1783,
+      "text_zh": "报警 {code}",
+      "text_en": "Alarm {code}"
+    },
+    {
+      "code": "realtimedata.foam.alarm_101",
+      "sort": 1784,
+      "text_zh": "混合头温度异常",
+      "text_en": "Mixing Head Temperature Abnormal"
+    },
+    {
+      "code": "realtimedata.foam.alarm_102",
+      "sort": 1785,
+      "text_zh": "浇筑压力异常",
+      "text_en": "Pouring Pressure Abnormal"
+    },
+    {
+      "code": "realtimedata.foam.alarm_103",
+      "sort": 1786,
+      "text_zh": "流量超差",
+      "text_en": "Flow Rate Out of Tolerance"
+    },
+    {
+      "code": "realtimedata.foam.alarm_104",
+      "sort": 1787,
+      "text_zh": "非计划空浇",
+      "text_en": "Unplanned Dry Pour"
+    },
+    {
+      "code": "realtimedata.foam.alarm_105",
+      "sort": 1788,
+      "text_zh": "设备故障",
+      "text_en": "Equipment Fault"
+    },
+    {
+      "code": "realtimedata.foam.alarm_201",
+      "sort": 1789,
+      "text_zh": "模温超差",
+      "text_en": "Mold Temperature Out of Tolerance"
+    },
+    {
+      "code": "realtimedata.foam.alarm_202",
+      "sort": 1790,
+      "text_zh": "线速异常",
+      "text_en": "Line Speed Abnormal"
+    },
+    {
+      "code": "realtimedata.foam.alarm_203",
+      "sort": 1791,
+      "text_zh": "计数异常",
+      "text_en": "Count Abnormal"
+    },
+    {
+      "code": "realtimedata.foam.kpi_mold_temp_exceed",
+      "sort": 1792,
+      "text_zh": "模温超差计数",
+      "text_en": "Mold Temp Exceed Count"
+    },
+    {
+      "code": "realtimedata.foam.kpi_min_temp",
+      "sort": 1793,
+      "text_zh": "实际温度最小值（°C）",
+      "text_en": "Min Actual Temp (°C)"
+    },
+    {
+      "code": "realtimedata.foam.kpi_max_temp",
+      "sort": 1794,
+      "text_zh": "实际温度最大值（°C）",
+      "text_en": "Max Actual Temp (°C)"
+    },
+    {
+      "code": "realtimedata.foam.kpi_mean_temp",
+      "sort": 1795,
+      "text_zh": "实际温度均值（°C）",
+      "text_en": "Mean Actual Temp (°C)"
+    },
+    {
+      "code": "pfmeaOntology.title",
+      "sort": 1600,
+      "text_zh": "K8 调角器产线 PFMEA 本体知识库",
+      "text_en": "K8 Recliner Line PFMEA Ontology Knowledge Base"
+    },
+    {
+      "code": "pfmeaOntology.overview",
+      "sort": 1601,
+      "text_zh": "总览",
+      "text_en": "Overview"
+    },
+    {
+      "code": "pfmeaOntology.process_steps",
+      "sort": 1602,
+      "text_zh": "过程步骤",
+      "text_en": "Process Steps"
+    },
+    {
+      "code": "pfmeaOntology.failure_mode",
+      "sort": 1603,
+      "text_zh": "失效模式",
+      "text_en": "Failure Mode"
+    },
+    {
+      "code": "pfmeaOntology.failure_cause",
+      "sort": 1604,
+      "text_zh": "失效原因",
+      "text_en": "Failure Cause"
+    },
+    {
+      "code": "pfmeaOntology.failure_effect",
+      "sort": 1605,
+      "text_zh": "失效后果",
+      "text_en": "Failure Effect"
+    },
+    {
+      "code": "pfmeaOntology.control_characteristic",
+      "sort": 1606,
+      "text_zh": "控制特性",
+      "text_en": "Control Characteristic"
+    },
+    {
+      "code": "pfmeaOntology.product_variant",
+      "sort": 1607,
+      "text_zh": "产品变体",
+      "text_en": "Product Variant"
+    },
+    {
+      "code": "pfmeaOntology.causal_rule",
+      "sort": 1608,
+      "text_zh": "因果规则",
+      "text_en": "Causal Rule"
+    },
+    {
+      "code": "pfmeaOntology.status_pending",
+      "sort": 1609,
+      "text_zh": "待确认",
+      "text_en": "Pending"
+    },
+    {
+      "code": "pfmeaOntology.status_confirmed",
+      "sort": 1610,
+      "text_zh": "已确认",
+      "text_en": "Confirmed"
+    },
+    {
+      "code": "pfmeaOntology.layer_hardware",
+      "sort": 1611,
+      "text_zh": "硬件层",
+      "text_en": "Hardware Layer"
+    },
+    {
+      "code": "pfmeaOntology.layer_parameter",
+      "sort": 1612,
+      "text_zh": "参数层",
+      "text_en": "Parameter Layer"
+    },
+    {
+      "code": "pfmeaOntology.layer_condition",
+      "sort": 1613,
+      "text_zh": "工况层",
+      "text_en": "Condition Layer"
+    },
+    {
+      "code": "pfmeaOntology.layer_operation",
+      "sort": 1614,
+      "text_zh": "运维层",
+      "text_en": "Operation Layer"
+    },
+    {
+      "code": "pfmeaOntology.none",
+      "sort": 1615,
+      "text_zh": "无",
+      "text_en": "None"
+    },
+    {
+      "code": "pfmeaOntology.special_cc",
+      "sort": 1616,
+      "text_zh": "CC 关键特性",
+      "text_en": "CC Critical Characteristic"
+    },
+    {
+      "code": "pfmeaOntology.special_kcc",
+      "sort": 1617,
+      "text_zh": "KCC 关键控制",
+      "text_en": "KCC Key Control Characteristic"
+    },
+    {
+      "code": "pfmeaOntology.special_sc",
+      "sort": 1618,
+      "text_zh": "SC 安全特性",
+      "text_en": "SC Safety Characteristic"
+    },
+    {
+      "code": "pfmeaOntology.special_kpc",
+      "sort": 1619,
+      "text_zh": "KPC 关键产品",
+      "text_en": "KPC Key Product Characteristic"
+    },
+    {
+      "code": "pfmeaOntology.severity_s",
+      "sort": 1620,
+      "text_zh": "严重度 S",
+      "text_en": "Severity S"
+    },
+    {
+      "code": "pfmeaOntology.occurrence_o",
+      "sort": 1621,
+      "text_zh": "频度 O",
+      "text_en": "Occurrence O"
+    },
+    {
+      "code": "pfmeaOntology.detection_d",
+      "sort": 1622,
+      "text_zh": "探测度 D",
+      "text_en": "Detection D"
+    },
+    {
+      "code": "pfmeaOntology.order_desc",
+      "sort": 1623,
+      "text_zh": "降序",
+      "text_en": "Descending"
+    },
+    {
+      "code": "pfmeaOntology.order_asc",
+      "sort": 1624,
+      "text_zh": "升序",
+      "text_en": "Ascending"
+    },
+    {
+      "code": "pfmeaOntology.load_overview_failed",
+      "sort": 1625,
+      "text_zh": "加载 PFMEA 总览失败",
+      "text_en": "Failed to load PFMEA overview"
+    },
+    {
+      "code": "pfmeaOntology.process_chain_sub",
+      "sort": 1626,
+      "text_zh": "10R → 60R 工艺链",
+      "text_en": "10R to 60R process chain"
+    },
+    {
+      "code": "pfmeaOntology.variant_coverage",
+      "sort": 1627,
+      "text_zh": "变体全覆盖",
+      "text_en": "Full variant coverage"
+    },
+    {
+      "code": "pfmeaOntology.four_layer_cause",
+      "sort": 1628,
+      "text_zh": "四层根因分类",
+      "text_en": "Four-layer root cause classes"
+    },
+    {
+      "code": "pfmeaOntology.causal_chain",
+      "sort": 1629,
+      "text_zh": "原因→失效→后果",
+      "text_en": "Cause → Failure → Effect"
+    },
+    {
+      "code": "pfmeaOntology.highest_rpn",
+      "sort": 1630,
+      "text_zh": "最高 RPN",
+      "text_en": "Highest RPN"
+    },
+    {
+      "code": "pfmeaOntology.risk_priority",
+      "sort": 1631,
+      "text_zh": "风险优先级",
+      "text_en": "Risk Priority"
+    },
+    {
+      "code": "pfmeaOntology.special_characteristic",
+      "sort": 1632,
+      "text_zh": "特殊特性",
+      "text_en": "Special Characteristic"
+    },
+    {
+      "code": "pfmeaOntology.process_flow_chain",
+      "sort": 1633,
+      "text_zh": "工艺流程链",
+      "text_en": "Process Flow Chain"
+    },
+    {
+      "code": "pfmeaOntology.control_item_count",
+      "sort": 1634,
+      "text_zh": "{count} 控制项",
+      "text_en": "{count} control items"
+    },
+    {
+      "code": "pfmeaOntology.cause_layer_distribution",
+      "sort": 1635,
+      "text_zh": "根因四层分布",
+      "text_en": "Root Cause Layer Distribution"
+    },
+    {
+      "code": "pfmeaOntology.top_risk_rules",
+      "sort": 1636,
+      "text_zh": "TOP 10 高风险规则（RPN 排序）",
+      "text_en": "Top 10 High-Risk Rules (RPN)"
+    },
+    {
+      "code": "pfmeaOntology.entity_id",
+      "sort": 1637,
+      "text_zh": "实体 ID",
+      "text_en": "Entity ID"
+    },
+    {
+      "code": "pfmeaOntology.name",
+      "sort": 1638,
+      "text_zh": "名称",
+      "text_en": "Name"
+    },
+    {
+      "code": "pfmeaOntology.source",
+      "sort": 1639,
+      "text_zh": "来源",
+      "text_en": "Source"
+    },
+    {
+      "code": "pfmeaOntology.load_entity_failed",
+      "sort": 1640,
+      "text_zh": "加载{name}失败",
+      "text_en": "Failed to load {name}"
+    },
+    {
+      "code": "pfmeaOntology.delete_entity_confirm",
+      "sort": 1641,
+      "text_zh": "确定删除 {id} 吗？",
+      "text_en": "Delete {id}?"
+    },
+    {
+      "code": "pfmeaOntology.delete_with_refs",
+      "sort": 1642,
+      "text_zh": "删除成功，影响规则 {rules} 条、关系 {relationships} 条",
+      "text_en": "Deleted successfully. Affected {rules} rules and {relationships} relationships"
+    },
+    {
+      "code": "pfmeaOntology.search_entity_placeholder",
+      "sort": 1643,
+      "text_zh": "搜索{name} ID、名称、描述",
+      "text_en": "Search {name} ID, name, description"
+    },
+    {
+      "code": "pfmeaOntology.add_success",
+      "sort": 1644,
+      "text_zh": "新增成功",
+      "text_en": "Added successfully"
+    },
+    {
+      "code": "pfmeaOntology.step_required",
+      "sort": 1645,
+      "text_zh": "请填写 ID 和步骤名称",
+      "text_en": "Enter ID and step name"
+    },
+    {
+      "code": "pfmeaOntology.edit_process_step",
+      "sort": 1646,
+      "text_zh": "编辑过程步骤",
+      "text_en": "Edit Process Step"
+    },
+    {
+      "code": "pfmeaOntology.add_process_step",
+      "sort": 1647,
+      "text_zh": "新增过程步骤",
+      "text_en": "Add Process Step"
+    },
+    {
+      "code": "pfmeaOntology.step_name",
+      "sort": 1648,
+      "text_zh": "步骤名称",
+      "text_en": "Step Name"
+    },
+    {
+      "code": "pfmeaOntology.step_name_placeholder",
+      "sort": 1649,
+      "text_zh": "如 OP100/110",
+      "text_en": "e.g. OP100/110"
+    },
+    {
+      "code": "pfmeaOntology.mapped_station",
+      "sort": 1650,
+      "text_zh": "映射工位 (seat 产线)",
+      "text_en": "Mapped Station (seat line)"
+    },
+    {
+      "code": "pfmeaOntology.mapped_station_placeholder",
+      "sort": 1651,
+      "text_zh": "如 FS07",
+      "text_en": "e.g. FS07"
+    },
+    {
+      "code": "pfmeaOntology.failure_mode_required",
+      "sort": 1652,
+      "text_zh": "请填写 ID、步骤和失效模式名称",
+      "text_en": "Enter ID, step, and failure mode name"
+    },
+    {
+      "code": "pfmeaOntology.edit_failure_mode",
+      "sort": 1653,
+      "text_zh": "编辑失效模式",
+      "text_en": "Edit Failure Mode"
+    },
+    {
+      "code": "pfmeaOntology.add_failure_mode",
+      "sort": 1654,
+      "text_zh": "新增失效模式",
+      "text_en": "Add Failure Mode"
+    },
+    {
+      "code": "pfmeaOntology.step",
+      "sort": 1655,
+      "text_zh": "步骤",
+      "text_en": "Step"
+    },
+    {
+      "code": "pfmeaOntology.select_step",
+      "sort": 1656,
+      "text_zh": "选择步骤",
+      "text_en": "Select step"
+    },
+    {
+      "code": "pfmeaOntology.special_class",
+      "sort": 1657,
+      "text_zh": "特殊特性等级",
+      "text_en": "Special Class"
+    },
+    {
+      "code": "pfmeaOntology.failure_mode_name",
+      "sort": 1658,
+      "text_zh": "失效模式名称",
+      "text_en": "Failure Mode Name"
+    },
+    {
+      "code": "pfmeaOntology.failure_mode_name_placeholder",
+      "sort": 1659,
+      "text_zh": "如 disc轴脱落",
+      "text_en": "e.g. disc shaft fall off"
+    },
+    {
+      "code": "pfmeaOntology.severity_s_range",
+      "sort": 1660,
+      "text_zh": "严重度 S (1-10)",
+      "text_en": "Severity S (1-10)"
+    },
+    {
+      "code": "pfmeaOntology.occurrence_o_range",
+      "sort": 1661,
+      "text_zh": "频度 O (1-10)",
+      "text_en": "Occurrence O (1-10)"
+    },
+    {
+      "code": "pfmeaOntology.detection_d_range",
+      "sort": 1662,
+      "text_zh": "探测度 D (1-10)",
+      "text_en": "Detection D (1-10)"
+    },
+    {
+      "code": "pfmeaOntology.cause_layer_hint",
+      "sort": 1663,
+      "text_zh": "根因层提示",
+      "text_en": "Cause Layer Hint"
+    },
+    {
+      "code": "pfmeaOntology.prevention_control",
+      "sort": 1664,
+      "text_zh": "预防控制",
+      "text_en": "Prevention Control"
+    },
+    {
+      "code": "pfmeaOntology.detection_control",
+      "sort": 1665,
+      "text_zh": "探测控制",
+      "text_en": "Detection Control"
+    },
+    {
+      "code": "pfmeaOntology.recommended_action",
+      "sort": 1666,
+      "text_zh": "建议措施",
+      "text_en": "Recommended Action"
+    },
+    {
+      "code": "pfmeaOntology.cause_required",
+      "sort": 1667,
+      "text_zh": "请填写 ID、步骤和原因描述",
+      "text_en": "Enter ID, step, and cause description"
+    },
+    {
+      "code": "pfmeaOntology.edit_failure_cause",
+      "sort": 1668,
+      "text_zh": "编辑失效原因",
+      "text_en": "Edit Failure Cause"
+    },
+    {
+      "code": "pfmeaOntology.add_failure_cause",
+      "sort": 1669,
+      "text_zh": "新增失效原因",
+      "text_en": "Add Failure Cause"
+    },
+    {
+      "code": "pfmeaOntology.related_failure_mode",
+      "sort": 1670,
+      "text_zh": "关联失效模式",
+      "text_en": "Related Failure Mode"
+    },
+    {
+      "code": "pfmeaOntology.cause_description",
+      "sort": 1671,
+      "text_zh": "原因描述",
+      "text_en": "Cause Description"
+    },
+    {
+      "code": "pfmeaOntology.cause_layer",
+      "sort": 1672,
+      "text_zh": "根因层",
+      "text_en": "Cause Layer"
+    },
+    {
+      "code": "pfmeaOntology.effect_required",
+      "sort": 1673,
+      "text_zh": "请填写 ID、步骤和后果描述",
+      "text_en": "Enter ID, step, and effect description"
+    },
+    {
+      "code": "pfmeaOntology.edit_failure_effect",
+      "sort": 1674,
+      "text_zh": "编辑失效后果",
+      "text_en": "Edit Failure Effect"
+    },
+    {
+      "code": "pfmeaOntology.add_failure_effect",
+      "sort": 1675,
+      "text_zh": "新增失效后果",
+      "text_en": "Add Failure Effect"
+    },
+    {
+      "code": "pfmeaOntology.effect_description",
+      "sort": 1676,
+      "text_zh": "后果描述",
+      "text_en": "Effect Description"
+    },
+    {
+      "code": "pfmeaOntology.variant_required",
+      "sort": 1677,
+      "text_zh": "请填写 ID 和变体名称",
+      "text_en": "Enter ID and variant name"
+    },
+    {
+      "code": "pfmeaOntology.edit_product_variant",
+      "sort": 1678,
+      "text_zh": "编辑产品变体",
+      "text_en": "Edit Product Variant"
+    },
+    {
+      "code": "pfmeaOntology.add_product_variant",
+      "sort": 1679,
+      "text_zh": "新增产品变体",
+      "text_en": "Add Product Variant"
+    },
+    {
+      "code": "pfmeaOntology.variant_name",
+      "sort": 1680,
+      "text_zh": "变体名称",
+      "text_en": "Variant Name"
+    },
+    {
+      "code": "pfmeaOntology.part_description",
+      "sort": 1681,
+      "text_zh": "零件描述",
+      "text_en": "Part Description"
+    },
+    {
+      "code": "pfmeaOntology.customer_parts",
+      "sort": 1682,
+      "text_zh": "客户件号 (逗号分隔)",
+      "text_en": "Customer Parts (comma-separated)"
+    },
+    {
+      "code": "pfmeaOntology.control_required",
+      "sort": 1683,
+      "text_zh": "请选择所属步骤并填写 No.",
+      "text_en": "Select owning step and enter No."
+    },
+    {
+      "code": "pfmeaOntology.edit_control_characteristic",
+      "sort": 1684,
+      "text_zh": "编辑控制特性",
+      "text_en": "Edit Control Characteristic"
+    },
+    {
+      "code": "pfmeaOntology.add_control_characteristic",
+      "sort": 1685,
+      "text_zh": "新增控制特性",
+      "text_en": "Add Control Characteristic"
+    },
+    {
+      "code": "pfmeaOntology.owning_step",
+      "sort": 1686,
+      "text_zh": "所属步骤",
+      "text_en": "Owning Step"
+    },
+    {
+      "code": "pfmeaOntology.process_name",
+      "sort": 1687,
+      "text_zh": "过程名称",
+      "text_en": "Process Name"
+    },
+    {
+      "code": "pfmeaOntology.product_characteristic",
+      "sort": 1688,
+      "text_zh": "产品特性",
+      "text_en": "Product Characteristic"
+    },
+    {
+      "code": "pfmeaOntology.process_characteristic",
+      "sort": 1689,
+      "text_zh": "过程特性",
+      "text_en": "Process Characteristic"
+    },
+    {
+      "code": "pfmeaOntology.machine_device",
+      "sort": 1690,
+      "text_zh": "机器/装置",
+      "text_en": "Machine/Device"
+    },
+    {
+      "code": "pfmeaOntology.spec_tolerance",
+      "sort": 1691,
+      "text_zh": "规格/公差",
+      "text_en": "Spec/Tolerance"
+    },
+    {
+      "code": "pfmeaOntology.measurement_method",
+      "sort": 1692,
+      "text_zh": "评价/测量技术",
+      "text_en": "Evaluation/Measurement Technique"
+    },
+    {
+      "code": "pfmeaOntology.measurement_method_short",
+      "sort": 1693,
+      "text_zh": "测量方法",
+      "text_en": "Measurement Method"
+    },
+    {
+      "code": "pfmeaOntology.sample_size",
+      "sort": 1694,
+      "text_zh": "样件尺寸",
+      "text_en": "Sample Size"
+    },
+    {
+      "code": "pfmeaOntology.sample_frequency",
+      "sort": 1695,
+      "text_zh": "样件频次",
+      "text_en": "Sample Frequency"
+    },
+    {
+      "code": "pfmeaOntology.frequency",
+      "sort": 1696,
+      "text_zh": "频次",
+      "text_en": "Frequency"
+    },
+    {
+      "code": "pfmeaOntology.control_method",
+      "sort": 1697,
+      "text_zh": "控制方法",
+      "text_en": "Control Method"
+    },
+    {
+      "code": "pfmeaOntology.reaction_plan",
+      "sort": 1698,
+      "text_zh": "反应计划&纠正措施",
+      "text_en": "Reaction Plan & Corrective Action"
+    },
+    {
+      "code": "pfmeaOntology.reaction_plan_short",
+      "sort": 1699,
+      "text_zh": "反应计划",
+      "text_en": "Reaction Plan"
+    },
+    {
+      "code": "pfmeaOntology.rule_required",
+      "sort": 1700,
+      "text_zh": "请填写规则 ID 并选择过程步骤",
+      "text_en": "Enter rule ID and select process step"
+    },
+    {
+      "code": "pfmeaOntology.edit_causal_rule",
+      "sort": 1701,
+      "text_zh": "编辑因果规则",
+      "text_en": "Edit Causal Rule"
+    },
+    {
+      "code": "pfmeaOntology.add_causal_rule",
+      "sort": 1702,
+      "text_zh": "新增因果规则",
+      "text_en": "Add Causal Rule"
+    },
+    {
+      "code": "pfmeaOntology.rule_id",
+      "sort": 1703,
+      "text_zh": "规则 ID",
+      "text_en": "Rule ID"
+    },
+    {
+      "code": "pfmeaOntology.cause",
+      "sort": 1704,
+      "text_zh": "原因",
+      "text_en": "Cause"
+    },
+    {
+      "code": "pfmeaOntology.effect",
+      "sort": 1705,
+      "text_zh": "后果",
+      "text_en": "Effect"
+    },
+    {
+      "code": "pfmeaOntology.characteristic",
+      "sort": 1706,
+      "text_zh": "特性",
+      "text_en": "Characteristic"
+    },
+    {
+      "code": "pfmeaOntology.min_rpn",
+      "sort": 1707,
+      "text_zh": "最小 RPN",
+      "text_en": "Min RPN"
+    },
+    {
+      "code": "pfmeaOntology.load_rules_failed",
+      "sort": 1708,
+      "text_zh": "加载因果规则失败",
+      "text_en": "Failed to load causal rules"
+    },
+    {
+      "code": "pfmeaOntology.delete_rule_confirm",
+      "sort": 1709,
+      "text_zh": "确定删除规则 {id} 吗？",
+      "text_en": "Delete rule {id}?"
+    },
+    {
+      "code": "pfmeaOntology.search_rule_placeholder",
+      "sort": 1710,
+      "text_zh": "搜索原因/失效模式/后果",
+      "text_en": "Search cause/failure mode/effect"
+    },
+    {
+      "code": "pfmeaOntology.load_controls_failed",
+      "sort": 1711,
+      "text_zh": "加载控制特性失败",
+      "text_en": "Failed to load control characteristics"
+    },
+    {
+      "code": "pfmeaOntology.delete_relationship_confirm",
+      "sort": 1712,
+      "text_zh": "确定删除关系 {id} 吗？",
+      "text_en": "Delete relationship {id}?"
+    },
+    {
+      "code": "pfmeaOntology.rpn",
+      "sort": 1713,
+      "text_zh": "RPN",
+      "text_en": "RPN"
+    },
+    {
+      "code": "pfmeaOntology.id",
+      "sort": 1714,
+      "text_zh": "ID",
+      "text_en": "ID"
+    },
+    {
+      "code": "pfmeaOntology.no",
+      "sort": 1715,
+      "text_zh": "No.",
+      "text_en": "No."
+    },
+    {
+      "code": "pfmeaOntology.sod",
+      "sort": 1716,
+      "text_zh": "S/O/D",
+      "text_en": "S/O/D"
+    },
+    {
+      "code": "pfmeaOntology.special_class_codes",
+      "sort": 1717,
+      "text_zh": "CC/KCC/SC/KPC",
+      "text_en": "CC/KCC/SC/KPC"
+    },
+    {
+      "code": "ask.stream.trace_title",
+      "sort": 1718,
+      "text_zh": "运行过程",
+      "text_en": "Run log"
+    },
+    {
+      "code": "ask.stream.trace_running",
+      "sort": 1719,
+      "text_zh": "运行中",
+      "text_en": "Running"
+    },
+    {
+      "code": "ask.stream.trace_steps",
+      "sort": 1720,
+      "text_zh": "共 {n} 步",
+      "text_en": "{n} steps"
+    },
+    {
+      "code": "ask.stream.trace_expand",
+      "sort": 1721,
+      "text_zh": "展开",
+      "text_en": "Expand"
+    },
+    {
+      "code": "ask.stream.trace_collapse",
+      "sort": 1722,
+      "text_zh": "收起",
+      "text_en": "Collapse"
+    },
+    {
+      "code": "ask.stream.connecting",
+      "sort": 1723,
+      "text_zh": "正在连接模型服务...",
+      "text_en": "Connecting to model service..."
+    },
+    {
+      "code": "ask.stream.llm_start",
+      "sort": 1724,
+      "text_zh": "第 {n} 次推理开始",
+      "text_en": "Reasoning step {n} started"
+    },
+    {
+      "code": "ask.stream.llm_end",
+      "sort": 1725,
+      "text_zh": "第 {n} 次推理完成（累计 {seconds}s）",
+      "text_en": "Reasoning step {n} finished ({seconds}s elapsed)"
+    },
+    {
+      "code": "ask.stream.subagent_thinking",
+      "sort": 1726,
+      "text_zh": "子Agent「{name}」正在分析...",
+      "text_en": "Subagent \"{name}\" is analyzing..."
+    },
+    {
+      "code": "ask.stream.subagent_end",
+      "sort": 1727,
+      "text_zh": "子Agent「{name}」分析完成，输出 {n} 字",
+      "text_en": "Subagent \"{name}\" finished ({n} chars)"
+    },
+    {
+      "code": "ask.stream.error_title",
+      "sort": 1728,
+      "text_zh": "运行失败",
+      "text_en": "Run failed"
+    },
+    {
+      "code": "ask.stream.reasoning",
+      "sort": 1729,
+      "text_zh": "模型正在推理...",
+      "text_en": "Model is reasoning..."
+    }
+  ]
+}

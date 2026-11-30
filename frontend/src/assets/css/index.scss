@@ -1,0 +1,64 @@
+@use "./variables" as *;  // 全局变量
+@use "./common" as *;  // 公共样式
+@use "./reset" as *;  // 重写element组件库样式
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html, body {
+  width: 100%;
+  height: 100vh;
+  line-height: 1.5;
+  font-weight: normal;
+  font-size: 14px;
+  font-family: var(--font-family);
+  letter-spacing: 0;
+  color: var(--text-color);
+  overflow: hidden;
+}
+#app {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background-color: var(--bg-page);
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* 响应式 */
+@media (max-width: 1199px) {
+  html {
+    font-size: 13px;
+  }
+}
+@media (max-width: 991px) {
+  html {
+    font-size: 12px;
+  }
+}
+
+
+/* 滚动条色 */
+$scrollbar-track: rgba(0, 0, 0, 0.05);
+$scrollbar-thumb-hover: rgba(0, 0, 0, 0.05);
+$scrollbar-thumb: rgba(0, 0, 0, 0.05);
+// 滚动条样式
+::-webkit-scrollbar {
+  width: 0.357rem;
+  height: 0.357rem;
+}
+
+::-webkit-scrollbar-track {
+  background: $scrollbar-track;
+}
+
+::-webkit-scrollbar-thumb {
+  background: $scrollbar-thumb;
+  border-radius: var(--rounded-xs);
+
+  &:hover {
+    background: $scrollbar-thumb-hover;
+  }
+}

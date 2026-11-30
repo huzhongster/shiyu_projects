@@ -1,0 +1,74 @@
+:root {
+  /* 字体 */
+  --font-family: "Microsoft YaHei UI", "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif;
+  --font-family-mono: Consolas, Monaco, "Courier New", monospace;
+
+  /* 主题主色 - 红色 */
+  --primary-color: #ea4335;
+  --primary-light: #fce8e680;
+  --green-color: #22C55E;
+  --orange-color: #ff9800;
+  --red-color: #ea4335;
+
+  /* 文字颜色 */
+  --text-color: #313131;
+  //--text-color-opacity: linear-gradient(90deg, transparent, var(--text-color), 70%);
+  --text-title: #1f2933;
+  --text-secondary: #6b7280;
+  --text-grey: #999999;
+  --text-white: #ffffff;
+
+  /* 边框颜色 */
+  --border-color: #e8ebef;
+  --border-red: #e539355c;
+
+  /* 背景颜色 */
+  --bg-page: #f8f9fa;
+  --bg-white: #ffffff;
+  --bg-muted: #f8fafc;
+
+  /* 阴影 */
+  --shadow-primary-hover: 0 0.5rem 0.85rem var(--primary-light);
+  --shadow-border: 0 0.43rem 0.71rem var(--border-color);
+
+  /* 字体大小 10\12\13\14\15\16\18\20\22\24px */
+  --text-2xs: 0.714rem;
+  --text-xs: 0.857rem;
+  --text-sm: 0.928rem;
+  --text-base: 1rem;
+  --text-md: 1.07rem;
+  --text-lg: 1.14rem;
+  --text-xl: 1.285rem;
+  --text-2xl: 1.428rem;
+  --text-3xl: 1.57rem;
+  --text-4xl: 1.714rem;
+  --text-5xl: 2rem;
+  --text-6xl: 4rem;
+
+  /* 圆角 4\8\14\16px */
+  --rounded-xs: 0.285rem;
+  --rounded-sm: 0.57rem;
+  --rounded-base: 1rem;
+  --rounded-md: 1.14rem;
+  --rounded-full: 50%;
+
+  /* 间距、内边距、外边距 */
+  --spac-2xs: 0.25rem;
+  --spac-xs: 0.5rem;
+  --spac-sm: 0.75rem;
+  --spac-base: 1rem;
+  --spac-md: 1.25rem;
+  --spac-lg: 1.5rem;
+
+  /* 布局 */
+  --header-h: 3.5714rem;
+  --home-btn-h: 2.286rem;
+  --ask-width: 70%;
+
+  /* 覆盖 Element Plus 主题变量 */
+  --el-color-success: var(--green-color) !important;
+  --el-color-danger: var(--red-color) !important;
+  --el-font-size-base: var(--text-base) !important;
+  --el-border-radius-base: var(--rounded-sm) !important;
+  --el-border-color: var(--border-color) !important;
+}

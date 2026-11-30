@@ -1,0 +1,104 @@
+.text-xs {
+  font-size: var(--text-xs) !important;
+}
+
+.text-sm {
+  font-size: var(--text-sm) !important;
+}
+
+.text-base {
+  font-size: var(--text-base) !important;
+}
+
+.text-md {
+  font-size: var(--text-md) !important;
+}
+
+.text-lg {
+  font-size: var(--text-lg) !important;
+}
+
+.text-xl {
+  font-size: var(--text-xl) !important;
+}
+
+.text-2xl {
+  font-size: var(--text-2xl) !important;
+}
+
+.text-color{
+  color: var(--text-color) !important;
+}
+
+.text-white {
+  color: var(--text-white) !important;
+}
+
+.text-green {
+  color: var(--green-color) !important;
+}
+
+.text-orange {
+  color: var(--orange-color) !important;
+}
+
+.text-red {
+  color: var(--red-color) !important;
+}
+
+.overflow-hidden {
+  overflow: hidden !important;
+}
+
+.overflow-y-hidden {
+  overflow-y: hidden !important;
+}
+
+.overflow-x-hidden {
+  overflow-x: hidden !important;
+}
+
+.overflow-auto {
+  overflow: auto !important;
+}
+
+.overflow-y-auto {
+  overflow-y: auto !important;
+  overflow-x: hidden;
+}
+
+.overflow-x-auto {
+  overflow-x: auto !important;
+}
+
+.rounded-sm {
+  border-radius: var(--rounded-sm) !important;
+}
+
+.ellipsis-1 {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 内容页布局 */
+.page-container {
+  width: 100%;
+  height: 100%;
+  padding: var(--spac-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spac-sm);
+}
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spac-sm);
+  flex: 0 0 auto;
+  .toolbar-right {
+    margin-left: auto;
+  }
+  .filter-item {
+    width: 15rem;
+  }
+}

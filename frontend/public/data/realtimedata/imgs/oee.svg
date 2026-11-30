@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f59e0b;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#ea4335;stop-opacity:1"/>
+    </linearGradient>
+    <linearGradient id="h" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#94a3b8;stop-opacity:0.55"/>
+      <stop offset="100%" style="stop-color:#94a3b8;stop-opacity:0.12"/>
+    </linearGradient>
+  </defs>
+  <!-- 表盘底盘 -->
+  <path d="M24 74 A36 36 0 1 1 96 74" fill="none" stroke="#e8ebef" stroke-width="9" stroke-linecap="round"/>
+  <!-- 已达成的一段（刻意留一大段空白：OEE 整值当前不可输出） -->
+  <path d="M24 74 A36 36 0 0 1 44 44" fill="none" stroke="url(#g)" stroke-width="9" stroke-linecap="round"/>
+  <!-- 指针指向「未知」 -->
+  <path d="M60 74 L74 52" stroke="url(#g)" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="60" cy="74" r="5" fill="url(#g)"/>
+  <!-- 下方损失柱（六大损失的占比示意） -->
+  <rect x="28" y="86" width="10" height="18" rx="3" fill="url(#h)"/>
+  <rect x="43" y="92" width="10" height="12" rx="3" fill="url(#h)"/>
+  <rect x="58" y="96" width="10" height="8" rx="3" fill="url(#h)"/>
+  <rect x="73" y="89" width="10" height="15" rx="3" fill="url(#h)"/>
+  <rect x="88" y="99" width="5" height="5" rx="2" fill="url(#h)"/>
+</svg>
