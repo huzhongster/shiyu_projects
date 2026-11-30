@@ -1,0 +1,10 @@
+{
+  "_meta": {
+    "schemaVersion": "1.0.0",
+    "generator": "skills/cc-process-spec/scripts/spec_import.py",
+    "digest": "8d2724685ddf7906",
+    "candidates": 0,
+    "note": "**候选**规范限，尚未进入 conf/cc_spec_limits.json。人工确认无误后按 param/point 手工合入，再改 limitSource。"
+  },
+  "candidates": []
+}

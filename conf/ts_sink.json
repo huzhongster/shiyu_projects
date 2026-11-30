@@ -1,0 +1,63 @@
+{
+  "configVersion": "1.0.0",
+  "description": "长城汽车压铸车间时序数据落库配置 —— InfluxDB 2.x 目标库 + MQTT 回放通道。所有字段均可被同名环境变量覆盖，便于容器化部署时不改文件。",
+  "updatedAt": "2026-11-03 20:00:00",
+
+  "influxdb": {
+    "url": "http://localhost:8086",
+    "token": "",
+    "org": "shiyu",
+    "bucket": "changcheng_line_ts",
+    "retentionDays": 365,
+    "shardGroupDurationHours": 168,
+    "measurement": "equipment_ts",
+    "rejectMeasurement": "equipment_ts_reject",
+    "batchSize": 2000,
+    "flushIntervalMs": 3000,
+    "writePrecision": "ms",
+    "writeTsUtc8": false,
+    "tags": ["deviceId", "paramCode", "dataType"],
+    "fields": ["paramValue", "batchId", "arriveLagMs", "shift"],
+    "recreateBucketOnSchemaChange": false,
+    "note": "measurement 与江淮 M6 同名，Flux 查询/SPC 计算可直接复用；rejectMeasurement 承接被质量规则拒绝的行，保证主序列形状稳定且坏数据可审计。tags 只有三个永不变更的维度（deviceName/lineCode/workshop 从 device_dictionary 关联，shift 是 field）；InfluxDB 的 tag 不可 UPDATE，改 tag 等于新建并存序列，所以改 tag 集合必须重建 bucket 重导（--recreate-bucket）。writeTsUtc8=false：tsUtc8 与 _time 恒定相差 +8h，冗余且不可聚合，208k 行/天约 2.2 GB/年；需要人工核对时置 true，但已写入的字段不会因关闭而消失（InfluxDB 按 series+time 合并字段）。"
+  },
+
+  "mqtt": {
+    "host": "localhost",
+    "port": 1883,
+    "username": "",
+    "password": "",
+    "clientId": "cc_line_ts_replay",
+    "topic": "/topic/cc/diecast/equipment/ts",
+    "qos": 1,
+    "keepalive": 60,
+    "offlineCache": 5000,
+    "note": "报文契约与江淮 M6 完全一致（7 必填 + ext），可直接被 jac mqtt_mock/consumer/line_ts_consumer.py 消费。"
+  },
+
+  "defaults": {
+    "valueSource": "errorValue",
+    "roundMs": 0,
+    "invalidValues": [-10000000.0],
+    "batchSize": 2000,
+    "rejectOnInvalid": false
+  },
+
+  "envOverride": {
+    "influxdb.url": "CC_INFLUXDB_URL",
+    "influxdb.token": "CC_INFLUXDB_TOKEN",
+    "influxdb.org": "CC_INFLUXDB_ORG",
+    "influxdb.bucket": "CC_INFLUXDB_BUCKET",
+    "influxdb.measurement": "CC_INFLUXDB_MEASUREMENT",
+    "influxdb.retentionDays": "CC_INFLUXDB_RETENTION_DAYS",
+    "influxdb.writeTsUtc8": "CC_WRITE_TS_UTC8",
+    "mqtt.host": "CC_MQTT_HOST",
+    "mqtt.port": "CC_MQTT_PORT",
+    "mqtt.username": "CC_MQTT_USERNAME",
+    "mqtt.password": "CC_MQTT_PASSWORD",
+    "mqtt.topic": "CC_MQTT_TOPIC",
+    "defaults.valueSource": "CC_VALUE_SOURCE",
+    "defaults.invalidValues": "CC_INVALID_VALUES"
+  },
+  "envOverrideNote": "环境变量名统一加 CC_ 前缀，避免与同机其它项目（江淮 INFLUXDB_BUCKET / MQTT_HOST）串味；空值视为未设置"
+}

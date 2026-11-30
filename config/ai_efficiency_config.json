@@ -1,0 +1,81 @@
+{
+  "enabled": true,
+  "currency": "CNY",
+  "description": "AI 人效价值分析配置。人效口径：人工等效工时 = AI 实际耗时 × 折算系数；价值 = 等效工时 × 工时单价。改本文件即热生效（按 mtime 自动重载），历史记录不回溯。",
+  "_comment_multiplier": "折算系数表示「AI 花 1 分钟，相当于人工花多少分钟」。匹配优先级：by_skill（技能白名单命中）→ by_intent → by_endpoint → default。未命中任一配置时回退 default。by_intent 的键必须与 tools/intent.py 的 INTENTS 完全一致（general_chat / ts_query / capability_analysis / rca_analysis / report_generation / spc_control / shift_analysis / data_quality / influxdb_operation），否则该意图会静默落到 default。",
+  "_comment_labor_rate": "工时单价（元/小时）。按意图/技能匹配，未命中回退 default_hourly_rate。rates 的键同样与 tools/intent.py 的 INTENTS 对齐。",
+  "_comment_env": "环境变量覆盖：AI_EFFICIENCY_ENABLED / AI_EFFICIENCY_DEFAULT_MULTIPLIER / AI_EFFICIENCY_HOURLY_RATE / AI_EFFICIENCY_MIN_ELAPSED_MS / AI_EFFICIENCY_MAX_SAVED_HOURS / AI_EFFICIENCY_CURRENCY。",
+
+  "default_multiplier": 10,
+  "min_elapsed_ms": 3000,
+  "max_saved_hours": 40,
+
+  "multipliers": {
+    "default": 10,
+    "by_intent": {
+      "general_chat": 10,
+      "ts_query": 15,
+      "capability_analysis": 40,
+      "rca_analysis": 60,
+      "report_generation": 50,
+      "spc_control": 40,
+      "shift_analysis": 40,
+      "data_quality": 45,
+      "influxdb_operation": 25
+    },
+    "by_endpoint": {
+      "/chat": 10,
+      "/chat/stream": 10,
+      "/recommended_questions": 3
+    },
+    "by_skill": {
+      "cc-rca": 60,
+      "cc-anomaly-detection": 45,
+      "cc-data-quality": 45,
+      "cc-cycle-time": 40,
+      "cc-spc": 40,
+      "cc-shift-analysis": 40,
+      "cc-diecast-domain": 35,
+      "cc-influxdb-skill": 25,
+      "cc-point-catalog": 20
+    }
+  },
+
+  "_comment_whitelist": "技能计数范围：仅交付型技能计入人效。whitelist 非空时仅其中的技能计入；blacklist 优先级最高，命中即排除（用于剔除只读查询类）。",
+  "skill_whitelist": [
+    "cc-rca",
+    "cc-anomaly-detection",
+    "cc-data-quality",
+    "cc-cycle-time",
+    "cc-spc",
+    "cc-shift-analysis",
+    "cc-diecast-domain"
+  ],
+  "skill_blacklist": [
+    "cc-influxdb-skill",
+    "cc-point-catalog",
+    "query_rewriter",
+    "query_complexity_classifier"
+  ],
+
+  "labor_rate": {
+    "currency": "CNY",
+    "default_hourly_rate": 80.0,
+    "rates": {
+      "general_chat": 80.0,
+      "ts_query": 70.0,
+      "capability_analysis": 120.0,
+      "rca_analysis": 120.0,
+      "report_generation": 120.0,
+      "spc_control": 120.0,
+      "shift_analysis": 110.0,
+      "data_quality": 110.0,
+      "influxdb_operation": 90.0
+    }
+  },
+
+  "_comment_aggregation": "dedupe_tool_under_conversation=true 时，同一次会话内已按 source_type=conversation 计过人效，其内部技能调用不再重复计入总量，仅作为 /by-skill 维度下钻数据（推荐，避免重复计工时）。",
+  "aggregation": {
+    "dedupe_tool_under_conversation": true
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "_meta": {
+    "version": "1.0.0",
+    "purpose": "工艺文档规范值 → TSDB 点位规范限 的人工复核台账。只有 reviewed=true 的条目才会被 skills/cc-process-spec/scripts/spec_import.py 导成候选规范限。",
+    "generator": "人工维护（不要用脚本批量置 true）",
+    "policy": [
+      "文档工艺规范 ≠ TSDB 的 lsl/usl：文档写的是工艺要保证的值，lsl/usl 是这对点位判合格用的限。两者不能自动等价。",
+      "03 控制计划 / 10 品质检查标准 的生效日期晚于数据快照 2026-08-01，不许拿它判定当天点位超规。",
+      "库里 78 个点位 lsl/usl 现在全为 null（limitSource=pending）；把值填进去等于宣称「这个点位已复核」，要有复核人和依据。",
+      "spec_import.py 永不写 conf/cc_spec_limits.json，只生成 conf/cc_spec_limits_candidates.json，合入由人工完成。"
+    ],
+    "howToReview": [
+      "1. 用 spec_lookup.py --param <参数名> 看各文档怎么写的，确认取哪一份为准（工艺卡优先于控制计划）。",
+      "2. 填 point（TSDB 点位名，必须能在 cc-point-catalog 里查到）与 target。",
+      "3. reviewedBy / reviewedAt / basis 三项必须填：写清是哪份文档哪一行、为什么取这个值。",
+      "4. 最后把 reviewed 改为 true，跑 spec_import.py --write 生成候选。"
+    ],
+    "sourceRoot": "skills/cc-process-spec/references/sources"
+  },
+  "entries": [
+    {
+      "param": "压射位置1", "point": "", "target": null,
+      "doc": "DE09工艺文件/04-1-压铸工艺卡-DE09减振塔-10.16.md", "line": 44, "raw": "110±30mm",
+      "reviewed": false, "reviewedBy": "", "reviewedAt": "", "basis": ""
+    },
+    {
+      "param": "压射位置2", "point": "", "target": null,
+      "doc": "DE09工艺文件/04-1-压铸工艺卡-DE09减振塔-10.16.md", "line": 45, "raw": "350±30mm",
+      "reviewed": false, "reviewedBy": "", "reviewedAt": "", "basis": ""
+    },
+    {
+      "param": "压射位置3", "point": "", "target": null,
+      "doc": "DE09工艺文件/04-1-压铸工艺卡-DE09减振塔-10.16.md", "line": 46, "raw": "570±30mm",
+      "reviewed": false, "reviewedBy": "", "reviewedAt": "", "basis": ""
+    },
+    {
+      "param": "压射位置4", "point": "", "target": null,
+      "doc": "DE09工艺文件/04-1-压铸工艺卡-DE09减振塔-10.16.md", "line": 47, "raw": "600±30mm",
+      "reviewed": false, "reviewedBy": "", "reviewedAt": "", "basis": ""
+    },
+    {
+      "param": "压射位置5", "point": "", "target": null,
+      "doc": "DE09工艺文件/04-1-压铸工艺卡-DE09减振塔-10.16.md", "line": 48, "raw": "650±30mm",
+      "reviewed": false, "reviewedBy": "", "reviewedAt": "", "basis": ""
+    },
+    {
+      "param": "压射位置6", "point": "", "target": null,
+      "doc": "DE09工艺文件/04-1-压铸工艺卡-DE09减振塔-10.16.md", "line": 49, "raw": "800±30mm",
+      "reviewed": false, "reviewedBy": "", "reviewedAt": "", "basis": ""
+    },
+    {
+      "param": "压射速度1", "point": "", "target": null,
+      "doc": "DE09工艺文件/04-1-压铸工艺卡-DE09减振塔-10.16.md", "line": 50, "raw": "0.10±0.1m/s",
+      "reviewed": false, "reviewedBy": "", "reviewedAt": "", "basis": ""
+    },
+    {
+      "param": "压射速度2", "point": "", "target": null,
+      "doc": "DE09工艺文件/04-1-压铸工艺卡-DE09减振塔-10.16.md", "line": 51, "raw": "0.30±0.1m/s",
+      "reviewed": false, "reviewedBy": "", "reviewedAt": "", "basis": ""
+    },
+    {
+      "param": "压射速度3", "point": "", "target": null,
+      "doc": "DE09工艺文件/04-1-压铸工艺卡-DE09减振塔-10.16.md", "line": 52, "raw": "0.50±0.2m/s",
+      "reviewed": false, "reviewedBy": "", "reviewedAt": "", "basis": ""
+    },
+    {
+      "param": "压射速度4", "point": "", "target": null,
+      "doc": "DE09工艺文件/04-1-压铸工艺卡-DE09减振塔-10.16.md", "line": 53, "raw": "2.5±0.3m/s@",
+      "reviewed": false, "reviewedBy": "", "reviewedAt": "", "basis": ""
+    },
+    {
+      "param": "压射速度5", "point": "", "target": null,
+      "doc": "DE09工艺文件/04-1-压铸工艺卡-DE09减振塔-10.16.md", "line": 54, "raw": "5.0±0.5m/s",
+      "reviewed": false, "reviewedBy": "", "reviewedAt": "", "basis": ""
+    },
+    {
+      "param": "压射压力1", "point": "", "target": null,
+      "doc": "DE09工艺文件/04-1-压铸工艺卡-DE09减振塔-10.16.md", "line": 83, "raw": "250±30bar",
+      "reviewed": false, "reviewedBy": "", "reviewedAt": "", "basis": ""
+    },
+    {
+      "param": "压射压力2", "point": "", "target": null,
+      "doc": "DE09工艺文件/04-1-压铸工艺卡-DE09减振塔-10.16.md", "line": 84, "raw": "350±30bar",
+      "reviewed": false, "reviewedBy": "", "reviewedAt": "", "basis": ""
+    },
+    {
+      "param": "压射压力3", "point": "", "target": null,
+      "doc": "DE09工艺文件/04-1-压铸工艺卡-DE09减振塔-10.16.md", "line": 85, "raw": "700±30bar",
+      "reviewed": false, "reviewedBy": "", "reviewedAt": "", "basis": ""
+    },
+    {
+      "param": "料筒模温", "point": "", "target": null,
+      "doc": "DE09工艺文件/04-1-压铸工艺卡-DE09减振塔-10.16.md", "line": 59, "raw": "210±30℃",
+      "reviewed": false, "reviewedBy": "", "reviewedAt": "", "basis": ""
+    },
+    {
+      "param": "动模模温", "point": "", "target": null,
+      "doc": "DE09工艺文件/04-1-压铸工艺卡-DE09减振塔-10.16.md", "line": 60, "raw": "150±30℃",
+      "reviewed": false, "reviewedBy": "", "reviewedAt": "", "basis": ""
+    },
+    {
+      "param": "定模模温", "point": "", "target": null,
+      "doc": "DE09工艺文件/04-1-压铸工艺卡-DE09减振塔-10.16.md", "line": 61, "raw": "180±30℃",
+      "reviewed": false, "reviewedBy": "", "reviewedAt": "", "basis": ""
+    }
+  ]
+}

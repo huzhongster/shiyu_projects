@@ -1,0 +1,2036 @@
+{
+  "_meta": {
+    "generated_by": "mqtt_project/build_dictionary.py",
+    "generated_at": "2026-11-03 22:29:21",
+    "dictVersion": "1.0.0",
+    "description": "设备/点位 → 时序库 measurement+tagset / MQTT topic 的权威映射登记表",
+    "note": "排查「这个点位到底落到哪张表、哪个 topic」时以本文件为准。"
+  },
+  "influxdb": {
+    "url": "http://localhost:8086",
+    "org": "shiyu",
+    "bucket": "changcheng_line_ts",
+    "retentionDays": 365,
+    "shardGroupDurationHours": 168,
+    "measurement": "equipment_ts",
+    "rejectMeasurement": "equipment_ts_reject",
+    "writePrecision": "ms",
+    "model": "single_measurement_long_table",
+    "measurementModel": "单 measurement 长表：measurement=equipment_ts，序列 = measurement + tag(deviceId,paramCode,dataType)，字段 paramValue 承载取值，shift 为 field",
+    "seriesIdentity": [
+      "deviceId",
+      "paramCode"
+    ],
+    "seriesKeyNote": "InfluxDB 的 series key = measurement + 全部 tag 键值对（而非业务上的 deviceId+paramCode 两列）。任何一个 tag 取值变化都会产生新的独立序列，且 tag 不可 UPDATE（改 tag = 删序列重写）。因此 TAG_KEYS 只保留 deviceId/paramCode/dataType 三个永不变的维度；deviceName、lineCode、workshop 从 dict/device_dictionary.json join；shift 用 field 承载。",
+    "tagImmutability": "tag 取值不可修改：修改 tag 不会「更新」历史数据，只会产生一条并存的新序列，导致同一测点出现两套数据（pivot 双列、差分为空、SPC 错乱）。需要改 tag 语义时，唯一正确做法是新建 bucket 重新导入。",
+    "shiftAsField": "shift 是 field 不是 tag：作为 tag 会把 78 条序列拆成 156 条，使 derivative()/difference() 在 20:00 换班处断流，且改班次规则需回刷全部历史。作为 field 时查询期现算即可，代价仅是与「按班次过滤」相关查询要多一次 map()。",
+    "fluxShiftExpr": "map(fn: (r) => ({r with shift: if (hour(t: r._time, location: {zone: \"Asia/Shanghai\"}) >= 20 or hour(t: r._time, location: {zone: \"Asia/Shanghai\"}) < 8) then \"B\" else \"A\"}))",
+    "tagKeys": [
+      "deviceId",
+      "paramCode",
+      "dataType"
+    ],
+    "fieldKeys": [
+      "paramValue",
+      "batchId",
+      "arriveLagMs",
+      "shift"
+    ],
+    "optionalFieldKeys": [
+      "tsUtc8"
+    ],
+    "tagCardinality": {
+      "deviceId": 4,
+      "paramCode": 78,
+      "dataType": 2
+    },
+    "estimatedSeriesCount": 78,
+    "seriesCountNote": "序列数 = 实际出现过的 (deviceId,paramCode,dataType) 组合数，当前 78 条（测点 78 个）。旧设计把 shift 当 tag，会变成 156 条并在 20:00 换班处断流；现在 shift 是 field，不再参与序列键。",
+    "joinDims": [
+      {
+        "name": "deviceName",
+        "from": "dict/device_dictionary.json"
+      },
+      {
+        "name": "lineCode",
+        "from": "conf/device_line_config.json"
+      },
+      {
+        "name": "workshop",
+        "from": "conf/device_line_config.json"
+      }
+    ],
+    "reservedMeasurements": {
+      "equipment_status": {
+        "status": "reserved_not_ingesting",
+        "purpose": "设备运行状态流 → OEE 可用率 / 停机分析",
+        "blocker": "源 CSV 无状态/报警列，errorFlag 恒 '0'",
+        "tags": [
+          "deviceId",
+          "stateCode"
+        ],
+        "fields": [
+          "durationMs",
+          "shift"
+        ],
+        "time": "状态切换时刻 collectTime(ms)",
+        "note": "stateCode 建议取值 RUN/IDLE/STOP/FAULT/MAINT，需 MES 或 PLC 侧提供"
+      },
+      "equipment_alarm": {
+        "status": "reserved_not_ingesting",
+        "purpose": "报警事件流 → 报警 Top-N / MTBF / 首件故障定位",
+        "blocker": "源 CSV 无报警码/报警文本列",
+        "tags": [
+          "deviceId",
+          "alarmCode"
+        ],
+        "fields": [
+          "alarmText",
+          "severity",
+          "clearedMs",
+          "shift"
+        ],
+        "time": "报警产生时刻 collectTime(ms)",
+        "note": "alarmCode 需与 MES 报警字典对齐；severity 建议 INFO/WARN/FAULT"
+      }
+    },
+    "timezone": "写入时间为 collectTime 原始 epoch 毫秒（对应北京时间），InfluxDB 内部按 UTC 存储；Flux 查询北京时间需 range(start:-8h) 或 aggregateWindow(every:1d, offset:-8h)",
+    "schema": {
+      "tags": [
+        {
+          "name": "deviceId",
+          "storage_class": "tag",
+          "type": "string",
+          "immutable": true,
+          "meaning": "设备编号，源 CSV device_id",
+          "source": "csv.device_id"
+        },
+        {
+          "name": "paramCode",
+          "storage_class": "tag",
+          "type": "string",
+          "immutable": true,
+          "meaning": "点位编码，源 CSV pId（统一大写）",
+          "source": "csv.pId"
+        },
+        {
+          "name": "dataType",
+          "storage_class": "tag",
+          "type": "string",
+          "immutable": true,
+          "meaning": "数据类型 ANALOG/SWITCH",
+          "source": "dict.point_dictionary / csv.property_name 推断"
+        }
+      ],
+      "fields": [
+        {
+          "name": "paramValue",
+          "storage_class": "field",
+          "type": "float",
+          "immutable": false,
+          "meaning": "点位取值（主测点值）",
+          "source": "csv.errorValue（优先）/ csv.pValue（兜底）"
+        },
+        {
+          "name": "batchId",
+          "storage_class": "field",
+          "type": "string",
+          "immutable": false,
+          "meaning": "源 CSV 采集批次号（非唯一，仅追溯）",
+          "source": "csv.id"
+        },
+        {
+          "name": "arriveLagMs",
+          "storage_class": "field",
+          "type": "integer",
+          "immutable": false,
+          "meaning": "arriveTime - collectTime，链路时延（毫秒）",
+          "source": "csv.arriveTime - csv.collectTime"
+        },
+        {
+          "name": "shift",
+          "storage_class": "field",
+          "type": "string",
+          "immutable": false,
+          "meaning": "班次 A/B，按北京时间与班次表推导；field 而非 tag",
+          "source": "ts_common.resolve_shift(collectTime)"
+        }
+      ],
+      "optionalFields": [
+        {
+          "name": "tsUtc8",
+          "storage_class": "field",
+          "type": "string",
+          "default": false,
+          "meaning": "原始东八区壁钟时间串 yyyy-MM-ddTHH:mm:ss.fffZ",
+          "source": "format_ts_utc8(csv.collectTime)",
+          "note": "与 _time 恒定相差 +8h，属冗余；默认不写。开关见 conf/ts_sink.json → influxdb.writeTsUtc8 / CC_WRITE_TS_UTC8"
+        }
+      ]
+    },
+    "reject": {
+      "measurement": "equipment_ts_reject",
+      "tags": [
+        "deviceId",
+        "paramCode",
+        "reason"
+      ],
+      "fields": [
+        "rawValue",
+        "detail",
+        "shift",
+        "batchId"
+      ],
+      "optionalFields": [
+        "deviceName",
+        "tsUtc8"
+      ],
+      "reasons": [
+        "invalid_marker — 命中配置的无效值（默认 -1e7）",
+        "null_value — errorValue 与 pValue 都无法解析为数值",
+        "bad_timestamp — collectTime 缺失或非法",
+        "missing_device — device_id 为空",
+        "missing_point — pId 为空",
+        "validate_failed — 未通过 MQTT 契约校验",
+        "write_failed — 写入异常"
+      ]
+    },
+    "exampleLineProtocol": "equipment_ts,deviceId=SP-YZ-JQ0443,paramCode=AT_P_NACC_A1,dataType=ANALOG paramValue=140.14305,batchId=\"<batch>\",arriveLagMs=10i,shift=\"B\" 1785513601001000000",
+    "queryExamples": {
+      "单点位最近一天": "from(bucket: \"changcheng_line_ts\")\n  |> range(start: -1d)\n  |> filter(fn: (r) => r._measurement == \"equipment_ts\" and r.deviceId == \"<deviceId>\" and r.paramCode == \"<paramCode>\" and r._field == \"paramValue\")",
+      "全设备点位数与条数": "from(bucket: \"changcheng_line_ts\")\n  |> range(start: -30d)\n  |> filter(fn: (r) => r._measurement == \"equipment_ts\" and r._field == \"paramValue\")\n  |> group(columns: [\"deviceId\", \"paramCode\"])\n  |> count()",
+      "北京时间按小时聚合": "from(bucket: \"changcheng_line_ts\")\n  |> range(start: 2026-08-01T00:00:00+08:00, stop: 2026-08-02T00:00:00+08:00)\n  |> filter(fn: (r) => r._measurement == \"equipment_ts\")\n  |> aggregateWindow(every: 1h, fn: mean, createEmpty: false, location: {zone: \"Asia/Shanghai\"})",
+      "按班次聚合（shift 是 field，查询期现算，不对序列键造成影响）": "from(bucket: \"changcheng_line_ts\")\n  |> range(start: 2026-08-01T00:00:00+08:00, stop: 2026-08-02T00:00:00+08:00)\n  |> filter(fn: (r) => r._measurement == \"equipment_ts\" and r._field == \"paramValue\")\n  |> map(fn: (r) => ({r with shift: if (hour(t: r._time, location: {zone: \"Asia/Shanghai\"}) >= 20 or hour(t: r._time, location: {zone: \"Asia/Shanghai\"}) < 8) then \"B\" else \"A\"}))\n  |> group(columns: [\"deviceId\", \"paramCode\", \"shift\"])\n  |> mean()",
+      "宽表透视（一行=一个时刻，一列=一个点位）": "from(bucket: \"changcheng_line_ts\")\n  |> range(start: -1h)\n  |> filter(fn: (r) => r._measurement == \"equipment_ts\" and r.deviceId == \"<deviceId>\" and r._field == \"paramValue\")\n  |> pivot(rowKey: [\"_time\"], columnKey: [\"paramCode\"], valueColumn: \"_value\")"
+    }
+  },
+  "mqtt": {
+    "topic": "/topic/cc/diecast/equipment/ts",
+    "qos": 1,
+    "clientId": "cc_line_ts_replay",
+    "requiredFields": [
+      "equipmentId",
+      "tsUtc8",
+      "paramCode",
+      "paramValue",
+      "dataType",
+      "alarmCode",
+      "alarmStatus"
+    ],
+    "extFields": [
+      "dId",
+      "deviceName",
+      "propertyName",
+      "lineCode",
+      "workshop",
+      "shift",
+      "batchId",
+      "arriveLagMs",
+      "rawPValue",
+      "rawErrorValue",
+      "valueSource",
+      "quality",
+      "unit",
+      "lsl",
+      "usl"
+    ],
+    "compatibility": "与江淮 M6 mqtt_mock/consumer/line_ts_consumer.py 契约一致",
+    "storageNote": "MQTT 只是**传输契约**，校验的是 payload 字段是否齐全、类型是否正确，**不是**「MQTT 落地后的表结构与直连 InfluxDB 一致」。JAC 侧 consumer 用自己的 build_point 落库，tag 名是 equipmentId/workstationCode/productionLineCode，并额外带 alarmStatus/alarmCode 字段；本项目的直连通道 tag 是 deviceId/paramCode/dataType。两条路的存储 schema 本就不同，不要拿它们做等价性断言。",
+    "examplePayload": {
+      "equipmentId": "SP-YZ-JQ0443",
+      "tsUtc8": "2026-08-01T00:00:01Z",
+      "paramCode": "AT_P_NACC_A1",
+      "paramValue": 140.14305,
+      "dataType": "ANALOG",
+      "alarmCode": "",
+      "alarmStatus": 0,
+      "productionLineCode": "CC-DIECAST",
+      "workstationCode": "SP-YZ-JQ0443",
+      "ext": {
+        "dId": "8349ddeec45c41d9aa7ca7c71e4aaf3f",
+        "deviceName": "11#布勒压铸机",
+        "propertyName": "蓄能器压力",
+        "shift": "B",
+        "batchId": "<batch>",
+        "unit": null,
+        "setpoint": false,
+        "aggregation": "mean"
+      }
+    }
+  },
+  "deviceToSeries": [
+    {
+      "deviceId": "SP-YZ-JQ0443",
+      "deviceName": "11#布勒压铸机",
+      "dId": "8349ddeec45c41d9aa7ca7c71e4aaf3f",
+      "pointCount": 59,
+      "rowCount": 143602,
+      "seriesFilter": "r.deviceId == \"SP-YZ-JQ0443\"",
+      "measurement": "equipment_ts",
+      "mqttTopic": "/topic/cc/diecast/equipment/ts",
+      "tsdbSeries": "cc_diecast_sp_yz_jq0443"
+    },
+    {
+      "deviceId": "SP-YZ-JQ0648",
+      "deviceName": "加工中心",
+      "dId": "b1b53e57dfa64ba2b516a42052fa2906",
+      "pointCount": 12,
+      "rowCount": 59064,
+      "seriesFilter": "r.deviceId == \"SP-YZ-JQ0648\"",
+      "measurement": "equipment_ts",
+      "mqttTopic": "/topic/cc/diecast/equipment/ts",
+      "tsdbSeries": "cc_diecast_sp_yz_jq0648"
+    },
+    {
+      "deviceId": "SP-YZ-JQ0774",
+      "deviceName": "清洗机",
+      "dId": "83bb069034f04188a1f2e864dd3e8c07",
+      "pointCount": 4,
+      "rowCount": 5760,
+      "seriesFilter": "r.deviceId == \"SP-YZ-JQ0774\"",
+      "measurement": "equipment_ts",
+      "mqttTopic": "/topic/cc/diecast/equipment/ts",
+      "tsdbSeries": "cc_diecast_sp_yz_jq0774"
+    },
+    {
+      "deviceId": "SP-YZ-JQ0796",
+      "deviceName": "拧紧机",
+      "dId": "a755ec16c2444f7bac9e36b7aa976aa2",
+      "pointCount": 3,
+      "rowCount": 4421,
+      "seriesFilter": "r.deviceId == \"SP-YZ-JQ0796\"",
+      "measurement": "equipment_ts",
+      "mqttTopic": "/topic/cc/diecast/equipment/ts",
+      "tsdbSeries": "cc_diecast_sp_yz_jq0796"
+    }
+  ],
+  "pointToSeries": [
+    {
+      "deviceId": "SP-YZ-JQ0443",
+      "deviceName": "11#布勒压铸机",
+      "paramCode": "AT_P_NACC_A1",
+      "propertyName": "蓄能器压力",
+      "physicalQuantity": "pressure",
+      "dataType": "ANALOG",
+      "bucket": "changcheng_line_ts",
+      "measurement": "equipment_ts",
+      "fieldName": "paramValue",
+      "seriesKey": "deviceId=\"SP-YZ-JQ0443\",paramCode=\"AT_P_NACC_A1\",dataType=\"ANALOG\"",
+      "joinDims": {
+        "deviceName": "11#布勒压铸机",
+        "lineCode": "CC-DIECAST",
+        "workshop": "压铸车间"
+      },
+      "valueMode": "event_driven",
+      "semantics": "instant",
+      "aggregation": "mean",
+      "mqttTopic": "/topic/cc/diecast/equipment/ts",
+      "rejectMeasurement": "equipment_ts_reject"
+    },
+    {
+      "deviceId": "SP-YZ-JQ0443",
+      "deviceName": "11#布勒压铸机",
+      "paramCode": "AT_P_NMUL_A",
+      "propertyName": "增压器压力",
+      "physicalQuantity": "pressure",
+      "dataType": "ANALOG",
+      "bucket": "changcheng_line_ts",
+      "measurement": "equipment_ts",
+      "fieldName": "paramValue",
+      "seriesKey": "deviceId=\"SP-YZ-JQ0443\",paramCode=\"AT_P_NMUL_A\",dataType=\"ANALOG\"",
+      "joinDims": {
+        "deviceName": "11#布勒压铸机",
+        "lineCode": "CC-DIECAST",
+        "workshop": "压铸车间"
+      },
+      "valueMode": "periodic_3s",
+      "semantics": "instant",
+      "aggregation": "mean",
+      "mqttTopic": "/topic/cc/diecast/equipment/ts",
+      "rejectMeasurement": "equipment_ts_reject"
+    },
+    {
+      "deviceId": "SP-YZ-JQ0443",
+      "deviceName": "11#布勒压铸机",
+      "paramCode": "E_V_I3",
+      "propertyName": "压铸速度第3点速度 3vl",
+      "physicalQuantity": "velocity",
+      "dataType": "ANALOG",
+      "bucket": "changcheng_line_ts",
+      "measurement": "equipment_ts",
+      "fieldName": "paramValue",
+      "seriesKey": "deviceId=\"SP-YZ-JQ0443\",paramCode=\"E_V_I3\",dataType=\"ANALOG\"",
+      "joinDims": {
+        "deviceName": "11#布勒压铸机",
+        "lineCode": "CC-DIECAST",
+        "workshop": "压铸车间"
+      },
+      "valueMode": "constant_measurement",
+      "semantics": "instant",
+      "aggregation": "mean",
+      "mqttTopic": "/topic/cc/diecast/equipment/ts",
+      "rejectMeasurement": "equipment_ts_reject"
+    },
+    {
+      "deviceId": "SP-YZ-JQ0443",
+      "deviceName": "11#布勒压铸机",
+      "paramCode": "FK_SW_DFIX",
+      "propertyName": "定模选择冷却",
+      "physicalQuantity": "switch",
+      "dataType": "SWITCH",
+      "bucket": "changcheng_line_ts",
+      "measurement": "equipment_ts",
+      "fieldName": "paramValue",
+      "seriesKey": "deviceId=\"SP-YZ-JQ0443\",paramCode=\"FK_SW_DFIX\",dataType=\"SWITCH\"",
+      "joinDims": {
+        "deviceName": "11#布勒压铸机",
+        "lineCode": "CC-DIECAST",
+        "workshop": "压铸车间"
+      },
+      "valueMode": "constant_measurement",
+      "semantics": "state",
+      "aggregation": "last",
+      "mqttTopic": "/topic/cc/diecast/equipment/ts",
+      "rejectMeasurement": "equipment_ts_reject"
+    },
+    {
+      "deviceId": "SP-YZ-JQ0443",
+      "deviceName": "11#布勒压铸机",
+      "paramCode": "FK_SW_DMOB",
+      "propertyName": "动模选择冷却",
+      "physicalQuantity": "switch",
+      "dataType": "SWITCH",
+      "bucket": "changcheng_line_ts",
+      "measurement": "equipment_ts",
+      "fieldName": "paramValue",
+      "seriesKey": "deviceId=\"SP-YZ-JQ0443\",paramCode=\"FK_SW_DMOB\",dataType=\"SWITCH\"",
+      "joinDims": {
+        "deviceName": "11#布勒压铸机",
+        "lineCode": "CC-DIECAST",
+        "workshop": "压铸车间"
+      },
+      "valueMode": "constant_measurement",
+      "semantics": "state",
+      "aggregation": "last",
+      "mqttTopic": "/topic/cc/diecast/equipment/ts",
+      "rejectMeasurement": "equipment_ts_reject"
+    },
+    {
+      "deviceId": "SP-YZ-JQ0443",
+      "deviceName": "11#布勒压铸机",
+      "paramCode": "PW_F_LCTR",
+      "propertyName": "锁模力",
+      "physicalQuantity": "force",
+      "dataType": "ANALOG",
+      "bucket": "changcheng_line_ts",
+      "measurement": "equipment_ts",
+      "fieldName": "paramValue",
+      "seriesKey": "deviceId=\"SP-YZ-JQ0443\",paramCode=\"PW_F_LCTR\",dataType=\"ANALOG\"",
+      "joinDims": {
+        "deviceName": "11#布勒压铸机",
+        "lineCode": "CC-DIECAST",
+        "workshop": "压铸车间"
+      },
+      "valueMode": "periodic_60s",
+      "semantics": "instant",
+      "aggregation": "mean",
+      "mqttTopic": "/topic/cc/diecast/equipment/ts",
+      "rejectMeasurement": "equipment_ts_reject"
+    },
+    {
+      "deviceId": "SP-YZ-JQ0443",
+      "deviceName": "11#布勒压铸机",
+      "paramCode": "PW_L_B",
+      "propertyName": "料饼厚度",
+      "physicalQuantity": "thickness",
+      "dataType": "ANALOG",
+      "bucket": "changcheng_line_ts",
+      "measurement": "equipment_ts",
+      "fieldName": "paramValue",
+      "seriesKey": "deviceId=\"SP-YZ-JQ0443\",paramCode=\"PW_L_B\",dataType=\"ANALOG\"",
+      "joinDims": {
+        "deviceName": "11#布勒压铸机",
+        "lineCode": "CC-DIECAST",
+        "workshop": "压铸车间"
+      },
+      "valueMode": "periodic_59s",
+      "semantics": "instant",
+      "aggregation": "mean",
+      "mqttTopic": "/topic/cc/diecast/equipment/ts",
+      "rejectMeasurement": "equipment_ts_reject"
+    },
+    {
+      "deviceId": "SP-YZ-JQ0443",
+      "deviceName": "11#布勒压铸机",
+      "paramCode": "PW_P_IMMAX",
+      "propertyName": "增压阶段最大金属压力",
+      "physicalQuantity": "pressure",
+      "dataType": "ANALOG",
+      "bucket": "changcheng_line_ts",
+      "measurement": "equipment_ts",
+      "fieldName": "paramValue",
+      "seriesKey": "deviceId=\"SP-YZ-JQ0443\",paramCode=\"PW_P_IMMAX\",dataType=\"ANALOG\"",
+      "joinDims": {
+        "deviceName": "11#布勒压铸机",
+        "lineCode": "CC-DIECAST",
+        "workshop": "压铸车间"
+      },
+      "valueMode": "periodic_60s",
+      "semantics": "instant",
+      "aggregation": "mean",
+      "mqttTopic": "/topic/cc/diecast/equipment/ts",
+      "rejectMeasurement": "equipment_ts_reject"
+    },
+    {
+      "deviceId": "SP-YZ-JQ0443",
+      "deviceName": "11#布勒压铸机",
+      "paramCode": "PW_P_IMR0",
+      "propertyName": "tR0结束时的金属压力",
+      "physicalQuantity": "pressure",
+      "dataType": "ANALOG",
+      "bucket": "changcheng_line_ts",
+      "measurement": "equipment_ts",
+      "fieldName": "paramValue",
+      "seriesKey": "deviceId=\"SP-YZ-JQ0443\",paramCode=\"PW_P_IMR0\",dataType=\"ANALOG\"",
+      "joinDims": {
+        "deviceName": "11#布勒压铸机",
+        "lineCode": "CC-DIECAST",
+        "workshop": "压铸车间"
+      },
+      "valueMode": "periodic_60s",
+      "semantics": "instant",
+      "aggregation": "mean",
+      "mqttTopic": "/topic/cc/diecast/equipment/ts",
+      "rejectMeasurement": "equipment_ts_reject"
+    },
+    {
+      "deviceId": "SP-YZ-JQ0443",
+      "deviceName": "11#布勒压铸机",
+      "paramCode": "PW_P_VACC1",
+      "propertyName": "真空1压力",
+      "physicalQuantity": "vacuum",
+      "dataType": "ANALOG",
+      "bucket": "changcheng_line_ts",
+      "measurement": "equipment_ts",
+      "fieldName": "paramValue",
+      "seriesKey": "deviceId=\"SP-YZ-JQ0443\",paramCode=\"PW_P_VACC1\",dataType=\"ANALOG\"",
+      "joinDims": {
+        "deviceName": "11#布勒压铸机",
+        "lineCode": "CC-DIECAST",
+        "workshop": "压铸车间"
+      },
+      "valueMode": "constant_measurement",
+      "semantics": "instant",
+      "aggregation": "mean",
+      "mqttTopic": "/topic/cc/diecast/equipment/ts",
+      "rejectMeasurement": "equipment_ts_reject"
+    },
+    {
+      "deviceId": "SP-YZ-JQ0443",
+      "deviceName": "11#布勒压铸机",
+      "paramCode": "PW_P_VACC2",
+      "propertyName": "真空2压力",
+      "physicalQuantity": "vacuum",
+      "dataType": "ANALOG",
+      "bucket": "changcheng_line_ts",
+      "measurement": "equipment_ts",
+      "fieldName": "paramValue",
+      "seriesKey": "deviceId=\"SP-YZ-JQ0443\",paramCode=\"PW_P_VACC2\",dataType=\"ANALOG\"",
+      "joinDims": {
+        "deviceName": "11#布勒压铸机",
+        "lineCode": "CC-DIECAST",
+        "workshop": "压铸车间"
+      },
+      "valueMode": "constant_measurement",
+      "semantics": "instant",
+      "aggregation": "mean",
+      "mqttTopic": "/topic/cc/diecast/equipment/ts",
+      "rejectMeasurement": "equipment_ts_reject"
+    },
+    {
+      "deviceId": "SP-YZ-JQ0443",
+      "deviceName": "11#布勒压铸机",
+      "paramCode": "PW_S_PRE",
+      "propertyName": "压缩行程",
+      "physicalQuantity": "stroke",
+      "dataType": "ANALOG",
+      "bucket": "changcheng_line_ts",
+      "measurement": "equipment_ts",
+      "fieldName": "paramValue",
+      "seriesKey": "deviceId=\"SP-YZ-JQ0443\",paramCode=\"PW_S_PRE\",dataType=\"ANALOG\"",
+      "joinDims": {
+        "deviceName": "11#布勒压铸机",
+        "lineCode": "CC-DIECAST",
+        "workshop": "压铸车间"
+      },
+      "valueMode": "periodic_60s",
+      "semantics": "instant",
+      "aggregation": "mean",
+      "mqttTopic": "/topic/cc/diecast/equipment/ts",
+      "rejectMeasurement": "equipment_ts_reject"
+    },
+    {
+      "deviceId": "SP-YZ-JQ0443",
+      "deviceName": "11#布勒压铸机",
+      "paramCode": "PW_TMP_M",
+      "propertyName": "熔炉金属温度",
+      "physicalQuantity": "temperature",
+      "dataType": "ANALOG",
+      "bucket": "changcheng_line_ts",
+      "measurement": "equipment_ts",
+      "fieldName": "paramValue",
+      "seriesKey": "deviceId=\"SP-YZ-JQ0443\",paramCode=\"PW_TMP_M\",dataType=\"ANALOG\"",
+      "joinDims": {
+        "deviceName": "11#布勒压铸机",
+        "lineCode": "CC-DIECAST",
+        "workshop": "压铸车间"
+      },
+      "valueMode": "constant_measurement",
+      "semantics": "instant",
+      "aggregation": "mean",
+      "mqttTopic": "/topic/cc/diecast/equipment/ts",
+      "rejectMeasurement": "equipment_ts_reject"
+    },
+    {
+      "deviceId": "SP-YZ-JQ0443",
+      "deviceName": "11#布勒压铸机",
+      "paramCode": "PW_T_CYC",
+      "propertyName": "循环时间",
+      "physicalQuantity": "duration",
+      "dataType": "ANALOG",
+      "bucket": "changcheng_line_ts",
+      "measurement": "equipment_ts",
+      "fieldName": "paramValue",
+      "seriesKey": "deviceId=\"SP-YZ-JQ0443\",paramCode=\"PW_T_CYC\",dataType=\"ANALOG\"",
+      "joinDims": {
+        "deviceName": "11#布勒压铸机",
+        "lineCode": "CC-DIECAST",
+        "workshop": "压铸车间"
+      },
+      "valueMode": "periodic_60s",
+      "semantics": "instant",
+      "aggregation": "mean",
+      "mqttTopic": "/topic/cc/diecast/equipment/ts",
+      "rejectMeasurement": "equipment_ts_reject"
+    },
+    {
+      "deviceId": "SP-YZ-JQ0443",
+      "deviceName": "11#布勒压铸机",
+      "paramCode": "PW_T_SUM",
+      "propertyName": "总建压时间",
+      "physicalQuantity": "duration",
+      "dataType": "ANALOG",
+      "bucket": "changcheng_line_ts",
+      "measurement": "equipment_ts",
+      "fieldName": "paramValue",
+      "seriesKey": "deviceId=\"SP-YZ-JQ0443\",paramCode=\"PW_T_SUM\",dataType=\"ANALOG\"",
+      "joinDims": {
+        "deviceName": "11#布勒压铸机",
+        "lineCode": "CC-DIECAST",
+        "workshop": "压铸车间"
+      },
+      "valueMode": "periodic_60s",
+      "semantics": "instant",
+      "aggregation": "mean",
+      "mqttTopic": "/topic/cc/diecast/equipment/ts",
+      "rejectMeasurement": "equipment_ts_reject"
+    },
+    {
+      "deviceId": "SP-YZ-JQ0443",
+      "deviceName": "11#布勒压铸机",
+      "paramCode": "PW_V_CF",
+      "propertyName": "压射冲头速度",
+      "physicalQuantity": "velocity",
+      "dataType": "ANALOG",
+      "bucket": "changcheng_line_ts",
+      "measurement": "equipment_ts",
+      "fieldName": "paramValue",
+      "seriesKey": "deviceId=\"SP-YZ-JQ0443\",paramCode=\"PW_V_CF\",dataType=\"ANALOG\"",
+      "joinDims": {
+        "deviceName": "11#布勒压铸机",
+        "lineCode": "CC-DIECAST",
+        "workshop": "压铸车间"
+      },
+      "valueMode": "periodic_60s",
+      "semantics": "instant",
+      "aggregation": "mean",
+      "mqttTopic": "/topic/cc/diecast/equipment/ts",
+      "rejectMeasurement": "equipment_ts_reject"
+    },
+    {
+      "deviceId": "SP-YZ-JQ0443",
+      "deviceName": "11#布勒压铸机",
+      "paramCode": "PW_V_MA_I",
+      "propertyName": "金属过内浇口速度",
+      "physicalQuantity": "velocity",
+      "dataType": "ANALOG",
+      "bucket": "changcheng_line_ts",
+      "measurement": "equipment_ts",
+      "fieldName": "paramValue",
+      "seriesKey": "deviceId=\"SP-YZ-JQ0443\",paramCode=\"PW_V_MA_I\",dataType=\"ANALOG\"",
+      "joinDims": {
+        "deviceName": "11#布勒压铸机",
+        "lineCode": "CC-DIECAST",
+        "workshop": "压铸车间"
+      },
+      "valueMode": "periodic_59s",
+      "semantics": "instant",
+      "aggregation": "mean",
+      "mqttTopic": "/topic/cc/diecast/equipment/ts",
+      "rejectMeasurement": "equipment_ts_reject"
+    },
+    {
+      "deviceId": "SP-YZ-JQ0443",
+      "deviceName": "11#布勒压铸机",
+      "paramCode": "RE_P_IMI1",
+      "propertyName": "最终压力曲线 1PIM",
+      "physicalQuantity": "pressure",
+      "dataType": "ANALOG",
+      "bucket": "changcheng_line_ts",
+      "measurement": "equipment_ts",
+      "fieldName": "paramValue",
+      "seriesKey": "deviceId=\"SP-YZ-JQ0443\",paramCode=\"RE_P_IMI1\",dataType=\"ANALOG\"",
+      "joinDims": {
+        "deviceName": "11#布勒压铸机",
+        "lineCode": "CC-DIECAST",
+        "workshop": "压铸车间"
+      },
+      "valueMode": "constant_measurement",
+      "semantics": "instant",
+      "aggregation": "mean",
+      "mqttTopic": "/topic/cc/diecast/equipment/ts",
+      "rejectMeasurement": "equipment_ts_reject"
+    },
+    {
+      "deviceId": "SP-YZ-JQ0443",
+      "deviceName": "11#布勒压铸机",
+      "paramCode": "RE_P_IMI2",
+      "propertyName": "最终压力曲线 2PIM",
+      "physicalQuantity": "pressure",
+      "dataType": "ANALOG",
+      "bucket": "changcheng_line_ts",
+      "measurement": "equipment_ts",
+      "fieldName": "paramValue",
+      "seriesKey": "deviceId=\"SP-YZ-JQ0443\",paramCode=\"RE_P_IMI2\",dataType=\"ANALOG\"",
+      "joinDims": {
+        "deviceName": "11#布勒压铸机",
+        "lineCode": "CC-DIECAST",
+        "workshop": "压铸车间"
+      },
+      "valueMode": "constant_measurement",
+      "semantics": "instant",
+      "aggregation": "mean",
+      "mqttTopic": "/topic/cc/diecast/equipment/ts",
+      "rejectMeasurement": "equipment_ts_reject"
+    },
+    {
+      "deviceId": "SP-YZ-JQ0443",
+      "deviceName": "11#布勒压铸机",
+      "paramCode": "RE_P_IMI3",
+      "propertyName": "最终压力曲线 3PIM",
+      "physicalQuantity": "pressure",
+      "dataType": "ANALOG",
+      "bucket": "changcheng_line_ts",
+      "measurement": "equipment_ts",
+      "fieldName": "paramValue",
+      "seriesKey": "deviceId=\"SP-YZ-JQ0443\",paramCode=\"RE_P_IMI3\",dataType=\"ANALOG\"",
+      "joinDims": {
+        "deviceName": "11#布勒压铸机",
+        "lineCode": "CC-DIECAST",
+        "workshop": "压铸车间"
+      },
+      "valueMode": "constant_measurement",
+      "semantics": "instant",
+      "aggregation": "mean",
+      "mqttTopic": "/topic/cc/diecast/equipment/ts",
+      "rejectMeasurement": "equipment_ts_reject"
+    },
+    {
+      "deviceId": "SP-YZ-JQ0443",
+      "deviceName": "11#布勒压铸机",
+      "paramCode": "RE_P_LIMVP",
+      "propertyName": "转换条件 p Lim v>p",
+      "physicalQuantity": "process",
+      "dataType": "ANALOG",
+      "bucket": "changcheng_line_ts",
+      "measurement": "equipment_ts",
+      "fieldName": "paramValue",
+      "seriesKey": "deviceId=\"SP-YZ-JQ0443\",paramCode=\"RE_P_LIMVP\",dataType=\"ANALOG\"",
+      "joinDims": {
+        "deviceName": "11#布勒压铸机",
+        "lineCode": "CC-DIECAST",
+        "workshop": "压铸车间"
+      },
+      "valueMode": "constant_measurement",
+      "semantics": "instant",
+      "aggregation": "mean",
+      "mqttTopic": "/topic/cc/diecast/equipment/ts",
+      "rejectMeasurement": "equipment_ts_reject"
+    },
+    {
+      "deviceId": "SP-YZ-JQ0443",
+      "deviceName": "11#布勒压铸机",
+      "paramCode": "RE_S_I1",
+      "propertyName": "压铸速度第1点位置 1sl",
+      "physicalQuantity": "velocity",
+      "dataType": "ANALOG",
+      "bucket": "changcheng_line_ts",
+      "measurement": "equipment_ts",
+      "fieldName": "paramValue",
+      "seriesKey": "deviceId=\"SP-YZ-JQ0443\",paramCode=\"RE_S_I1\",dataType=\"ANALOG\"",
+      "joinDims": {
+        "deviceName": "11#布勒压铸机",
+        "lineCode": "CC-DIECAST",
+        "workshop": "压铸车间"
+      },
+      "valueMode": "constant_measurement",
+      "semantics": "instant",
+      "aggregation": "mean",
+      "mqttTopic": "/topic/cc/diecast/equipment/ts",
+      "rejectMeasurement": "equipment_ts_reject"
+    },
+    {
+      "deviceId": "SP-YZ-JQ0443",
+      "deviceName": "11#布勒压铸机",
+      "paramCode": "RE_S_I19",
+      "propertyName": "压铸速度第19点位置 19sl",
+      "physicalQuantity": "velocity",
+      "dataType": "ANALOG",
+      "bucket": "changcheng_line_ts",
+      "measurement": "equipment_ts",
+      "fieldName": "paramValue",
+      "seriesKey": "deviceId=\"SP-YZ-JQ0443\",paramCode=\"RE_S_I19\",dataType=\"ANALOG\"",
+      "joinDims": {
+        "deviceName": "11#布勒压铸机",
+        "lineCode": "CC-DIECAST",
+        "workshop": "压铸车间"
+      },
+      "valueMode": "constant_measurement",
+      "semantics": "instant",
+      "aggregation": "mean",
+      "mqttTopic": "/topic/cc/diecast/equipment/ts",
+      "rejectMeasurement": "equipment_ts_reject"
+    },
+    {
+      "deviceId": "SP-YZ-JQ0443",
+      "deviceName": "11#布勒压铸机",
+      "paramCode": "RE_S_I2",
+      "propertyName": "压铸速度第3点位置 3sl",
+      "physicalQuantity": "velocity",
+      "dataType": "ANALOG",
+      "bucket": "changcheng_line_ts",
+      "measurement": "equipment_ts",
+      "fieldName": "paramValue",
+      "seriesKey": "deviceId=\"SP-YZ-JQ0443\",paramCode=\"RE_S_I2\",dataType=\"ANALOG\"",
+      "joinDims": {
+        "deviceName": "11#布勒压铸机",
+        "lineCode": "CC-DIECAST",
+        "workshop": "压铸车间"
+      },
+      "valueMode": "constant_measurement",
+      "semantics": "instant",
+      "aggregation": "mean",
+      "mqttTopic": "/topic/cc/diecast/equipment/ts",
+      "rejectMeasurement": "equipment_ts_reject"
+    },
+    {
+      "deviceId": "SP-YZ-JQ0443",
+      "deviceName": "11#布勒压铸机",
+      "paramCode": "RE_S_I3",
+      "propertyName": "压铸速度第3点位置 3sl",
+      "physicalQuantity": "velocity",
+      "dataType": "ANALOG",
+      "bucket": "changcheng_line_ts",
+      "measurement": "equipment_ts",
+      "fieldName": "paramValue",
+      "seriesKey": "deviceId=\"SP-YZ-JQ0443\",paramCode=\"RE_S_I3\",dataType=\"ANALOG\"",
+      "joinDims": {
+        "deviceName": "11#布勒压铸机",
+        "lineCode": "CC-DIECAST",
+        "workshop": "压铸车间"
+      },
+      "valueMode": "constant_measurement",
+      "semantics": "instant",
+      "aggregation": "mean",
+      "mqttTopic": "/topic/cc/diecast/equipment/ts",
+      "rejectMeasurement": "equipment_ts_reject"
+    },
+    {
+      "deviceId": "SP-YZ-JQ0443",
+      "deviceName": "11#布勒压铸机",
+      "paramCode": "RE_S_I4",
+      "propertyName": "压铸速度第4点位置 4sl",
+      "physicalQuantity": "velocity",
+      "dataType": "ANALOG",
+      "bucket": "changcheng_line_ts",
+      "measurement": "equipment_ts",
+      "fieldName": "paramValue",
+      "seriesKey": "deviceId=\"SP-YZ-JQ0443\",paramCode=\"RE_S_I4\",dataType=\"ANALOG\"",
+      "joinDims": {
+        "deviceName": "11#布勒压铸机",
+        "lineCode": "CC-DIECAST",
+        "workshop": "压铸车间"
+      },
+      "valueMode": "constant_measurement",
+      "semantics": "instant",
+      "aggregation": "mean",
+      "mqttTopic": "/topic/cc/diecast/equipment/ts",
+      "rejectMeasurement": "equipment_ts_reject"
+    },
+    {
+      "deviceId": "SP-YZ-JQ0443",
+      "deviceName": "11#布勒压铸机",
+      "paramCode": "RE_S_I5",
+      "propertyName": "压铸速度第5点位置 5sl",
+      "physicalQuantity": "velocity",
+      "dataType": "ANALOG",
+      "bucket": "changcheng_line_ts",
+      "measurement": "equipment_ts",
+      "fieldName": "paramValue",
+      "seriesKey": "deviceId=\"SP-YZ-JQ0443\",paramCode=\"RE_S_I5\",dataType=\"ANALOG\"",
+      "joinDims": {
+        "deviceName": "11#布勒压铸机",
+        "lineCode": "CC-DIECAST",
+        "workshop": "压铸车间"
+      },
+      "valueMode": "constant_measurement",
+      "semantics": "instant",
+      "aggregation": "mean",
+      "mqttTopic": "/topic/cc/diecast/equipment/ts",
+      "rejectMeasurement": "equipment_ts_reject"
+    },
+    {
+      "deviceId": "SP-YZ-JQ0443",
+      "deviceName": "11#布勒压铸机",
+      "paramCode": "RE_S_I6",
+      "propertyName": "压铸速度第6点位置 6sl",
+      "physicalQuantity": "velocity",
+      "dataType": "ANALOG",
+      "bucket": "changcheng_line_ts",
+      "measurement": "equipment_ts",
+      "fieldName": "paramValue",
+      "seriesKey": "deviceId=\"SP-YZ-JQ0443\",paramCode=\"RE_S_I6\",dataType=\"ANALOG\"",
+      "joinDims": {
+        "deviceName": "11#布勒压铸机",
+        "lineCode": "CC-DIECAST",
+        "workshop": "压铸车间"
+      },
+      "valueMode": "constant_measurement",
+      "semantics": "instant",
+      "aggregation": "mean",
+      "mqttTopic": "/topic/cc/diecast/equipment/ts",
+      "rejectMeasurement": "equipment_ts_reject"
+    },
+    {
+      "deviceId": "SP-YZ-JQ0443",
+      "deviceName": "11#布勒压铸机",
+      "paramCode": "RE_S_I7",
+      "propertyName": "压铸速度第7点位置 7sl",
+      "physicalQuantity": "velocity",
+      "dataType": "ANALOG",
+      "bucket": "changcheng_line_ts",
+      "measurement": "equipment_ts",
+      "fieldName": "paramValue",
+      "seriesKey": "deviceId=\"SP-YZ-JQ0443\",paramCode=\"RE_S_I7\",dataType=\"ANALOG\"",
+      "joinDims": {
+        "deviceName": "11#布勒压铸机",
+        "lineCode": "CC-DIECAST",
+        "workshop": "压铸车间"
+      },
+      "valueMode": "constant_measurement",
+      "semantics": "instant",
+      "aggregation": "mean",
+      "mqttTopic": "/topic/cc/diecast/equipment/ts",
+      "rejectMeasurement": "equipment_ts_reject"
+    },
+    {
+      "deviceId": "SP-YZ-JQ0443",
+      "deviceName": "11#布勒压铸机",
+      "paramCode": "RE_S_I8",
+      "propertyName": "压铸速度第8点位置 8sl",
+      "physicalQuantity": "velocity",
+      "dataType": "ANALOG",
+      "bucket": "changcheng_line_ts",
+      "measurement": "equipment_ts",
+      "fieldName": "paramValue",
+      "seriesKey": "deviceId=\"SP-YZ-JQ0443\",paramCode=\"RE_S_I8\",dataType=\"ANALOG\"",
+      "joinDims": {
+        "deviceName": "11#布勒压铸机",
+        "lineCode": "CC-DIECAST",
+        "workshop": "压铸车间"
+      },
+      "valueMode": "constant_measurement",
+      "semantics": "instant",
+      "aggregation": "mean",
+      "mqttTopic": "/topic/cc/diecast/equipment/ts",
+      "rejectMeasurement": "equipment_ts_reject"
+    },
+    {
+      "deviceId": "SP-YZ-JQ0443",
+      "deviceName": "11#布勒压铸机",
+      "paramCode": "RE_S_I9",
+      "propertyName": "压铸速度第9点位置 9sl",
+      "physicalQuantity": "velocity",
+      "dataType": "ANALOG",
+      "bucket": "changcheng_line_ts",
+      "measurement": "equipment_ts",
+      "fieldName": "paramValue",
+      "seriesKey": "deviceId=\"SP-YZ-JQ0443\",paramCode=\"RE_S_I9\",dataType=\"ANALOG\"",
+      "joinDims": {
+        "deviceName": "11#布勒压铸机",
+        "lineCode": "CC-DIECAST",
+        "workshop": "压铸车间"
+      },
+      "valueMode": "constant_measurement",
+      "semantics": "instant",
+      "aggregation": "mean",
+      "mqttTopic": "/topic/cc/diecast/equipment/ts",
+      "rejectMeasurement": "equipment_ts_reject"
+    },
+    {
+      "deviceId": "SP-YZ-JQ0443",
+      "deviceName": "11#布勒压铸机",
+      "paramCode": "RE_S_IBR",
+      "propertyName": "压铸速度第br点位置 brsl",
+      "physicalQuantity": "velocity",
+      "dataType": "ANALOG",
+      "bucket": "changcheng_line_ts",
+      "measurement": "equipment_ts",
+      "fieldName": "paramValue",
+      "seriesKey": "deviceId=\"SP-YZ-JQ0443\",paramCode=\"RE_S_IBR\",dataType=\"ANALOG\"",
+      "joinDims": {
+        "deviceName": "11#布勒压铸机",
+        "lineCode": "CC-DIECAST",
+        "workshop": "压铸车间"
+      },
+      "valueMode": "constant_measurement",
+      "semantics": "instant",
+      "aggregation": "mean",
+      "mqttTopic": "/topic/cc/diecast/equipment/ts",
+      "rejectMeasurement": "equipment_ts_reject"
+    },
+    {
+      "deviceId": "SP-YZ-JQ0443",
+      "deviceName": "11#布勒压铸机",
+      "paramCode": "RE_S_I_A",
+      "propertyName": "压射冲头位置",
+      "physicalQuantity": "position",
+      "dataType": "ANALOG",
+      "bucket": "changcheng_line_ts",
+      "measurement": "equipment_ts",
+      "fieldName": "paramValue",
+      "seriesKey": "deviceId=\"SP-YZ-JQ0443\",paramCode=\"RE_S_I_A\",dataType=\"ANALOG\"",
+      "joinDims": {
+        "deviceName": "11#布勒压铸机",
+        "lineCode": "CC-DIECAST",
+        "workshop": "压铸车间"
+      },
+      "valueMode": "event_driven",
+      "semantics": "instant",
+      "aggregation": "mean",
+      "mqttTopic": "/topic/cc/diecast/equipment/ts",
+      "rejectMeasurement": "equipment_ts_reject"
+    },
+    {
+      "deviceId": "SP-YZ-JQ0443",
+      "deviceName": "11#布勒压铸机",
+      "paramCode": "RE_S_LIMVP",
+      "propertyName": "行程转换条件 s Lim v>p",
+      "physicalQuantity": "stroke",
+      "dataType": "ANALOG",
+      "bucket": "changcheng_line_ts",
+      "measurement": "equipment_ts",
+      "fieldName": "paramValue",
+      "seriesKey": "deviceId=\"SP-YZ-JQ0443\",paramCode=\"RE_S_LIMVP\",dataType=\"ANALOG\"",
+      "joinDims": {
+        "deviceName": "11#布勒压铸机",
+        "lineCode": "CC-DIECAST",
+        "workshop": "压铸车间"
+      },
+      "valueMode": "constant_measurement",
+      "semantics": "instant",
+      "aggregation": "mean",
+      "mqttTopic": "/topic/cc/diecast/equipment/ts",
+      "rejectMeasurement": "equipment_ts_reject"
+    },
+    {
+      "deviceId": "SP-YZ-JQ0443",
+      "deviceName": "11#布勒压铸机",
+      "paramCode": "RE_S_TRVP_I",
+      "propertyName": "速度压力控制切换 s Tr v>p",
+      "physicalQuantity": "pressure",
+      "dataType": "ANALOG",
+      "bucket": "changcheng_line_ts",
+      "measurement": "equipment_ts",
+      "fieldName": "paramValue",
+      "seriesKey": "deviceId=\"SP-YZ-JQ0443\",paramCode=\"RE_S_TRVP_I\",dataType=\"ANALOG\"",
+      "joinDims": {
+        "deviceName": "11#布勒压铸机",
+        "lineCode": "CC-DIECAST",
+        "workshop": "压铸车间"
+      },
+      "valueMode": "periodic_60s",
+      "semantics": "instant",
+      "aggregation": "mean",
+      "mqttTopic": "/topic/cc/diecast/equipment/ts",
+      "rejectMeasurement": "equipment_ts_reject"
+    },
+    {
+      "deviceId": "SP-YZ-JQ0443",
+      "deviceName": "11#布勒压铸机",
+      "paramCode": "RE_TR_VP_I",
+      "propertyName": "速度压力控制切换 Tr v>p",
+      "physicalQuantity": "pressure",
+      "dataType": "ANALOG",
+      "bucket": "changcheng_line_ts",
+      "measurement": "equipment_ts",
+      "fieldName": "paramValue",
+      "seriesKey": "deviceId=\"SP-YZ-JQ0443\",paramCode=\"RE_TR_VP_I\",dataType=\"ANALOG\"",
+      "joinDims": {
+        "deviceName": "11#布勒压铸机",
+        "lineCode": "CC-DIECAST",
+        "workshop": "压铸车间"
+      },
+      "valueMode": "constant_measurement",
+      "semantics": "instant",
+      "aggregation": "mean",
+      "mqttTopic": "/topic/cc/diecast/equipment/ts",
+      "rejectMeasurement": "equipment_ts_reject"
+    },
+    {
+      "deviceId": "SP-YZ-JQ0443",
+      "deviceName": "11#布勒压铸机",
+      "paramCode": "RE_T_I1",
+      "propertyName": "最终压力曲线 1tl",
+      "physicalQuantity": "pressure",
+      "dataType": "ANALOG",
+      "bucket": "changcheng_line_ts",
+      "measurement": "equipment_ts",
+      "fieldName": "paramValue",
+      "seriesKey": "deviceId=\"SP-YZ-JQ0443\",paramCode=\"RE_T_I1\",dataType=\"ANALOG\"",
+      "joinDims": {
+        "deviceName": "11#布勒压铸机",
+        "lineCode": "CC-DIECAST",
+        "workshop": "压铸车间"
+      },
+      "valueMode": "constant_measurement",
+      "semantics": "instant",
+      "aggregation": "mean",
+      "mqttTopic": "/topic/cc/diecast/equipment/ts",
+      "rejectMeasurement": "equipment_ts_reject"
+    },
+    {
+      "deviceId": "SP-YZ-JQ0443",
+      "deviceName": "11#布勒压铸机",
+      "paramCode": "RE_T_I2",
+      "propertyName": "最终压力曲线 2tl",
+      "physicalQuantity": "pressure",
+      "dataType": "ANALOG",
+      "bucket": "changcheng_line_ts",
+      "measurement": "equipment_ts",
+      "fieldName": "paramValue",
+      "seriesKey": "deviceId=\"SP-YZ-JQ0443\",paramCode=\"RE_T_I2\",dataType=\"ANALOG\"",
+      "joinDims": {
+        "deviceName": "11#布勒压铸机",
+        "lineCode": "CC-DIECAST",
+        "workshop": "压铸车间"
+      },
+      "valueMode": "constant_measurement",
+      "semantics": "instant",
+      "aggregation": "mean",
+      "mqttTopic": "/topic/cc/diecast/equipment/ts",
+      "rejectMeasurement": "equipment_ts_reject"
+    },
+    {
+      "deviceId": "SP-YZ-JQ0443",
+      "deviceName": "11#布勒压铸机",
+      "paramCode": "RE_T_I3",
+      "propertyName": "最终压力曲线 3tl",
+      "physicalQuantity": "pressure",
+      "dataType": "ANALOG",
+      "bucket": "changcheng_line_ts",
+      "measurement": "equipment_ts",
+      "fieldName": "paramValue",
+      "seriesKey": "deviceId=\"SP-YZ-JQ0443\",paramCode=\"RE_T_I3\",dataType=\"ANALOG\"",
+      "joinDims": {
+        "deviceName": "11#布勒压铸机",
+        "lineCode": "CC-DIECAST",
+        "workshop": "压铸车间"
+      },
+      "valueMode": "constant_measurement",
+      "semantics": "instant",
+      "aggregation": "mean",
+      "mqttTopic": "/topic/cc/diecast/equipment/ts",
+      "rejectMeasurement": "equipment_ts_reject"
+    },
+    {
+      "deviceId": "SP-YZ-JQ0443",
+      "deviceName": "11#布勒压铸机",
+      "paramCode": "RE_V_I1",
+      "propertyName": "压铸速度第1点速度 1vl",
+      "physicalQuantity": "velocity",
+      "dataType": "ANALOG",
+      "bucket": "changcheng_line_ts",
+      "measurement": "equipment_ts",
+      "fieldName": "paramValue",
+      "seriesKey": "deviceId=\"SP-YZ-JQ0443\",paramCode=\"RE_V_I1\",dataType=\"ANALOG\"",
+      "joinDims": {
+        "deviceName": "11#布勒压铸机",
+        "lineCode": "CC-DIECAST",
+        "workshop": "压铸车间"
+      },
+      "valueMode": "constant_measurement",
+      "semantics": "instant",
+      "aggregation": "mean",
+      "mqttTopic": "/topic/cc/diecast/equipment/ts",
+      "rejectMeasurement": "equipment_ts_reject"
+    },
+    {
+      "deviceId": "SP-YZ-JQ0443",
+      "deviceName": "11#布勒压铸机",
+      "paramCode": "RE_V_I2",
+      "propertyName": "压铸速度第2点速度 2vl",
+      "physicalQuantity": "velocity",
+      "dataType": "ANALOG",
+      "bucket": "changcheng_line_ts",
+      "measurement": "equipment_ts",
+      "fieldName": "paramValue",
+      "seriesKey": "deviceId=\"SP-YZ-JQ0443\",paramCode=\"RE_V_I2\",dataType=\"ANALOG\"",
+      "joinDims": {
+        "deviceName": "11#布勒压铸机",
+        "lineCode": "CC-DIECAST",
+        "workshop": "压铸车间"
+      },
+      "valueMode": "constant_measurement",
+      "semantics": "instant",
+      "aggregation": "mean",
+      "mqttTopic": "/topic/cc/diecast/equipment/ts",
+      "rejectMeasurement": "equipment_ts_reject"
+    },
+    {
+      "deviceId": "SP-YZ-JQ0443",
+      "deviceName": "11#布勒压铸机",
+      "paramCode": "RE_V_I4",
+      "propertyName": "压铸速度第4点速度 4vl",
+      "physicalQuantity": "velocity",
+      "dataType": "ANALOG",
+      "bucket": "changcheng_line_ts",
+      "measurement": "equipment_ts",
+      "fieldName": "paramValue",
+      "seriesKey": "deviceId=\"SP-YZ-JQ0443\",paramCode=\"RE_V_I4\",dataType=\"ANALOG\"",
+      "joinDims": {
+        "deviceName": "11#布勒压铸机",
+        "lineCode": "CC-DIECAST",
+        "workshop": "压铸车间"
+      },
+      "valueMode": "constant_measurement",
+      "semantics": "instant",
+      "aggregation": "mean",
+      "mqttTopic": "/topic/cc/diecast/equipment/ts",
+      "rejectMeasurement": "equipment_ts_reject"
+    },
+    {
+      "deviceId": "SP-YZ-JQ0443",
+      "deviceName": "11#布勒压铸机",
+      "paramCode": "RE_V_I5",
+      "propertyName": "压铸速度第5点速度 5vl",
+      "physicalQuantity": "velocity",
+      "dataType": "ANALOG",
+      "bucket": "changcheng_line_ts",
+      "measurement": "equipment_ts",
+      "fieldName": "paramValue",
+      "seriesKey": "deviceId=\"SP-YZ-JQ0443\",paramCode=\"RE_V_I5\",dataType=\"ANALOG\"",
+      "joinDims": {
+        "deviceName": "11#布勒压铸机",
+        "lineCode": "CC-DIECAST",
+        "workshop": "压铸车间"
+      },
+      "valueMode": "constant_measurement",
+      "semantics": "instant",
+      "aggregation": "mean",
+      "mqttTopic": "/topic/cc/diecast/equipment/ts",
+      "rejectMeasurement": "equipment_ts_reject"
+    },
+    {
+      "deviceId": "SP-YZ-JQ0443",
+      "deviceName": "11#布勒压铸机",
+      "paramCode": "RE_V_I6",
+      "propertyName": "压铸速度第6点速度 6vl",
+      "physicalQuantity": "velocity",
+      "dataType": "ANALOG",
+      "bucket": "changcheng_line_ts",
+      "measurement": "equipment_ts",
+      "fieldName": "paramValue",
+      "seriesKey": "deviceId=\"SP-YZ-JQ0443\",paramCode=\"RE_V_I6\",dataType=\"ANALOG\"",
+      "joinDims": {
+        "deviceName": "11#布勒压铸机",
+        "lineCode": "CC-DIECAST",
+        "workshop": "压铸车间"
+      },
+      "valueMode": "constant_measurement",
+      "semantics": "instant",
+      "aggregation": "mean",
+      "mqttTopic": "/topic/cc/diecast/equipment/ts",
+      "rejectMeasurement": "equipment_ts_reject"
+    },
+    {
+      "deviceId": "SP-YZ-JQ0443",
+      "deviceName": "11#布勒压铸机",
+      "paramCode": "RE_V_I7",
+      "propertyName": "压铸速度第7点速度 7vl",
+      "physicalQuantity": "velocity",
+      "dataType": "ANALOG",
+      "bucket": "changcheng_line_ts",
+      "measurement": "equipment_ts",
+      "fieldName": "paramValue",
+      "seriesKey": "deviceId=\"SP-YZ-JQ0443\",paramCode=\"RE_V_I7\",dataType=\"ANALOG\"",
+      "joinDims": {
+        "deviceName": "11#布勒压铸机",
+        "lineCode": "CC-DIECAST",
+        "workshop": "压铸车间"
+      },
+      "valueMode": "constant_measurement",
+      "semantics": "instant",
+      "aggregation": "mean",
+      "mqttTopic": "/topic/cc/diecast/equipment/ts",
+      "rejectMeasurement": "equipment_ts_reject"
+    },
+    {
+      "deviceId": "SP-YZ-JQ0443",
+      "deviceName": "11#布勒压铸机",
+      "paramCode": "RE_V_I8",
+      "propertyName": "压铸速度第8点速度 8vl",
+      "physicalQuantity": "velocity",
+      "dataType": "ANALOG",
+      "bucket": "changcheng_line_ts",
+      "measurement": "equipment_ts",
+      "fieldName": "paramValue",
+      "seriesKey": "deviceId=\"SP-YZ-JQ0443\",paramCode=\"RE_V_I8\",dataType=\"ANALOG\"",
+      "joinDims": {
+        "deviceName": "11#布勒压铸机",
+        "lineCode": "CC-DIECAST",
+        "workshop": "压铸车间"
+      },
+      "valueMode": "constant_measurement",
+      "semantics": "instant",
+      "aggregation": "mean",
+      "mqttTopic": "/topic/cc/diecast/equipment/ts",
+      "rejectMeasurement": "equipment_ts_reject"
+    },
+    {
+      "deviceId": "SP-YZ-JQ0443",
+      "deviceName": "11#布勒压铸机",
+      "paramCode": "RE_V_I9",
+      "propertyName": "压铸速度第9点速度 9vl",
+      "physicalQuantity": "velocity",
+      "dataType": "ANALOG",
+      "bucket": "changcheng_line_ts",
+      "measurement": "equipment_ts",
+      "fieldName": "paramValue",
+      "seriesKey": "deviceId=\"SP-YZ-JQ0443\",paramCode=\"RE_V_I9\",dataType=\"ANALOG\"",
+      "joinDims": {
+        "deviceName": "11#布勒压铸机",
+        "lineCode": "CC-DIECAST",
+        "workshop": "压铸车间"
+      },
+      "valueMode": "constant_measurement",
+      "semantics": "instant",
+      "aggregation": "mean",
+      "mqttTopic": "/topic/cc/diecast/equipment/ts",
+      "rejectMeasurement": "equipment_ts_reject"
+    },
+    {
+      "deviceId": "SP-YZ-JQ0443",
+      "deviceName": "11#布勒压铸机",
+      "paramCode": "RE_V_IBR",
+      "propertyName": "压铸速度第br点速度 brvl",
+      "physicalQuantity": "velocity",
+      "dataType": "ANALOG",
+      "bucket": "changcheng_line_ts",
+      "measurement": "equipment_ts",
+      "fieldName": "paramValue",
+      "seriesKey": "deviceId=\"SP-YZ-JQ0443\",paramCode=\"RE_V_IBR\",dataType=\"ANALOG\"",
+      "joinDims": {
+        "deviceName": "11#布勒压铸机",
+        "lineCode": "CC-DIECAST",
+        "workshop": "压铸车间"
+      },
+      "valueMode": "constant_measurement",
+      "semantics": "instant",
+      "aggregation": "mean",
+      "mqttTopic": "/topic/cc/diecast/equipment/ts",
+      "rejectMeasurement": "equipment_ts_reject"
+    },
+    {
+      "deviceId": "SP-YZ-JQ0443",
+      "deviceName": "11#布勒压铸机",
+      "paramCode": "RE_V_LIMVP_V",
+      "propertyName": "速度转换条件 v Lim v>p",
+      "physicalQuantity": "velocity",
+      "dataType": "ANALOG",
+      "bucket": "changcheng_line_ts",
+      "measurement": "equipment_ts",
+      "fieldName": "paramValue",
+      "seriesKey": "deviceId=\"SP-YZ-JQ0443\",paramCode=\"RE_V_LIMVP_V\",dataType=\"ANALOG\"",
+      "joinDims": {
+        "deviceName": "11#布勒压铸机",
+        "lineCode": "CC-DIECAST",
+        "workshop": "压铸车间"
+      },
+      "valueMode": "constant_measurement",
+      "semantics": "instant",
+      "aggregation": "mean",
+      "mqttTopic": "/topic/cc/diecast/equipment/ts",
+      "rejectMeasurement": "equipment_ts_reject"
+    },
+    {
+      "deviceId": "SP-YZ-JQ0443",
+      "deviceName": "11#布勒压铸机",
+      "paramCode": "VACU2_V_VAC_I",
+      "propertyName": "VACU2抽出容积",
+      "physicalQuantity": "volume",
+      "dataType": "ANALOG",
+      "bucket": "changcheng_line_ts",
+      "measurement": "equipment_ts",
+      "fieldName": "paramValue",
+      "seriesKey": "deviceId=\"SP-YZ-JQ0443\",paramCode=\"VACU2_V_VAC_I\",dataType=\"ANALOG\"",
+      "joinDims": {
+        "deviceName": "11#布勒压铸机",
+        "lineCode": "CC-DIECAST",
+        "workshop": "压铸车间"
+      },
+      "valueMode": "all_invalid",
+      "semantics": "instant",
+      "aggregation": "mean",
+      "mqttTopic": "/topic/cc/diecast/equipment/ts",
+      "rejectMeasurement": "equipment_ts_reject"
+    },
+    {
+      "deviceId": "SP-YZ-JQ0443",
+      "deviceName": "11#布勒压铸机",
+      "paramCode": "VI2_P_VAC_MIN",
+      "propertyName": "真空D2-最小真空压力",
+      "physicalQuantity": "vacuum",
+      "dataType": "ANALOG",
+      "bucket": "changcheng_line_ts",
+      "measurement": "equipment_ts",
+      "fieldName": "paramValue",
+      "seriesKey": "deviceId=\"SP-YZ-JQ0443\",paramCode=\"VI2_P_VAC_MIN\",dataType=\"ANALOG\"",
+      "joinDims": {
+        "deviceName": "11#布勒压铸机",
+        "lineCode": "CC-DIECAST",
+        "workshop": "压铸车间"
+      },
+      "valueMode": "all_invalid",
+      "semantics": "instant",
+      "aggregation": "mean",
+      "mqttTopic": "/topic/cc/diecast/equipment/ts",
+      "rejectMeasurement": "equipment_ts_reject"
+    },
+    {
+      "deviceId": "SP-YZ-JQ0443",
+      "deviceName": "11#布勒压铸机",
+      "paramCode": "VI_P_ATM",
+      "propertyName": "真空罐值 p Atm a",
+      "physicalQuantity": "vacuum",
+      "dataType": "ANALOG",
+      "bucket": "changcheng_line_ts",
+      "measurement": "equipment_ts",
+      "fieldName": "paramValue",
+      "seriesKey": "deviceId=\"SP-YZ-JQ0443\",paramCode=\"VI_P_ATM\",dataType=\"ANALOG\"",
+      "joinDims": {
+        "deviceName": "11#布勒压铸机",
+        "lineCode": "CC-DIECAST",
+        "workshop": "压铸车间"
+      },
+      "valueMode": "constant_measurement",
+      "semantics": "instant",
+      "aggregation": "mean",
+      "mqttTopic": "/topic/cc/diecast/equipment/ts",
+      "rejectMeasurement": "equipment_ts_reject"
+    },
+    {
+      "deviceId": "SP-YZ-JQ0443",
+      "deviceName": "11#布勒压铸机",
+      "paramCode": "VI_S_VAC_BEGIN",
+      "propertyName": "真空 D1 起动位置",
+      "physicalQuantity": "vacuum",
+      "dataType": "ANALOG",
+      "bucket": "changcheng_line_ts",
+      "measurement": "equipment_ts",
+      "fieldName": "paramValue",
+      "seriesKey": "deviceId=\"SP-YZ-JQ0443\",paramCode=\"VI_S_VAC_BEGIN\",dataType=\"ANALOG\"",
+      "joinDims": {
+        "deviceName": "11#布勒压铸机",
+        "lineCode": "CC-DIECAST",
+        "workshop": "压铸车间"
+      },
+      "valueMode": "constant_measurement",
+      "semantics": "instant",
+      "aggregation": "mean",
+      "mqttTopic": "/topic/cc/diecast/equipment/ts",
+      "rejectMeasurement": "equipment_ts_reject"
+    },
+    {
+      "deviceId": "SP-YZ-JQ0443",
+      "deviceName": "11#布勒压铸机",
+      "paramCode": "VI_S_VAC_BEGIN1",
+      "propertyName": "真空1 起动位置",
+      "physicalQuantity": "vacuum",
+      "dataType": "ANALOG",
+      "bucket": "changcheng_line_ts",
+      "measurement": "equipment_ts",
+      "fieldName": "paramValue",
+      "seriesKey": "deviceId=\"SP-YZ-JQ0443\",paramCode=\"VI_S_VAC_BEGIN1\",dataType=\"ANALOG\"",
+      "joinDims": {
+        "deviceName": "11#布勒压铸机",
+        "lineCode": "CC-DIECAST",
+        "workshop": "压铸车间"
+      },
+      "valueMode": "constant_measurement",
+      "semantics": "instant",
+      "aggregation": "mean",
+      "mqttTopic": "/topic/cc/diecast/equipment/ts",
+      "rejectMeasurement": "equipment_ts_reject"
+    },
+    {
+      "deviceId": "SP-YZ-JQ0443",
+      "deviceName": "11#布勒压铸机",
+      "paramCode": "VI_S_VAC_BEGIN2",
+      "propertyName": "真空 D2 起动位置",
+      "physicalQuantity": "vacuum",
+      "dataType": "ANALOG",
+      "bucket": "changcheng_line_ts",
+      "measurement": "equipment_ts",
+      "fieldName": "paramValue",
+      "seriesKey": "deviceId=\"SP-YZ-JQ0443\",paramCode=\"VI_S_VAC_BEGIN2\",dataType=\"ANALOG\"",
+      "joinDims": {
+        "deviceName": "11#布勒压铸机",
+        "lineCode": "CC-DIECAST",
+        "workshop": "压铸车间"
+      },
+      "valueMode": "constant_measurement",
+      "semantics": "instant",
+      "aggregation": "mean",
+      "mqttTopic": "/topic/cc/diecast/equipment/ts",
+      "rejectMeasurement": "equipment_ts_reject"
+    },
+    {
+      "deviceId": "SP-YZ-JQ0443",
+      "deviceName": "11#布勒压铸机",
+      "paramCode": "VI_S_VAC_END",
+      "propertyName": "真空 D2 停止位置",
+      "physicalQuantity": "vacuum",
+      "dataType": "ANALOG",
+      "bucket": "changcheng_line_ts",
+      "measurement": "equipment_ts",
+      "fieldName": "paramValue",
+      "seriesKey": "deviceId=\"SP-YZ-JQ0443\",paramCode=\"VI_S_VAC_END\",dataType=\"ANALOG\"",
+      "joinDims": {
+        "deviceName": "11#布勒压铸机",
+        "lineCode": "CC-DIECAST",
+        "workshop": "压铸车间"
+      },
+      "valueMode": "constant_measurement",
+      "semantics": "instant",
+      "aggregation": "mean",
+      "mqttTopic": "/topic/cc/diecast/equipment/ts",
+      "rejectMeasurement": "equipment_ts_reject"
+    },
+    {
+      "deviceId": "SP-YZ-JQ0443",
+      "deviceName": "11#布勒压铸机",
+      "paramCode": "VI_S_VAC_END1",
+      "propertyName": "真空1 停止位置",
+      "physicalQuantity": "vacuum",
+      "dataType": "ANALOG",
+      "bucket": "changcheng_line_ts",
+      "measurement": "equipment_ts",
+      "fieldName": "paramValue",
+      "seriesKey": "deviceId=\"SP-YZ-JQ0443\",paramCode=\"VI_S_VAC_END1\",dataType=\"ANALOG\"",
+      "joinDims": {
+        "deviceName": "11#布勒压铸机",
+        "lineCode": "CC-DIECAST",
+        "workshop": "压铸车间"
+      },
+      "valueMode": "constant_measurement",
+      "semantics": "instant",
+      "aggregation": "mean",
+      "mqttTopic": "/topic/cc/diecast/equipment/ts",
+      "rejectMeasurement": "equipment_ts_reject"
+    },
+    {
+      "deviceId": "SP-YZ-JQ0443",
+      "deviceName": "11#布勒压铸机",
+      "paramCode": "VI_S_VAC_END2",
+      "propertyName": "真空 D1 停止位置",
+      "physicalQuantity": "vacuum",
+      "dataType": "ANALOG",
+      "bucket": "changcheng_line_ts",
+      "measurement": "equipment_ts",
+      "fieldName": "paramValue",
+      "seriesKey": "deviceId=\"SP-YZ-JQ0443\",paramCode=\"VI_S_VAC_END2\",dataType=\"ANALOG\"",
+      "joinDims": {
+        "deviceName": "11#布勒压铸机",
+        "lineCode": "CC-DIECAST",
+        "workshop": "压铸车间"
+      },
+      "valueMode": "constant_measurement",
+      "semantics": "instant",
+      "aggregation": "mean",
+      "mqttTopic": "/topic/cc/diecast/equipment/ts",
+      "rejectMeasurement": "equipment_ts_reject"
+    },
+    {
+      "deviceId": "SP-YZ-JQ0443",
+      "deviceName": "11#布勒压铸机",
+      "paramCode": "VI_V_EVAC",
+      "propertyName": "真空值 V evac",
+      "physicalQuantity": "vacuum",
+      "dataType": "ANALOG",
+      "bucket": "changcheng_line_ts",
+      "measurement": "equipment_ts",
+      "fieldName": "paramValue",
+      "seriesKey": "deviceId=\"SP-YZ-JQ0443\",paramCode=\"VI_V_EVAC\",dataType=\"ANALOG\"",
+      "joinDims": {
+        "deviceName": "11#布勒压铸机",
+        "lineCode": "CC-DIECAST",
+        "workshop": "压铸车间"
+      },
+      "valueMode": "all_invalid",
+      "semantics": "instant",
+      "aggregation": "mean",
+      "mqttTopic": "/topic/cc/diecast/equipment/ts",
+      "rejectMeasurement": "equipment_ts_reject"
+    },
+    {
+      "deviceId": "SP-YZ-JQ0648",
+      "deviceName": "加工中心",
+      "paramCode": "A_AXIS_LOAD",
+      "propertyName": "A轴负载百分比",
+      "physicalQuantity": "load_percent",
+      "dataType": "ANALOG",
+      "bucket": "changcheng_line_ts",
+      "measurement": "equipment_ts",
+      "fieldName": "paramValue",
+      "seriesKey": "deviceId=\"SP-YZ-JQ0648\",paramCode=\"A_AXIS_LOAD\",dataType=\"ANALOG\"",
+      "joinDims": {
+        "deviceName": "加工中心",
+        "lineCode": "CC-DIECAST",
+        "workshop": "压铸车间"
+      },
+      "valueMode": "event_driven",
+      "semantics": "instant",
+      "aggregation": "mean",
+      "mqttTopic": "/topic/cc/diecast/equipment/ts",
+      "rejectMeasurement": "equipment_ts_reject"
+    },
+    {
+      "deviceId": "SP-YZ-JQ0648",
+      "deviceName": "加工中心",
+      "paramCode": "B_AXIS_LOAD",
+      "propertyName": "B轴负载百分比",
+      "physicalQuantity": "load_percent",
+      "dataType": "ANALOG",
+      "bucket": "changcheng_line_ts",
+      "measurement": "equipment_ts",
+      "fieldName": "paramValue",
+      "seriesKey": "deviceId=\"SP-YZ-JQ0648\",paramCode=\"B_AXIS_LOAD\",dataType=\"ANALOG\"",
+      "joinDims": {
+        "deviceName": "加工中心",
+        "lineCode": "CC-DIECAST",
+        "workshop": "压铸车间"
+      },
+      "valueMode": "constant_measurement",
+      "semantics": "instant",
+      "aggregation": "mean",
+      "mqttTopic": "/topic/cc/diecast/equipment/ts",
+      "rejectMeasurement": "equipment_ts_reject"
+    },
+    {
+      "deviceId": "SP-YZ-JQ0648",
+      "deviceName": "加工中心",
+      "paramCode": "C_AXIS_LOAD",
+      "propertyName": "C轴负载百分比",
+      "physicalQuantity": "load_percent",
+      "dataType": "ANALOG",
+      "bucket": "changcheng_line_ts",
+      "measurement": "equipment_ts",
+      "fieldName": "paramValue",
+      "seriesKey": "deviceId=\"SP-YZ-JQ0648\",paramCode=\"C_AXIS_LOAD\",dataType=\"ANALOG\"",
+      "joinDims": {
+        "deviceName": "加工中心",
+        "lineCode": "CC-DIECAST",
+        "workshop": "压铸车间"
+      },
+      "valueMode": "constant_measurement",
+      "semantics": "instant",
+      "aggregation": "mean",
+      "mqttTopic": "/topic/cc/diecast/equipment/ts",
+      "rejectMeasurement": "equipment_ts_reject"
+    },
+    {
+      "deviceId": "SP-YZ-JQ0648",
+      "deviceName": "加工中心",
+      "paramCode": "FEED_OVERRIDE",
+      "propertyName": "进给倍率",
+      "physicalQuantity": "percent",
+      "dataType": "ANALOG",
+      "bucket": "changcheng_line_ts",
+      "measurement": "equipment_ts",
+      "fieldName": "paramValue",
+      "seriesKey": "deviceId=\"SP-YZ-JQ0648\",paramCode=\"FEED_OVERRIDE\",dataType=\"ANALOG\"",
+      "joinDims": {
+        "deviceName": "加工中心",
+        "lineCode": "CC-DIECAST",
+        "workshop": "压铸车间"
+      },
+      "valueMode": "periodic_60s",
+      "semantics": "setpoint",
+      "aggregation": "last",
+      "mqttTopic": "/topic/cc/diecast/equipment/ts",
+      "rejectMeasurement": "equipment_ts_reject"
+    },
+    {
+      "deviceId": "SP-YZ-JQ0648",
+      "deviceName": "加工中心",
+      "paramCode": "FEED_RATE",
+      "propertyName": "当前进给速度",
+      "physicalQuantity": "velocity",
+      "dataType": "ANALOG",
+      "bucket": "changcheng_line_ts",
+      "measurement": "equipment_ts",
+      "fieldName": "paramValue",
+      "seriesKey": "deviceId=\"SP-YZ-JQ0648\",paramCode=\"FEED_RATE\",dataType=\"ANALOG\"",
+      "joinDims": {
+        "deviceName": "加工中心",
+        "lineCode": "CC-DIECAST",
+        "workshop": "压铸车间"
+      },
+      "valueMode": "event_driven",
+      "semantics": "instant",
+      "aggregation": "mean",
+      "mqttTopic": "/topic/cc/diecast/equipment/ts",
+      "rejectMeasurement": "equipment_ts_reject"
+    },
+    {
+      "deviceId": "SP-YZ-JQ0648",
+      "deviceName": "加工中心",
+      "paramCode": "SPINDLE_OVERRIDE",
+      "propertyName": "主轴倍率",
+      "physicalQuantity": "percent",
+      "dataType": "ANALOG",
+      "bucket": "changcheng_line_ts",
+      "measurement": "equipment_ts",
+      "fieldName": "paramValue",
+      "seriesKey": "deviceId=\"SP-YZ-JQ0648\",paramCode=\"SPINDLE_OVERRIDE\",dataType=\"ANALOG\"",
+      "joinDims": {
+        "deviceName": "加工中心",
+        "lineCode": "CC-DIECAST",
+        "workshop": "压铸车间"
+      },
+      "valueMode": "periodic_60s",
+      "semantics": "setpoint",
+      "aggregation": "last",
+      "mqttTopic": "/topic/cc/diecast/equipment/ts",
+      "rejectMeasurement": "equipment_ts_reject"
+    },
+    {
+      "deviceId": "SP-YZ-JQ0648",
+      "deviceName": "加工中心",
+      "paramCode": "SPINDLE_SPEED",
+      "propertyName": "主轴实际转数",
+      "physicalQuantity": "rotational_speed",
+      "dataType": "ANALOG",
+      "bucket": "changcheng_line_ts",
+      "measurement": "equipment_ts",
+      "fieldName": "paramValue",
+      "seriesKey": "deviceId=\"SP-YZ-JQ0648\",paramCode=\"SPINDLE_SPEED\",dataType=\"ANALOG\"",
+      "joinDims": {
+        "deviceName": "加工中心",
+        "lineCode": "CC-DIECAST",
+        "workshop": "压铸车间"
+      },
+      "valueMode": "constant_measurement",
+      "semantics": "instant",
+      "aggregation": "mean",
+      "mqttTopic": "/topic/cc/diecast/equipment/ts",
+      "rejectMeasurement": "equipment_ts_reject"
+    },
+    {
+      "deviceId": "SP-YZ-JQ0648",
+      "deviceName": "加工中心",
+      "paramCode": "S_AXIS_LOAD",
+      "propertyName": "S轴负载百分比",
+      "physicalQuantity": "load_percent",
+      "dataType": "ANALOG",
+      "bucket": "changcheng_line_ts",
+      "measurement": "equipment_ts",
+      "fieldName": "paramValue",
+      "seriesKey": "deviceId=\"SP-YZ-JQ0648\",paramCode=\"S_AXIS_LOAD\",dataType=\"ANALOG\"",
+      "joinDims": {
+        "deviceName": "加工中心",
+        "lineCode": "CC-DIECAST",
+        "workshop": "压铸车间"
+      },
+      "valueMode": "event_driven",
+      "semantics": "instant",
+      "aggregation": "mean",
+      "mqttTopic": "/topic/cc/diecast/equipment/ts",
+      "rejectMeasurement": "equipment_ts_reject"
+    },
+    {
+      "deviceId": "SP-YZ-JQ0648",
+      "deviceName": "加工中心",
+      "paramCode": "W_AXIS_LOAD",
+      "propertyName": "W轴负载百分比",
+      "physicalQuantity": "load_percent",
+      "dataType": "ANALOG",
+      "bucket": "changcheng_line_ts",
+      "measurement": "equipment_ts",
+      "fieldName": "paramValue",
+      "seriesKey": "deviceId=\"SP-YZ-JQ0648\",paramCode=\"W_AXIS_LOAD\",dataType=\"ANALOG\"",
+      "joinDims": {
+        "deviceName": "加工中心",
+        "lineCode": "CC-DIECAST",
+        "workshop": "压铸车间"
+      },
+      "valueMode": "constant_measurement",
+      "semantics": "instant",
+      "aggregation": "mean",
+      "mqttTopic": "/topic/cc/diecast/equipment/ts",
+      "rejectMeasurement": "equipment_ts_reject"
+    },
+    {
+      "deviceId": "SP-YZ-JQ0648",
+      "deviceName": "加工中心",
+      "paramCode": "X_AXIS_LOAD",
+      "propertyName": "X轴负载百分比",
+      "physicalQuantity": "load_percent",
+      "dataType": "ANALOG",
+      "bucket": "changcheng_line_ts",
+      "measurement": "equipment_ts",
+      "fieldName": "paramValue",
+      "seriesKey": "deviceId=\"SP-YZ-JQ0648\",paramCode=\"X_AXIS_LOAD\",dataType=\"ANALOG\"",
+      "joinDims": {
+        "deviceName": "加工中心",
+        "lineCode": "CC-DIECAST",
+        "workshop": "压铸车间"
+      },
+      "valueMode": "event_driven",
+      "semantics": "instant",
+      "aggregation": "mean",
+      "mqttTopic": "/topic/cc/diecast/equipment/ts",
+      "rejectMeasurement": "equipment_ts_reject"
+    },
+    {
+      "deviceId": "SP-YZ-JQ0648",
+      "deviceName": "加工中心",
+      "paramCode": "Y_AXIS_LOAD",
+      "propertyName": "Y轴负载百分比",
+      "physicalQuantity": "load_percent",
+      "dataType": "ANALOG",
+      "bucket": "changcheng_line_ts",
+      "measurement": "equipment_ts",
+      "fieldName": "paramValue",
+      "seriesKey": "deviceId=\"SP-YZ-JQ0648\",paramCode=\"Y_AXIS_LOAD\",dataType=\"ANALOG\"",
+      "joinDims": {
+        "deviceName": "加工中心",
+        "lineCode": "CC-DIECAST",
+        "workshop": "压铸车间"
+      },
+      "valueMode": "event_driven",
+      "semantics": "instant",
+      "aggregation": "mean",
+      "mqttTopic": "/topic/cc/diecast/equipment/ts",
+      "rejectMeasurement": "equipment_ts_reject"
+    },
+    {
+      "deviceId": "SP-YZ-JQ0648",
+      "deviceName": "加工中心",
+      "paramCode": "Z_AXIS_LOAD",
+      "propertyName": "Z轴负载百分比",
+      "physicalQuantity": "load_percent",
+      "dataType": "ANALOG",
+      "bucket": "changcheng_line_ts",
+      "measurement": "equipment_ts",
+      "fieldName": "paramValue",
+      "seriesKey": "deviceId=\"SP-YZ-JQ0648\",paramCode=\"Z_AXIS_LOAD\",dataType=\"ANALOG\"",
+      "joinDims": {
+        "deviceName": "加工中心",
+        "lineCode": "CC-DIECAST",
+        "workshop": "压铸车间"
+      },
+      "valueMode": "event_driven",
+      "semantics": "instant",
+      "aggregation": "mean",
+      "mqttTopic": "/topic/cc/diecast/equipment/ts",
+      "rejectMeasurement": "equipment_ts_reject"
+    },
+    {
+      "deviceId": "SP-YZ-JQ0774",
+      "deviceName": "清洗机",
+      "paramCode": "VB300",
+      "propertyName": "吹气时间",
+      "physicalQuantity": "duration",
+      "dataType": "ANALOG",
+      "bucket": "changcheng_line_ts",
+      "measurement": "equipment_ts",
+      "fieldName": "paramValue",
+      "seriesKey": "deviceId=\"SP-YZ-JQ0774\",paramCode=\"VB300\",dataType=\"ANALOG\"",
+      "joinDims": {
+        "deviceName": "清洗机",
+        "lineCode": "CC-DIECAST",
+        "workshop": "压铸车间"
+      },
+      "valueMode": "constant_measurement",
+      "semantics": "instant",
+      "aggregation": "mean",
+      "mqttTopic": "/topic/cc/diecast/equipment/ts",
+      "rejectMeasurement": "equipment_ts_reject"
+    },
+    {
+      "deviceId": "SP-YZ-JQ0774",
+      "deviceName": "清洗机",
+      "paramCode": "VB400",
+      "propertyName": "循环时间",
+      "physicalQuantity": "duration",
+      "dataType": "ANALOG",
+      "bucket": "changcheng_line_ts",
+      "measurement": "equipment_ts",
+      "fieldName": "paramValue",
+      "seriesKey": "deviceId=\"SP-YZ-JQ0774\",paramCode=\"VB400\",dataType=\"ANALOG\"",
+      "joinDims": {
+        "deviceName": "清洗机",
+        "lineCode": "CC-DIECAST",
+        "workshop": "压铸车间"
+      },
+      "valueMode": "constant_measurement",
+      "semantics": "instant",
+      "aggregation": "mean",
+      "mqttTopic": "/topic/cc/diecast/equipment/ts",
+      "rejectMeasurement": "equipment_ts_reject"
+    },
+    {
+      "deviceId": "SP-YZ-JQ0774",
+      "deviceName": "清洗机",
+      "paramCode": "VW600",
+      "propertyName": "吹气时间实时",
+      "physicalQuantity": "duration",
+      "dataType": "ANALOG",
+      "bucket": "changcheng_line_ts",
+      "measurement": "equipment_ts",
+      "fieldName": "paramValue",
+      "seriesKey": "deviceId=\"SP-YZ-JQ0774\",paramCode=\"VW600\",dataType=\"ANALOG\"",
+      "joinDims": {
+        "deviceName": "清洗机",
+        "lineCode": "CC-DIECAST",
+        "workshop": "压铸车间"
+      },
+      "valueMode": "constant_measurement",
+      "semantics": "instant",
+      "aggregation": "mean",
+      "mqttTopic": "/topic/cc/diecast/equipment/ts",
+      "rejectMeasurement": "equipment_ts_reject"
+    },
+    {
+      "deviceId": "SP-YZ-JQ0774",
+      "deviceName": "清洗机",
+      "paramCode": "VW700",
+      "propertyName": "循环时间实时",
+      "physicalQuantity": "duration",
+      "dataType": "ANALOG",
+      "bucket": "changcheng_line_ts",
+      "measurement": "equipment_ts",
+      "fieldName": "paramValue",
+      "seriesKey": "deviceId=\"SP-YZ-JQ0774\",paramCode=\"VW700\",dataType=\"ANALOG\"",
+      "joinDims": {
+        "deviceName": "清洗机",
+        "lineCode": "CC-DIECAST",
+        "workshop": "压铸车间"
+      },
+      "valueMode": "constant_measurement",
+      "semantics": "instant",
+      "aggregation": "mean",
+      "mqttTopic": "/topic/cc/diecast/equipment/ts",
+      "rejectMeasurement": "equipment_ts_reject"
+    },
+    {
+      "deviceId": "SP-YZ-JQ0796",
+      "deviceName": "拧紧机",
+      "paramCode": "D0000092",
+      "propertyName": "位移",
+      "physicalQuantity": "displacement",
+      "dataType": "ANALOG",
+      "bucket": "changcheng_line_ts",
+      "measurement": "equipment_ts",
+      "fieldName": "paramValue",
+      "seriesKey": "deviceId=\"SP-YZ-JQ0796\",paramCode=\"D0000092\",dataType=\"ANALOG\"",
+      "joinDims": {
+        "deviceName": "拧紧机",
+        "lineCode": "CC-DIECAST",
+        "workshop": "压铸车间"
+      },
+      "valueMode": "periodic_60s",
+      "semantics": "instant",
+      "aggregation": "mean",
+      "mqttTopic": "/topic/cc/diecast/equipment/ts",
+      "rejectMeasurement": "equipment_ts_reject"
+    },
+    {
+      "deviceId": "SP-YZ-JQ0796",
+      "deviceName": "拧紧机",
+      "paramCode": "D0000108",
+      "propertyName": "力（Z轴度）",
+      "physicalQuantity": "force",
+      "dataType": "ANALOG",
+      "bucket": "changcheng_line_ts",
+      "measurement": "equipment_ts",
+      "fieldName": "paramValue",
+      "seriesKey": "deviceId=\"SP-YZ-JQ0796\",paramCode=\"D0000108\",dataType=\"ANALOG\"",
+      "joinDims": {
+        "deviceName": "拧紧机",
+        "lineCode": "CC-DIECAST",
+        "workshop": "压铸车间"
+      },
+      "valueMode": "constant_measurement",
+      "semantics": "instant",
+      "aggregation": "mean",
+      "mqttTopic": "/topic/cc/diecast/equipment/ts",
+      "rejectMeasurement": "equipment_ts_reject"
+    },
+    {
+      "deviceId": "SP-YZ-JQ0796",
+      "deviceName": "拧紧机",
+      "paramCode": "D0004144",
+      "propertyName": "数量",
+      "physicalQuantity": "count",
+      "dataType": "ANALOG",
+      "bucket": "changcheng_line_ts",
+      "measurement": "equipment_ts",
+      "fieldName": "paramValue",
+      "seriesKey": "deviceId=\"SP-YZ-JQ0796\",paramCode=\"D0004144\",dataType=\"ANALOG\"",
+      "joinDims": {
+        "deviceName": "拧紧机",
+        "lineCode": "CC-DIECAST",
+        "workshop": "压铸车间"
+      },
+      "valueMode": "constant_measurement",
+      "semantics": "cumulative",
+      "aggregation": "mean",
+      "mqttTopic": "/topic/cc/diecast/equipment/ts",
+      "rejectMeasurement": "equipment_ts_reject"
+    }
+  ],
+  "alternativeModels": {
+    "tdengine": {
+      "applicable": true,
+      "note": "如需改用 TDengine 3.x，推荐「一采集点一张子表」模型，本表可直接迁移。注意 TDengine 的 TAG 同样不可 UPDATE，因此 tag 集合与 InfluxDB 保持一致：只放 device_id / param_code / data_type，shift 留在普通列里。",
+      "database": "changcheng_line_ts",
+      "stable": "equipment_ts",
+      "stableDdl": "CREATE STABLE IF NOT EXISTS equipment_ts (\n    ts             TIMESTAMP,\n    param_value    DOUBLE,\n    batch_id       NCHAR(64),\n    arrive_lag_ms  INT,\n    shift          NCHAR(8)      -- 普通列，不是 TAG\n) TAGS (\n    device_id      NCHAR(32),\n    param_code     NCHAR(64),\n    data_type      NCHAR(16)\n);",
+      "subTableRule": "子表名 = {device_id}_{param_code}（经 safe_table_name 归一）",
+      "subTableExample": "sp_yz_jq0443_at_p_nacc_a1 USING equipment_ts TAGS('SP-YZ-JQ0443','AT_P_NACC_A1','ANALOG')"
+    }
+  }
+}

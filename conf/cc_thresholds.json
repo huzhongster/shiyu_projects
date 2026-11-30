@@ -1,0 +1,487 @@
+{
+  "_meta": {
+    "version": "1.0.0",
+    "maintained_by": "手工维护（现场工艺 / 数据工程）",
+    "purpose": "长城汽车压铸车间时序分析技能集的**统一阈值表**。分析技能的所有判定门限都从这里取，不写死在代码里 —— 现场调整口径不需要改 Python。",
+    "howto": "改完直接生效（下次脚本启动即读取）。每个阈值旁都有 _doc 说明其物理/统计含义与放宽收紧的后果。",
+    "honesty": [
+      "takt_time_s / lsl / usl 目前全部为 null，属**未确认**状态。技能遇到 null 必须降级结论（不给 Cpk、不给合格率），绝不能用默认值代替。",
+      "本文件的数值是**工程经验初值**，不是从这台设备的合规性分析中算出来的。首次使用建议先用 cc-data-quality 看数据实况，再据实调整。",
+      "PASS/WARN/FAIL 三档判断一律由本文件驱动，脚本内不留魔法数字。"
+    ],
+    "consumed_by": [
+      "cc-anomaly-detection",
+      "cc-rca",
+      "cc-cycle-time",
+      "cc-shift-analysis",
+      "cc-spc",
+      "cc-data-quality",
+      "cc-oee",
+      "cc-downtime",
+      "cc-data-gap",
+      "cc-multivariate"
+    ]
+  },
+  "global": {
+    "min_samples": 30,
+    "_doc_min_samples": "任何统计方法的最小样本数。低于此值一律判 INSUFFICIENT，不出结论。",
+    "timezone": "Asia/Shanghai",
+    "_doc_timezone": "所有时间展示用 UTC+8。数据库里存的是 epoch ms（UTC），换算只做展示，不做入库修正。",
+    "weekend_days": [
+      5,
+      6
+    ],
+    "_doc_weekend_days": "0=周一 … 6=周日。用于班次分析时标注「周末数据」，本项目按两班倒连续生产处理，不影响计算。"
+  },
+  "anomaly": {
+    "zscore": {
+      "threshold": 3.0,
+      "_doc_threshold": "普通 Z 分数门限。注意**掩蔽效应**：序列里只有极少数极端值时标准差异被自身抬高，|z| 反而可能达不到 3；此时应改用 mad 方法。"
+    },
+    "mad": {
+      "threshold": 3.5,
+      "_doc_threshold": "稳健 Z 分数（中位数/MAD）门限，3.5 是 Iglewicz-Hoaglin 推荐值。对单点极端值不掩蔽，**推荐作为默认方法**。"
+    },
+    "iqr": {
+      "k": 1.5,
+      "_doc_k": "Tukey 栅栏系数。1.5=常规离群，3.0=极端离群。"
+    },
+    "rolling": {
+      "window": 20,
+      "threshold": 3.0,
+      "_doc": "滚动中位数残差法：window 为回看样本数，threshold 为残差标准差倍数。适用于有缓慢趋势的信号。"
+    },
+    "ewma": {
+      "alpha": 0.3,
+      "threshold": 3.0,
+      "_doc_alpha": "指数加权平滑系数。越大越贴近原始值（发现快、噪声大）；越小越平滑（发现慢、误报少）。"
+    },
+    "change_point": {
+      "min_size": 3,
+      "score": 3.0,
+      "materiality_sigma": 0.5,
+      "_doc": "均值突变检测：min_size 为单侧最少样本，score 为 Welch 式统计量门限（≈3 个标准误）。score 达 999 表示两侧方差为 0 的完美分割。",
+      "_doc_materiality_sigma": "实质门限：统计显著之外，均值变化量还必须 ≥ 该倍数×标准差才算「阶跃」。原因：几千个样本下 Welch 统计量几乎总是显著，实测 22 条可分析 series 里 change_point 无一例外全部触发——只靠 score 会让「命中数」失去意义。"
+    },
+    "cusum": {
+      "k": 0.5,
+      "h": 5.0,
+      "_doc": "双侧 CUSUM：k 为容许漂移（标准差倍数），h 为告警门限。用于缓慢累积偏移。"
+    },
+    "drift": {
+      "sigma": 2.0,
+      "r2": 0.5,
+      "_doc": "趋势漂移判定：总变化量需 ≥ sigma 倍标准差，且线性拟合 R² ≥ r2，两者同时满足才算漂移。"
+    },
+    "aggregate": {
+      "min_methods_hit": 2,
+      "max_flag_ratio": 0.1,
+      "_doc_min_methods_hit": "一个点位被判定为「异常」所需命中的方法数。**默认 2 而不是 1**：实测把 min_methods_hit 设为 1 时，change_point 在全部 22 条可分析 series 上都触发，等于每点位都判异常，闸门形同虚设。1=灵敏度优先（仅用于已知异常时段回放），2=至少两种方法一致。",
+      "_doc_max_flag_ratio": "单个方法的标记率上限。超过它说明该方法在描述分布形状（偏态/多峰）而不是在找离群点，该方法的命中不参与投票。实测反例：FEED_RATE 用 MAD 标记 37%、AT_P_NMUL_A 标记 28%，都是把长尾当成离群。"
+    },
+    "shape": {
+      "binary_max_distinct": 2,
+      "discrete_max_distinct": 50,
+      "discrete_top3_ratio": 0.8,
+      "_doc": "分布形状守卫：取值数 ≤ binary_max_distinct ⇒ 二值/状态信号；取值数 ≤ discrete_max_distinct 且前 3 档占比 ≥ discrete_top3_ratio ⇒ 离散档位信号。两类都判 SKIP（reason=binary/discrete），因为离群法只会切掉长尾。实测：RE_S_TRVP_I 只有 2 个取值、A_AXIS_LOAD 有 8 个整数档位（前 3 档占 90%），都不适合离群检测。"
+    },
+    "methods_order": [
+      "mad",
+      "iqr",
+      "rolling",
+      "change_point",
+      "zscore",
+      "cusum"
+    ],
+    "_doc_methods_order": "默认执行顺序。mad 放最前是因为它对掩蔽效应免疫。change_point / cusum 属结构信号（structural），单独汇报、不参与离群投票。"
+  },
+  "rca": {
+    "max_lag": 10,
+    "_doc_max_lag": "滞后互相关的最大滞后阶数（单位=采样点，不是秒）。本项目多数点位周期 40~60 s，10 阶≈7~10 分钟。",
+    "min_abs_corr": 0.5,
+    "_doc_min_abs_corr": "互相关绝对值门限。低于此值视为不相关，不进入候选原因。",
+    "cascade_window_sec": 120,
+    "_doc_cascade_window_sec": "级联传播窗：上游异常发生后多少秒内的下游异常才算「同一次事件」。",
+    "credibility_weights": {
+      "evidence_sufficiency": 0.3,
+      "causal_completeness": 0.25,
+      "historical_frequency": 0.2,
+      "temporal_alignment": 0.15,
+      "exclusivity": 0.1,
+      "physical_chain_consistency": 0.2,
+      "_doc": "六因子可信度权重。前五项沿用 deepagent 的 root-cause-analysis 口径；physical_chain_consistency 是本项目新增的第 6 因子（压铸工艺链 L1→L5），权重 0.20，总分仍归一化到 1.0。"
+    },
+    "grades": {
+      "A": 0.8,
+      "B": 0.5,
+      "C": 0.3,
+      "_doc": "可信度分级门限：≥A 为「高度可信」；≥B「较可信」；≥C「仅供参考」；低于 C 不出根因结论。"
+    },
+    "scope_statement": "本技能只做「工艺参数级」根因推断（哪个参数先偏离、如何沿工艺链传播），不做设备级故障定位（伺服阀卡滞、模具磨损、热电偶漂移等需要维修工单/备件记录才能确认的原因）。",
+    "min_evidence_points": 2,
+    "_doc_min_evidence_points": "至少需要多少个点位的证据才能支撑一个根因结论。单个点位的孤立异常只能报「现象」，不能报「根因」。"
+  },
+  "cycle_time": {
+    "cycle_param": "PW_T_CYC",
+    "_doc_cycle_param": "循环时间点位（11#布勒压铸机）。",
+    "takt_time_s": null,
+    "_doc_takt_time_s": "**未确认**：理论节拍需 MES/工艺提供。null 时不做节拍达成率、不算 Performance，只做「循环时间的分布/稳定性/漂移」这类自参照分析。",
+    "min_cycles_per_window": 10,
+    "_doc_min_cycles_per_window": "一个统计窗口内至少多少次循环才做分布统计。",
+    "outlier_sigma": 3.0,
+    "idle_cap_ratio": 1.5,
+    "_doc_idle_cap_ratio": "循环时间读数超过中位数的这个倍数时，按「停机/待机期间的时长累计」处理：不计入节拍分布、单列为长循环事件并估算停机时长。实测 PW_T_CYC 中位数 97.97 s、最大值 6610.23 s（≈110 min），这种量级只可能是时长寄存器在停机时继续累加。",
+    "stability": {
+      "cv_good": 0.05,
+      "cv_warn": 0.1,
+      "cv_bad": 0.2,
+      "_doc": "循环时间稳定性分档（变异系数）。cv ≤ good 为稳定；≤ warn 为轻微波动；≤ bad 为明显不稳；> bad 为过程失控。"
+    },
+    "proxy_availability": {
+      "enabled": true,
+      "expr": "PW_T_CYC > 0",
+      "label": "推断值，非真实状态流",
+      "note": "本工程没有 run-state 信号（equipment_status 为预留 measurement，0 行），因此「设备在运行」只能由「循环时间读数 > 0」反推。该代理值会高估可用率：短暂停机若未产生循环读数，无法被识别。所有输出必须显式标注「推断值」。"
+    },
+    "oee": {
+      "availability_source": "proxy",
+      "performance_source": "cycle_proxy",
+      "quality_source": null,
+      "_doc_sources": "OEE 三要素的数据来源。availability=proxy（见上）；performance 依赖 takt_time_s，为 null 时不可计算；quality 需要 NG 计数/报警码，本项目完全没有 ⇒ quality_source=null。因此本工程**只能算 Performance 的代理值，不能算 OEE 整值**。",
+      "readiness": {
+        "availability": {
+          "state": "partial",
+          "have": "循环时间代理（PW_T_CYC > 0）",
+          "missing": "设备运行状态流 equipment_status（开机/待机/故障/换模）"
+        },
+        "performance": {
+          "state": "blocked",
+          "have": "实际循环时间分布",
+          "missing": "理论节拍 takt_time_s（MES 工艺主数据）"
+        },
+        "quality": {
+          "state": "blocked",
+          "have": "无",
+          "missing": "合格/不良计数、缺陷分类、报警码 equipment_alarm"
+        }
+      }
+    }
+  },
+  "shift": {
+    "min_days": 3,
+    "_doc_min_days": "少于这么多天的数据，A/B 班对比只能出「观察性描述」，不能出「班次差异结论」。本项目当前只有 2026-08-01 一天，因此默认走观察性分支。",
+    "min_samples_per_shift": 30,
+    "boundary_guard_min": 30,
+    "_doc_boundary_guard_min": "班次边界（08:00 / 20:00）前后各排除多少分钟的数据，避免跨界点被错误归班。",
+    "cycle_diff_pct": 0.03,
+    "_doc_cycle_diff_pct": "A/B 班循环时间均值差异超过该比例才提示「需关注」。",
+    "param_diff_sigma": 2.0,
+    "_doc_param_diff_sigma": "参数均值差异（以合并标准差为单位）超过该值才提示差异显著。",
+    "min_coverage": 0.5,
+    "_doc_min_coverage": "单个班次实例的有效重叠时长占该班次时长（12 h）的比例低于该值时不参与 A/B 对比，只在覆盖率表里列出。2026-08-01 的 B 班前半段完全落在采集冻结区间内，重叠率 0%，必须被这条闸门挡掉。",
+    "drift_confound_r2": 0.5,
+    "_doc_drift_confound_r2": "折算前先看全日线性趋势的解释力：r² 低于该值就认定「没有可折算的漂移」，折算量按 0 处理（否则低 r² 的噪声斜率会算出荒谬的比例）。",
+    "drift_confound_ratio": 0.5,
+    "_doc_drift_confound_ratio": "把全日趋势的斜率折算到「两侧样本平均时刻之差」上，若折算出的变化量达到实测差值的该比例，就判定「班次差异与时段漂移混淆」，不给差异结论。"
+  },
+  "spc": {
+    "subgroup_size": 5,
+    "_doc_subgroup_size": "Xbar-R 子组大小。子组数据来自 1 分钟 rollup（changcheng_line_ts_1m）；原始表周期 40~60 s，1 分钟窗口约 1 个样本，因此实际子组多以「连续 N 个 1 分钟均值」方式构造。",
+    "min_subgroups": 20,
+    "_doc_min_subgroups": "少于 20 个子组不建控制图（控制限本身不可靠）。",
+    "chart": "I-MR",
+    "_doc_chart": "单值-移动极差图为默认（本项目 1 点/分钟量级足够）。子组数达标时会同时给出 Xbar-R。",
+    "autocorr_warn": 0.5,
+    "_doc_autocorr_warn": "滞后 1 自相关超过该值即判定序列强自相关，需要提示：Western Electric 判异准则假设样本相互独立，强自相关下 WE2/WE5/WE6 会几乎恒真。实测 2026-08-01 去重后序列的 lag-1 自相关：PW_T_CYC 0.961、AT_P_NACC_A1 0.979、PW_L_B 0.800、PW_V_CF 0.713、PW_T_SUM 0.659、RE_S_I_A 0.623，全部远超 0.5。",
+    "rules": [
+      {
+        "id": "WE1",
+        "name": "1 点超出 3σ",
+        "enabled": true,
+        "k": 3.0,
+        "_doc": "唯一默认启用。只依赖单点与限值的关系，对自相关最不敏感。"
+      },
+      {
+        "id": "WE2",
+        "name": "连续 9 点在中心线同侧",
+        "enabled": false,
+        "n": 9,
+        "_doc": "默认关闭：序列 lag-1 自相关 0.62~0.98，9 点同侧几乎必然发生。实测 PW_T_CYC 残差图 350 点触发 29 段、AT_P_NACC_A1 26252 点触发 2751 段。需要时用 spc_rules.py --all 打开，并接受「命中率高不代表失控」。"
+      },
+      {
+        "id": "WE3",
+        "name": "连续 6 点单调递增或递减",
+        "enabled": false,
+        "n": 6,
+        "_doc": "默认关闭：平台+跳变序列的爬坡段天然连续单调，实测 PW_L_B 736 点触发 10 段、AT_P_NACC_A1 触发 1498 段。"
+      },
+      {
+        "id": "WE4",
+        "name": "连续 14 点上下交替",
+        "enabled": false,
+        "n": 14
+      },
+      {
+        "id": "WE5",
+        "name": "连续 3 点中 2 点超出 2σ 同侧",
+        "enabled": false,
+        "n": 3,
+        "k": 2.0,
+        "hit": 2,
+        "_doc": "默认关闭：窗口最短、最容易饱和，实测 AT_P_NACC_A1 触发 1093 段（占全部 26252 点）。"
+      },
+      {
+        "id": "WE6",
+        "name": "连续 5 点中 4 点超出 1σ 同侧",
+        "enabled": false,
+        "n": 5,
+        "k": 1.0,
+        "hit": 4,
+        "_doc": "默认关闭：1σ 带太窄，强自相关下连续 5 点里 4 点同侧是常态。"
+      },
+      {
+        "id": "WE7",
+        "name": "连续 15 点在 1σ 内",
+        "enabled": false,
+        "n": 15,
+        "k": 1.0
+      },
+      {
+        "id": "WE8",
+        "name": "连续 8 点在 1σ 外",
+        "enabled": false,
+        "n": 8,
+        "k": 1.0
+      }
+    ],
+    "_doc_rules": "Western Electric 判异准则。WE4/WE7/WE8 默认关闭 —— 对本项目的采样密度误报率偏高，且对压铸工艺的解释价值有限。",
+    "tier_rules": {
+      "enabled": [
+        "red_3sigma_3"
+      ],
+      "rules": {
+        "yellow_2sigma_2": {
+          "rule_index": 9,
+          "tier": "yellow",
+          "n": 2,
+          "k": 2.0,
+          "desc": "连续2点超出同侧2σ（黄灯预警）"
+        },
+        "yellow_trend_7": {
+          "rule_index": 10,
+          "tier": "yellow",
+          "n": 7,
+          "desc": "连续7点单调上升或下降（黄灯预警）"
+        },
+        "red_3sigma_3": {
+          "rule_index": 11,
+          "tier": "red",
+          "n": 3,
+          "k": 3.0,
+          "desc": "连续3点超出同侧3σ（红灯行动）"
+        },
+        "red_run_8": {
+          "rule_index": 12,
+          "tier": "red",
+          "n": 8,
+          "desc": "连续8点位于中心线同侧（红灯行动）"
+        }
+      },
+      "_doc_enabled": "黄灯/红灯两级业务预警（质量层 quality_control/spc_tier_rules.py，规则号 9-12，与 WE1-WE8 并存）。**默认只开 red_3sigma_3**：本项目点位强自相关（lag-1 见 _doc_autocorr_warn），yellow_2sigma_2 / yellow_trend_7 / red_run_8 在强自相关序列上几乎是必然事件，开了会产生大量与工艺无关的误报。要开启请先把点位换成去相关后的残差序列，或显式接受误报率。",
+      "_doc_rules": "规则参数：n = 连续点数门槛；k = 以 σ 为单位的位置门槛（仅阈值型规则有）。这里写的是「说明性配置」——判定逻辑在代码里，改 n/k 需要同步改代码；真正可在线切换的只有 enabled 列表。"
+    },
+    "capability": {
+      "requires_spec": true,
+      "cpk_good": 1.33,
+      "cpk_marginal": 1.0,
+      "ppk_good": 1.33,
+      "_doc_requires_spec": "无规范限（lsl/usl 为 null）时**禁止**计算 Cp/Cpk。技能必须输出 Cpk=null，并给出「由实测分布反推的建议控制限」，同时注明建议限不是规范限。",
+      "suggested_limits": {
+        "method": "mean_plus_minus_k_sigma",
+        "k": 3.0,
+        "_doc": "建议限口径：均值 ± k 倍标准差。仅作为过程监控参考线，不得写入 lsl/usl 字段。"
+      }
+    }
+  },
+  "data_quality": {
+    "freeze": {
+      "min_run_sec": 1800,
+      "min_run_samples": 30,
+      "sync_tolerance_sec": 300,
+      "warmup_sec": 300,
+      "min_distinct_after": 3,
+      "min_keep_ratio": 0.1,
+      "_doc": "冻结（寄存器不刷新）判定：连续取值完全相同的段，跨度 ≥ min_run_sec 或样本数 ≥ min_run_samples 即算冻结。只看**开头**的冻结段（后续长时间恒定多半是设备待机/倍率保持，不是采集问题）。若 ≥2 条 series 的冻结前缀在同一时刻结束（容差 sync_tolerance_sec），判为采集链路同时冻结，下游必须裁掉该前缀再分析；warmup_sec 是解冻后额外丢弃的缓冲，因为解冻那一跳是采集行为而不是工艺变化。实测 2026-08-01：13 个工艺点里有 11 个从 00:00:01 恒定到 09:41:06（582 个样本 / 9.68 h），当天可用数据只有 09:41 之后的 14.3 h。  min_distinct_after：解冻后至少要有这么多个不同取值，才把它前面的恒定段当冻结——否则像 SPINDLE_OVERRIDE（整天只有 100.0 一个值）这种设定值序列会把整批数据的裁剪点拖到 16:39，白丢 14 万样本。min_keep_ratio：裁完至少要剩下这个比例的样本，否则不裁。"
+    },
+    "coverage": {
+      "min_ratio": 0.9,
+      "warn_ratio": 0.95,
+      "_doc": "逐 series 行数对账：某条 series 实到行数 / 字典记录的应有行数（count - invalidRows）< min_ratio 判 FAIL。min_ratio 同时用于「合计行数不一致」时区分 WARN。注意早期版本曾按 intervalP50Ms 推算理论样本数，实测无效——现场点位是非均匀采样（变化才上报），A_AXIS_LOAD 间隔 p50=9s 但实际均值 17s，理论值会算出 52%~730% 的假覆盖率，已废弃。"
+    },
+    "arrive_lag": {
+      "p95_warn_ms": 5000,
+      "max_fail_ms": 60000,
+      "_doc": "arriveLagMs（collectTime → arriveTime）的延迟。p95 超 warn 提示链路慢；单点超 fail 记该点为迟到数据。"
+    },
+    "reject_ratio": {
+      "warn": 0.02,
+      "fail": 0.05,
+      "_doc": "拒绝表行数占比。本项目实测 4320/212847 = 2.03%，刚好在 warn 线上 —— 这是**已知的 3 个全无效点位**造成的，不是链路故障，判定时必须结合点位清单。"
+    },
+    "known_rejects": {
+      "points": [
+        "VACU2_V_VAC_I",
+        "VI2_P_VAC_MIN",
+        "VI_V_EVAC"
+      ],
+      "_doc_points": "这 3 个点位全天取值均为无效哨兵 -1e7（valueMode=all_invalid），属于**上游未接信号**，其拒绝行不应计入链路质量扣分。清单由 dict/point_dictionary.json 的 valueMode 字段确认；变更前请先与现场核对。"
+    },
+    "rollup": {
+      "max_age_min": 30,
+      "max_offset_ms": 1000,
+      "_doc": "1 分钟 rollup（bucket=<bucket>_1m，measurement=<m>_1m，任务 cc_diecast_rollup_1m_mean）的一致性检查：表内 series 集合必须与 tmp/downsample_plan.json 里 tasks[*].points 的白名单**完全一致**——多出计划外的 series 判 FAIL（旧白名单回补的残留行会污染高频分析），缺计划内的判 WARN。max_age_min / max_offset_ms 保留给任务新鲜度与 timeSrc 偏差检查。"
+    },
+    "invariants": {
+      "expected_tags": [
+        "dataType",
+        "deviceId",
+        "paramCode"
+      ],
+      "expected_fields": [
+        "arriveLagMs",
+        "batchId",
+        "paramValue",
+        "shift"
+      ],
+      "shift_must_be_field": true,
+      "reserved_measurements_empty": [
+        "equipment_status",
+        "equipment_alarm"
+      ],
+      "ts_utc8_max_rows": 0,
+      "_doc": "存储模型不变量。任何一条被破坏都说明 schema 漂移，必须 FAIL 并阻止下游分析。"
+    },
+    "verdict": {
+      "fail_blocks_analysis": true,
+      "_doc_fail_blocks_analysis": "PASS/WARN/FAIL 三分档。FAIL 时下游分析技能必须拒绝给出结论（只输出数据质量问题），避免「用坏数据得出好结论」。"
+    }
+  },
+  "downtime": {
+    "_doc": "停机事件与六大损失口径。时序库里**没有** equipment_status / equipment_alarm 两张表，停机时刻只能由 PW_T_CYC 相邻读数的时间间隔反推，因此 source=inferred 下的全部结论都是**推断值**，置信度恒为 low，不得表述为「设备处于故障状态」。",
+    "source_preference": "inferred",
+    "_doc_source_preference": "inferred = 由循环时间间隔推断停机；mes = 直接读 MES 停机记录。当前只有前者可用。切到 mes 只需改这一个值 + 让事件走 MES 分支，不需要改动调用方；MES 停机流所需字段见 conf/cc_collection_manifest.json 第 59/60/68/69 项（开机/停机时刻、停机原因码）。",
+    "max_gap_sec": 90,
+    "_doc_max_gap_sec": "相邻两个循环读数间隔超过它就当作一次停机。默认 90 s ≈ 1.5 × 中位循环时间（实测 94.387 s）。调小会把正常慢循环误判成停机，调大会吞掉短停。",
+    "min_event_sec": 0,
+    "_doc_min_event_sec": "低于该时长的停机不计入总计。默认 **0**，为了让总数与 cc-cycle-time 的 stop_events() 完全一致（实测 23 次 / 14,777.5 s）。觉得瞬时停是噪声时可以调到 60 再跑一次对比，但两个技能的口径就不一致了，必须在结论里说明。",
+    "shift_boundary_split": true,
+    "_doc_shift_boundary_split": "跨班停机（A 白班 08:00–20:00 / B 夜班 20:00–次日 08:00）在 20:00 处按重叠时长比例切分后分别计入两个班次。实测跨班次事件 **0 次**（本次数据里没有一次停机横跨 20:00），A 班 18 次 / 7,373 s、B 班 5 次 / 7,404 s。",
+    "buckets": [
+      {
+        "code": "long",
+        "label": "长停（≥30 min）",
+        "minSec": 1800,
+        "maxSec": null,
+        "loss": "fault",
+        "counted": true
+      },
+      {
+        "code": "mid",
+        "label": "中停（5–30 min）",
+        "minSec": 300,
+        "maxSec": 1800,
+        "loss": "fault",
+        "counted": true
+      },
+      {
+        "code": "short",
+        "label": "短停（1–5 min）",
+        "minSec": 60,
+        "maxSec": 300,
+        "loss": "micro_stop",
+        "counted": true
+      },
+      {
+        "code": "micro",
+        "label": "瞬时（<1 min）",
+        "minSec": 0,
+        "maxSec": 60,
+        "loss": "micro_stop",
+        "counted": false
+      }
+    ],
+    "_doc_buckets": "停机分档，boundary 为左闭右开（maxSec=null 表示不设上限）。counted=false 的档仍然统计次数与时长，但不计入「有效停机总时长」，避免把每一次瞬时停顿都累加成停机。实测分布：长停 2 次 / 8,573 s、中停 6 次 / 3,780 s、短停 13 次 / 2,312 s、瞬时 2 次 / 112 s。"
+  },
+  "oee": {
+    "_doc": "OEE 三要素与整值门禁。**本工程永不输出 OEE 整值**：产量计数（模次）与合格/废品数两个数据源在时序库中完全不存在，takt_time_s 也为 null，三要素里两项永久 blocked、一项只有代理值。",
+    "element_labels": {
+      "availability": "可用率",
+      "performance": "性能率",
+      "quality": "合格率"
+    },
+    "_doc_element_labels": "三要素的中文名，只影响展示。",
+    "value_digits": 2,
+    "_doc_value_digits": "要素代理值的小数位。整值本身不适用——整值被禁止输出。",
+    "integer_output_requires": [
+      "oee.availability",
+      "oee.performance",
+      "oee.quality"
+    ],
+    "_doc_integer_output_requires": "整值放行的必要条件：这三个要素的 status 必须全部为 ready，且 source 全部为 measured（不允许任何一项走代理）。门禁**只有一处实现** —— cc_kpi.integer_allowed()；cc-oee 只转发，不得重新实现。数据补齐后自动解锁，无需改代码。"
+  },
+  "multivariate": {
+    "_doc": "多参数联合失控（Hotelling T²）口径。用一组参数当向量监控，捕捉「每个参数各自都在控制限内、但组合不可能出现」的情形。实测 PW_P_IMMAX 与 PW_P_IMR0 的 r = +0.9989，单变量 SPC 对这类组合完全失明。",
+    "shrinkage_lambda": 0.1,
+    "_doc_shrinkage_lambda": "协方差收缩系数 λ，Σ(λ) = (1−λ)Σ + λ·diag(Σ)，钳制在 [0,1]。**对角元素不变**，只压缩非对角项，所以它救不了「两列完全相同」的奇异矩阵——那种情况必须靠 collinear_r 剔除。",
+    "train_min": 30,
+    "_doc_train_min": "拟合协方差所需的最少行数。低于它直接报错，不做「先用 5 行凑一个 Σ」。",
+    "train_frac": 0.5,
+    "_doc_train_frac": "前多少比例的行用来拟合基线，其余用来监控，钳制在 [0.2, 0.9]。单日数据无法滚动重建，只能按时间前后切。",
+    "ucl_alpha": 0.01,
+    "_doc_ucl_alpha": "上控制限的显著性水平，UCL = χ²(p, 1−α)。用 Wilson–Hilferty 近似（纯标准库），p=1 时误差 −2.4 %（3.7468 vs 3.841），p 越大越准。实测 p=12 → UCL 26.246，p=6 → UCL 16.843。",
+    "contrib_top_n": 5,
+    "_doc_contrib_top_n": "MYT 分解后默认展示的贡献最大的参数个数。占比可以超过 100 % 或为负（其余参数相互抵消），这是数学性质不是 bug。",
+    "align_tol_sec": 30,
+    "_doc_align_tol_sec": "异源参数对齐的时间容差，默认 30 s = 采样间隔的一半。**这条直接决定结论对错**：容差 5 s 时 890 行只对齐到 103 行（11.6 %），失控率 39.8 %、T² 峰值 1,802,812，看起来像数据烂；改成 30 s 后对齐 888/890（99.8 %），失控率 4.2 %、峰值 3,633.97。永远先看保留率再看结论。",
+    "collinear_r": 0.999,
+    "_doc_collinear_r": "|r| 超过它就视为完全共线，拟合前剔除后出现的那个参数。实测：SP-YZ-JQ0648 的 FEED_OVERRIDE 与 SPINDLE_OVERRIDE 逐点相等（r=+1.0000）；SP-YZ-JQ0443 的 PW_P_IMR0 与 PW_P_IMMAX r=+0.9997。不剔除会导致 Gauss–Jordan 第一个主元就崩。注意判方差与共线**必须用训练段**，不能拿全量数据判——FEED_OVERRIDE 全量标准差 2.637，训练段内却恒定为 100 %。",
+    "groups": {
+      "process": {
+        "device": "SP-YZ-JQ0443",
+        "label": "11#布勒压铸机",
+        "note": "压铸工艺参数组：压射/增压/蓄能器/循环时间。params 留空表示取该设备全部可统计点位（13 个）。"
+      },
+      "cnc_axis": {
+        "device": "SP-YZ-JQ0648",
+        "label": "加工中心",
+        "note": "CNC 轴负载与进给组（8 个点位）。params 留空表示自动取可统计点位。"
+      }
+    },
+    "_doc_groups": "变量组声明。声明过的设备不会再自动组一次（否则同一台设备出现两遍）。只有物理上同时刻同工位一起变化的点位才该放进同一组；跨设备的组合没有物理依据。"
+  },
+  "per_point": {
+    "_doc": "单点覆盖，键 = paramCode。优先级高于上面的全局阈值。留空表示用全局值。",
+    "PW_T_CYC": {
+      "cycle_time": true,
+      "anomaly": {
+        "methods": [
+          "mad",
+          "change_point"
+        ],
+        "mad_threshold": 3.5
+      }
+    },
+    "PW_F_LCTR": {
+      "anomaly": {
+        "enabled": false
+      },
+      "skip_reason": "读数达到 2.21e7，量纲明显错误（kN 级锁模力不可能是千万级）；在单位/量程确认前不参与任何波动分析，避免把量纲错误当成工艺异常。"
+    },
+    "AT_P_NACC_A1": {
+      "anomaly": {
+        "mad_threshold": 3.0
+      },
+      "note": "蓄能器压力是保压能力的前置条件，一旦偏移会影响 PW_P_IMMAX / PW_P_IMR0，RCA 中优先级最高。"
+    }
+  }
+}

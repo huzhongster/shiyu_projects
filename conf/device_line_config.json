@@ -1,0 +1,82 @@
+{
+  "configVersion": "1.0.0",
+  "description": "长城汽车压铸车间设备主数据 —— 补齐源 CSV 缺失的产线/车间/工位/设备类型维度。CSV 只提供 dId / device_id / device_name 三元组，其余业务维度在此维护。",
+  "updatedAt": "2026-11-03 20:00:00",
+
+  "line": {
+    "lineCode": "CC-DIECAST",
+    "lineName": "长城汽车压铸车间",
+    "workshop": "压铸车间",
+    "timezone": "Asia/Shanghai",
+    "note": "lineCode 会作为 InfluxDB tag 写入，用于多产线共库时隔离。"
+  },
+
+  "shifts": {
+    "A": { "start": "08:00", "end": "20:00", "name": "白班" },
+    "B": { "start": "20:00", "end": "08:00", "name": "夜班" },
+    "note": "北京时间。未落在 A 班区间的一律归 B 班，由 ts_common.resolve_shift() 统一判定。"
+  },
+
+  "devices": [
+    {
+      "dId": "8349ddeec45c41d9aa7ca7c71e4aaf3f",
+      "deviceId": "SP-YZ-JQ0443",
+      "deviceName": "11#布勒压铸机",
+      "deviceKind": "die_casting_machine",
+      "deviceKindName": "压铸机",
+      "vendor": "Bühler",
+      "workstationCode": "CC-DC-01",
+      "lineCode": "CC-DIECAST",
+      "workshop": "压铸车间",
+      "pointCount": 59,
+      "rowCount": 143602,
+      "tsdbSeries": "cc_diecast_sp_yz_jq0443",
+      "note": "本批数据主力设备，占全部行数 67.5%；含 AT_/PW_/VI_/RE_/FK_/E_ 六大点位族。"
+    },
+    {
+      "dId": "b1b53e57dfa64ba2b516a42052fa2906",
+      "deviceId": "SP-YZ-JQ0648",
+      "deviceName": "加工中心",
+      "deviceKind": "machining_center",
+      "deviceKindName": "加工中心(CNC)",
+      "vendor": "",
+      "workstationCode": "CC-CNC-01",
+      "lineCode": "CC-DIECAST",
+      "workshop": "压铸车间",
+      "pointCount": 12,
+      "rowCount": 59064,
+      "tsdbSeries": "cc_diecast_sp_yz_jq0648",
+      "note": "CNC 通用点位：各轴负载、进给/主轴倍率、进给速度、主轴转数。"
+    },
+    {
+      "dId": "83bb069034f04188a1f2e864dd3e8c07",
+      "deviceId": "SP-YZ-JQ0774",
+      "deviceName": "清洗机",
+      "deviceKind": "washing_machine",
+      "deviceKindName": "清洗机",
+      "vendor": "",
+      "workstationCode": "CC-WASH-01",
+      "lineCode": "CC-DIECAST",
+      "workshop": "压铸车间",
+      "pointCount": 4,
+      "rowCount": 5760,
+      "tsdbSeries": "cc_diecast_sp_yz_jq0774",
+      "note": "VB300/VB400 为设定值，VW600/VW700 为实时值。"
+    },
+    {
+      "dId": "a755ec16c2444f7bac9e36b7aa976aa2",
+      "deviceId": "SP-YZ-JQ0796",
+      "deviceName": "拧紧机",
+      "deviceKind": "tightening_machine",
+      "deviceKindName": "拧紧机",
+      "vendor": "",
+      "workstationCode": "CC-TIGHT-01",
+      "lineCode": "CC-DIECAST",
+      "workshop": "压铸车间",
+      "pointCount": 3,
+      "rowCount": 4421,
+      "tsdbSeries": "cc_diecast_sp_yz_jq0796",
+      "note": "点位编码为 MES 内部号（D000xxxx），中文名即物理含义。"
+    }
+  ]
+}

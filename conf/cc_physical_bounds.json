@@ -1,0 +1,131 @@
+{
+  "_meta": {
+    "version": "1.0.0",
+    "description": "物理边界表（只读约束层）。给「由实测分布反推的试运行规范限」做物理裁剪：任何工程上不可能出现的限值都不得写进 conf/cc_spec_limits.json。",
+    "why": "PW_T_CYC(循环时间) 原始数据 min=0.0s / max=6610.229s，而 mean=115.58s —— 说明采集端存在丢点/超时记 0 与跨班残留的长读数。若直接 μ±kσ，下界会算成负数，得到一个物理上不存在的规范限。",
+    "convention": "min/max 为闭区间；null 表示该侧不做裁剪（不要猜）。paramOverrides 优先级高于 physicalQuantity，键为 paramCode（大写）。",
+    "onClamp": "裁剪发生时该侧限值被钉到边界，并把 sided 标记为 'upper'(只有上限有效) 或 'lower'(只有下限有效)，最终可能退化成单侧规格 —— 这是有意为之：单侧规格也是规格，_spc.capability 本来就支持。",
+    "aiGenerated": true,
+    "reviewRequired": "边界值由脚本按物理量常识给出，工艺工程师应逐条复核；pressure / vacuum / temperature 三条最需要确认（表压 vs 绝压、是否允许负值）。",
+    "updatedAt": "2026-11-04 00:00:00"
+  },
+  "physicalQuantity": {
+    "duration": {
+      "min": 0.0,
+      "max": null,
+      "unit": "s",
+      "note": "时长不可能为负；0 值通常是丢点占位，交由 trim 处理而不是靠边界"
+    },
+    "count": {
+      "min": 0.0,
+      "max": null,
+      "unit": "count",
+      "note": "计数不可能为负"
+    },
+    "volume": {
+      "min": 0.0,
+      "max": null,
+      "unit": "ml",
+      "note": "容积不可能为负"
+    },
+    "thickness": {
+      "min": 0.0,
+      "max": null,
+      "unit": "mm",
+      "note": "厚度不可能为负"
+    },
+    "stroke": {
+      "min": 0.0,
+      "max": null,
+      "unit": "mm",
+      "note": "行程不可能为负"
+    },
+    "displacement": {
+      "min": 0.0,
+      "max": null,
+      "unit": "mm",
+      "note": "位移量为绝对位置时非负；若为相对位移请用 paramOverrides 置 null"
+    },
+    "position": {
+      "min": 0.0,
+      "max": null,
+      "unit": "mm",
+      "note": "绝对位置编码非负"
+    },
+    "velocity": {
+      "min": 0.0,
+      "max": null,
+      "unit": "mm/s",
+      "note": "速度幅值非负；若点位记录的是带符号方向速度请用 paramOverrides 置 null"
+    },
+    "rotational_speed": {
+      "min": 0.0,
+      "max": null,
+      "unit": "rpm",
+      "note": "转速非负"
+    },
+    "force": {
+      "min": 0.0,
+      "max": null,
+      "unit": "kN",
+      "note": "锁模力/顶出力非负"
+    },
+    "pressure": {
+      "min": 0.0,
+      "max": null,
+      "unit": "bar",
+      "note": "按表压非负处理。若该点位实际是绝压或真空度（可为负），请在 paramOverrides 里置 min=null —— 这条最需要工艺确认"
+    },
+    "vacuum": {
+      "min": null,
+      "max": null,
+      "unit": null,
+      "note": "真空度可能是负表压、也可能是正绝压，方向不确定 → 不裁剪，等工艺确认单位后再填"
+    },
+    "temperature": {
+      "min": null,
+      "max": null,
+      "unit": "℃",
+      "note": "温度可以为负（环境/冷启动），不裁剪"
+    },
+    "percent": {
+      "min": 0.0,
+      "max": 100.0,
+      "unit": "%",
+      "note": "百分比闭区间"
+    },
+    "load_percent": {
+      "min": 0.0,
+      "max": 100.0,
+      "unit": "%",
+      "note": "负载率闭区间"
+    },
+    "switch": {
+      "min": 0.0,
+      "max": 1.0,
+      "unit": null,
+      "note": "开关量只有 0/1，规范限没有意义 —— 生成器应直接跳过，这里仅作最后一道防线"
+    },
+    "process": {
+      "min": null,
+      "max": null,
+      "unit": null,
+      "note": "工艺参数（模式号/配方号等）不是物理量，不裁剪"
+    }
+  },
+  "paramOverrides": {
+    "PW_T_CYC": {
+      "min": 0.0,
+      "max": null,
+      "note": "循环时间：实测 min=0.0（丢点占位）、max=6610.229（跨班残留），必须裁掉负下界"
+    }
+  },
+  "skipPhysicalQuantity": [
+    "switch",
+    "process"
+  ],
+  "skipNotes": {
+    "switch": "开关量做的是状态翻转/占比分析，μ±kσ 无物理含义",
+    "process": "工艺模式号/配方号为离散枚举，不能做能力分析"
+  }
+}

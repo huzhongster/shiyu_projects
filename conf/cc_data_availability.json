@@ -1,0 +1,129 @@
+{
+  "_meta": {
+    "probe_version": 7,
+    "probed_at": "2026-11-16T20:20:01+08:00",
+    "probed_by": "availability_probe.py",
+    "window": {
+      "start": "2026-08-01T00:00:01+08:00",
+      "stop": "2026-08-10T23:59:58+08:00",
+      "span_hours": 240.0,
+      "note": "窗口 = 实测首末时间（北京时间）；任何超出该范围的同比/环比/周月趋势都是 insufficient_history"
+    },
+    "how_to_refresh": "cd skills/cc-data-gap && python3 scripts/availability_probe.py --fmt table",
+    "stale_after_days": 7,
+    "_doc": "本文件是「实测层」快照：只存行数与首末时间，不存任何结论。语义判断在 skills/_shared/cc_kpi.py，人工判定在 conf/cc_collection_manifest.json。三者互不覆盖。",
+    "_doc_rows": "rows=null 表示尚未探测（不等于 0）。闸门判定时 null 与 0 同效（都算未就绪），但报告里要区分开。",
+    "probe_version_note": "每次运行 +1；cc_kpi 用 probed_at 判断快照是否过期"
+  },
+  "influx": {
+    "bucket": "changcheng_line_ts",
+    "_present_measurements": [
+      "equipment_ts",
+      "equipment_ts_reject"
+    ],
+    "measurements": {
+      "equipment_ts": {
+        "rows": 1533121,
+        "series": 75,
+        "first_ms": 1785513601001,
+        "last_ms": 1786377598001,
+        "first_text": "2026-08-01 00:00:01",
+        "last_text": "2026-08-10 23:59:58",
+        "fields": [
+          "arriveLagMs",
+          "batchId",
+          "paramValue",
+          "shift"
+        ],
+        "tags": [
+          "deviceId",
+          "paramCode",
+          "dataType"
+        ],
+        "status": "ingesting",
+        "field": "paramValue"
+      },
+      "equipment_ts_reject": {
+        "rows": 53634,
+        "series": 9,
+        "status": "ingesting",
+        "note": "被质量规则拒绝的行，可审计；10 天合计 53,634 条，主表 1,533,121 + reject 53,634 = 1,586,755 = 源 CSV 总行数",
+        "first_ms": 1785513606000,
+        "last_ms": 1786377546001,
+        "field": "batchId",
+        "fields": [
+          "batchId",
+          "detail",
+          "deviceName",
+          "rawValue",
+          "shift"
+        ],
+        "first_text": "2026-08-01 00:00:06",
+        "last_text": "2026-08-10 23:59:06"
+      },
+      "equipment_status": {
+        "rows": 0,
+        "series": 0,
+        "status": "measurement_absent",
+        "note": "bucket 内根本没有这个 measurement（schema.measurements 只返回 equipment_ts / equipment_ts_reject）。开机/待机/故障/换模的分钟级状态流未接入。"
+      },
+      "equipment_alarm": {
+        "rows": 0,
+        "series": 0,
+        "status": "measurement_absent",
+        "note": "同上，报警码/故障码流未接入；CSV 里 errorFlag 恒为 0，MQTT alarmCode 为空。"
+      },
+      "equipment_ts_1m": {
+        "rows": 119561,
+        "series": 9,
+        "status": "ingesting",
+        "note": "1 分钟预聚合 measurement，在**独立 bucket** changcheng_line_ts_1m 里；由 InfluxDB 任务 cc_diecast_rollup_1m_mean 维护，只覆盖 8 个高频 series。任务不回填历史：倒灌历史数据后必须跑 create_downsample_tasks.py --backfill-from/--backfill-to，否则分钟表在历史区间是空的。",
+        "bucket": "changcheng_line_ts_1m",
+        "field": "paramMean",
+        "first_ms": 1785513600000,
+        "last_ms": 1786377540000,
+        "first_text": "2026-08-01 00:00:00",
+        "last_text": "2026-08-10 23:59:00"
+      }
+    }
+  },
+  "mysql": {
+    "database": "changcheng_plc",
+    "tables": {
+      "cc_capability_index": {
+        "rows": 42,
+        "status": "ok",
+        "note": "能力指数持久化表；首次 probe 时填充"
+      }
+    }
+  },
+  "config": {
+    "takt_time_s": null,
+    "specs": {
+      "points_total": 78,
+      "with_spec": 20,
+      "with_both_limits": 13,
+      "engineering": 0,
+      "source_declared": 0,
+      "revision": 110
+    },
+    "shift_field": {
+      "present": true,
+      "values": [
+        "A",
+        "B",
+        "note"
+      ]
+    },
+    "points": {
+      "total": 78,
+      "analyzable": 22,
+      "skipped": 56,
+      "skip_reasons": {
+        "constant": 53,
+        "all_invalid": 3
+      }
+    },
+    "_doc_takt_time_s": "理论节拍是 MES 工艺主数据，采集清单里没有这一项。为 null 时性能率结构性不可算——禁止用实测中位数反推。"
+  }
+}

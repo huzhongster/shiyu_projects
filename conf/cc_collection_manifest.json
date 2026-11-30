@@ -1,0 +1,1571 @@
+{
+  "_meta": {
+    "source": "docs/长城精工压铸工厂_AI预测性维护_数据采集清单.md",
+    "source_origin": "长城精工压铸工厂_AI预测性维护_数据采集清单 (1) 的副本.xlsx",
+    "item_count": 83,
+    "version": 1,
+    "updated_at": "2026-11-04",
+    "probed_against": "2026-08-01 实测（4 设备 / 78 点位 / 208,527 行）",
+    "status_vocabulary": {
+      "present": "有真实可变数据，可直接参与计算",
+      "partial": "有相关点位但语义或覆盖面不足（恒定值、单值代替曲线、仅设定值等），只能作代理",
+      "derived": "本身不是采集项，但可由现有数据 + conf 配置算出",
+      "reserved": "时序表 / 点位已建但 0 行，接线即通，不需要改代码",
+      "absent": "完全没有，需要新增采集或新增系统对接"
+    },
+    "field_note": "map[] 里的 param 必须能在 dict/point_dictionary.json 里查到；semantics 说明该点位与清单项的语义差异。status / map / note 是人工判定结果，由 cc-data-gap 的 manifest_lint 校验。",
+    "map_match_vocabulary": {
+      "exact": "该点位就是这项数据的载体（省略时默认）",
+      "candidate": "可用但语义有偏差，需人工确认",
+      "rejected": "核对过但不匹配，保留为负面证据避免重复排查"
+    },
+    "item_flags": {
+      "computed": "该清单项由其它项计算得出，没有直接点位映射（如 Cpk、OEE）",
+      "sources": "该清单项落到哪张表/哪个 measurement 上；availability_probe 会填行数，_gap 用它做证据"
+    }
+  },
+  "categories": {
+    "A": "A.压铸机主机与液压系统",
+    "B": "B.熔炼与保温炉",
+    "C": "C.压铸模具",
+    "D": "D.每模次工艺参数",
+    "E": "E.质量检验数据",
+    "F": "F.生产/OEE",
+    "G": "G.维保与维修",
+    "H": "H.能源与物料",
+    "I": "I.环境与安全",
+    "J": "J.质量追溯与谱系"
+  },
+  "items": [
+    {
+      "no": 1,
+      "cat": "A",
+      "sub": "主机动力",
+      "name": "主电机电流/有功功率",
+      "fields": [
+        "I_rms",
+        "P_kW",
+        "cosφ"
+      ],
+      "unit": "A/kW",
+      "proto": "Modbus / OPC UA",
+      "freq": "1s",
+      "pri": "P0",
+      "status": "absent",
+      "note": "78 个点位里没有任何电流/功率类 paramCode；PW_ 前缀是 Pressure 不是 Power"
+    },
+    {
+      "no": 2,
+      "cat": "A",
+      "sub": "主机动力",
+      "name": "主泵出口压力",
+      "fields": [
+        "P_pump"
+      ],
+      "unit": "bar",
+      "proto": "OPC UA",
+      "freq": "1s",
+      "pri": "P0",
+      "status": "partial",
+      "map": [
+        {
+          "device": "SP-YZ-JQ0443",
+          "param": "AT_P_NMUL_A",
+          "semantics": "增压器压力，不是主泵出口压力"
+        }
+      ],
+      "note": "可作液压系统压力水平的代理，但不能替代主泵出口压力"
+    },
+    {
+      "no": 3,
+      "cat": "A",
+      "sub": "液压状态",
+      "name": "液压油温度",
+      "fields": [
+        "T_oil"
+      ],
+      "unit": "℃",
+      "proto": "OPC UA",
+      "freq": "5s",
+      "pri": "P0",
+      "status": "absent"
+    },
+    {
+      "no": 4,
+      "cat": "A",
+      "sub": "液压状态",
+      "name": "液压油液位",
+      "fields": [
+        "L_oil"
+      ],
+      "unit": "%",
+      "proto": "OPC UA",
+      "freq": "事件/1min",
+      "pri": "P0",
+      "status": "absent"
+    },
+    {
+      "no": 5,
+      "cat": "A",
+      "sub": "液压状态",
+      "name": "回油过滤压差",
+      "fields": [
+        "ΔP_filter"
+      ],
+      "unit": "bar",
+      "proto": "OPC UA",
+      "freq": "1min",
+      "pri": "P1",
+      "status": "absent"
+    },
+    {
+      "no": 6,
+      "cat": "A",
+      "sub": "液压状态",
+      "name": "蓄能器氮气压力",
+      "fields": [
+        "P_acc"
+      ],
+      "unit": "bar",
+      "proto": "OPC UA / 点检",
+      "freq": "1h",
+      "pri": "P0",
+      "status": "partial",
+      "map": [
+        {
+          "device": "SP-YZ-JQ0443",
+          "param": "AT_P_NACC_A1",
+          "semantics": "蓄能器实时工作压力（2018 个不同取值），不是氮气预充压力"
+        }
+      ],
+      "note": "氮气预充压力需要停机点检才能测，实时工作压力只能间接反映衰减"
+    },
+    {
+      "no": 7,
+      "cat": "A",
+      "sub": "液压状态",
+      "name": "液压油污染度/黏度/水分",
+      "fields": [
+        "NAS等级",
+        "运动黏度",
+        "水分ppm"
+      ],
+      "unit": "-/ppm",
+      "proto": "LIMS / 手工",
+      "freq": "月度",
+      "pri": "P1",
+      "status": "absent"
+    },
+    {
+      "no": 8,
+      "cat": "A",
+      "sub": "合模机构",
+      "name": "合模力/锁模力",
+      "fields": [
+        "F_clamp"
+      ],
+      "unit": "kN",
+      "proto": "OPC UA",
+      "freq": "每模次",
+      "pri": "P0",
+      "status": "present",
+      "map": [
+        {
+          "device": "SP-YZ-JQ0443",
+          "param": "PW_F_LCTR",
+          "semantics": "锁模力 60s 周期读数，373 个不同取值"
+        }
+      ]
+    },
+    {
+      "no": 9,
+      "cat": "A",
+      "sub": "合模机构",
+      "name": "哥林柱应力/伸长",
+      "fields": [
+        "4柱分别应变"
+      ],
+      "unit": "με",
+      "proto": "边缘网关",
+      "freq": "1Hz",
+      "pri": "P1",
+      "status": "absent"
+    },
+    {
+      "no": 10,
+      "cat": "A",
+      "sub": "压射系统",
+      "name": "压射压力曲线",
+      "fields": [
+        "P(t) 100点/模次"
+      ],
+      "unit": "bar",
+      "proto": "OPC UA / Curve 接口",
+      "freq": "每模次 100Hz",
+      "pri": "P0",
+      "status": "absent",
+      "map": [
+        {
+          "device": "SP-YZ-JQ0443",
+          "param": "RE_P_IMI1",
+          "semantics": "最终压力曲线设定值，全天恒定 1440 个样本 1 个取值",
+          "match": "rejected"
+        }
+      ],
+      "note": "RE_P_IMI1/2/3 是设定值不是实测曲线；拿不到 100Hz 曲线就做不了压射头磨损模型",
+      "map_kind": "rejected",
+      "_match_note": "map 里列的是核对过的近似点位，结论是不匹配；保留用于防止后人重复排查"
+    },
+    {
+      "no": 11,
+      "cat": "A",
+      "sub": "压射系统",
+      "name": "压射速度曲线",
+      "fields": [
+        "v(t) 慢/快压射段"
+      ],
+      "unit": "m/s",
+      "proto": "OPC UA",
+      "freq": "每模次高频",
+      "pri": "P0",
+      "status": "partial",
+      "map": [
+        {
+          "device": "SP-YZ-JQ0443",
+          "param": "PW_V_CF",
+          "semantics": "压射冲头速度单值（366 个取值），不是曲线"
+        },
+        {
+          "device": "SP-YZ-JQ0443",
+          "param": "PW_V_MA_I",
+          "semantics": "金属过内浇口速度单值"
+        }
+      ],
+      "note": "RE_V_I1..I9/IBR 是分段设定值（全天恒定），不能当实测曲线"
+    },
+    {
+      "no": 12,
+      "cat": "A",
+      "sub": "压射系统",
+      "name": "压射行程/位置",
+      "fields": [
+        "S_piston"
+      ],
+      "unit": "mm",
+      "proto": "OPC UA",
+      "freq": "每模次",
+      "pri": "P0",
+      "status": "present",
+      "map": [
+        {
+          "device": "SP-YZ-JQ0443",
+          "param": "RE_S_I_A",
+          "semantics": "压射冲头位置，event_driven 6019 行 1135 个取值"
+        },
+        {
+          "device": "SP-YZ-JQ0443",
+          "param": "PW_S_PRE",
+          "semantics": "压缩行程"
+        }
+      ]
+    },
+    {
+      "no": 13,
+      "cat": "A",
+      "sub": "压射系统",
+      "name": "建压时间/建压失败次数",
+      "fields": [
+        "t_build",
+        "n_fail"
+      ],
+      "unit": "s/次",
+      "proto": "OPC UA",
+      "freq": "每模次",
+      "pri": "P0",
+      "status": "partial",
+      "map": [
+        {
+          "device": "SP-YZ-JQ0443",
+          "param": "PW_T_SUM",
+          "semantics": "总建压时间（148 个取值）"
+        }
+      ],
+      "note": "建压失败次数没有任何计数点位"
+    },
+    {
+      "no": 14,
+      "cat": "A",
+      "sub": "压射系统",
+      "name": "锤头（冲头）累计行程/次数",
+      "fields": [
+        "n_shots_cum"
+      ],
+      "unit": "次",
+      "proto": "OPC UA",
+      "freq": "每模次",
+      "pri": "P0",
+      "status": "absent",
+      "map": [
+        {
+          "device": "SP-YZ-JQ0796",
+          "param": "D0004144",
+          "semantics": "拧紧机「数量」，全天恒为 0，不是压铸模次计数",
+          "match": "rejected"
+        }
+      ],
+      "note": "没有模次计数器，这是 cc-oee 无法出整值与 cc-maintenance 无法做寿命预测的第一号缺口",
+      "map_kind": "rejected",
+      "_match_note": "map 里列的是核对过的近似点位，结论是不匹配；保留用于防止后人重复排查"
+    },
+    {
+      "no": 15,
+      "cat": "A",
+      "sub": "压射系统",
+      "name": "锤头润滑次数/颗粒消耗量",
+      "fields": [
+        "n_lube",
+        "m_lube"
+      ],
+      "unit": "次/g",
+      "proto": "OPC UA",
+      "freq": "每模次",
+      "pri": "P1",
+      "status": "absent"
+    },
+    {
+      "no": 16,
+      "cat": "A",
+      "sub": "振动",
+      "name": "主泵/主电机/导轨振动",
+      "fields": [
+        "加速度RMS",
+        "峭度",
+        "包络频谱"
+      ],
+      "unit": "g",
+      "proto": "边缘网关",
+      "freq": "10kHz 采集 / 10min 特征",
+      "pri": "P0",
+      "status": "absent",
+      "note": "PDM 的核心信号，缺失意味着所有基于振动的预测模型都跑不了"
+    },
+    {
+      "no": 17,
+      "cat": "A",
+      "sub": "冷却系统",
+      "name": "冷却水进/出水温度",
+      "fields": [
+        "T_in",
+        "T_out"
+      ],
+      "unit": "℃",
+      "proto": "OPC UA",
+      "freq": "5s",
+      "pri": "P0",
+      "status": "absent"
+    },
+    {
+      "no": 18,
+      "cat": "A",
+      "sub": "冷却系统",
+      "name": "冷却水流量/压力",
+      "fields": [
+        "Q_water",
+        "P_water"
+      ],
+      "unit": "L/min/bar",
+      "proto": "OPC UA",
+      "freq": "10s",
+      "pri": "P1",
+      "status": "partial",
+      "map": [
+        {
+          "device": "SP-YZ-JQ0443",
+          "param": "FK_SW_DFIX",
+          "semantics": "定模选择冷却（开关量，全天恒定）"
+        },
+        {
+          "device": "SP-YZ-JQ0443",
+          "param": "FK_SW_DMOB",
+          "semantics": "动模选择冷却（开关量，全天恒定）"
+        }
+      ],
+      "note": "只有冷却水路投用选择，没有温度/流量/压力，做不了水路堵塞预警"
+    },
+    {
+      "no": 19,
+      "cat": "A",
+      "sub": "气路",
+      "name": "压缩空气压力/真空度",
+      "fields": [
+        "P_air",
+        "P_vac"
+      ],
+      "unit": "bar/kPa",
+      "proto": "OPC UA",
+      "freq": "1s",
+      "pri": "P0",
+      "status": "partial",
+      "map": [
+        {
+          "device": "SP-YZ-JQ0443",
+          "param": "VI_P_ATM",
+          "semantics": "真空罐值 p Atm a，全天恒定"
+        },
+        {
+          "device": "SP-YZ-JQ0443",
+          "param": "VI2_P_VAC_MIN",
+          "semantics": "真空 D2 最小真空压力，all_invalid（哨兵 -10000000）"
+        },
+        {
+          "device": "SP-YZ-JQ0443",
+          "param": "VACU2_V_VAC_I",
+          "semantics": "VACU2 抽出容积，all_invalid"
+        },
+        {
+          "device": "SP-YZ-JQ0443",
+          "param": "VI_V_EVAC",
+          "semantics": "真空值 V evac，all_invalid"
+        }
+      ],
+      "note": "真空相关 9 个点位里 3 个全无效、其余恒定；真空压铸最关键的真空度实测值拿不到"
+    },
+    {
+      "no": 20,
+      "cat": "A",
+      "sub": "循环状态",
+      "name": "各阀/电磁阀动作次数与时间",
+      "fields": [
+        "n_valve_open",
+        "t_open"
+      ],
+      "unit": "次/ms",
+      "proto": "OPC UA",
+      "freq": "事件",
+      "pri": "P1",
+      "status": "absent"
+    },
+    {
+      "no": 21,
+      "cat": "B",
+      "sub": "温度场",
+      "name": "熔炉/保温炉铝液温度",
+      "fields": [
+        "T_al"
+      ],
+      "unit": "℃",
+      "proto": "OPC UA",
+      "freq": "1s",
+      "pri": "P0",
+      "status": "partial",
+      "map": [
+        {
+          "device": "SP-YZ-JQ0443",
+          "param": "PW_TMP_M",
+          "semantics": "熔炉金属温度，1440 个样本只有 1 个取值"
+        }
+      ],
+      "note": "点位存在但全天恒定，只能当设定值读，做不了温度波动分析"
+    },
+    {
+      "no": 22,
+      "cat": "B",
+      "sub": "燃烧系统",
+      "name": "烧嘴燃烧状态/火焰信号",
+      "fields": [
+        "burner_on",
+        "flame_ok"
+      ],
+      "unit": "0/1",
+      "proto": "OPC UA",
+      "freq": "1s",
+      "pri": "P0",
+      "status": "absent"
+    },
+    {
+      "no": 23,
+      "cat": "B",
+      "sub": "燃烧系统",
+      "name": "天然气流量与压力",
+      "fields": [
+        "Q_gas",
+        "P_gas"
+      ],
+      "unit": "Nm³/h/bar",
+      "proto": "Modbus",
+      "freq": "1min",
+      "pri": "P0",
+      "status": "absent"
+    },
+    {
+      "no": 24,
+      "cat": "B",
+      "sub": "燃烧系统",
+      "name": "炉外壁温度",
+      "fields": [
+        "T_wall 6~12点"
+      ],
+      "unit": "℃",
+      "proto": "边缘网关",
+      "freq": "1min",
+      "pri": "P1",
+      "status": "absent"
+    },
+    {
+      "no": 25,
+      "cat": "B",
+      "sub": "铝液处理",
+      "name": "除气 Rotors 转速/除气时间",
+      "fields": [
+        "n_rotor",
+        "t_degas"
+      ],
+      "unit": "r/min/s",
+      "proto": "OPC UA",
+      "freq": "每炉次",
+      "pri": "P0",
+      "status": "absent"
+    },
+    {
+      "no": 26,
+      "cat": "B",
+      "sub": "铝液处理",
+      "name": "铝液含氢量",
+      "fields": [
+        "H₂"
+      ],
+      "unit": "ml/100gAl",
+      "proto": "LIMS 导出",
+      "freq": "每炉次",
+      "pri": "P0",
+      "status": "absent"
+    },
+    {
+      "no": 27,
+      "cat": "B",
+      "sub": "铝液处理",
+      "name": "光谱成分",
+      "fields": [
+        "Si",
+        "Cu",
+        "Mg",
+        "Fe",
+        "Mn",
+        "Zn"
+      ],
+      "unit": "wt%",
+      "proto": "LIMS 接口",
+      "freq": "每炉次",
+      "pri": "P0",
+      "status": "absent"
+    },
+    {
+      "no": 28,
+      "cat": "B",
+      "sub": "铝液处理",
+      "name": "精炼剂/晶粒细化剂加入量",
+      "fields": [
+        "m_flux",
+        "m_refiner"
+      ],
+      "unit": "kg/次",
+      "proto": "MES / 手工",
+      "freq": "每炉次",
+      "pri": "P1",
+      "status": "absent"
+    },
+    {
+      "no": 29,
+      "cat": "B",
+      "sub": "铝液处理",
+      "name": "铝液液位/保温炉重量",
+      "fields": [
+        "L_bath",
+        "m_bath"
+      ],
+      "unit": "%/kg",
+      "proto": "PLC",
+      "freq": "1min",
+      "pri": "P1",
+      "status": "absent"
+    },
+    {
+      "no": 30,
+      "cat": "C",
+      "sub": "模具台账",
+      "name": "模具编号/型腔号/产品族",
+      "fields": [
+        "mold_id",
+        "cavity"
+      ],
+      "unit": "-",
+      "proto": "MES / EAM",
+      "freq": "-",
+      "pri": "P0",
+      "status": "absent",
+      "note": "没有模具主键就做不了「按模具分层」的任何统计，也是 batchId 不能当批次号用的原因"
+    },
+    {
+      "no": 31,
+      "cat": "C",
+      "sub": "寿命管理",
+      "name": "累计模次/本模次",
+      "fields": [
+        "n_total",
+        "n_shift"
+      ],
+      "unit": "次",
+      "proto": "MES 同步",
+      "freq": "每模次",
+      "pri": "P0",
+      "status": "absent",
+      "note": "与第 14 项同源缺口：无模次计数"
+    },
+    {
+      "no": 32,
+      "cat": "C",
+      "sub": "寿命管理",
+      "name": "模具大修/小修次数",
+      "fields": [
+        "n_repair",
+        "n_nitride"
+      ],
+      "unit": "次",
+      "proto": "EAM 接口",
+      "freq": "事件",
+      "pri": "P0",
+      "status": "absent"
+    },
+    {
+      "no": 33,
+      "cat": "C",
+      "sub": "温度场",
+      "name": "模具表面/型芯温度",
+      "fields": [
+        "T_mold_1..n"
+      ],
+      "unit": "℃",
+      "proto": "OPC UA / 红外",
+      "freq": "5~10s",
+      "pri": "P0",
+      "status": "absent",
+      "note": "模具温度是压铸质量的第一影响因子，也是最典型的 P0 缺口"
+    },
+    {
+      "no": 34,
+      "cat": "C",
+      "sub": "冷却",
+      "name": "模具冷却水路流量/出入水温度",
+      "fields": [
+        "Q_channel",
+        "ΔT"
+      ],
+      "unit": "L/min/℃",
+      "proto": "边缘网关",
+      "freq": "10s",
+      "pri": "P1",
+      "status": "absent"
+    },
+    {
+      "no": 35,
+      "cat": "C",
+      "sub": "喷涂",
+      "name": "脱模剂喷涂次数/时间/喷涂量",
+      "fields": [
+        "n_spray",
+        "t_spray",
+        "V_spray"
+      ],
+      "unit": "次/s/ml",
+      "proto": "OPC UA",
+      "freq": "每模次",
+      "pri": "P0",
+      "status": "absent"
+    },
+    {
+      "no": 36,
+      "cat": "C",
+      "sub": "喷涂",
+      "name": "脱模剂浓度/配比",
+      "fields": [
+        "concentration"
+      ],
+      "unit": "%",
+      "proto": "OPC UA / 手工",
+      "freq": "每批次",
+      "pri": "P1",
+      "status": "absent"
+    },
+    {
+      "no": 37,
+      "cat": "C",
+      "sub": "保养",
+      "name": "模具点检/除锈/润滑记录",
+      "fields": [
+        "checklist"
+      ],
+      "unit": "-",
+      "proto": "移动端上报",
+      "freq": "日/周",
+      "pri": "P1",
+      "status": "absent"
+    },
+    {
+      "no": 38,
+      "cat": "D",
+      "sub": "浇注",
+      "name": "铝液浇注温度",
+      "fields": [
+        "T_pour"
+      ],
+      "unit": "℃",
+      "proto": "OPC UA",
+      "freq": "每模次",
+      "pri": "P0",
+      "status": "partial",
+      "map": [
+        {
+          "device": "SP-YZ-JQ0443",
+          "param": "PW_TMP_M",
+          "semantics": "熔炉金属温度代理，且全天恒定"
+        }
+      ],
+      "note": "严格说浇注温度 ≠ 熔炉温度，中间还有给汤过程的温降"
+    },
+    {
+      "no": 39,
+      "cat": "D",
+      "sub": "浇注",
+      "name": "浇注重量/给汤量",
+      "fields": [
+        "m_pour"
+      ],
+      "unit": "g",
+      "proto": "PLC",
+      "freq": "每模次",
+      "pri": "P0",
+      "status": "partial",
+      "map": [
+        {
+          "device": "SP-YZ-JQ0443",
+          "param": "PW_L_B",
+          "semantics": "料饼厚度（79 个取值），可作浇注量稳定性的代理"
+        }
+      ],
+      "note": "料饼厚度与给汤量单调相关但不是同一个量，不能反算重量"
+    },
+    {
+      "no": 40,
+      "cat": "D",
+      "sub": "压射",
+      "name": "慢压射速度/行程",
+      "fields": [
+        "v_slow",
+        "S_slow"
+      ],
+      "unit": "m/s/mm",
+      "proto": "OPC UA",
+      "freq": "每模次",
+      "pri": "P0",
+      "status": "partial",
+      "map": [
+        {
+          "device": "SP-YZ-JQ0443",
+          "param": "PW_S_PRE",
+          "semantics": "压缩行程（12 个取值）"
+        },
+        {
+          "device": "SP-YZ-JQ0443",
+          "param": "RE_S_I1",
+          "semantics": "第 1 点位置设定值，全天恒定"
+        }
+      ],
+      "note": "有行程没有分段速度实测值"
+    },
+    {
+      "no": 41,
+      "cat": "D",
+      "sub": "压射",
+      "name": "快压射速度/切换点",
+      "fields": [
+        "v_fast",
+        "S_switch"
+      ],
+      "unit": "m/s/mm",
+      "proto": "OPC UA",
+      "freq": "每模次",
+      "pri": "P0",
+      "status": "present",
+      "map": [
+        {
+          "device": "SP-YZ-JQ0443",
+          "param": "PW_V_CF",
+          "semantics": "压射冲头速度，366 个取值"
+        },
+        {
+          "device": "SP-YZ-JQ0443",
+          "param": "RE_S_TRVP_I",
+          "semantics": "速度压力控制切换点（只有 2 个取值，属开关量）"
+        }
+      ]
+    },
+    {
+      "no": 42,
+      "cat": "D",
+      "sub": "压射",
+      "name": "增压压力/增压切换位置",
+      "fields": [
+        "P_boost",
+        "S_boost"
+      ],
+      "unit": "bar/mm",
+      "proto": "OPC UA",
+      "freq": "每模次",
+      "pri": "P0",
+      "status": "present",
+      "map": [
+        {
+          "device": "SP-YZ-JQ0443",
+          "param": "PW_P_IMMAX",
+          "semantics": "增压阶段最大金属压力"
+        },
+        {
+          "device": "SP-YZ-JQ0443",
+          "param": "PW_P_IMR0",
+          "semantics": "tR0 结束时的金属压力"
+        }
+      ]
+    },
+    {
+      "no": 43,
+      "cat": "D",
+      "sub": "保压",
+      "name": "持压时间/留模时间",
+      "fields": [
+        "t_hold",
+        "t_cool"
+      ],
+      "unit": "s",
+      "proto": "OPC UA",
+      "freq": "每模次",
+      "pri": "P0",
+      "status": "absent",
+      "note": "容易误判：PW_T_CYC 是整模循环时间，不是持压/留模时间，不能替代"
+    },
+    {
+      "no": 44,
+      "cat": "D",
+      "sub": "真空",
+      "name": "型腔真空度峰值/达到时间",
+      "fields": [
+        "P_vac_peak",
+        "t_vac"
+      ],
+      "unit": "kPa/s",
+      "proto": "OPC UA",
+      "freq": "每模次",
+      "pri": "P0",
+      "status": "partial",
+      "map": [
+        {
+          "device": "SP-YZ-JQ0443",
+          "param": "VI2_P_VAC_MIN",
+          "semantics": "最小真空压力，all_invalid（哨兵 -10000000）"
+        },
+        {
+          "device": "SP-YZ-JQ0443",
+          "param": "VI_P_ATM",
+          "semantics": "真空罐值，全天恒定"
+        }
+      ],
+      "note": "真空度实测值是气孔率模型的唯一输入，现在拿不到"
+    },
+    {
+      "no": 45,
+      "cat": "D",
+      "sub": "节拍",
+      "name": "实际循环时间 Cycle Time",
+      "fields": [
+        "CT_actual"
+      ],
+      "unit": "s",
+      "proto": "OPC UA",
+      "freq": "每模次",
+      "pri": "P0",
+      "status": "present",
+      "map": [
+        {
+          "device": "SP-YZ-JQ0443",
+          "param": "PW_T_CYC",
+          "semantics": "读数语义 = 最近一次循环时长（时长寄存器），不是逐模事件流；同值会在相邻样本重复上报"
+        }
+      ],
+      "note": "OEE 性能率的实测输入，但理论节拍 takt_time_s 不在清单里、必须由 MES 工艺主数据提供",
+      "sources": [
+        "influx.equipment_ts"
+      ]
+    },
+    {
+      "no": 46,
+      "cat": "D",
+      "sub": "工艺偏离",
+      "name": "工艺参数与标准设定值偏差",
+      "fields": [
+        "ΔP",
+        "Δv",
+        "ΔT"
+      ],
+      "unit": "-",
+      "proto": "计算",
+      "freq": "每模次",
+      "pri": "P0",
+      "status": "derived",
+      "map": [
+        {
+          "device": "SP-YZ-JQ0443",
+          "param": "AT_P_NACC_A1",
+          "semantics": "变量组之一（蓄能器压力）"
+        },
+        {
+          "device": "SP-YZ-JQ0443",
+          "param": "PW_P_IMMAX",
+          "semantics": "变量组之一（增压阶段最大金属压力）"
+        },
+        {
+          "device": "SP-YZ-JQ0443",
+          "param": "PW_V_CF",
+          "semantics": "变量组之一（压射冲头速度）"
+        }
+      ],
+      "note": "由 cc-multivariate 用 13 个工艺点 + conf/cc_thresholds.json 的变量组计算 Hotelling T² 得到"
+    },
+    {
+      "no": 47,
+      "cat": "E",
+      "sub": "在线称重",
+      "name": "铸件单重",
+      "fields": [
+        "m_cast"
+      ],
+      "unit": "g",
+      "proto": "PLC",
+      "freq": "每件",
+      "pri": "P0",
+      "status": "absent"
+    },
+    {
+      "no": 48,
+      "cat": "E",
+      "sub": "尺寸检测",
+      "name": "关键尺寸",
+      "fields": [
+        "D1..Dn"
+      ],
+      "unit": "mm",
+      "proto": "MES",
+      "freq": "首件/抽检/全检",
+      "pri": "P0",
+      "status": "absent",
+      "note": "没有尺寸实测值，CPK 只能算在工艺参数上（cc-spc 现在的做法），不能算在产品质量特性上"
+    },
+    {
+      "no": 49,
+      "cat": "E",
+      "sub": "无损探伤",
+      "name": "X-ray 缺陷等级",
+      "fields": [
+        "defect_level",
+        "area"
+      ],
+      "unit": "级/mm²",
+      "proto": "设备接口 / AI 识别",
+      "freq": "每件",
+      "pri": "P0",
+      "status": "absent",
+      "note": "气孔率是清单第一目标指标，完全没有数据"
+    },
+    {
+      "no": 50,
+      "cat": "E",
+      "sub": "无损探伤",
+      "name": "CT/切片抽检结果",
+      "fields": [
+        "-"
+      ],
+      "unit": "-",
+      "proto": "LIMS",
+      "freq": "每周/月",
+      "pri": "P1",
+      "status": "absent"
+    },
+    {
+      "no": 51,
+      "cat": "E",
+      "sub": "密封性",
+      "name": "气密性/水压测试泄漏率",
+      "fields": [
+        "leak_rate"
+      ],
+      "unit": "Pa·mL/s",
+      "proto": "设备接口",
+      "freq": "每件",
+      "pri": "P0",
+      "status": "absent"
+    },
+    {
+      "no": 52,
+      "cat": "E",
+      "sub": "外观",
+      "name": "AI 视觉缺陷",
+      "fields": [
+        "defect_type",
+        "score"
+      ],
+      "unit": "-",
+      "proto": "OPC UA / API",
+      "freq": "每件",
+      "pri": "P0",
+      "status": "absent"
+    },
+    {
+      "no": 53,
+      "cat": "E",
+      "sub": "理化性能",
+      "name": "抗拉强度/屈服/延伸率/硬度",
+      "fields": [
+        "Rm",
+        "Rp0.2",
+        "A",
+        "HBW"
+      ],
+      "unit": "MPa/%",
+      "proto": "LIMS",
+      "freq": "每批次",
+      "pri": "P1",
+      "status": "absent"
+    },
+    {
+      "no": 54,
+      "cat": "E",
+      "sub": "缺陷统计",
+      "name": "不良分类（废品/返工/让步）",
+      "fields": [
+        "defect_code"
+      ],
+      "unit": "-",
+      "proto": "MES / QMS",
+      "freq": "每件",
+      "pri": "P0",
+      "status": "absent",
+      "note": "没有 NG 计数 → OEE 质量率永久 blocked → OEE 整值永久不可输出。这是最优先要补的三项之一"
+    },
+    {
+      "no": 55,
+      "cat": "E",
+      "sub": "客户反馈",
+      "name": "客户 PPM/退货/投诉",
+      "fields": [
+        "PPM",
+        "n_complaint"
+      ],
+      "unit": "ppm/件",
+      "proto": "QMS / ERP",
+      "freq": "月度",
+      "pri": "P1",
+      "status": "absent"
+    },
+    {
+      "no": 56,
+      "cat": "E",
+      "sub": "过程能力",
+      "name": "关键尺寸 CPK/PPK",
+      "fields": [
+        "CPK"
+      ],
+      "unit": "-",
+      "proto": "计算",
+      "freq": "日/周",
+      "pri": "P0",
+      "status": "partial",
+      "note": "cc-spc 已能算，但 conf/cc_spec_limits.json 里 20 条规格全是 provisional（k=3.99 派生）、0 条 engineering；每模次工艺参数上的 Cpk 只能判「稳定」，不能判「合格」",
+      "computed": true,
+      "map": []
+    },
+    {
+      "no": 57,
+      "cat": "F",
+      "sub": "工单",
+      "name": "工单号/产品号/材质/模具号",
+      "fields": [
+        "WO",
+        "Part",
+        "Alloy",
+        "Mold"
+      ],
+      "unit": "-",
+      "proto": "ERP / MES",
+      "freq": "按工单",
+      "pri": "P0",
+      "status": "absent",
+      "note": "时序库的 batchId 是幂等键（重复写入去重用），不是生产批次号，不可当工单号"
+    },
+    {
+      "no": 58,
+      "cat": "F",
+      "sub": "产量",
+      "name": "计划/实际/合格/废品数",
+      "fields": [
+        "n_plan",
+        "n_act",
+        "n_good",
+        "n_scrap"
+      ],
+      "unit": "件",
+      "proto": "MES",
+      "freq": "班次",
+      "pri": "P0",
+      "status": "absent",
+      "note": "OEE 三要素里性能率与合格率的分子分母全部来自这一项。没有它，OEE 只能给就绪度"
+    },
+    {
+      "no": 59,
+      "cat": "F",
+      "sub": "停机",
+      "name": "开机/停机时刻与时长",
+      "fields": [
+        "t_start",
+        "t_stop",
+        "Δt"
+      ],
+      "unit": "时间",
+      "proto": "MES / PLC 事件",
+      "freq": "事件",
+      "pri": "P0",
+      "status": "reserved",
+      "map": [
+        {
+          "device": "-",
+          "param": "equipment_status",
+          "semantics": "时序表已建且 schema 已定义，实测 0 行（reserved_not_ingesting）"
+        }
+      ],
+      "note": "表结构就绪，接线即通；在此之前 cc-downtime 只能用 PW_T_CYC 长读数间接推断（source=inferred）",
+      "sources": [
+        "influx.equipment_status"
+      ]
+    },
+    {
+      "no": 60,
+      "cat": "F",
+      "sub": "停机原因",
+      "name": "停机原因代码（故障/换模/调机/待料/待电/小停）",
+      "fields": [
+        "downtime_code"
+      ],
+      "unit": "-",
+      "proto": "MES 维修工单",
+      "freq": "事件",
+      "pri": "P0",
+      "status": "absent",
+      "note": "即使有了状态流，没有原因码也只能说「停机了多久」，不能说「为什么停」。MTBF/MTTR 的分母要靠它",
+      "sources": [
+        "influx.equipment_status"
+      ]
+    },
+    {
+      "no": 61,
+      "cat": "F",
+      "sub": "换模",
+      "name": "换模时间/换芯时间/调试时间",
+      "fields": [
+        "t_change",
+        "t_trial"
+      ],
+      "unit": "min",
+      "proto": "MES / 扫码",
+      "freq": "事件",
+      "pri": "P0",
+      "status": "absent",
+      "note": "六大损失里「换模与调整」这一项的实测来源"
+    },
+    {
+      "no": 62,
+      "cat": "F",
+      "sub": "小停机",
+      "name": "小停机/空转事件（<5min）",
+      "fields": [
+        "n_microstop"
+      ],
+      "unit": "次",
+      "proto": "PLC / MES",
+      "freq": "事件",
+      "pri": "P0",
+      "status": "derived",
+      "map": [
+        {
+          "device": "SP-YZ-JQ0443",
+          "param": "PW_T_CYC",
+          "semantics": "用长读数事件里 <5min 的那一档近似"
+        }
+      ],
+      "note": "短于采样间隔（60s）的小停会被完全漏掉，cc-downtime 必须标注这一档是推断且偏低"
+    },
+    {
+      "no": 63,
+      "cat": "F",
+      "sub": "人员",
+      "name": "班次/班组/操作员ID",
+      "fields": [
+        "shift",
+        "team",
+        "operator"
+      ],
+      "unit": "-",
+      "proto": "MES",
+      "freq": "班次",
+      "pri": "P1",
+      "status": "partial",
+      "map": [
+        {
+          "device": "SP-YZ-JQ0443",
+          "param": "shift",
+          "semantics": "时序行上的 field（A/B 两班），不是 tag；班组与操作员没有"
+        }
+      ],
+      "note": "班次可用（A 08:00-20:00 / B 20:00-08:00），班组和操作员完全没有"
+    },
+    {
+      "no": 64,
+      "cat": "F",
+      "sub": "OEE",
+      "name": "可用率/性能率/合格率/OEE",
+      "fields": [
+        "A",
+        "P",
+        "Q",
+        "OEE"
+      ],
+      "unit": "%",
+      "proto": "计算",
+      "freq": "班次/日",
+      "pri": "P0",
+      "status": "partial",
+      "note": "cc-oee 的产出项。当前 A 只有推断值 71.1%，P/Q 都是 blocked，OEE 整值不输出",
+      "computed": true,
+      "map": []
+    },
+    {
+      "no": 65,
+      "cat": "G",
+      "sub": "设备台账",
+      "name": "设备编号/型号/厂家/投产日期",
+      "fields": [
+        "equip_id",
+        "model",
+        "vendor",
+        "date"
+      ],
+      "unit": "-",
+      "proto": "EAM / ERP",
+      "freq": "静态",
+      "pri": "P0",
+      "status": "partial",
+      "map": [
+        {
+          "device": "-",
+          "param": "dict/device_dictionary.json",
+          "semantics": "本地字典有 4 台设备的编号/名称/厂家/工位，投产日期没有"
+        }
+      ],
+      "note": "字典是静态产物，不是 EAM 接口，设备变更要手工维护"
+    },
+    {
+      "no": 66,
+      "cat": "G",
+      "sub": "点检",
+      "name": "日/周/月点检结果",
+      "fields": [
+        "check_item",
+        "result"
+      ],
+      "unit": "-",
+      "proto": "移动端",
+      "freq": "日/周/月",
+      "pri": "P0",
+      "status": "absent"
+    },
+    {
+      "no": 67,
+      "cat": "G",
+      "sub": "预防性保养",
+      "name": "PM 计划/实际执行记录",
+      "fields": [
+        "plan",
+        "actual"
+      ],
+      "unit": "-",
+      "proto": "EAM",
+      "freq": "事件",
+      "pri": "P0",
+      "status": "absent"
+    },
+    {
+      "no": 68,
+      "cat": "G",
+      "sub": "故障工单",
+      "name": "故障代码/现象/原因/维修动作/工时",
+      "fields": [
+        "fault_code",
+        "cause",
+        "action"
+      ],
+      "unit": "-",
+      "proto": "EAM / CMMS",
+      "freq": "事件",
+      "pri": "P0",
+      "status": "reserved",
+      "map": [
+        {
+          "device": "-",
+          "param": "equipment_alarm",
+          "semantics": "报警时序表已建但 0 行；EAM 故障工单接口尚未开通"
+        }
+      ],
+      "note": "PDM 模型的 label 来源。没有故障标签就只能做无监督异常检测，做不了有监督故障预测",
+      "sources": [
+        "influx.equipment_alarm"
+      ]
+    },
+    {
+      "no": 69,
+      "cat": "G",
+      "sub": "故障工单",
+      "name": "停机时长/影响产品/影响产量",
+      "fields": [
+        "Δt_down",
+        "lost_output"
+      ],
+      "unit": "h/件",
+      "proto": "EAM / MES",
+      "freq": "事件",
+      "pri": "P0",
+      "status": "absent",
+      "note": "故障损失量化的直接来源，也是 MTTR 的输入"
+    },
+    {
+      "no": 70,
+      "cat": "G",
+      "sub": "备件更换",
+      "name": "更换备件清单（锤头/料筒/密封/滤芯/油）",
+      "fields": [
+        "part_name",
+        "qty",
+        "lot"
+      ],
+      "unit": "-",
+      "proto": "EAM / ERP",
+      "freq": "事件",
+      "pri": "P0",
+      "status": "absent",
+      "note": "备件寿命预测模型的 label；配合第 14 项模次计数才能建 RUL 模型"
+    },
+    {
+      "no": 71,
+      "cat": "G",
+      "sub": "备件更换",
+      "name": "备件批号/供应商/更换人/换件后跑合模次",
+      "fields": [
+        "lot",
+        "vendor",
+        "operator",
+        "n_after"
+      ],
+      "unit": "-",
+      "proto": "EAM",
+      "freq": "事件",
+      "pri": "P1",
+      "status": "absent"
+    },
+    {
+      "no": 72,
+      "cat": "G",
+      "sub": "润滑",
+      "name": "润滑点/油品/用量/周期",
+      "fields": [
+        "lube_point",
+        "oil",
+        "qty"
+      ],
+      "unit": "-",
+      "proto": "EAM / 润滑表",
+      "freq": "事件",
+      "pri": "P1",
+      "status": "absent"
+    },
+    {
+      "no": 73,
+      "cat": "H",
+      "sub": "电力",
+      "name": "分设备电表电度",
+      "fields": [
+        "E_kWh"
+      ],
+      "unit": "kWh",
+      "proto": "Modbus",
+      "freq": "15min",
+      "pri": "P1",
+      "status": "absent",
+      "note": "没有 kWh 就没有单位产品能耗，能耗类 KPI 全部 blocked"
+    },
+    {
+      "no": 74,
+      "cat": "H",
+      "sub": "天然气",
+      "name": "熔炉天然气累计用量",
+      "fields": [
+        "E_gas"
+      ],
+      "unit": "Nm³",
+      "proto": "Modbus",
+      "freq": "15min",
+      "pri": "P1",
+      "status": "absent"
+    },
+    {
+      "no": 75,
+      "cat": "H",
+      "sub": "物料",
+      "name": "铝锭/回炉料/废料配比与批次",
+      "fields": [
+        "ingot",
+        "revert",
+        "scrap"
+      ],
+      "unit": "%",
+      "proto": "MES / 称重",
+      "freq": "每炉次",
+      "pri": "P1",
+      "status": "absent"
+    },
+    {
+      "no": 76,
+      "cat": "H",
+      "sub": "物料",
+      "name": "脱模剂/润滑颗粒/液压油消耗量",
+      "fields": [
+        "m_consume"
+      ],
+      "unit": "kg",
+      "proto": "ERP / MES",
+      "freq": "周/月",
+      "pri": "P2",
+      "status": "absent"
+    },
+    {
+      "no": 77,
+      "cat": "I",
+      "sub": "环境",
+      "name": "车间温湿度",
+      "fields": [
+        "T",
+        "RH"
+      ],
+      "unit": "℃/%",
+      "proto": "边缘网关",
+      "freq": "1min",
+      "pri": "P2",
+      "status": "absent"
+    },
+    {
+      "no": 78,
+      "cat": "I",
+      "sub": "环境",
+      "name": "油烟/粉尘浓度",
+      "fields": [
+        "PM",
+        "oil_mist"
+      ],
+      "unit": "mg/m³",
+      "proto": "边缘网关",
+      "freq": "1min",
+      "pri": "P2",
+      "status": "absent"
+    },
+    {
+      "no": 79,
+      "cat": "I",
+      "sub": "安全",
+      "name": "安全门/急停/光幕触发次数",
+      "fields": [
+        "n_e_stop"
+      ],
+      "unit": "次",
+      "proto": "OPC UA",
+      "freq": "事件",
+      "pri": "P1",
+      "status": "absent"
+    },
+    {
+      "no": 80,
+      "cat": "J",
+      "sub": "铸件谱系",
+      "name": "铸件唯一ID（二维码/DMC/RFID）",
+      "fields": [
+        "part_uid"
+      ],
+      "unit": "-",
+      "proto": "MES 接口",
+      "freq": "每件",
+      "pri": "P0",
+      "status": "absent",
+      "note": "追溯链的根主键。没有它，工艺-质量-维保-OEE 四张表串不起来"
+    },
+    {
+      "no": 81,
+      "cat": "J",
+      "sub": "铸件谱系",
+      "name": "模次号-铸件ID-模具号-型腔号绑定",
+      "fields": [
+        "shot_no",
+        "mold_id",
+        "cavity"
+      ],
+      "unit": "-",
+      "proto": "MES",
+      "freq": "每模次",
+      "pri": "P0",
+      "status": "absent"
+    },
+    {
+      "no": 82,
+      "cat": "J",
+      "sub": "铸件谱系",
+      "name": "工艺参数快照绑定铸件ID",
+      "fields": [
+        "param_snapshot"
+      ],
+      "unit": "-",
+      "proto": "MES / 工艺库",
+      "freq": "每模次",
+      "pri": "P0",
+      "status": "absent",
+      "note": "有了它才能做「按件反查那一模的全部工艺参数」的质量根因分析"
+    },
+    {
+      "no": 83,
+      "cat": "J",
+      "sub": "铸件谱系",
+      "name": "班次/操作员/设备号绑定铸件ID",
+      "fields": [
+        "shift",
+        "op",
+        "equip"
+      ],
+      "unit": "-",
+      "proto": "MES",
+      "freq": "每件",
+      "pri": "P0",
+      "status": "absent"
+    }
+  ]
+}

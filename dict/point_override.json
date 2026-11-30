@@ -1,0 +1,1752 @@
+{
+  "_meta": {
+    "generated_by": "mqtt_project/build_dictionary.py --emit-pending",
+    "generated_at": "2026-11-03 22:29:21",
+    "description": "人工补全层：填写 unit/meaning/lsl/usl/enumMap 后重跑 build_dictionary.py 即会合并进 point_dictionary.json",
+    "rule": "键 = paramCode（同名点位跨设备复用同一份物理含义）；只填你能确认的值，不确定就保持 null"
+  },
+  "devices": {
+    "SP-YZ-JQ0443": {
+      "deviceKind": "die_casting_machine",
+      "deviceKindName": "压铸机",
+      "vendor": "Bühler",
+      "workstationCode": "CC-DC-01"
+    },
+    "SP-YZ-JQ0648": {
+      "deviceKind": "machining_center",
+      "deviceKindName": "加工中心(CNC)",
+      "vendor": null,
+      "workstationCode": "CC-CNC-01"
+    },
+    "SP-YZ-JQ0774": {
+      "deviceKind": "washing_machine",
+      "deviceKindName": "清洗机",
+      "vendor": null,
+      "workstationCode": "CC-WASH-01"
+    },
+    "SP-YZ-JQ0796": {
+      "deviceKind": "tightening_machine",
+      "deviceKindName": "拧紧机",
+      "vendor": null,
+      "workstationCode": "CC-TIGHT-01"
+    }
+  },
+  "points": {
+    "AT_P_NACC_A1": {
+      "_devices": [
+        "SP-YZ-JQ0443"
+      ],
+      "unit": null,
+      "meaning": null,
+      "target": null,
+      "lsl": null,
+      "usl": null,
+      "isCtk": null,
+      "enumMap": {},
+      "isSetpoint": null,
+      "note": "",
+      "_hint": {
+        "propertyName": "蓄能器压力",
+        "physicalQuantity": "pressure",
+        "unitCandidate": "bar",
+        "unitCandidateBasis": "由中文物理量「pressure」推断，需现场确认",
+        "observedMin": 140.14305,
+        "observedMax": 202.58069
+      }
+    },
+    "AT_P_NMUL_A": {
+      "_devices": [
+        "SP-YZ-JQ0443"
+      ],
+      "unit": null,
+      "meaning": null,
+      "target": null,
+      "lsl": null,
+      "usl": null,
+      "isCtk": null,
+      "enumMap": {},
+      "isSetpoint": null,
+      "note": "",
+      "_hint": {
+        "propertyName": "增压器压力",
+        "physicalQuantity": "pressure",
+        "unitCandidate": "bar",
+        "unitCandidateBasis": "由中文物理量「pressure」推断，需现场确认",
+        "observedMin": 132.05212,
+        "observedMax": 185.7457
+      }
+    },
+    "E_V_I3": {
+      "_devices": [
+        "SP-YZ-JQ0443"
+      ],
+      "unit": null,
+      "meaning": null,
+      "target": null,
+      "lsl": null,
+      "usl": null,
+      "isCtk": null,
+      "enumMap": {},
+      "isSetpoint": null,
+      "note": "",
+      "_hint": {
+        "propertyName": "压铸速度第3点速度 3vl",
+        "physicalQuantity": "velocity",
+        "unitCandidate": "m/s",
+        "unitCandidateBasis": "由中文物理量「velocity」推断，需现场确认",
+        "observedMin": 0.5,
+        "observedMax": 0.5
+      }
+    },
+    "FK_SW_DFIX": {
+      "_devices": [
+        "SP-YZ-JQ0443"
+      ],
+      "unit": null,
+      "meaning": null,
+      "target": null,
+      "lsl": null,
+      "usl": null,
+      "isCtk": null,
+      "enumMap": {},
+      "isSetpoint": null,
+      "note": "",
+      "_hint": {
+        "propertyName": "定模选择冷却",
+        "physicalQuantity": "switch",
+        "unitCandidate": null,
+        "unitCandidateBasis": "无候选（需人工确认）",
+        "observedMin": 0.0,
+        "observedMax": 0.0
+      }
+    },
+    "FK_SW_DMOB": {
+      "_devices": [
+        "SP-YZ-JQ0443"
+      ],
+      "unit": null,
+      "meaning": null,
+      "target": null,
+      "lsl": null,
+      "usl": null,
+      "isCtk": null,
+      "enumMap": {},
+      "isSetpoint": null,
+      "note": "",
+      "_hint": {
+        "propertyName": "动模选择冷却",
+        "physicalQuantity": "switch",
+        "unitCandidate": null,
+        "unitCandidateBasis": "无候选（需人工确认）",
+        "observedMin": 0.0,
+        "observedMax": 0.0
+      }
+    },
+    "PW_F_LCTR": {
+      "_devices": [
+        "SP-YZ-JQ0443"
+      ],
+      "unit": null,
+      "meaning": null,
+      "target": null,
+      "lsl": null,
+      "usl": null,
+      "isCtk": null,
+      "enumMap": {},
+      "isSetpoint": null,
+      "note": "",
+      "_hint": {
+        "propertyName": "锁模力",
+        "physicalQuantity": "force",
+        "unitCandidate": "kN",
+        "unitCandidateBasis": "由中文物理量「force」推断，需现场确认",
+        "observedMin": 0.0,
+        "observedMax": 22097694.0
+      }
+    },
+    "PW_L_B": {
+      "_devices": [
+        "SP-YZ-JQ0443"
+      ],
+      "unit": null,
+      "meaning": null,
+      "target": null,
+      "lsl": null,
+      "usl": null,
+      "isCtk": null,
+      "enumMap": {},
+      "isSetpoint": null,
+      "note": "",
+      "_hint": {
+        "propertyName": "料饼厚度",
+        "physicalQuantity": "thickness",
+        "unitCandidate": "mm",
+        "unitCandidateBasis": "由中文物理量「thickness」推断，需现场确认",
+        "observedMin": 28.0,
+        "observedMax": 55.75
+      }
+    },
+    "PW_P_IMMAX": {
+      "_devices": [
+        "SP-YZ-JQ0443"
+      ],
+      "unit": null,
+      "meaning": null,
+      "target": null,
+      "lsl": null,
+      "usl": null,
+      "isCtk": null,
+      "enumMap": {},
+      "isSetpoint": null,
+      "note": "",
+      "_hint": {
+        "propertyName": "增压阶段最大金属压力",
+        "physicalQuantity": "pressure",
+        "unitCandidate": "bar",
+        "unitCandidateBasis": "由中文物理量「pressure」推断，需现场确认",
+        "observedMin": 337.0,
+        "observedMax": 729.0
+      }
+    },
+    "PW_P_IMR0": {
+      "_devices": [
+        "SP-YZ-JQ0443"
+      ],
+      "unit": null,
+      "meaning": null,
+      "target": null,
+      "lsl": null,
+      "usl": null,
+      "isCtk": null,
+      "enumMap": {},
+      "isSetpoint": null,
+      "note": "",
+      "_hint": {
+        "propertyName": "tR0结束时的金属压力",
+        "physicalQuantity": "pressure",
+        "unitCandidate": "bar",
+        "unitCandidateBasis": "由中文物理量「pressure」推断，需现场确认",
+        "observedMin": 198.5,
+        "observedMax": 701.8
+      }
+    },
+    "PW_P_VACC1": {
+      "_devices": [
+        "SP-YZ-JQ0443"
+      ],
+      "unit": null,
+      "meaning": null,
+      "target": null,
+      "lsl": null,
+      "usl": null,
+      "isCtk": null,
+      "enumMap": {},
+      "isSetpoint": null,
+      "note": "",
+      "_hint": {
+        "propertyName": "真空1压力",
+        "physicalQuantity": "vacuum",
+        "unitCandidate": null,
+        "unitCandidateBasis": "量级歧义，不给候选：压铸真空度的工程单位可能是 mbar 或 bar，二者相差 1000 倍；也可能是真空度百分比（0~100）。源码无单位线索，必须现场确认后再补",
+        "observedMin": 0.0,
+        "observedMax": 0.0
+      }
+    },
+    "PW_P_VACC2": {
+      "_devices": [
+        "SP-YZ-JQ0443"
+      ],
+      "unit": null,
+      "meaning": null,
+      "target": null,
+      "lsl": null,
+      "usl": null,
+      "isCtk": null,
+      "enumMap": {},
+      "isSetpoint": null,
+      "note": "",
+      "_hint": {
+        "propertyName": "真空2压力",
+        "physicalQuantity": "vacuum",
+        "unitCandidate": null,
+        "unitCandidateBasis": "量级歧义，不给候选：压铸真空度的工程单位可能是 mbar 或 bar，二者相差 1000 倍；也可能是真空度百分比（0~100）。源码无单位线索，必须现场确认后再补",
+        "observedMin": 0.0,
+        "observedMax": 0.0
+      }
+    },
+    "PW_S_PRE": {
+      "_devices": [
+        "SP-YZ-JQ0443"
+      ],
+      "unit": null,
+      "meaning": null,
+      "target": null,
+      "lsl": null,
+      "usl": null,
+      "isCtk": null,
+      "enumMap": {},
+      "isSetpoint": null,
+      "note": "",
+      "_hint": {
+        "propertyName": "压缩行程",
+        "physicalQuantity": "stroke",
+        "unitCandidate": "mm",
+        "unitCandidateBasis": "由中文物理量「stroke」推断，需现场确认",
+        "observedMin": 48.0,
+        "observedMax": 75.0
+      }
+    },
+    "PW_TMP_M": {
+      "_devices": [
+        "SP-YZ-JQ0443"
+      ],
+      "unit": null,
+      "meaning": null,
+      "target": null,
+      "lsl": null,
+      "usl": null,
+      "isCtk": null,
+      "enumMap": {},
+      "isSetpoint": null,
+      "note": "",
+      "_hint": {
+        "propertyName": "熔炉金属温度",
+        "physicalQuantity": "temperature",
+        "unitCandidate": "°C",
+        "unitCandidateBasis": "由中文物理量「temperature」推断，需现场确认",
+        "observedMin": 0.0,
+        "observedMax": 0.0
+      }
+    },
+    "PW_T_CYC": {
+      "_devices": [
+        "SP-YZ-JQ0443"
+      ],
+      "unit": null,
+      "meaning": null,
+      "target": null,
+      "lsl": null,
+      "usl": null,
+      "isCtk": null,
+      "enumMap": {},
+      "isSetpoint": null,
+      "note": "",
+      "_hint": {
+        "propertyName": "循环时间",
+        "physicalQuantity": "duration",
+        "unitCandidate": "s",
+        "unitCandidateBasis": "由中文物理量「duration」推断，需现场确认",
+        "observedMin": 0.0,
+        "observedMax": 6610.229
+      }
+    },
+    "PW_T_SUM": {
+      "_devices": [
+        "SP-YZ-JQ0443"
+      ],
+      "unit": null,
+      "meaning": null,
+      "target": null,
+      "lsl": null,
+      "usl": null,
+      "isCtk": null,
+      "enumMap": {},
+      "isSetpoint": null,
+      "note": "",
+      "_hint": {
+        "propertyName": "总建压时间",
+        "physicalQuantity": "duration",
+        "unitCandidate": "s",
+        "unitCandidateBasis": "由中文物理量「duration」推断，需现场确认",
+        "observedMin": 0.07380009,
+        "observedMax": 0.106999874
+      }
+    },
+    "PW_V_CF": {
+      "_devices": [
+        "SP-YZ-JQ0443"
+      ],
+      "unit": null,
+      "meaning": null,
+      "target": null,
+      "lsl": null,
+      "usl": null,
+      "isCtk": null,
+      "enumMap": {},
+      "isSetpoint": null,
+      "note": "",
+      "_hint": {
+        "propertyName": "压射冲头速度",
+        "physicalQuantity": "velocity",
+        "unitCandidate": "m/s",
+        "unitCandidateBasis": "由中文物理量「velocity」推断，需现场确认",
+        "observedMin": 2.437381,
+        "observedMax": 4.7656193
+      }
+    },
+    "PW_V_MA_I": {
+      "_devices": [
+        "SP-YZ-JQ0443"
+      ],
+      "unit": null,
+      "meaning": null,
+      "target": null,
+      "lsl": null,
+      "usl": null,
+      "isCtk": null,
+      "enumMap": {},
+      "isSetpoint": null,
+      "note": "",
+      "_hint": {
+        "propertyName": "金属过内浇口速度",
+        "physicalQuantity": "velocity",
+        "unitCandidate": "m/s",
+        "unitCandidateBasis": "由中文物理量「velocity」推断，需现场确认",
+        "observedMin": 0.0,
+        "observedMax": 25.30204
+      }
+    },
+    "RE_P_IMI1": {
+      "_devices": [
+        "SP-YZ-JQ0443"
+      ],
+      "unit": null,
+      "meaning": null,
+      "target": null,
+      "lsl": null,
+      "usl": null,
+      "isCtk": null,
+      "enumMap": {},
+      "isSetpoint": null,
+      "note": "",
+      "_hint": {
+        "propertyName": "最终压力曲线 1PIM",
+        "physicalQuantity": "pressure",
+        "unitCandidate": "bar",
+        "unitCandidateBasis": "由中文物理量「pressure」推断，需现场确认",
+        "observedMin": 250.0,
+        "observedMax": 250.0
+      }
+    },
+    "RE_P_IMI2": {
+      "_devices": [
+        "SP-YZ-JQ0443"
+      ],
+      "unit": null,
+      "meaning": null,
+      "target": null,
+      "lsl": null,
+      "usl": null,
+      "isCtk": null,
+      "enumMap": {},
+      "isSetpoint": null,
+      "note": "",
+      "_hint": {
+        "propertyName": "最终压力曲线 2PIM",
+        "physicalQuantity": "pressure",
+        "unitCandidate": "bar",
+        "unitCandidateBasis": "由中文物理量「pressure」推断，需现场确认",
+        "observedMin": 350.0,
+        "observedMax": 350.0
+      }
+    },
+    "RE_P_IMI3": {
+      "_devices": [
+        "SP-YZ-JQ0443"
+      ],
+      "unit": null,
+      "meaning": null,
+      "target": null,
+      "lsl": null,
+      "usl": null,
+      "isCtk": null,
+      "enumMap": {},
+      "isSetpoint": null,
+      "note": "",
+      "_hint": {
+        "propertyName": "最终压力曲线 3PIM",
+        "physicalQuantity": "pressure",
+        "unitCandidate": "bar",
+        "unitCandidateBasis": "由中文物理量「pressure」推断，需现场确认",
+        "observedMin": 700.0,
+        "observedMax": 700.0
+      }
+    },
+    "RE_P_LIMVP": {
+      "_devices": [
+        "SP-YZ-JQ0443"
+      ],
+      "unit": null,
+      "meaning": null,
+      "target": null,
+      "lsl": null,
+      "usl": null,
+      "isCtk": null,
+      "enumMap": {},
+      "isSetpoint": null,
+      "note": "",
+      "_hint": {
+        "propertyName": "转换条件 p Lim v>p",
+        "physicalQuantity": "process",
+        "unitCandidate": null,
+        "unitCandidateBasis": "无候选（需人工确认）",
+        "observedMin": 230.0,
+        "observedMax": 230.0
+      }
+    },
+    "RE_S_I1": {
+      "_devices": [
+        "SP-YZ-JQ0443"
+      ],
+      "unit": null,
+      "meaning": null,
+      "target": null,
+      "lsl": null,
+      "usl": null,
+      "isCtk": null,
+      "enumMap": {},
+      "isSetpoint": null,
+      "note": "",
+      "_hint": {
+        "propertyName": "压铸速度第1点位置 1sl",
+        "physicalQuantity": "velocity",
+        "unitCandidate": "m/s",
+        "unitCandidateBasis": "由中文物理量「velocity」推断，需现场确认",
+        "observedMin": 110.0,
+        "observedMax": 110.0
+      }
+    },
+    "RE_S_I19": {
+      "_devices": [
+        "SP-YZ-JQ0443"
+      ],
+      "unit": null,
+      "meaning": null,
+      "target": null,
+      "lsl": null,
+      "usl": null,
+      "isCtk": null,
+      "enumMap": {},
+      "isSetpoint": null,
+      "note": "",
+      "_hint": {
+        "propertyName": "压铸速度第19点位置 19sl",
+        "physicalQuantity": "velocity",
+        "unitCandidate": "m/s",
+        "unitCandidateBasis": "由中文物理量「velocity」推断，需现场确认",
+        "observedMin": 0.0,
+        "observedMax": 0.0
+      }
+    },
+    "RE_S_I2": {
+      "_devices": [
+        "SP-YZ-JQ0443"
+      ],
+      "unit": null,
+      "meaning": null,
+      "target": null,
+      "lsl": null,
+      "usl": null,
+      "isCtk": null,
+      "enumMap": {},
+      "isSetpoint": null,
+      "note": "",
+      "_hint": {
+        "propertyName": "压铸速度第3点位置 3sl",
+        "physicalQuantity": "velocity",
+        "unitCandidate": "m/s",
+        "unitCandidateBasis": "由中文物理量「velocity」推断，需现场确认",
+        "observedMin": 350.0,
+        "observedMax": 350.0
+      }
+    },
+    "RE_S_I3": {
+      "_devices": [
+        "SP-YZ-JQ0443"
+      ],
+      "unit": null,
+      "meaning": null,
+      "target": null,
+      "lsl": null,
+      "usl": null,
+      "isCtk": null,
+      "enumMap": {},
+      "isSetpoint": null,
+      "note": "",
+      "_hint": {
+        "propertyName": "压铸速度第3点位置 3sl",
+        "physicalQuantity": "velocity",
+        "unitCandidate": "m/s",
+        "unitCandidateBasis": "由中文物理量「velocity」推断，需现场确认",
+        "observedMin": 570.0,
+        "observedMax": 570.0
+      }
+    },
+    "RE_S_I4": {
+      "_devices": [
+        "SP-YZ-JQ0443"
+      ],
+      "unit": null,
+      "meaning": null,
+      "target": null,
+      "lsl": null,
+      "usl": null,
+      "isCtk": null,
+      "enumMap": {},
+      "isSetpoint": null,
+      "note": "",
+      "_hint": {
+        "propertyName": "压铸速度第4点位置 4sl",
+        "physicalQuantity": "velocity",
+        "unitCandidate": "m/s",
+        "unitCandidateBasis": "由中文物理量「velocity」推断，需现场确认",
+        "observedMin": 630.0,
+        "observedMax": 630.0
+      }
+    },
+    "RE_S_I5": {
+      "_devices": [
+        "SP-YZ-JQ0443"
+      ],
+      "unit": null,
+      "meaning": null,
+      "target": null,
+      "lsl": null,
+      "usl": null,
+      "isCtk": null,
+      "enumMap": {},
+      "isSetpoint": null,
+      "note": "",
+      "_hint": {
+        "propertyName": "压铸速度第5点位置 5sl",
+        "physicalQuantity": "velocity",
+        "unitCandidate": "m/s",
+        "unitCandidateBasis": "由中文物理量「velocity」推断，需现场确认",
+        "observedMin": 650.0,
+        "observedMax": 650.0
+      }
+    },
+    "RE_S_I6": {
+      "_devices": [
+        "SP-YZ-JQ0443"
+      ],
+      "unit": null,
+      "meaning": null,
+      "target": null,
+      "lsl": null,
+      "usl": null,
+      "isCtk": null,
+      "enumMap": {},
+      "isSetpoint": null,
+      "note": "",
+      "_hint": {
+        "propertyName": "压铸速度第6点位置 6sl",
+        "physicalQuantity": "velocity",
+        "unitCandidate": "m/s",
+        "unitCandidateBasis": "由中文物理量「velocity」推断，需现场确认",
+        "observedMin": 800.0,
+        "observedMax": 800.0
+      }
+    },
+    "RE_S_I7": {
+      "_devices": [
+        "SP-YZ-JQ0443"
+      ],
+      "unit": null,
+      "meaning": null,
+      "target": null,
+      "lsl": null,
+      "usl": null,
+      "isCtk": null,
+      "enumMap": {},
+      "isSetpoint": null,
+      "note": "",
+      "_hint": {
+        "propertyName": "压铸速度第7点位置 7sl",
+        "physicalQuantity": "velocity",
+        "unitCandidate": "m/s",
+        "unitCandidateBasis": "由中文物理量「velocity」推断，需现场确认",
+        "observedMin": 0.0,
+        "observedMax": 0.0
+      }
+    },
+    "RE_S_I8": {
+      "_devices": [
+        "SP-YZ-JQ0443"
+      ],
+      "unit": null,
+      "meaning": null,
+      "target": null,
+      "lsl": null,
+      "usl": null,
+      "isCtk": null,
+      "enumMap": {},
+      "isSetpoint": null,
+      "note": "",
+      "_hint": {
+        "propertyName": "压铸速度第8点位置 8sl",
+        "physicalQuantity": "velocity",
+        "unitCandidate": "m/s",
+        "unitCandidateBasis": "由中文物理量「velocity」推断，需现场确认",
+        "observedMin": 0.0,
+        "observedMax": 0.0
+      }
+    },
+    "RE_S_I9": {
+      "_devices": [
+        "SP-YZ-JQ0443"
+      ],
+      "unit": null,
+      "meaning": null,
+      "target": null,
+      "lsl": null,
+      "usl": null,
+      "isCtk": null,
+      "enumMap": {},
+      "isSetpoint": null,
+      "note": "",
+      "_hint": {
+        "propertyName": "压铸速度第9点位置 9sl",
+        "physicalQuantity": "velocity",
+        "unitCandidate": "m/s",
+        "unitCandidateBasis": "由中文物理量「velocity」推断，需现场确认",
+        "observedMin": 0.0,
+        "observedMax": 0.0
+      }
+    },
+    "RE_S_IBR": {
+      "_devices": [
+        "SP-YZ-JQ0443"
+      ],
+      "unit": null,
+      "meaning": null,
+      "target": null,
+      "lsl": null,
+      "usl": null,
+      "isCtk": null,
+      "enumMap": {},
+      "isSetpoint": null,
+      "note": "",
+      "_hint": {
+        "propertyName": "压铸速度第br点位置 brsl",
+        "physicalQuantity": "velocity",
+        "unitCandidate": "m/s",
+        "unitCandidateBasis": "由中文物理量「velocity」推断，需现场确认",
+        "observedMin": 840.0,
+        "observedMax": 840.0
+      }
+    },
+    "RE_S_I_A": {
+      "_devices": [
+        "SP-YZ-JQ0443"
+      ],
+      "unit": null,
+      "meaning": null,
+      "target": null,
+      "lsl": null,
+      "usl": null,
+      "isCtk": null,
+      "enumMap": {},
+      "isSetpoint": null,
+      "note": "",
+      "_hint": {
+        "propertyName": "压射冲头位置",
+        "physicalQuantity": "position",
+        "unitCandidate": "mm",
+        "unitCandidateBasis": "由中文物理量「position」推断，需现场确认",
+        "observedMin": 0.0,
+        "observedMax": 928.25
+      }
+    },
+    "RE_S_LIMVP": {
+      "_devices": [
+        "SP-YZ-JQ0443"
+      ],
+      "unit": null,
+      "meaning": null,
+      "target": null,
+      "lsl": null,
+      "usl": null,
+      "isCtk": null,
+      "enumMap": {},
+      "isSetpoint": null,
+      "note": "",
+      "_hint": {
+        "propertyName": "行程转换条件 s Lim v>p",
+        "physicalQuantity": "stroke",
+        "unitCandidate": "mm",
+        "unitCandidateBasis": "由中文物理量「stroke」推断，需现场确认",
+        "observedMin": 820.0,
+        "observedMax": 820.0
+      }
+    },
+    "RE_S_TRVP_I": {
+      "_devices": [
+        "SP-YZ-JQ0443"
+      ],
+      "unit": null,
+      "meaning": null,
+      "target": null,
+      "lsl": null,
+      "usl": null,
+      "isCtk": null,
+      "enumMap": {},
+      "isSetpoint": null,
+      "note": "",
+      "_hint": {
+        "propertyName": "速度压力控制切换 s Tr v>p",
+        "physicalQuantity": "pressure",
+        "unitCandidate": "bar",
+        "unitCandidateBasis": "由中文物理量「pressure」推断，需现场确认",
+        "observedMin": 820.25,
+        "observedMax": 820.5
+      }
+    },
+    "RE_TR_VP_I": {
+      "_devices": [
+        "SP-YZ-JQ0443"
+      ],
+      "unit": null,
+      "meaning": null,
+      "target": null,
+      "lsl": null,
+      "usl": null,
+      "isCtk": null,
+      "enumMap": {},
+      "isSetpoint": null,
+      "note": "",
+      "_hint": {
+        "propertyName": "速度压力控制切换 Tr v>p",
+        "physicalQuantity": "pressure",
+        "unitCandidate": "bar",
+        "unitCandidateBasis": "由中文物理量「pressure」推断，需现场确认",
+        "observedMin": 1.0,
+        "observedMax": 1.0
+      }
+    },
+    "RE_T_I1": {
+      "_devices": [
+        "SP-YZ-JQ0443"
+      ],
+      "unit": null,
+      "meaning": null,
+      "target": null,
+      "lsl": null,
+      "usl": null,
+      "isCtk": null,
+      "enumMap": {},
+      "isSetpoint": null,
+      "note": "",
+      "_hint": {
+        "propertyName": "最终压力曲线 1tl",
+        "physicalQuantity": "pressure",
+        "unitCandidate": "bar",
+        "unitCandidateBasis": "由中文物理量「pressure」推断，需现场确认",
+        "observedMin": 0.0,
+        "observedMax": 0.0
+      }
+    },
+    "RE_T_I2": {
+      "_devices": [
+        "SP-YZ-JQ0443"
+      ],
+      "unit": null,
+      "meaning": null,
+      "target": null,
+      "lsl": null,
+      "usl": null,
+      "isCtk": null,
+      "enumMap": {},
+      "isSetpoint": null,
+      "note": "",
+      "_hint": {
+        "propertyName": "最终压力曲线 2tl",
+        "physicalQuantity": "pressure",
+        "unitCandidate": "bar",
+        "unitCandidateBasis": "由中文物理量「pressure」推断，需现场确认",
+        "observedMin": 0.01,
+        "observedMax": 0.01
+      }
+    },
+    "RE_T_I3": {
+      "_devices": [
+        "SP-YZ-JQ0443"
+      ],
+      "unit": null,
+      "meaning": null,
+      "target": null,
+      "lsl": null,
+      "usl": null,
+      "isCtk": null,
+      "enumMap": {},
+      "isSetpoint": null,
+      "note": "",
+      "_hint": {
+        "propertyName": "最终压力曲线 3tl",
+        "physicalQuantity": "pressure",
+        "unitCandidate": "bar",
+        "unitCandidateBasis": "由中文物理量「pressure」推断，需现场确认",
+        "observedMin": 0.02,
+        "observedMax": 0.02
+      }
+    },
+    "RE_V_I1": {
+      "_devices": [
+        "SP-YZ-JQ0443"
+      ],
+      "unit": null,
+      "meaning": null,
+      "target": null,
+      "lsl": null,
+      "usl": null,
+      "isCtk": null,
+      "enumMap": {},
+      "isSetpoint": null,
+      "note": "",
+      "_hint": {
+        "propertyName": "压铸速度第1点速度 1vl",
+        "physicalQuantity": "velocity",
+        "unitCandidate": "m/s",
+        "unitCandidateBasis": "由中文物理量「velocity」推断，需现场确认",
+        "observedMin": 0.1,
+        "observedMax": 0.1
+      }
+    },
+    "RE_V_I2": {
+      "_devices": [
+        "SP-YZ-JQ0443"
+      ],
+      "unit": null,
+      "meaning": null,
+      "target": null,
+      "lsl": null,
+      "usl": null,
+      "isCtk": null,
+      "enumMap": {},
+      "isSetpoint": null,
+      "note": "",
+      "_hint": {
+        "propertyName": "压铸速度第2点速度 2vl",
+        "physicalQuantity": "velocity",
+        "unitCandidate": "m/s",
+        "unitCandidateBasis": "由中文物理量「velocity」推断，需现场确认",
+        "observedMin": 0.3,
+        "observedMax": 0.3
+      }
+    },
+    "RE_V_I4": {
+      "_devices": [
+        "SP-YZ-JQ0443"
+      ],
+      "unit": null,
+      "meaning": null,
+      "target": null,
+      "lsl": null,
+      "usl": null,
+      "isCtk": null,
+      "enumMap": {},
+      "isSetpoint": null,
+      "note": "",
+      "_hint": {
+        "propertyName": "压铸速度第4点速度 4vl",
+        "physicalQuantity": "velocity",
+        "unitCandidate": "m/s",
+        "unitCandidateBasis": "由中文物理量「velocity」推断，需现场确认",
+        "observedMin": 2.2,
+        "observedMax": 2.2
+      }
+    },
+    "RE_V_I5": {
+      "_devices": [
+        "SP-YZ-JQ0443"
+      ],
+      "unit": null,
+      "meaning": null,
+      "target": null,
+      "lsl": null,
+      "usl": null,
+      "isCtk": null,
+      "enumMap": {},
+      "isSetpoint": null,
+      "note": "",
+      "_hint": {
+        "propertyName": "压铸速度第5点速度 5vl",
+        "physicalQuantity": "velocity",
+        "unitCandidate": "m/s",
+        "unitCandidateBasis": "由中文物理量「velocity」推断，需现场确认",
+        "observedMin": 5.0,
+        "observedMax": 5.0
+      }
+    },
+    "RE_V_I6": {
+      "_devices": [
+        "SP-YZ-JQ0443"
+      ],
+      "unit": null,
+      "meaning": null,
+      "target": null,
+      "lsl": null,
+      "usl": null,
+      "isCtk": null,
+      "enumMap": {},
+      "isSetpoint": null,
+      "note": "",
+      "_hint": {
+        "propertyName": "压铸速度第6点速度 6vl",
+        "physicalQuantity": "velocity",
+        "unitCandidate": "m/s",
+        "unitCandidateBasis": "由中文物理量「velocity」推断，需现场确认",
+        "observedMin": 5.2,
+        "observedMax": 5.2
+      }
+    },
+    "RE_V_I7": {
+      "_devices": [
+        "SP-YZ-JQ0443"
+      ],
+      "unit": null,
+      "meaning": null,
+      "target": null,
+      "lsl": null,
+      "usl": null,
+      "isCtk": null,
+      "enumMap": {},
+      "isSetpoint": null,
+      "note": "",
+      "_hint": {
+        "propertyName": "压铸速度第7点速度 7vl",
+        "physicalQuantity": "velocity",
+        "unitCandidate": "m/s",
+        "unitCandidateBasis": "由中文物理量「velocity」推断，需现场确认",
+        "observedMin": 0.0,
+        "observedMax": 0.0
+      }
+    },
+    "RE_V_I8": {
+      "_devices": [
+        "SP-YZ-JQ0443"
+      ],
+      "unit": null,
+      "meaning": null,
+      "target": null,
+      "lsl": null,
+      "usl": null,
+      "isCtk": null,
+      "enumMap": {},
+      "isSetpoint": null,
+      "note": "",
+      "_hint": {
+        "propertyName": "压铸速度第8点速度 8vl",
+        "physicalQuantity": "velocity",
+        "unitCandidate": "m/s",
+        "unitCandidateBasis": "由中文物理量「velocity」推断，需现场确认",
+        "observedMin": 0.0,
+        "observedMax": 0.0
+      }
+    },
+    "RE_V_I9": {
+      "_devices": [
+        "SP-YZ-JQ0443"
+      ],
+      "unit": null,
+      "meaning": null,
+      "target": null,
+      "lsl": null,
+      "usl": null,
+      "isCtk": null,
+      "enumMap": {},
+      "isSetpoint": null,
+      "note": "",
+      "_hint": {
+        "propertyName": "压铸速度第9点速度 9vl",
+        "physicalQuantity": "velocity",
+        "unitCandidate": "m/s",
+        "unitCandidateBasis": "由中文物理量「velocity」推断，需现场确认",
+        "observedMin": 0.0,
+        "observedMax": 0.0
+      }
+    },
+    "RE_V_IBR": {
+      "_devices": [
+        "SP-YZ-JQ0443"
+      ],
+      "unit": null,
+      "meaning": null,
+      "target": null,
+      "lsl": null,
+      "usl": null,
+      "isCtk": null,
+      "enumMap": {},
+      "isSetpoint": null,
+      "note": "",
+      "_hint": {
+        "propertyName": "压铸速度第br点速度 brvl",
+        "physicalQuantity": "velocity",
+        "unitCandidate": "m/s",
+        "unitCandidateBasis": "由中文物理量「velocity」推断，需现场确认",
+        "observedMin": 2.0,
+        "observedMax": 2.0
+      }
+    },
+    "RE_V_LIMVP_V": {
+      "_devices": [
+        "SP-YZ-JQ0443"
+      ],
+      "unit": null,
+      "meaning": null,
+      "target": null,
+      "lsl": null,
+      "usl": null,
+      "isCtk": null,
+      "enumMap": {},
+      "isSetpoint": null,
+      "note": "",
+      "_hint": {
+        "propertyName": "速度转换条件 v Lim v>p",
+        "physicalQuantity": "velocity",
+        "unitCandidate": "m/s",
+        "unitCandidateBasis": "由中文物理量「velocity」推断，需现场确认",
+        "observedMin": 19.98,
+        "observedMax": 19.98
+      }
+    },
+    "VACU2_V_VAC_I": {
+      "_devices": [
+        "SP-YZ-JQ0443"
+      ],
+      "unit": null,
+      "meaning": null,
+      "target": null,
+      "lsl": null,
+      "usl": null,
+      "isCtk": null,
+      "enumMap": {},
+      "isSetpoint": null,
+      "note": "",
+      "_hint": {
+        "propertyName": "VACU2抽出容积",
+        "physicalQuantity": "volume",
+        "unitCandidate": "L",
+        "unitCandidateBasis": "由中文物理量「volume」推断，需现场确认",
+        "observedMin": -10000000.0,
+        "observedMax": -10000000.0
+      }
+    },
+    "VI2_P_VAC_MIN": {
+      "_devices": [
+        "SP-YZ-JQ0443"
+      ],
+      "unit": null,
+      "meaning": null,
+      "target": null,
+      "lsl": null,
+      "usl": null,
+      "isCtk": null,
+      "enumMap": {},
+      "isSetpoint": null,
+      "note": "",
+      "_hint": {
+        "propertyName": "真空D2-最小真空压力",
+        "physicalQuantity": "vacuum",
+        "unitCandidate": null,
+        "unitCandidateBasis": "量级歧义，不给候选：压铸真空度的工程单位可能是 mbar 或 bar，二者相差 1000 倍；也可能是真空度百分比（0~100）。源码无单位线索，必须现场确认后再补",
+        "observedMin": -10000000.0,
+        "observedMax": -10000000.0
+      }
+    },
+    "VI_P_ATM": {
+      "_devices": [
+        "SP-YZ-JQ0443"
+      ],
+      "unit": null,
+      "meaning": null,
+      "target": null,
+      "lsl": null,
+      "usl": null,
+      "isCtk": null,
+      "enumMap": {},
+      "isSetpoint": null,
+      "note": "",
+      "_hint": {
+        "propertyName": "真空罐值 p Atm a",
+        "physicalQuantity": "vacuum",
+        "unitCandidate": null,
+        "unitCandidateBasis": "量级歧义，不给候选：压铸真空度的工程单位可能是 mbar 或 bar，二者相差 1000 倍；也可能是真空度百分比（0~100）。源码无单位线索，必须现场确认后再补",
+        "observedMin": 0.0,
+        "observedMax": 0.0
+      }
+    },
+    "VI_S_VAC_BEGIN": {
+      "_devices": [
+        "SP-YZ-JQ0443"
+      ],
+      "unit": null,
+      "meaning": null,
+      "target": null,
+      "lsl": null,
+      "usl": null,
+      "isCtk": null,
+      "enumMap": {},
+      "isSetpoint": null,
+      "note": "",
+      "_hint": {
+        "propertyName": "真空 D1 起动位置",
+        "physicalQuantity": "vacuum",
+        "unitCandidate": null,
+        "unitCandidateBasis": "量级歧义，不给候选：压铸真空度的工程单位可能是 mbar 或 bar，二者相差 1000 倍；也可能是真空度百分比（0~100）。源码无单位线索，必须现场确认后再补",
+        "observedMin": 0.0,
+        "observedMax": 0.0
+      }
+    },
+    "VI_S_VAC_BEGIN1": {
+      "_devices": [
+        "SP-YZ-JQ0443"
+      ],
+      "unit": null,
+      "meaning": null,
+      "target": null,
+      "lsl": null,
+      "usl": null,
+      "isCtk": null,
+      "enumMap": {},
+      "isSetpoint": null,
+      "note": "",
+      "_hint": {
+        "propertyName": "真空1 起动位置",
+        "physicalQuantity": "vacuum",
+        "unitCandidate": null,
+        "unitCandidateBasis": "量级歧义，不给候选：压铸真空度的工程单位可能是 mbar 或 bar，二者相差 1000 倍；也可能是真空度百分比（0~100）。源码无单位线索，必须现场确认后再补",
+        "observedMin": 0.0,
+        "observedMax": 0.0
+      }
+    },
+    "VI_S_VAC_BEGIN2": {
+      "_devices": [
+        "SP-YZ-JQ0443"
+      ],
+      "unit": null,
+      "meaning": null,
+      "target": null,
+      "lsl": null,
+      "usl": null,
+      "isCtk": null,
+      "enumMap": {},
+      "isSetpoint": null,
+      "note": "",
+      "_hint": {
+        "propertyName": "真空 D2 起动位置",
+        "physicalQuantity": "vacuum",
+        "unitCandidate": null,
+        "unitCandidateBasis": "量级歧义，不给候选：压铸真空度的工程单位可能是 mbar 或 bar，二者相差 1000 倍；也可能是真空度百分比（0~100）。源码无单位线索，必须现场确认后再补",
+        "observedMin": 0.0,
+        "observedMax": 0.0
+      }
+    },
+    "VI_S_VAC_END": {
+      "_devices": [
+        "SP-YZ-JQ0443"
+      ],
+      "unit": null,
+      "meaning": null,
+      "target": null,
+      "lsl": null,
+      "usl": null,
+      "isCtk": null,
+      "enumMap": {},
+      "isSetpoint": null,
+      "note": "",
+      "_hint": {
+        "propertyName": "真空 D2 停止位置",
+        "physicalQuantity": "vacuum",
+        "unitCandidate": null,
+        "unitCandidateBasis": "量级歧义，不给候选：压铸真空度的工程单位可能是 mbar 或 bar，二者相差 1000 倍；也可能是真空度百分比（0~100）。源码无单位线索，必须现场确认后再补",
+        "observedMin": 0.0,
+        "observedMax": 0.0
+      }
+    },
+    "VI_S_VAC_END1": {
+      "_devices": [
+        "SP-YZ-JQ0443"
+      ],
+      "unit": null,
+      "meaning": null,
+      "target": null,
+      "lsl": null,
+      "usl": null,
+      "isCtk": null,
+      "enumMap": {},
+      "isSetpoint": null,
+      "note": "",
+      "_hint": {
+        "propertyName": "真空1 停止位置",
+        "physicalQuantity": "vacuum",
+        "unitCandidate": null,
+        "unitCandidateBasis": "量级歧义，不给候选：压铸真空度的工程单位可能是 mbar 或 bar，二者相差 1000 倍；也可能是真空度百分比（0~100）。源码无单位线索，必须现场确认后再补",
+        "observedMin": 0.0,
+        "observedMax": 0.0
+      }
+    },
+    "VI_S_VAC_END2": {
+      "_devices": [
+        "SP-YZ-JQ0443"
+      ],
+      "unit": null,
+      "meaning": null,
+      "target": null,
+      "lsl": null,
+      "usl": null,
+      "isCtk": null,
+      "enumMap": {},
+      "isSetpoint": null,
+      "note": "",
+      "_hint": {
+        "propertyName": "真空 D1 停止位置",
+        "physicalQuantity": "vacuum",
+        "unitCandidate": null,
+        "unitCandidateBasis": "量级歧义，不给候选：压铸真空度的工程单位可能是 mbar 或 bar，二者相差 1000 倍；也可能是真空度百分比（0~100）。源码无单位线索，必须现场确认后再补",
+        "observedMin": 0.0,
+        "observedMax": 0.0
+      }
+    },
+    "VI_V_EVAC": {
+      "_devices": [
+        "SP-YZ-JQ0443"
+      ],
+      "unit": null,
+      "meaning": null,
+      "target": null,
+      "lsl": null,
+      "usl": null,
+      "isCtk": null,
+      "enumMap": {},
+      "isSetpoint": null,
+      "note": "",
+      "_hint": {
+        "propertyName": "真空值 V evac",
+        "physicalQuantity": "vacuum",
+        "unitCandidate": null,
+        "unitCandidateBasis": "量级歧义，不给候选：压铸真空度的工程单位可能是 mbar 或 bar，二者相差 1000 倍；也可能是真空度百分比（0~100）。源码无单位线索，必须现场确认后再补",
+        "observedMin": -10000000.0,
+        "observedMax": -10000000.0
+      }
+    },
+    "A_AXIS_LOAD": {
+      "_devices": [
+        "SP-YZ-JQ0648"
+      ],
+      "unit": null,
+      "meaning": null,
+      "target": null,
+      "lsl": null,
+      "usl": null,
+      "isCtk": null,
+      "enumMap": {},
+      "isSetpoint": null,
+      "note": "",
+      "_hint": {
+        "propertyName": "A轴负载百分比",
+        "physicalQuantity": "load_percent",
+        "unitCandidate": "%",
+        "unitCandidateBasis": "由中文物理量「load_percent」推断，需现场确认",
+        "observedMin": 0.0,
+        "observedMax": 7.0
+      }
+    },
+    "B_AXIS_LOAD": {
+      "_devices": [
+        "SP-YZ-JQ0648"
+      ],
+      "unit": null,
+      "meaning": null,
+      "target": null,
+      "lsl": null,
+      "usl": null,
+      "isCtk": null,
+      "enumMap": {},
+      "isSetpoint": null,
+      "note": "",
+      "_hint": {
+        "propertyName": "B轴负载百分比",
+        "physicalQuantity": "load_percent",
+        "unitCandidate": "%",
+        "unitCandidateBasis": "由中文物理量「load_percent」推断，需现场确认",
+        "observedMin": 0.0,
+        "observedMax": 0.0
+      }
+    },
+    "C_AXIS_LOAD": {
+      "_devices": [
+        "SP-YZ-JQ0648"
+      ],
+      "unit": null,
+      "meaning": null,
+      "target": null,
+      "lsl": null,
+      "usl": null,
+      "isCtk": null,
+      "enumMap": {},
+      "isSetpoint": null,
+      "note": "",
+      "_hint": {
+        "propertyName": "C轴负载百分比",
+        "physicalQuantity": "load_percent",
+        "unitCandidate": "%",
+        "unitCandidateBasis": "由中文物理量「load_percent」推断，需现场确认",
+        "observedMin": 0.0,
+        "observedMax": 0.0
+      }
+    },
+    "FEED_OVERRIDE": {
+      "_devices": [
+        "SP-YZ-JQ0648"
+      ],
+      "unit": null,
+      "meaning": null,
+      "target": null,
+      "lsl": null,
+      "usl": null,
+      "isCtk": null,
+      "enumMap": {},
+      "isSetpoint": null,
+      "note": "",
+      "_hint": {
+        "propertyName": "进给倍率",
+        "physicalQuantity": "percent",
+        "unitCandidate": "%",
+        "unitCandidateBasis": "由中文物理量「percent」推断，需现场确认",
+        "observedMin": 0.0,
+        "observedMax": 100.0
+      }
+    },
+    "FEED_RATE": {
+      "_devices": [
+        "SP-YZ-JQ0648"
+      ],
+      "unit": null,
+      "meaning": null,
+      "target": null,
+      "lsl": null,
+      "usl": null,
+      "isCtk": null,
+      "enumMap": {},
+      "isSetpoint": null,
+      "note": "",
+      "_hint": {
+        "propertyName": "当前进给速度",
+        "physicalQuantity": "velocity",
+        "unitCandidate": "m/s",
+        "unitCandidateBasis": "由中文物理量「velocity」推断，需现场确认",
+        "observedMin": 0.0,
+        "observedMax": 1916.167
+      }
+    },
+    "SPINDLE_OVERRIDE": {
+      "_devices": [
+        "SP-YZ-JQ0648"
+      ],
+      "unit": null,
+      "meaning": null,
+      "target": null,
+      "lsl": null,
+      "usl": null,
+      "isCtk": null,
+      "enumMap": {},
+      "isSetpoint": null,
+      "note": "",
+      "_hint": {
+        "propertyName": "主轴倍率",
+        "physicalQuantity": "percent",
+        "unitCandidate": "%",
+        "unitCandidateBasis": "由中文物理量「percent」推断，需现场确认",
+        "observedMin": 0.0,
+        "observedMax": 100.0
+      }
+    },
+    "SPINDLE_SPEED": {
+      "_devices": [
+        "SP-YZ-JQ0648"
+      ],
+      "unit": null,
+      "meaning": null,
+      "target": null,
+      "lsl": null,
+      "usl": null,
+      "isCtk": null,
+      "enumMap": {},
+      "isSetpoint": null,
+      "note": "",
+      "_hint": {
+        "propertyName": "主轴实际转数",
+        "physicalQuantity": "rotational_speed",
+        "unitCandidate": "rpm",
+        "unitCandidateBasis": "由中文物理量「rotational_speed」推断，需现场确认",
+        "observedMin": 0.0,
+        "observedMax": 0.0
+      }
+    },
+    "S_AXIS_LOAD": {
+      "_devices": [
+        "SP-YZ-JQ0648"
+      ],
+      "unit": null,
+      "meaning": null,
+      "target": null,
+      "lsl": null,
+      "usl": null,
+      "isCtk": null,
+      "enumMap": {},
+      "isSetpoint": null,
+      "note": "",
+      "_hint": {
+        "propertyName": "S轴负载百分比",
+        "physicalQuantity": "load_percent",
+        "unitCandidate": "%",
+        "unitCandidateBasis": "由中文物理量「load_percent」推断，需现场确认",
+        "observedMin": 0.0,
+        "observedMax": 65.0
+      }
+    },
+    "W_AXIS_LOAD": {
+      "_devices": [
+        "SP-YZ-JQ0648"
+      ],
+      "unit": null,
+      "meaning": null,
+      "target": null,
+      "lsl": null,
+      "usl": null,
+      "isCtk": null,
+      "enumMap": {},
+      "isSetpoint": null,
+      "note": "",
+      "_hint": {
+        "propertyName": "W轴负载百分比",
+        "physicalQuantity": "load_percent",
+        "unitCandidate": "%",
+        "unitCandidateBasis": "由中文物理量「load_percent」推断，需现场确认",
+        "observedMin": 0.0,
+        "observedMax": 0.0
+      }
+    },
+    "X_AXIS_LOAD": {
+      "_devices": [
+        "SP-YZ-JQ0648"
+      ],
+      "unit": null,
+      "meaning": null,
+      "target": null,
+      "lsl": null,
+      "usl": null,
+      "isCtk": null,
+      "enumMap": {},
+      "isSetpoint": null,
+      "note": "",
+      "_hint": {
+        "propertyName": "X轴负载百分比",
+        "physicalQuantity": "load_percent",
+        "unitCandidate": "%",
+        "unitCandidateBasis": "由中文物理量「load_percent」推断，需现场确认",
+        "observedMin": 0.0,
+        "observedMax": 24.0
+      }
+    },
+    "Y_AXIS_LOAD": {
+      "_devices": [
+        "SP-YZ-JQ0648"
+      ],
+      "unit": null,
+      "meaning": null,
+      "target": null,
+      "lsl": null,
+      "usl": null,
+      "isCtk": null,
+      "enumMap": {},
+      "isSetpoint": null,
+      "note": "",
+      "_hint": {
+        "propertyName": "Y轴负载百分比",
+        "physicalQuantity": "load_percent",
+        "unitCandidate": "%",
+        "unitCandidateBasis": "由中文物理量「load_percent」推断，需现场确认",
+        "observedMin": 0.0,
+        "observedMax": 26.0
+      }
+    },
+    "Z_AXIS_LOAD": {
+      "_devices": [
+        "SP-YZ-JQ0648"
+      ],
+      "unit": null,
+      "meaning": null,
+      "target": null,
+      "lsl": null,
+      "usl": null,
+      "isCtk": null,
+      "enumMap": {},
+      "isSetpoint": null,
+      "note": "",
+      "_hint": {
+        "propertyName": "Z轴负载百分比",
+        "physicalQuantity": "load_percent",
+        "unitCandidate": "%",
+        "unitCandidateBasis": "由中文物理量「load_percent」推断，需现场确认",
+        "observedMin": 0.0,
+        "observedMax": 17.0
+      }
+    },
+    "VB300": {
+      "_devices": [
+        "SP-YZ-JQ0774"
+      ],
+      "unit": null,
+      "meaning": null,
+      "target": null,
+      "lsl": null,
+      "usl": null,
+      "isCtk": null,
+      "enumMap": {},
+      "isSetpoint": null,
+      "note": "",
+      "_hint": {
+        "propertyName": "吹气时间",
+        "physicalQuantity": "duration",
+        "unitCandidate": "s",
+        "unitCandidateBasis": "由中文物理量「duration」推断，需现场确认",
+        "observedMin": 30.0,
+        "observedMax": 30.0
+      }
+    },
+    "VB400": {
+      "_devices": [
+        "SP-YZ-JQ0774"
+      ],
+      "unit": null,
+      "meaning": null,
+      "target": null,
+      "lsl": null,
+      "usl": null,
+      "isCtk": null,
+      "enumMap": {},
+      "isSetpoint": null,
+      "note": "",
+      "_hint": {
+        "propertyName": "循环时间",
+        "physicalQuantity": "duration",
+        "unitCandidate": "s",
+        "unitCandidateBasis": "由中文物理量「duration」推断，需现场确认",
+        "observedMin": 90.0,
+        "observedMax": 90.0
+      }
+    },
+    "VW600": {
+      "_devices": [
+        "SP-YZ-JQ0774"
+      ],
+      "unit": null,
+      "meaning": null,
+      "target": null,
+      "lsl": null,
+      "usl": null,
+      "isCtk": null,
+      "enumMap": {},
+      "isSetpoint": null,
+      "note": "",
+      "_hint": {
+        "propertyName": "吹气时间实时",
+        "physicalQuantity": "duration",
+        "unitCandidate": "s",
+        "unitCandidateBasis": "由中文物理量「duration」推断，需现场确认",
+        "observedMin": 0.0,
+        "observedMax": 0.0
+      }
+    },
+    "VW700": {
+      "_devices": [
+        "SP-YZ-JQ0774"
+      ],
+      "unit": null,
+      "meaning": null,
+      "target": null,
+      "lsl": null,
+      "usl": null,
+      "isCtk": null,
+      "enumMap": {},
+      "isSetpoint": null,
+      "note": "",
+      "_hint": {
+        "propertyName": "循环时间实时",
+        "physicalQuantity": "duration",
+        "unitCandidate": "s",
+        "unitCandidateBasis": "由中文物理量「duration」推断，需现场确认",
+        "observedMin": 0.0,
+        "observedMax": 0.0
+      }
+    },
+    "D0000092": {
+      "_devices": [
+        "SP-YZ-JQ0796"
+      ],
+      "unit": null,
+      "meaning": null,
+      "target": null,
+      "lsl": null,
+      "usl": null,
+      "isCtk": null,
+      "enumMap": {},
+      "isSetpoint": null,
+      "note": "",
+      "_hint": {
+        "propertyName": "位移",
+        "physicalQuantity": "displacement",
+        "unitCandidate": "mm",
+        "unitCandidateBasis": "由中文物理量「displacement」推断，需现场确认",
+        "observedMin": -2499.0,
+        "observedMax": -2498.0
+      }
+    },
+    "D0000108": {
+      "_devices": [
+        "SP-YZ-JQ0796"
+      ],
+      "unit": null,
+      "meaning": null,
+      "target": null,
+      "lsl": null,
+      "usl": null,
+      "isCtk": null,
+      "enumMap": {},
+      "isSetpoint": null,
+      "note": "",
+      "_hint": {
+        "propertyName": "力（Z轴度）",
+        "physicalQuantity": "force",
+        "unitCandidate": "kN",
+        "unitCandidateBasis": "由中文物理量「force」推断，需现场确认",
+        "observedMin": 2000.0,
+        "observedMax": 2000.0
+      }
+    },
+    "D0004144": {
+      "_devices": [
+        "SP-YZ-JQ0796"
+      ],
+      "unit": null,
+      "meaning": null,
+      "target": null,
+      "lsl": null,
+      "usl": null,
+      "isCtk": null,
+      "enumMap": {},
+      "isSetpoint": null,
+      "note": "",
+      "_hint": {
+        "propertyName": "数量",
+        "physicalQuantity": "count",
+        "unitCandidate": "件",
+        "unitCandidateBasis": "由中文物理量「count」推断，需现场确认",
+        "observedMin": 0.0,
+        "observedMax": 0.0
+      }
+    }
+  }
+}

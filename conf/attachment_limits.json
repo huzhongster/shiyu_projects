@@ -1,0 +1,22 @@
+{
+  "_comment": "聊天附件限额。改完重启后端生效；文件缺失时使用 core/attachments.py 内置默认值。允许的后缀由 ALLOWED_UPLOAD_EXTS 决定，不在此处配置（避免两处真相源不一致）。",
+  "_count_comment": "数量限额按类型分别计数：max_images 管图片，max_docs 管文档；max_files 只是单次请求的兜底总闸（≥ max_images + max_docs 才不会误挡）。",
+  "max_images": 5,
+  "max_docs": 5,
+  "max_files": 10,
+  "max_mb": 50,
+  "max_image_mb": 10,
+  "inline_chars": 6000,
+  "inline_total_chars": 12000,
+  "inline_table_rows": 20,
+  "inline_sheets": 3,
+  "max_doc_images": 10,
+  "doc_image_chars": 500,
+  "doc_image_min_bytes": 2048,
+  "parse_timeout_s": 30,
+  "mm_timeout_s": 60,
+  "recent_context": true,
+  "recent_context_chars": 800,
+  "recent_context_hours": 2,
+  "ttl_days": 7
+}

@@ -1,0 +1,240 @@
+{
+  "_meta": {
+    "generated_by": "mqtt_project/build_dictionary.py",
+    "generated_at": "2026-11-03 22:29:21",
+    "dictVersion": "1.0.0",
+    "sourceFile": "/root/projects/changcheng_project/data/changcheng_data.csv",
+    "sourceSha256": "6c7e7258667dea48cbc35b3699c339fc07572fe6127d52aa07f69ab5ae2e9db5",
+    "sourceRows": 212847,
+    "description": "长城汽车压铸车间设备主数据词典：设备 → 点位 → 时序库序列/MQTT topic",
+    "note": "生成物。人工补充请写入 dict/point_override.json 后重跑生成。"
+  },
+  "line": {
+    "lineCode": "CC-DIECAST",
+    "lineName": "长城汽车压铸车间",
+    "workshop": "压铸车间",
+    "timezone": "Asia/Shanghai",
+    "shifts": {
+      "A": {
+        "start": "08:00",
+        "end": "20:00",
+        "name": "白班"
+      },
+      "B": {
+        "start": "20:00",
+        "end": "08:00",
+        "name": "夜班"
+      },
+      "note": "北京时间。未落在 A 班区间的一律归 B 班，由 ts_common.resolve_shift() 统一判定。"
+    }
+  },
+  "summary": {
+    "deviceCount": 4,
+    "pointCount": 78,
+    "rowCount": 212847,
+    "invalidRows": 0,
+    "timeRange": {
+      "minTsMs": 1785513601001,
+      "maxTsMs": 1785599998000,
+      "minLocal": "2026-08-01 00:00:01",
+      "maxLocal": "2026-08-01 23:59:58"
+    },
+    "devicesWithUnknownKind": []
+  },
+  "devices": [
+    {
+      "dId": "8349ddeec45c41d9aa7ca7c71e4aaf3f",
+      "deviceId": "SP-YZ-JQ0443",
+      "deviceName": "11#布勒压铸机",
+      "deviceKind": "die_casting_machine",
+      "deviceKindName": "压铸机",
+      "vendor": "Bühler",
+      "workstationCode": "CC-DC-01",
+      "lineCode": "CC-DIECAST",
+      "workshop": "压铸车间",
+      "rowCount": 143602,
+      "pointCount": 59,
+      "rowShare": 0.674672,
+      "tsdbSeries": "cc_diecast_sp_yz_jq0443",
+      "influxdb": {
+        "bucket": "changcheng_line_ts",
+        "measurement": "equipment_ts",
+        "seriesFilter": "r.deviceId == \"SP-YZ-JQ0443\"",
+        "fluxQuery": "from(bucket: \"changcheng_line_ts\")\n  |> range(start: -30d)\n  |> filter(fn: (r) => r._measurement == \"equipment_ts\" and r.deviceId == \"SP-YZ-JQ0443\" and r._field == \"paramValue\")"
+      },
+      "mqtt": {
+        "topic": "/topic/cc/diecast/equipment/ts",
+        "equipmentId": "SP-YZ-JQ0443"
+      },
+      "paramCodes": [
+        "AT_P_NACC_A1",
+        "AT_P_NMUL_A",
+        "E_V_I3",
+        "FK_SW_DFIX",
+        "FK_SW_DMOB",
+        "PW_F_LCTR",
+        "PW_L_B",
+        "PW_P_IMMAX",
+        "PW_P_IMR0",
+        "PW_P_VACC1",
+        "PW_P_VACC2",
+        "PW_S_PRE",
+        "PW_TMP_M",
+        "PW_T_CYC",
+        "PW_T_SUM",
+        "PW_V_CF",
+        "PW_V_MA_I",
+        "RE_P_IMI1",
+        "RE_P_IMI2",
+        "RE_P_IMI3",
+        "RE_P_LIMVP",
+        "RE_S_I1",
+        "RE_S_I19",
+        "RE_S_I2",
+        "RE_S_I3",
+        "RE_S_I4",
+        "RE_S_I5",
+        "RE_S_I6",
+        "RE_S_I7",
+        "RE_S_I8",
+        "RE_S_I9",
+        "RE_S_IBR",
+        "RE_S_I_A",
+        "RE_S_LIMVP",
+        "RE_S_TRVP_I",
+        "RE_TR_VP_I",
+        "RE_T_I1",
+        "RE_T_I2",
+        "RE_T_I3",
+        "RE_V_I1",
+        "RE_V_I2",
+        "RE_V_I4",
+        "RE_V_I5",
+        "RE_V_I6",
+        "RE_V_I7",
+        "RE_V_I8",
+        "RE_V_I9",
+        "RE_V_IBR",
+        "RE_V_LIMVP_V",
+        "VACU2_V_VAC_I",
+        "VI2_P_VAC_MIN",
+        "VI_P_ATM",
+        "VI_S_VAC_BEGIN",
+        "VI_S_VAC_BEGIN1",
+        "VI_S_VAC_BEGIN2",
+        "VI_S_VAC_END",
+        "VI_S_VAC_END1",
+        "VI_S_VAC_END2",
+        "VI_V_EVAC"
+      ],
+      "note": "本批数据主力设备，占全部行数 67.5%；含 AT_/PW_/VI_/RE_/FK_/E_ 六大点位族。",
+      "configSource": "conf/device_line_config.json"
+    },
+    {
+      "dId": "b1b53e57dfa64ba2b516a42052fa2906",
+      "deviceId": "SP-YZ-JQ0648",
+      "deviceName": "加工中心",
+      "deviceKind": "machining_center",
+      "deviceKindName": "加工中心(CNC)",
+      "vendor": null,
+      "workstationCode": "CC-CNC-01",
+      "lineCode": "CC-DIECAST",
+      "workshop": "压铸车间",
+      "rowCount": 59064,
+      "pointCount": 12,
+      "rowShare": 0.277495,
+      "tsdbSeries": "cc_diecast_sp_yz_jq0648",
+      "influxdb": {
+        "bucket": "changcheng_line_ts",
+        "measurement": "equipment_ts",
+        "seriesFilter": "r.deviceId == \"SP-YZ-JQ0648\"",
+        "fluxQuery": "from(bucket: \"changcheng_line_ts\")\n  |> range(start: -30d)\n  |> filter(fn: (r) => r._measurement == \"equipment_ts\" and r.deviceId == \"SP-YZ-JQ0648\" and r._field == \"paramValue\")"
+      },
+      "mqtt": {
+        "topic": "/topic/cc/diecast/equipment/ts",
+        "equipmentId": "SP-YZ-JQ0648"
+      },
+      "paramCodes": [
+        "A_AXIS_LOAD",
+        "B_AXIS_LOAD",
+        "C_AXIS_LOAD",
+        "FEED_OVERRIDE",
+        "FEED_RATE",
+        "SPINDLE_OVERRIDE",
+        "SPINDLE_SPEED",
+        "S_AXIS_LOAD",
+        "W_AXIS_LOAD",
+        "X_AXIS_LOAD",
+        "Y_AXIS_LOAD",
+        "Z_AXIS_LOAD"
+      ],
+      "note": "CNC 通用点位：各轴负载、进给/主轴倍率、进给速度、主轴转数。",
+      "configSource": "conf/device_line_config.json"
+    },
+    {
+      "dId": "83bb069034f04188a1f2e864dd3e8c07",
+      "deviceId": "SP-YZ-JQ0774",
+      "deviceName": "清洗机",
+      "deviceKind": "washing_machine",
+      "deviceKindName": "清洗机",
+      "vendor": null,
+      "workstationCode": "CC-WASH-01",
+      "lineCode": "CC-DIECAST",
+      "workshop": "压铸车间",
+      "rowCount": 5760,
+      "pointCount": 4,
+      "rowShare": 0.027062,
+      "tsdbSeries": "cc_diecast_sp_yz_jq0774",
+      "influxdb": {
+        "bucket": "changcheng_line_ts",
+        "measurement": "equipment_ts",
+        "seriesFilter": "r.deviceId == \"SP-YZ-JQ0774\"",
+        "fluxQuery": "from(bucket: \"changcheng_line_ts\")\n  |> range(start: -30d)\n  |> filter(fn: (r) => r._measurement == \"equipment_ts\" and r.deviceId == \"SP-YZ-JQ0774\" and r._field == \"paramValue\")"
+      },
+      "mqtt": {
+        "topic": "/topic/cc/diecast/equipment/ts",
+        "equipmentId": "SP-YZ-JQ0774"
+      },
+      "paramCodes": [
+        "VB300",
+        "VB400",
+        "VW600",
+        "VW700"
+      ],
+      "note": "VB300/VB400 为设定值，VW600/VW700 为实时值。",
+      "configSource": "conf/device_line_config.json"
+    },
+    {
+      "dId": "a755ec16c2444f7bac9e36b7aa976aa2",
+      "deviceId": "SP-YZ-JQ0796",
+      "deviceName": "拧紧机",
+      "deviceKind": "tightening_machine",
+      "deviceKindName": "拧紧机",
+      "vendor": null,
+      "workstationCode": "CC-TIGHT-01",
+      "lineCode": "CC-DIECAST",
+      "workshop": "压铸车间",
+      "rowCount": 4421,
+      "pointCount": 3,
+      "rowShare": 0.020771,
+      "tsdbSeries": "cc_diecast_sp_yz_jq0796",
+      "influxdb": {
+        "bucket": "changcheng_line_ts",
+        "measurement": "equipment_ts",
+        "seriesFilter": "r.deviceId == \"SP-YZ-JQ0796\"",
+        "fluxQuery": "from(bucket: \"changcheng_line_ts\")\n  |> range(start: -30d)\n  |> filter(fn: (r) => r._measurement == \"equipment_ts\" and r.deviceId == \"SP-YZ-JQ0796\" and r._field == \"paramValue\")"
+      },
+      "mqtt": {
+        "topic": "/topic/cc/diecast/equipment/ts",
+        "equipmentId": "SP-YZ-JQ0796"
+      },
+      "paramCodes": [
+        "D0000092",
+        "D0000108",
+        "D0004144"
+      ],
+      "note": "点位编码为 MES 内部号（D000xxxx），中文名即物理含义。",
+      "configSource": "conf/device_line_config.json"
+    }
+  ]
+}
