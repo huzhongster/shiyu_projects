@@ -1,0 +1,14 @@
+# 长城汽车压铸设备时序数据 —— 数据接入工具链依赖
+#
+# 安装：pip install -r mqtt_project/requirements.txt
+#
+# 说明：
+#   - influxdb-client 2.x 之后才支持 Point/WritePrecision 与同步写模式，
+#     与江淮 M6 项目保持一致，便于复用 InfluxWriter 逻辑。
+#   - paho-mqtt 2.x 引入了 CallbackAPIVersion 强制参数，低于 2.0 无法运行。
+
+influxdb-client>=1.40.0,<2.0.0
+paho-mqtt>=2.0.0,<3.0.0
+
+# 可选：把一个 CSV 目录批量导入 / 导出 Excel 校验清单时才需要
+# openpyxl>=3.1.0
