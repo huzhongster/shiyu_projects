@@ -1,0 +1,48 @@
+# ── 长城压铸时序分析 Agent — Python 依赖 ──
+#
+# 安装：
+#     pip install -r requirements.txt
+#
+# 约定：**全部用 >= 下限，不钉死版本**。
+# 原因：本项目跑在共享的 shiyu Conda 环境里（Python 3.12），钉死版本会让
+# `pip install -r` 把该环境里的其它项目依赖降级。`>=` 只保证「不比验证过的
+# 版本旧」，已有更新版本时不动。
+#
+# 右侧注释 = 实际验证通过的版本（`/root/anaconda3/envs/shiyu`）。
+# 换机器时用 `pip install -r requirements.txt` 装最新满足版本即可。
+#
+# ⚠️ Python **必须 >= 3.12**：deepagents / langchain 1.x 在 3.11 上装不全，
+#    base 环境（/root/anaconda3/bin/python, 3.11）没有 deepagents。
+
+# ── Web 框架 ──
+fastapi>=0.115.6            # 0.115.6
+uvicorn[standard]>=0.34.0   # 0.34.0
+pydantic>=2.10.4            # 2.10.4
+python-multipart>=0.0.20    # 0.0.20
+aiofiles>=24.1.0            # 24.1.0
+httpx>=0.28.1               # 0.28.1
+
+# ── Agent 框架（P4 对话模块）──
+deepagents>=0.6.7           # 0.6.7
+langchain>=1.3.2            # 1.3.2
+langchain-core>=1.4.0       # 1.4.0
+langchain-openai>=1.2.2     # 1.2.2
+langgraph>=1.2.2            # 1.2.2
+
+# ── 数据库 ──
+pymysql>=1.2.0              # 1.2.0（1.x/2.x 均兼容，仅用 DB-API）
+cryptography>=46.0.0        # 46.0.7（pymysql 的 caching_sha2_password 需要）
+influxdb-client>=1.50.0     # 1.50.0（唯一 Flux 出口 skills/_shared/cc_db.py 依赖）
+
+# ── 数据处理与报告 ──
+numpy>=2.4.0                # 2.4.6
+pandas>=3.0.0               # 3.0.3
+scipy>=1.17.0               # 1.17.1（正态性 / 自相关检验）
+openpyxl>=3.1.5             # 3.1.5（Excel 导入导出）
+matplotlib>=3.11.0          # 3.11.1（图表产物）
+markdown2>=2.5.5            # 2.5.5（finalize_report 的 MD → HTML，**不是** PDF）
+python-docx>=1.1.2          # 1.2.0（附件 .docx 文本抽取，core/doc_parse.py）
+pypdf>=5.1.0                # 7.1.1（附件 .pdf 文本抽取，core/doc_parse.py）
+
+# ── HTTP ──
+requests>=2.34.0            # 2.34.2（技能脚本外部调用）

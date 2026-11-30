@@ -1,0 +1,95 @@
+# ─────────────────────────────────────────────────────────────
+# 长城压铸时序分析 Agent — 容器编排
+#
+# 启动：
+#   cp .env.example .env && vi .env      # 填 InfluxDB token / LLM key
+#   docker compose up -d
+#
+# 端口约定（同机 3306/3307/3308 已被 shiyu / ont / jac 占用）：
+#   mysql  容器内 3306 → 宿主 3309
+#   app    8000
+# ─────────────────────────────────────────────────────────────
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: cc-agent-mysql
+    restart: unless-stopped
+    command:
+      - --default-authentication-plugin=mysql_native_password
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --default-time-zone=+08:00
+      - --max_connections=500
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-123456}
+      MYSQL_DATABASE: ${CC_DB_NAME:-changcheng_plc}
+      TZ: Asia/Shanghai
+    ports:
+      # 注意：变量名必须用 CC_ 前缀。宿主 shell 里已有别的项目导出的
+      # MYSQL_PORT/APP_PORT，compose 会优先读 shell 环境而非 .env，
+      # 直接叫 MYSQL_PORT 会被串到 3308 上（实测踩过）。
+      - "${CC_MYSQL_PORT:-3309}:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-p${MYSQL_ROOT_PASSWORD:-123456}"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+    networks:
+      - cc-net
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: changcheng-agent:latest
+    container_name: cc-agent-app
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      # ── MySQL（容器网络内走 3306） ──
+      CC_DB_HOST: mysql
+      CC_DB_PORT: "3306"
+      CC_DB_USER: root
+      CC_DB_PASSWORD: ${MYSQL_ROOT_PASSWORD:-123456}
+      CC_DB_NAME: ${CC_DB_NAME:-changcheng_plc}
+      # ── InfluxDB ──
+      CC_INFLUXDB_URL: ${CC_INFLUXDB_URL:-http://host.docker.internal:8086}
+      CC_INFLUXDB_ORG: ${CC_INFLUXDB_ORG:-shiyu}
+      CC_INFLUXDB_BUCKET: ${CC_INFLUXDB_BUCKET:-changcheng_line_ts}
+      CC_INFLUXDB_TOKEN: ${CC_INFLUXDB_TOKEN:?请在 .env 中设置 CC_INFLUXDB_TOKEN}
+      # ── LLM ──
+      LLM_MODEL: ${LLM_MODEL:-deepseek-v4-flash}
+      LLM_BASE_URL: ${LLM_BASE_URL:-https://api.deepseek.com/v1}
+      LLM_API_KEY: ${LLM_API_KEY:?请在 .env 中设置 LLM_API_KEY}
+      # ── 运行参数 ──
+      CC_HOST: 0.0.0.0
+      CC_PORT: "8000"
+      CC_LOG_LEVEL: INFO
+      TZ: Asia/Shanghai
+    ports:
+      - "${CC_APP_PORT:-8000}:8000"
+    volumes:
+      # 配置、字典、技能与运行期产物均挂载，便于改配置不重建镜像
+      - ./config:/app/config
+      - ./conf:/app/conf
+      - ./dict:/app/dict
+      - ./skills:/app/skills
+      - ./data:/app/data
+      - ./log:/app/log
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks:
+      - cc-net
+
+volumes:
+  mysql_data:
+    driver: local
+
+networks:
+  cc-net:
+    driver: bridge
