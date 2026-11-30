@@ -1,0 +1,31 @@
+{
+  "_meta": {
+    "skill": "cc-shift-analysis",
+    "sourceRoot": "md_docs/md",
+    "distribution": "conf/cc_doc_distribution.json",
+    "generator": "skills/_shared/cc_docsync.py",
+    "syncedAt": "2026-11-16 18:33:21",
+    "count": 2,
+    "totalBytes": 44002,
+    "totalLines": 749,
+    "why": "班次/主机手/首件号编码规则（日期6位+班次字母+序号，Z=夜班）与真实班次样本"
+  },
+  "files": [
+    {
+      "src": "md_docs/md/停机报表-11号压铸机-2026年8-9月.md",
+      "dst": "停机报表-11号压铸机-2026年8-9月.md",
+      "sha256": "2f9179203de3bcad51fe9be471cfce66d38feabcfef37e99d4ce5e9ad7dea3b1",
+      "bytes": 15326,
+      "lines": 80,
+      "syncedAt": "2026-11-16 18:33:21"
+    },
+    {
+      "src": "md_docs/md/DE09工艺文件/10-品质检查标准-DE09左右前减振塔.md",
+      "dst": "DE09工艺文件/10-品质检查标准-DE09左右前减振塔.md",
+      "sha256": "31b711ab424fb5eda9be7beb293832df8ad2d2bf49f407cda3d1e43db63150c9",
+      "bytes": 28676,
+      "lines": 669,
+      "syncedAt": "2026-11-16 18:33:21"
+    }
+  ]
+}

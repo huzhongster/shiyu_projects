@@ -1,0 +1,87 @@
+{
+  "_meta": {
+    "skill": "cc-diecast-domain",
+    "sourceRoot": "md_docs/md",
+    "distribution": "conf/cc_doc_distribution.json",
+    "generator": "skills/_shared/cc_docsync.py",
+    "syncedAt": "2026-11-16 18:33:21",
+    "count": 9,
+    "totalBytes": 155900,
+    "totalLines": 3783,
+    "why": "工艺域本体：工序链、PFMEA 失效模式、特殊特性、主数据（设备/物料/量具/包装）、真实失效案例"
+  },
+  "files": [
+    {
+      "src": "md_docs/md/DE09工艺文件/01-过程流程图-DE09左右前减振塔.md",
+      "dst": "DE09工艺文件/01-过程流程图-DE09左右前减振塔.md",
+      "sha256": "7ebb07f310f33ec17e826be2d8086227ee2514260c9aa0d9fdd54f3b1bc1be4d",
+      "bytes": 8937,
+      "lines": 234,
+      "syncedAt": "2026-11-16 18:33:21"
+    },
+    {
+      "src": "md_docs/md/DE09工艺文件/02-PFMEA-DE09左右前减振塔.md",
+      "dst": "DE09工艺文件/02-PFMEA-DE09左右前减振塔.md",
+      "sha256": "725dd058e48b4d9504e67e3b54c0403a7c4d726cd5a98f39544fab6a53ba3994",
+      "bytes": 24264,
+      "lines": 577,
+      "syncedAt": "2026-11-16 18:33:21"
+    },
+    {
+      "src": "md_docs/md/DE09工艺文件/03-控制计划-DE09左右前减振塔.md",
+      "dst": "DE09工艺文件/03-控制计划-DE09左右前减振塔.md",
+      "sha256": "126b40f8b0642a75e0bfd37ef3e54cda288cc9b7706544bedc3a76b638c4e046",
+      "bytes": 93234,
+      "lines": 2466,
+      "syncedAt": "2026-11-16 18:33:21"
+    },
+    {
+      "src": "md_docs/md/DE09工艺文件/05-特殊特性清单-DE09左右前减振塔.md",
+      "dst": "DE09工艺文件/05-特殊特性清单-DE09左右前减振塔.md",
+      "sha256": "6adee3a8623374b70550686b7dae0ec2c6fed07dfcdb9b18ed19cd9da1768463",
+      "bytes": 4459,
+      "lines": 55,
+      "syncedAt": "2026-11-16 18:33:21"
+    },
+    {
+      "src": "md_docs/md/DE09工艺文件/06-原辅材料清单-DE09左右前减振塔.md",
+      "dst": "DE09工艺文件/06-原辅材料清单-DE09左右前减振塔.md",
+      "sha256": "8d14cd3a45c5dbe126503f7734b0feedfc01cfa57e8fc34d083e2bc629ba9f5a",
+      "bytes": 3723,
+      "lines": 66,
+      "syncedAt": "2026-11-16 18:33:21"
+    },
+    {
+      "src": "md_docs/md/DE09工艺文件/07-量检具清单-DE09左右前减振塔.md",
+      "dst": "DE09工艺文件/07-量检具清单-DE09左右前减振塔.md",
+      "sha256": "292e294d0c8ab0d8ad37de33af9e8bf602390a94b3d3e39434500bdf9bfca90c",
+      "bytes": 3765,
+      "lines": 59,
+      "syncedAt": "2026-11-16 18:33:21"
+    },
+    {
+      "src": "md_docs/md/DE09工艺文件/08-3-零部件包装规范-左右前减振塔-厂内.md",
+      "dst": "DE09工艺文件/08-3-零部件包装规范-左右前减振塔-厂内.md",
+      "sha256": "295768cd01e67379a93339900693709281eaef0f85aa92b6506cd69524a067b0",
+      "bytes": 5599,
+      "lines": 128,
+      "syncedAt": "2026-11-16 18:33:21"
+    },
+    {
+      "src": "md_docs/md/DE09工艺文件/09-设备工装清单-DE09左右前减振塔.md",
+      "dst": "DE09工艺文件/09-设备工装清单-DE09左右前减振塔.md",
+      "sha256": "e51a94227f9c18c1dde1ff18dc68d2bb19dccd46b9eac582935db09d8b589b7a",
+      "bytes": 4926,
+      "lines": 78,
+      "syncedAt": "2026-11-16 18:33:21"
+    },
+    {
+      "src": "md_docs/md/G78支架缩松问题质量报告（8D）.md",
+      "dst": "G78支架缩松问题质量报告（8D）.md",
+      "sha256": "edfa04cac66ac263051bb3cd1900f57454c45d77fa6ff87dda01ceae9cf7f44d",
+      "bytes": 6993,
+      "lines": 120,
+      "syncedAt": "2026-11-16 18:33:21"
+    }
+  ]
+}

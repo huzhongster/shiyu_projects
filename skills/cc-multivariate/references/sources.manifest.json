@@ -1,0 +1,63 @@
+{
+  "_meta": {
+    "skill": "cc-multivariate",
+    "sourceRoot": "md_docs/md",
+    "distribution": "conf/cc_doc_distribution.json",
+    "generator": "skills/_shared/cc_docsync.py",
+    "syncedAt": "2026-11-16 18:33:21",
+    "count": 6,
+    "totalBytes": 78549,
+    "totalLines": 1750,
+    "why": "有文件依据的候选自变量集与缺陷机理（缩松/冷隔/气孔），避免用无工艺含义的点位硬凑相关"
+  },
+  "files": [
+    {
+      "src": "md_docs/md/DE09工艺文件/02-PFMEA-DE09左右前减振塔.md",
+      "dst": "DE09工艺文件/02-PFMEA-DE09左右前减振塔.md",
+      "sha256": "725dd058e48b4d9504e67e3b54c0403a7c4d726cd5a98f39544fab6a53ba3994",
+      "bytes": 24264,
+      "lines": 577,
+      "syncedAt": "2026-11-16 18:33:21"
+    },
+    {
+      "src": "md_docs/md/DE09工艺文件/04-1-压铸工艺卡-DE09减振塔-10.16.md",
+      "dst": "DE09工艺文件/04-1-压铸工艺卡-DE09减振塔-10.16.md",
+      "sha256": "9cc98b3603898cbc09a8d416aadf872e6b3f269ddea1ef6c88a983b07c43f455",
+      "bytes": 9265,
+      "lines": 167,
+      "syncedAt": "2026-11-16 18:33:21"
+    },
+    {
+      "src": "md_docs/md/DE09工艺文件/04-3-冷却水工艺卡-DE09右前减振塔2至4号模.md",
+      "dst": "DE09工艺文件/04-3-冷却水工艺卡-DE09右前减振塔2至4号模.md",
+      "sha256": "d2b82ba57921b36e138a83086c8ed4ba6b1d6219619d8edd7fe7d5ae9a1a05f8",
+      "bytes": 5161,
+      "lines": 115,
+      "syncedAt": "2026-11-16 18:33:21"
+    },
+    {
+      "src": "md_docs/md/DE09工艺文件/04-5-模具温度场工艺卡-DE09.md",
+      "dst": "DE09工艺文件/04-5-模具温度场工艺卡-DE09.md",
+      "sha256": "f4c9f2ca28da7a9c4e66b19c371e2eb77690fb1ff697cafaaced700f344dd50d",
+      "bytes": 4190,
+      "lines": 102,
+      "syncedAt": "2026-11-16 18:33:21"
+    },
+    {
+      "src": "md_docs/md/DE09工艺文件/10-品质检查标准-DE09左右前减振塔.md",
+      "dst": "DE09工艺文件/10-品质检查标准-DE09左右前减振塔.md",
+      "sha256": "31b711ab424fb5eda9be7beb293832df8ad2d2bf49f407cda3d1e43db63150c9",
+      "bytes": 28676,
+      "lines": 669,
+      "syncedAt": "2026-11-16 18:33:21"
+    },
+    {
+      "src": "md_docs/md/G78支架缩松问题质量报告（8D）.md",
+      "dst": "G78支架缩松问题质量报告（8D）.md",
+      "sha256": "edfa04cac66ac263051bb3cd1900f57454c45d77fa6ff87dda01ceae9cf7f44d",
+      "bytes": 6993,
+      "lines": 120,
+      "syncedAt": "2026-11-16 18:33:21"
+    }
+  ]
+}

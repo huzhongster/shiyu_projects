@@ -1,0 +1,47 @@
+{
+  "_meta": {
+    "skill": "cc-data-gap",
+    "sourceRoot": "md_docs/md",
+    "distribution": "conf/cc_doc_distribution.json",
+    "generator": "skills/_shared/cc_docsync.py",
+    "syncedAt": "2026-11-16 18:33:21",
+    "count": 4,
+    "totalBytes": 326871,
+    "totalLines": 8112,
+    "why": "把'时序库里没有'细化为'线下已有纸质/Excel 记录、只差数字化'，对应采集清单第 59/60/68 项"
+  },
+  "files": [
+    {
+      "src": "md_docs/md/00-索引.md",
+      "dst": "00-索引.md",
+      "sha256": "0a28aaf6d09d9394b805a6904f57fea039e3a608307a1d5d4d1fe11abeb5cd61",
+      "bytes": 12668,
+      "lines": 114,
+      "syncedAt": "2026-11-16 18:33:21"
+    },
+    {
+      "src": "md_docs/md/停机报表-11号压铸机-2026年8-9月.md",
+      "dst": "停机报表-11号压铸机-2026年8-9月.md",
+      "sha256": "2f9179203de3bcad51fe9be471cfce66d38feabcfef37e99d4ce5e9ad7dea3b1",
+      "bytes": 15326,
+      "lines": 80,
+      "syncedAt": "2026-11-16 18:33:21"
+    },
+    {
+      "src": "md_docs/md/11号机设备维修记录.md",
+      "dst": "11号机设备维修记录.md",
+      "sha256": "938452ea25e6187fa76dda06fe3ba263e47cbe173cdac67b6eaa6c2408065a5b",
+      "bytes": 264538,
+      "lines": 7048,
+      "syncedAt": "2026-11-16 18:33:21"
+    },
+    {
+      "src": "md_docs/md/11号机模具维修记录.md",
+      "dst": "11号机模具维修记录.md",
+      "sha256": "49d12763a4d0bcef03d8bf3cac6c260c5dbb689278b591af83236a2443291c8a",
+      "bytes": 34339,
+      "lines": 870,
+      "syncedAt": "2026-11-16 18:33:21"
+    }
+  ]
+}

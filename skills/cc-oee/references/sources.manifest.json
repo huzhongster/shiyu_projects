@@ -1,0 +1,32 @@
+{
+  "_meta": {
+    "skill": "cc-oee",
+    "sourceRoot": "md_docs/md",
+    "distribution": "conf/cc_doc_distribution.json",
+    "generator": "skills/_shared/cc_docsync.py",
+    "syncedAt": "2026-11-16 18:33:26",
+    "count": 2,
+    "totalBytes": 279864,
+    "totalLines": 7128,
+    "why": "可用率分母的现场证据与损失结构（停机分钟、故障频次），仍不产出 OEE 整值"
+  },
+  "files": [
+    {
+      "src": "md_docs/md/停机报表-11号压铸机-2026年8-9月.md",
+      "dst": "停机报表-11号压铸机-2026年8-9月.md",
+      "sha256": "2f9179203de3bcad51fe9be471cfce66d38feabcfef37e99d4ce5e9ad7dea3b1",
+      "bytes": 15326,
+      "lines": 80,
+      "syncedAt": "2026-11-16 18:33:21",
+      "note": "local_edit_kept"
+    },
+    {
+      "src": "md_docs/md/11号机设备维修记录.md",
+      "dst": "11号机设备维修记录.md",
+      "sha256": "938452ea25e6187fa76dda06fe3ba263e47cbe173cdac67b6eaa6c2408065a5b",
+      "bytes": 264538,
+      "lines": 7048,
+      "syncedAt": "2026-11-16 18:33:25"
+    }
+  ]
+}

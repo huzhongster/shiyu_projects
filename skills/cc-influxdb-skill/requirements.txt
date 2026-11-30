@@ -1,0 +1,3 @@
+# cc-influxdb-skill 运行依赖
+# 实测环境：Python 3.10 + influxdb-client 1.50.x + InfluxDB 2.1.1 OSS
+influxdb-client>=1.50.0

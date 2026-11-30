@@ -1,0 +1,47 @@
+{
+  "_meta": {
+    "skill": "cc-rca",
+    "sourceRoot": "md_docs/md",
+    "distribution": "conf/cc_doc_distribution.json",
+    "generator": "skills/_shared/cc_docsync.py",
+    "syncedAt": "2026-11-16 18:33:21",
+    "count": 4,
+    "totalBytes": 330134,
+    "totalLines": 8615,
+    "why": "真实 8D / 5Why / 1W-5W 案例与量化根因；设备与模具维修记录的故障分类，把'参数级归因'接到'设备级故障'"
+  },
+  "files": [
+    {
+      "src": "md_docs/md/G78支架缩松问题质量报告（8D）.md",
+      "dst": "G78支架缩松问题质量报告（8D）.md",
+      "sha256": "edfa04cac66ac263051bb3cd1900f57454c45d77fa6ff87dda01ceae9cf7f44d",
+      "bytes": 6993,
+      "lines": 120,
+      "syncedAt": "2026-11-16 18:33:21"
+    },
+    {
+      "src": "md_docs/md/11号机模具维修记录.md",
+      "dst": "11号机模具维修记录.md",
+      "sha256": "49d12763a4d0bcef03d8bf3cac6c260c5dbb689278b591af83236a2443291c8a",
+      "bytes": 34339,
+      "lines": 870,
+      "syncedAt": "2026-11-16 18:33:21"
+    },
+    {
+      "src": "md_docs/md/11号机设备维修记录.md",
+      "dst": "11号机设备维修记录.md",
+      "sha256": "938452ea25e6187fa76dda06fe3ba263e47cbe173cdac67b6eaa6c2408065a5b",
+      "bytes": 264538,
+      "lines": 7048,
+      "syncedAt": "2026-11-16 18:33:21"
+    },
+    {
+      "src": "md_docs/md/DE09工艺文件/02-PFMEA-DE09左右前减振塔.md",
+      "dst": "DE09工艺文件/02-PFMEA-DE09左右前减振塔.md",
+      "sha256": "725dd058e48b4d9504e67e3b54c0403a7c4d726cd5a98f39544fab6a53ba3994",
+      "bytes": 24264,
+      "lines": 577,
+      "syncedAt": "2026-11-16 18:33:21"
+    }
+  ]
+}

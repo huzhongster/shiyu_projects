@@ -1,0 +1,9 @@
+{
+  "dict_sha256": {
+    "device_dictionary": "e3a4f5d88f80e9c5f92f4510156dd6b4f030b24a8acca75a75dc2a452fdd08dc",
+    "point_dictionary": "0605153f083906285d775b6a2f45dfcff511dca46d8777676ef3412733e801ed",
+    "ts_mapping": "0b04c0c3d921726cab4918a1b22c79938a975b7dface6e32cc9a201da6b94d70"
+  },
+  "doc_sha256": "5052e78e7db5628d043a1b3f793408a465fce986b4a15cef43c4b771fde939a9",
+  "generated_by": "catalog_stats.py --emit-doc"
+}

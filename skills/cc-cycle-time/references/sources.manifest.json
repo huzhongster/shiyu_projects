@@ -1,0 +1,31 @@
+{
+  "_meta": {
+    "skill": "cc-cycle-time",
+    "sourceRoot": "md_docs/md",
+    "distribution": "conf/cc_doc_distribution.json",
+    "generator": "skills/_shared/cc_docsync.py",
+    "syncedAt": "2026-11-16 18:33:21",
+    "count": 2,
+    "totalBytes": 14117,
+    "totalLines": 330,
+    "why": "工艺规范侧的节拍约束（留模 15-25 s、整形 80 T/保压 10 s），用于解释 89.0/100.7 s 双峰是否落在工艺窗内"
+  },
+  "files": [
+    {
+      "src": "md_docs/md/DE09工艺文件/04-1-压铸工艺卡-DE09减振塔-10.16.md",
+      "dst": "DE09工艺文件/04-1-压铸工艺卡-DE09减振塔-10.16.md",
+      "sha256": "9cc98b3603898cbc09a8d416aadf872e6b3f269ddea1ef6c88a983b07c43f455",
+      "bytes": 9265,
+      "lines": 167,
+      "syncedAt": "2026-11-16 18:33:21"
+    },
+    {
+      "src": "md_docs/md/DE09工艺文件/04-6-整形工艺卡-DE09.md",
+      "dst": "DE09工艺文件/04-6-整形工艺卡-DE09.md",
+      "sha256": "6d34189938e810f23f0ec761fae2acb683b6f7d00fd79f25e631f9464f2459ff",
+      "bytes": 4852,
+      "lines": 163,
+      "syncedAt": "2026-11-16 18:33:21"
+    }
+  ]
+}

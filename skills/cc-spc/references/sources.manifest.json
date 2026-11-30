@@ -1,0 +1,71 @@
+{
+  "_meta": {
+    "skill": "cc-spc",
+    "sourceRoot": "md_docs/md",
+    "distribution": "conf/cc_doc_distribution.json",
+    "generator": "skills/_shared/cc_docsync.py",
+    "syncedAt": "2026-11-16 18:33:21",
+    "count": 7,
+    "totalBytes": 300944,
+    "totalLines": 6883,
+    "why": "规范限来源、首检/抽样规则、特殊特性优先级、测量系统与量具对应关系"
+  },
+  "files": [
+    {
+      "src": "md_docs/md/DE09工艺文件/03-控制计划-DE09左右前减振塔.md",
+      "dst": "DE09工艺文件/03-控制计划-DE09左右前减振塔.md",
+      "sha256": "126b40f8b0642a75e0bfd37ef3e54cda288cc9b7706544bedc3a76b638c4e046",
+      "bytes": 93234,
+      "lines": 2466,
+      "syncedAt": "2026-11-16 18:33:21"
+    },
+    {
+      "src": "md_docs/md/DE09工艺文件/04-1-压铸工艺卡-DE09减振塔-10.16.md",
+      "dst": "DE09工艺文件/04-1-压铸工艺卡-DE09减振塔-10.16.md",
+      "sha256": "9cc98b3603898cbc09a8d416aadf872e6b3f269ddea1ef6c88a983b07c43f455",
+      "bytes": 9265,
+      "lines": 167,
+      "syncedAt": "2026-11-16 18:33:21"
+    },
+    {
+      "src": "md_docs/md/DE09工艺文件/05-特殊特性清单-DE09左右前减振塔.md",
+      "dst": "DE09工艺文件/05-特殊特性清单-DE09左右前减振塔.md",
+      "sha256": "6adee3a8623374b70550686b7dae0ec2c6fed07dfcdb9b18ed19cd9da1768463",
+      "bytes": 4459,
+      "lines": 55,
+      "syncedAt": "2026-11-16 18:33:21"
+    },
+    {
+      "src": "md_docs/md/DE09工艺文件/07-量检具清单-DE09左右前减振塔.md",
+      "dst": "DE09工艺文件/07-量检具清单-DE09左右前减振塔.md",
+      "sha256": "292e294d0c8ab0d8ad37de33af9e8bf602390a94b3d3e39434500bdf9bfca90c",
+      "bytes": 3765,
+      "lines": 59,
+      "syncedAt": "2026-11-16 18:33:21"
+    },
+    {
+      "src": "md_docs/md/DE09工艺文件/10-品质检查标准-DE09左右前减振塔.md",
+      "dst": "DE09工艺文件/10-品质检查标准-DE09左右前减振塔.md",
+      "sha256": "31b711ab424fb5eda9be7beb293832df8ad2d2bf49f407cda3d1e43db63150c9",
+      "bytes": 28676,
+      "lines": 669,
+      "syncedAt": "2026-11-16 18:33:21"
+    },
+    {
+      "src": "md_docs/md/控制计划-V09-20261018（G78支架）.md",
+      "dst": "控制计划-V09-20261018（G78支架）.md",
+      "sha256": "a811833da14000c665baaf91f1d1feb63f5171921e60ae1d7164bb7d5fd7ef4d",
+      "bytes": 90376,
+      "lines": 1602,
+      "syncedAt": "2026-11-16 18:33:21"
+    },
+    {
+      "src": "md_docs/md/控制计划-宝马G78支架1015.md",
+      "dst": "控制计划-宝马G78支架1015.md",
+      "sha256": "a1f847ba1683057ca78edf90d5fe1294b00551cee11e7a78804ea7b4332fcd19",
+      "bytes": 71169,
+      "lines": 1865,
+      "syncedAt": "2026-11-16 18:33:21"
+    }
+  ]
+}

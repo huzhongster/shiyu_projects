@@ -1,0 +1,47 @@
+{
+  "_meta": {
+    "skill": "cc-data-quality",
+    "sourceRoot": "md_docs/md",
+    "distribution": "conf/cc_doc_distribution.json",
+    "generator": "skills/_shared/cc_docsync.py",
+    "syncedAt": "2026-11-16 18:33:21",
+    "count": 4,
+    "totalBytes": 50283,
+    "totalLines": 988,
+    "why": "文档侧的 14 条已知缺陷（模板污染、版本倒挂、空表、左右件抬头错、重量层数矛盾、入厂检验空白），转成可执行检查项"
+  },
+  "files": [
+    {
+      "src": "md_docs/md/00-索引.md",
+      "dst": "00-索引.md",
+      "sha256": "0a28aaf6d09d9394b805a6904f57fea039e3a608307a1d5d4d1fe11abeb5cd61",
+      "bytes": 12668,
+      "lines": 114,
+      "syncedAt": "2026-11-16 18:33:21"
+    },
+    {
+      "src": "md_docs/md/DE09工艺文件/10-品质检查标准-DE09左右前减振塔.md",
+      "dst": "DE09工艺文件/10-品质检查标准-DE09左右前减振塔.md",
+      "sha256": "31b711ab424fb5eda9be7beb293832df8ad2d2bf49f407cda3d1e43db63150c9",
+      "bytes": 28676,
+      "lines": 669,
+      "syncedAt": "2026-11-16 18:33:21"
+    },
+    {
+      "src": "md_docs/md/DE09工艺文件/04-7-喷涂参数工艺卡-DE09.md",
+      "dst": "DE09工艺文件/04-7-喷涂参数工艺卡-DE09.md",
+      "sha256": "a18aa7daa3a2eed67e7bc0618b14ca11800a311de4722a8b072e3fd6ea421d18",
+      "bytes": 3340,
+      "lines": 77,
+      "syncedAt": "2026-11-16 18:33:21"
+    },
+    {
+      "src": "md_docs/md/DE09工艺文件/08-3-零部件包装规范-左右前减振塔-厂内.md",
+      "dst": "DE09工艺文件/08-3-零部件包装规范-左右前减振塔-厂内.md",
+      "sha256": "295768cd01e67379a93339900693709281eaef0f85aa92b6506cd69524a067b0",
+      "bytes": 5599,
+      "lines": 128,
+      "syncedAt": "2026-11-16 18:33:21"
+    }
+  ]
+}

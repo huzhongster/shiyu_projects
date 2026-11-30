@@ -1,0 +1,327 @@
+{
+  "_meta": {
+    "skill": "cc-process-spec",
+    "sourceRoot": "md_docs/md",
+    "distribution": "conf/cc_doc_distribution.json",
+    "generator": "skills/_shared/cc_docsync.py",
+    "syncedAt": "2026-11-16 18:33:21",
+    "count": 39,
+    "totalBytes": 792139,
+    "totalLines": 18293,
+    "why": "本技能是文档层本体：需要全量 39 份原文做索引、规格查询、文档体检与受控导入"
+  },
+  "files": [
+    {
+      "src": "md_docs/md/00-索引.md",
+      "dst": "00-索引.md",
+      "sha256": "0a28aaf6d09d9394b805a6904f57fea039e3a608307a1d5d4d1fe11abeb5cd61",
+      "bytes": 12668,
+      "lines": 114,
+      "syncedAt": "2026-11-16 18:33:21"
+    },
+    {
+      "src": "md_docs/md/11号机模具维修记录.md",
+      "dst": "11号机模具维修记录.md",
+      "sha256": "49d12763a4d0bcef03d8bf3cac6c260c5dbb689278b591af83236a2443291c8a",
+      "bytes": 34339,
+      "lines": 870,
+      "syncedAt": "2026-11-16 18:33:21"
+    },
+    {
+      "src": "md_docs/md/11号机设备维修记录.md",
+      "dst": "11号机设备维修记录.md",
+      "sha256": "938452ea25e6187fa76dda06fe3ba263e47cbe173cdac67b6eaa6c2408065a5b",
+      "bytes": 264538,
+      "lines": 7048,
+      "syncedAt": "2026-11-16 18:33:21"
+    },
+    {
+      "src": "md_docs/md/G78支架缩松问题质量报告（8D）.md",
+      "dst": "G78支架缩松问题质量报告（8D）.md",
+      "sha256": "edfa04cac66ac263051bb3cd1900f57454c45d77fa6ff87dda01ceae9cf7f44d",
+      "bytes": 6993,
+      "lines": 120,
+      "syncedAt": "2026-11-16 18:33:21"
+    },
+    {
+      "src": "md_docs/md/停机报表-11号压铸机-2026年8-9月.md",
+      "dst": "停机报表-11号压铸机-2026年8-9月.md",
+      "sha256": "2f9179203de3bcad51fe9be471cfce66d38feabcfef37e99d4ce5e9ad7dea3b1",
+      "bytes": 15326,
+      "lines": 80,
+      "syncedAt": "2026-11-16 18:33:21"
+    },
+    {
+      "src": "md_docs/md/控制计划-V09-20261018（G78支架）.md",
+      "dst": "控制计划-V09-20261018（G78支架）.md",
+      "sha256": "a811833da14000c665baaf91f1d1feb63f5171921e60ae1d7164bb7d5fd7ef4d",
+      "bytes": 90376,
+      "lines": 1602,
+      "syncedAt": "2026-11-16 18:33:21"
+    },
+    {
+      "src": "md_docs/md/控制计划-宝马G78支架1015.md",
+      "dst": "控制计划-宝马G78支架1015.md",
+      "sha256": "a1f847ba1683057ca78edf90d5fe1294b00551cee11e7a78804ea7b4332fcd19",
+      "bytes": 71169,
+      "lines": 1865,
+      "syncedAt": "2026-11-16 18:33:21"
+    },
+    {
+      "src": "md_docs/md/DE09工艺文件/01-工艺文件更改通知单-过程流程图.md",
+      "dst": "DE09工艺文件/01-工艺文件更改通知单-过程流程图.md",
+      "sha256": "15c0786f6a9232e3ce068cd479f4d9e25dfd8e81a4ffb3738b1ff741e5db549c",
+      "bytes": 4909,
+      "lines": 79,
+      "syncedAt": "2026-11-16 18:33:21"
+    },
+    {
+      "src": "md_docs/md/DE09工艺文件/01-过程流程图-DE09左右前减振塔.md",
+      "dst": "DE09工艺文件/01-过程流程图-DE09左右前减振塔.md",
+      "sha256": "7ebb07f310f33ec17e826be2d8086227ee2514260c9aa0d9fdd54f3b1bc1be4d",
+      "bytes": 8937,
+      "lines": 234,
+      "syncedAt": "2026-11-16 18:33:21"
+    },
+    {
+      "src": "md_docs/md/DE09工艺文件/02-PFMEA-DE09左右前减振塔.md",
+      "dst": "DE09工艺文件/02-PFMEA-DE09左右前减振塔.md",
+      "sha256": "725dd058e48b4d9504e67e3b54c0403a7c4d726cd5a98f39544fab6a53ba3994",
+      "bytes": 24264,
+      "lines": 577,
+      "syncedAt": "2026-11-16 18:33:21"
+    },
+    {
+      "src": "md_docs/md/DE09工艺文件/02-工艺文件更改通知单-PFMEA.md",
+      "dst": "DE09工艺文件/02-工艺文件更改通知单-PFMEA.md",
+      "sha256": "4c76c57f07943bf3238621fb23c8bd191bdc7b5b75a3d94c334dc3f13a22da56",
+      "bytes": 4691,
+      "lines": 79,
+      "syncedAt": "2026-11-16 18:33:21"
+    },
+    {
+      "src": "md_docs/md/DE09工艺文件/03-控制计划-DE09左右前减振塔.md",
+      "dst": "DE09工艺文件/03-控制计划-DE09左右前减振塔.md",
+      "sha256": "126b40f8b0642a75e0bfd37ef3e54cda288cc9b7706544bedc3a76b638c4e046",
+      "bytes": 93234,
+      "lines": 2466,
+      "syncedAt": "2026-11-16 18:33:21"
+    },
+    {
+      "src": "md_docs/md/DE09工艺文件/04-1-压铸工艺卡-DE09减振塔-10.16.md",
+      "dst": "DE09工艺文件/04-1-压铸工艺卡-DE09减振塔-10.16.md",
+      "sha256": "9cc98b3603898cbc09a8d416aadf872e6b3f269ddea1ef6c88a983b07c43f455",
+      "bytes": 9265,
+      "lines": 167,
+      "syncedAt": "2026-11-16 18:33:21"
+    },
+    {
+      "src": "md_docs/md/DE09工艺文件/04-2-压铸工艺卡-DE09减振塔-3050T.md",
+      "dst": "DE09工艺文件/04-2-压铸工艺卡-DE09减振塔-3050T.md",
+      "sha256": "aaf66f14dcd330e9d5b3599d1cce69385ceed05c3b425e67fa64463fd8880212",
+      "bytes": 8704,
+      "lines": 161,
+      "syncedAt": "2026-11-16 18:33:21"
+    },
+    {
+      "src": "md_docs/md/DE09工艺文件/04-3-冷却水工艺卡-DE09右前减振塔2至4号模.md",
+      "dst": "DE09工艺文件/04-3-冷却水工艺卡-DE09右前减振塔2至4号模.md",
+      "sha256": "d2b82ba57921b36e138a83086c8ed4ba6b1d6219619d8edd7fe7d5ae9a1a05f8",
+      "bytes": 5161,
+      "lines": 115,
+      "syncedAt": "2026-11-16 18:33:21"
+    },
+    {
+      "src": "md_docs/md/DE09工艺文件/04-4-冷却水工艺卡-DE09左前减震塔2至4号模.md",
+      "dst": "DE09工艺文件/04-4-冷却水工艺卡-DE09左前减震塔2至4号模.md",
+      "sha256": "3104698943c0543243430c0a7c4d2450446e417855aade0f94a6660e677a2689",
+      "bytes": 5167,
+      "lines": 115,
+      "syncedAt": "2026-11-16 18:33:21"
+    },
+    {
+      "src": "md_docs/md/DE09工艺文件/04-5-模具温度场工艺卡-DE09.md",
+      "dst": "DE09工艺文件/04-5-模具温度场工艺卡-DE09.md",
+      "sha256": "f4c9f2ca28da7a9c4e66b19c371e2eb77690fb1ff697cafaaced700f344dd50d",
+      "bytes": 4190,
+      "lines": 102,
+      "syncedAt": "2026-11-16 18:33:21"
+    },
+    {
+      "src": "md_docs/md/DE09工艺文件/04-6-整形工艺卡-DE09.md",
+      "dst": "DE09工艺文件/04-6-整形工艺卡-DE09.md",
+      "sha256": "6d34189938e810f23f0ec761fae2acb683b6f7d00fd79f25e631f9464f2459ff",
+      "bytes": 4852,
+      "lines": 163,
+      "syncedAt": "2026-11-16 18:33:21"
+    },
+    {
+      "src": "md_docs/md/DE09工艺文件/04-7-喷涂参数工艺卡-DE09.md",
+      "dst": "DE09工艺文件/04-7-喷涂参数工艺卡-DE09.md",
+      "sha256": "a18aa7daa3a2eed67e7bc0618b14ca11800a311de4722a8b072e3fd6ea421d18",
+      "bytes": 3340,
+      "lines": 77,
+      "syncedAt": "2026-11-16 18:33:21"
+    },
+    {
+      "src": "md_docs/md/DE09工艺文件/05-工艺文件更改通知单-特殊特性清单.md",
+      "dst": "DE09工艺文件/05-工艺文件更改通知单-特殊特性清单.md",
+      "sha256": "466d70a038082f03751a203e2afbcd8e966498bbb9b59ef2ba13887738bdf4f9",
+      "bytes": 4826,
+      "lines": 79,
+      "syncedAt": "2026-11-16 18:33:21"
+    },
+    {
+      "src": "md_docs/md/DE09工艺文件/05-特殊特性清单-DE09左右前减振塔.md",
+      "dst": "DE09工艺文件/05-特殊特性清单-DE09左右前减振塔.md",
+      "sha256": "6adee3a8623374b70550686b7dae0ec2c6fed07dfcdb9b18ed19cd9da1768463",
+      "bytes": 4459,
+      "lines": 55,
+      "syncedAt": "2026-11-16 18:33:21"
+    },
+    {
+      "src": "md_docs/md/DE09工艺文件/06-原辅材料清单-DE09左右前减振塔.md",
+      "dst": "DE09工艺文件/06-原辅材料清单-DE09左右前减振塔.md",
+      "sha256": "8d14cd3a45c5dbe126503f7734b0feedfc01cfa57e8fc34d083e2bc629ba9f5a",
+      "bytes": 3723,
+      "lines": 66,
+      "syncedAt": "2026-11-16 18:33:21"
+    },
+    {
+      "src": "md_docs/md/DE09工艺文件/06-工艺文件更改通知单-原辅材料清单.md",
+      "dst": "DE09工艺文件/06-工艺文件更改通知单-原辅材料清单.md",
+      "sha256": "daf58c4c580bffa283ee13c774cfd93af84521d1b3fcce874b8188b80ae046a8",
+      "bytes": 4794,
+      "lines": 79,
+      "syncedAt": "2026-11-16 18:33:21"
+    },
+    {
+      "src": "md_docs/md/DE09工艺文件/07-工艺文件更改通知单-量检具清单.md",
+      "dst": "DE09工艺文件/07-工艺文件更改通知单-量检具清单.md",
+      "sha256": "1033edf577c61e5e8963da970d197ad19b4e1a16e05a1fa58ef24f2e9cd27bd4",
+      "bytes": 4938,
+      "lines": 79,
+      "syncedAt": "2026-11-16 18:33:21"
+    },
+    {
+      "src": "md_docs/md/DE09工艺文件/07-量检具清单-DE09左右前减振塔.md",
+      "dst": "DE09工艺文件/07-量检具清单-DE09左右前减振塔.md",
+      "sha256": "292e294d0c8ab0d8ad37de33af9e8bf602390a94b3d3e39434500bdf9bfca90c",
+      "bytes": 3765,
+      "lines": 59,
+      "syncedAt": "2026-11-16 18:33:21"
+    },
+    {
+      "src": "md_docs/md/DE09工艺文件/08-1-零部件包装规范-DE09右前减振塔-顺平转天津.md",
+      "dst": "DE09工艺文件/08-1-零部件包装规范-DE09右前减振塔-顺平转天津.md",
+      "sha256": "a0572dc33159ab3dd646048a5765a830c8f4f18b51a33c43afdc2d5af6630f5a",
+      "bytes": 5971,
+      "lines": 123,
+      "syncedAt": "2026-11-16 18:33:21"
+    },
+    {
+      "src": "md_docs/md/DE09工艺文件/08-2-零部件包装规范-DE09左右前减振塔-厂内成品缓存.md",
+      "dst": "DE09工艺文件/08-2-零部件包装规范-DE09左右前减振塔-厂内成品缓存.md",
+      "sha256": "acba87987df37f1fdc0c2cd09e94886473a1a42cbbe05afeea37402140957c88",
+      "bytes": 4862,
+      "lines": 98,
+      "syncedAt": "2026-11-16 18:33:21"
+    },
+    {
+      "src": "md_docs/md/DE09工艺文件/08-3-零部件包装规范-左右前减振塔-厂内.md",
+      "dst": "DE09工艺文件/08-3-零部件包装规范-左右前减振塔-厂内.md",
+      "sha256": "295768cd01e67379a93339900693709281eaef0f85aa92b6506cd69524a067b0",
+      "bytes": 5599,
+      "lines": 128,
+      "syncedAt": "2026-11-16 18:33:21"
+    },
+    {
+      "src": "md_docs/md/DE09工艺文件/09-工艺文件更改通知单-设备工装清单.md",
+      "dst": "DE09工艺文件/09-工艺文件更改通知单-设备工装清单.md",
+      "sha256": "7079249b65395b9ab2de3041a5f46fdbe174d5a19015171544deef2f33517549",
+      "bytes": 4818,
+      "lines": 79,
+      "syncedAt": "2026-11-16 18:33:21"
+    },
+    {
+      "src": "md_docs/md/DE09工艺文件/09-设备工装清单-DE09左右前减振塔.md",
+      "dst": "DE09工艺文件/09-设备工装清单-DE09左右前减振塔.md",
+      "sha256": "e51a94227f9c18c1dde1ff18dc68d2bb19dccd46b9eac582935db09d8b589b7a",
+      "bytes": 4926,
+      "lines": 78,
+      "syncedAt": "2026-11-16 18:33:21"
+    },
+    {
+      "src": "md_docs/md/DE09工艺文件/10-品质检查标准-DE09左右前减振塔.md",
+      "dst": "DE09工艺文件/10-品质检查标准-DE09左右前减振塔.md",
+      "sha256": "31b711ab424fb5eda9be7beb293832df8ad2d2bf49f407cda3d1e43db63150c9",
+      "bytes": 28676,
+      "lines": 669,
+      "syncedAt": "2026-11-16 18:33:21"
+    },
+    {
+      "src": "md_docs/md/DE09工艺文件/10-工艺文件更改通知单-品质检查标准.md",
+      "dst": "DE09工艺文件/10-工艺文件更改通知单-品质检查标准.md",
+      "sha256": "999ed8c2b9032b58e4c5df8997f03f7200a57aa790be45a8fa5df7796481fa48",
+      "bytes": 3519,
+      "lines": 73,
+      "syncedAt": "2026-11-16 18:33:21"
+    },
+    {
+      "src": "md_docs/md/供应商质检报告/01-供方出厂进厂检验报告-钢丝螺纹套-26072310216.md",
+      "dst": "供应商质检报告/01-供方出厂进厂检验报告-钢丝螺纹套-26072310216.md",
+      "sha256": "d17de9c961a8da3eafb094514d6104beb08237c6331e4c18d043ed5a1808f9b6",
+      "bytes": 4970,
+      "lines": 84,
+      "syncedAt": "2026-11-16 18:33:21"
+    },
+    {
+      "src": "md_docs/md/供应商质检报告/02-供方出厂进厂检验报告-钢丝螺纹套-2607019.md",
+      "dst": "供应商质检报告/02-供方出厂进厂检验报告-钢丝螺纹套-2607019.md",
+      "sha256": "2edc3def75db5dd1396399519e5d56b798f867007e110665b2cc6c7d543cdd6c",
+      "bytes": 5040,
+      "lines": 85,
+      "syncedAt": "2026-11-16 18:33:21"
+    },
+    {
+      "src": "md_docs/md/供应商质检报告/03-供方出厂进厂检验报告-钢丝螺纹套-2607019.md",
+      "dst": "供应商质检报告/03-供方出厂进厂检验报告-钢丝螺纹套-2607019.md",
+      "sha256": "1447ea1c26366dc62c10f35b0cf8f78c43fd21e594dc1bcee5fd037e5223caa0",
+      "bytes": 5068,
+      "lines": 85,
+      "syncedAt": "2026-11-16 18:33:21"
+    },
+    {
+      "src": "md_docs/md/供应商质检报告/04-供方出厂进厂检验报告-钢丝螺纹套-2607019.md",
+      "dst": "供应商质检报告/04-供方出厂进厂检验报告-钢丝螺纹套-2607019.md",
+      "sha256": "ec4ff20763a8e2a8231db07cf994c5814d0cec52dc4ab14edfffced95dc0a596",
+      "bytes": 5056,
+      "lines": 85,
+      "syncedAt": "2026-11-16 18:33:21"
+    },
+    {
+      "src": "md_docs/md/供应商质检报告/05-供方出厂进厂检验报告-钢丝螺纹套-2607220005.md",
+      "dst": "供应商质检报告/05-供方出厂进厂检验报告-钢丝螺纹套-2607220005.md",
+      "sha256": "dc98329a178facfac64cc03e57ff92137a5e5897955b508d94516fd62741a42b",
+      "bytes": 4991,
+      "lines": 85,
+      "syncedAt": "2026-11-16 18:33:21"
+    },
+    {
+      "src": "md_docs/md/供应商质检报告/06-供方出厂进厂检验报告-钢丝螺纹套-2608131022.md",
+      "dst": "供应商质检报告/06-供方出厂进厂检验报告-钢丝螺纹套-2608131022.md",
+      "sha256": "0c5b15ecfc1d39efcafa313082962f18e0f72fa05c4b6bc87c2d1b14a0c2f40d",
+      "bytes": 5021,
+      "lines": 85,
+      "syncedAt": "2026-11-16 18:33:21"
+    },
+    {
+      "src": "md_docs/md/供应商质检报告/07-供方出厂进厂检验报告-钢丝螺纹套-2607220003.md",
+      "dst": "供应商质检报告/07-供方出厂进厂检验报告-钢丝螺纹套-2607220003.md",
+      "sha256": "311df4ac2b790eff9106731dfd7d9d6a7794ca079e4b6b47ff4fa0896ac89110",
+      "bytes": 4994,
+      "lines": 85,
+      "syncedAt": "2026-11-16 18:33:21"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "_meta": {
+    "skill": "cc-anomaly-detection",
+    "sourceRoot": "md_docs/md",
+    "distribution": "conf/cc_doc_distribution.json",
+    "generator": "skills/_shared/cc_docsync.py",
+    "syncedAt": "2026-11-16 18:33:21",
+    "count": 6,
+    "totalBytes": 125721,
+    "totalLines": 3126,
+    "why": "各工艺参数的标称值与允差（压射、增压、真空、冷却水、模温场、整形），用于区分'偏离工艺窗'与'偏离自身历史'"
+  },
+  "files": [
+    {
+      "src": "md_docs/md/DE09工艺文件/03-控制计划-DE09左右前减振塔.md",
+      "dst": "DE09工艺文件/03-控制计划-DE09左右前减振塔.md",
+      "sha256": "126b40f8b0642a75e0bfd37ef3e54cda288cc9b7706544bedc3a76b638c4e046",
+      "bytes": 93234,
+      "lines": 2466,
+      "syncedAt": "2026-11-16 18:33:21"
+    },
+    {
+      "src": "md_docs/md/DE09工艺文件/04-1-压铸工艺卡-DE09减振塔-10.16.md",
+      "dst": "DE09工艺文件/04-1-压铸工艺卡-DE09减振塔-10.16.md",
+      "sha256": "9cc98b3603898cbc09a8d416aadf872e6b3f269ddea1ef6c88a983b07c43f455",
+      "bytes": 9265,
+      "lines": 167,
+      "syncedAt": "2026-11-16 18:33:21"
+    },
+    {
+      "src": "md_docs/md/DE09工艺文件/04-2-压铸工艺卡-DE09减振塔-3050T.md",
+      "dst": "DE09工艺文件/04-2-压铸工艺卡-DE09减振塔-3050T.md",
+      "sha256": "aaf66f14dcd330e9d5b3599d1cce69385ceed05c3b425e67fa64463fd8880212",
+      "bytes": 8704,
+      "lines": 161,
+      "syncedAt": "2026-11-16 18:33:21"
+    },
+    {
+      "src": "md_docs/md/DE09工艺文件/04-3-冷却水工艺卡-DE09右前减振塔2至4号模.md",
+      "dst": "DE09工艺文件/04-3-冷却水工艺卡-DE09右前减振塔2至4号模.md",
+      "sha256": "d2b82ba57921b36e138a83086c8ed4ba6b1d6219619d8edd7fe7d5ae9a1a05f8",
+      "bytes": 5161,
+      "lines": 115,
+      "syncedAt": "2026-11-16 18:33:21"
+    },
+    {
+      "src": "md_docs/md/DE09工艺文件/04-4-冷却水工艺卡-DE09左前减震塔2至4号模.md",
+      "dst": "DE09工艺文件/04-4-冷却水工艺卡-DE09左前减震塔2至4号模.md",
+      "sha256": "3104698943c0543243430c0a7c4d2450446e417855aade0f94a6660e677a2689",
+      "bytes": 5167,
+      "lines": 115,
+      "syncedAt": "2026-11-16 18:33:21"
+    },
+    {
+      "src": "md_docs/md/DE09工艺文件/04-5-模具温度场工艺卡-DE09.md",
+      "dst": "DE09工艺文件/04-5-模具温度场工艺卡-DE09.md",
+      "sha256": "f4c9f2ca28da7a9c4e66b19c371e2eb77690fb1ff697cafaaced700f344dd50d",
+      "bytes": 4190,
+      "lines": 102,
+      "syncedAt": "2026-11-16 18:33:21"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "_meta": {
+    "skill": "cc-point-catalog",
+    "sourceRoot": "md_docs/md",
+    "distribution": "conf/cc_doc_distribution.json",
+    "generator": "skills/_shared/cc_docsync.py",
+    "syncedAt": "2026-11-16 18:33:21",
+    "count": 1,
+    "totalBytes": 4926,
+    "totalLines": 78,
+    "why": "设备别名与产线归属（11# 布勒 2200T = SP-YZ-JQ0443，模具 MJ-548/549），以及字典里缺的 3050T/2000T 单元"
+  },
+  "files": [
+    {
+      "src": "md_docs/md/DE09工艺文件/09-设备工装清单-DE09左右前减振塔.md",
+      "dst": "DE09工艺文件/09-设备工装清单-DE09左右前减振塔.md",
+      "sha256": "e51a94227f9c18c1dde1ff18dc68d2bb19dccd46b9eac582935db09d8b589b7a",
+      "bytes": 4926,
+      "lines": 78,
+      "syncedAt": "2026-11-16 18:33:21"
+    }
+  ]
+}
