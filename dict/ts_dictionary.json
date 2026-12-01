@@ -1,0 +1,1036 @@
+{
+  "_meta": {
+    "kind": "ts_dictionary",
+    "probe_version": "1",
+    "probed_at": "2026-11-12 20:09:49",
+    "source": "influxdb:bucket=poc_ts",
+    "bucket": "poc_ts",
+    "measurements": [
+      "mes_env_metric",
+      "mes_tool_metric",
+      "tightening_result"
+    ],
+    "n_measurements": 3
+  },
+  "_doc": "三个 measurement 的口径：mes_env_metric=环境（温湿度/洁净度，按 line）；mes_tool_metric=工具与设备参数（按 param_code+equipment）；tightening_result=拧紧结果投影（与 MySQL 同源，**不可相加**）。",
+  "_doc_tag_naming": "**实测命名是 snake_case**：维度 tag 叫 `param_code`，数值 field 叫 `value`，而不是 Flux 教程里常见的 `paramCode`/`paramValue`。每个 measurement 的真实名字见 `tag_keys`/`field_keys`/`param_tag`/`value_field`，写 Flux 时照抄，不要凭经验猜。",
+  "_doc_missing_record_id": "`tightening_result` 这个 measurement **没有 record_id**，与 MySQL 的 mes_tightening_result 无法按主键对齐；跨库核对只能按 (时间戳, point_id, tool_id) 三元组近似匹配。",
+  "_doc_time_filter": "range(start:) **必须用 RFC3339 字符串**（如 2026-11-01T00:00:00Z）。用整数纳秒会在 InfluxDB 2.1.1 上静默返回 0 行。",
+  "_doc_idle_samples": "采集窗口 06:00–22:30 全天覆盖，含非生产时段空转样本。算 min/max/良率前必须按班次过滤（A 06:00–14:00 / B 14:30–22:30，周日停产），否则极值被空转污染。",
+  "_findings": [
+    {
+      "kind": "dual_semantics",
+      "measurement": "mes_tool_metric",
+      "param": "P-TMP",
+      "mean_ratio": 3.77,
+      "ranges": [
+        {
+          "equipment": "PT-011",
+          "mean": 141.271,
+          "min": 36.39,
+          "max": 155.59,
+          "n": 15692
+        },
+        {
+          "equipment": "PT-012",
+          "mean": 141.283,
+          "min": 36.66,
+          "max": 156.35,
+          "n": 15692
+        },
+        {
+          "equipment": "PT-013",
+          "mean": 141.326,
+          "min": 36.11,
+          "max": 156.88,
+          "n": 15692
+        },
+        {
+          "equipment": "PT-014",
+          "mean": 141.334,
+          "min": 36.9,
+          "max": 156.38,
+          "n": 15692
+        },
+        {
+          "equipment": "TQ-011",
+          "mean": 37.541,
+          "min": 22.48,
+          "max": 40.82,
+          "n": 15692
+        },
+        {
+          "equipment": "TQ-012",
+          "mean": 37.527,
+          "min": 22.55,
+          "max": 40.95,
+          "n": 15692
+        },
+        {
+          "equipment": "TQ-013",
+          "mean": 37.537,
+          "min": 22.76,
+          "max": 40.81,
+          "n": 15692
+        },
+        {
+          "equipment": "TQ-014",
+          "mean": 37.543,
+          "min": 22.98,
+          "max": 40.96,
+          "n": 15692
+        },
+        {
+          "equipment": "TQ-015",
+          "mean": 37.546,
+          "min": 22.27,
+          "max": 40.85,
+          "n": 15692
+        },
+        {
+          "equipment": "TQ-016",
+          "mean": 37.544,
+          "min": 22.58,
+          "max": 40.94,
+          "n": 15692
+        },
+        {
+          "equipment": "TQ-017",
+          "mean": 37.553,
+          "min": 22.33,
+          "max": 41.14,
+          "n": 15692
+        },
+        {
+          "equipment": "TQ-018",
+          "mean": 37.535,
+          "min": 22.79,
+          "max": 40.72,
+          "n": 15692
+        },
+        {
+          "equipment": "TQ-019",
+          "mean": 37.537,
+          "min": 22.75,
+          "max": 41.23,
+          "n": 15692
+        },
+        {
+          "equipment": "TQ-020",
+          "mean": 37.542,
+          "min": 23.06,
+          "max": 41.41,
+          "n": 15692
+        },
+        {
+          "equipment": "TQ-021",
+          "mean": 37.547,
+          "min": 22.33,
+          "max": 40.81,
+          "n": 15692
+        },
+        {
+          "equipment": "TQ-022",
+          "mean": 37.528,
+          "min": 23.06,
+          "max": 40.82,
+          "n": 15692
+        },
+        {
+          "equipment": "TQ-023",
+          "mean": 37.541,
+          "min": 22.67,
+          "max": 41.0,
+          "n": 15692
+        },
+        {
+          "equipment": "TQ-024",
+          "mean": 37.535,
+          "min": 23.33,
+          "max": 41.01,
+          "n": 15692
+        },
+        {
+          "equipment": "TQ-025",
+          "mean": 37.545,
+          "min": 22.47,
+          "max": 40.97,
+          "n": 15692
+        },
+        {
+          "equipment": "TQ-026",
+          "mean": 41.974,
+          "min": 23.58,
+          "max": 50.15,
+          "n": 15692
+        }
+      ],
+      "impact": "同名参数跨 20 台设备，组均值相差 3.8 倍（37.527 vs 141.334），直接聚合会得到无物理意义的均值；查询必须同时按 equipment 过滤，或按量程拆成两条语义。"
+    }
+  ],
+  "measurements": {
+    "mes_env_metric": {
+      "measurement": "mes_env_metric",
+      "tag_keys": [
+        "equipment",
+        "line",
+        "param_code",
+        "param_name",
+        "station"
+      ],
+      "field_keys": [
+        "status",
+        "value"
+      ],
+      "param_tag": "param_code",
+      "value_field": "value",
+      "param_code_values": [
+        "P-CUR",
+        "P-CURW",
+        "P-CYC",
+        "P-FLOW",
+        "P-FORC",
+        "P-HMT",
+        "P-HUM",
+        "P-HV",
+        "P-SPD",
+        "P-TMP",
+        "P-TMT"
+      ],
+      "param_name_values": [
+        "主轴转速",
+        "涂料流量",
+        "烘箱温度",
+        "烘箱湿度",
+        "焊接周波",
+        "焊接电流",
+        "环境温度",
+        "环境湿度",
+        "电机电流",
+        "电极压力",
+        "轴端温度",
+        "静电电压"
+      ],
+      "equipment_values": [
+        "ENV-01",
+        "ENV-02",
+        "PT-011",
+        "PT-012",
+        "PT-013",
+        "PT-014",
+        "TQ-011",
+        "TQ-012",
+        "TQ-013",
+        "TQ-014",
+        "TQ-015",
+        "TQ-016",
+        "TQ-017",
+        "TQ-018",
+        "TQ-019",
+        "TQ-020",
+        "TQ-021",
+        "TQ-022",
+        "TQ-023",
+        "TQ-024",
+        "TQ-025",
+        "TQ-026",
+        "WD-011",
+        "WD-012",
+        "WD-013",
+        "WD-014"
+      ],
+      "line_values": [
+        "总装-车门线",
+        "涂装-面漆线",
+        "焊装-车身线"
+      ],
+      "station_values": [
+        "LH-MOUNT-01",
+        "LH-SUB-02",
+        "LR-MOUNT-01",
+        "LR-SUB-02",
+        "P-PAIN-01",
+        "RH-MOUNT-01",
+        "RH-SUB-02",
+        "RR-MOUNT-01",
+        "RR-SUB-02",
+        "W-BODY-01",
+        "W-BODY-02",
+        "车间"
+      ],
+      "param_stats": [
+        {
+          "param_code": "P-HMT",
+          "equipment": "ENV-01",
+          "n": 18279,
+          "mean": 50.902,
+          "min": 47.04,
+          "max": 53.88
+        },
+        {
+          "param_code": "P-HMT",
+          "equipment": "ENV-02",
+          "n": 18279,
+          "mean": 50.903,
+          "min": 46.52,
+          "max": 53.87
+        },
+        {
+          "param_code": "P-TMT",
+          "equipment": "ENV-01",
+          "n": 18279,
+          "mean": 22.901,
+          "min": 19.02,
+          "max": 25.94
+        },
+        {
+          "param_code": "P-TMT",
+          "equipment": "ENV-02",
+          "n": 18279,
+          "mean": 22.903,
+          "min": 18.96,
+          "max": 26.09
+        }
+      ]
+    },
+    "mes_tool_metric": {
+      "measurement": "mes_tool_metric",
+      "tag_keys": [
+        "equipment",
+        "line",
+        "param_code",
+        "param_name",
+        "station"
+      ],
+      "field_keys": [
+        "alarm_code",
+        "status",
+        "value"
+      ],
+      "param_tag": "param_code",
+      "value_field": "value",
+      "param_code_values": [
+        "P-CUR",
+        "P-CURW",
+        "P-CYC",
+        "P-FLOW",
+        "P-FORC",
+        "P-HMT",
+        "P-HUM",
+        "P-HV",
+        "P-SPD",
+        "P-TMP",
+        "P-TMT"
+      ],
+      "param_name_values": [
+        "主轴转速",
+        "涂料流量",
+        "烘箱温度",
+        "烘箱湿度",
+        "焊接周波",
+        "焊接电流",
+        "环境温度",
+        "环境湿度",
+        "电机电流",
+        "电极压力",
+        "轴端温度",
+        "静电电压"
+      ],
+      "equipment_values": [
+        "ENV-01",
+        "ENV-02",
+        "PT-011",
+        "PT-012",
+        "PT-013",
+        "PT-014",
+        "TQ-011",
+        "TQ-012",
+        "TQ-013",
+        "TQ-014",
+        "TQ-015",
+        "TQ-016",
+        "TQ-017",
+        "TQ-018",
+        "TQ-019",
+        "TQ-020",
+        "TQ-021",
+        "TQ-022",
+        "TQ-023",
+        "TQ-024",
+        "TQ-025",
+        "TQ-026",
+        "WD-011",
+        "WD-012",
+        "WD-013",
+        "WD-014"
+      ],
+      "line_values": [
+        "总装-车门线",
+        "涂装-面漆线",
+        "焊装-车身线"
+      ],
+      "station_values": [
+        "LH-MOUNT-01",
+        "LH-SUB-02",
+        "LR-MOUNT-01",
+        "LR-SUB-02",
+        "P-PAIN-01",
+        "RH-MOUNT-01",
+        "RH-SUB-02",
+        "RR-MOUNT-01",
+        "RR-SUB-02",
+        "W-BODY-01",
+        "W-BODY-02",
+        "车间"
+      ],
+      "param_stats": [
+        {
+          "param_code": "P-CUR",
+          "equipment": "TQ-011",
+          "n": 15692,
+          "mean": 3.293,
+          "min": 0.2,
+          "max": 3.67
+        },
+        {
+          "param_code": "P-CUR",
+          "equipment": "TQ-012",
+          "n": 15692,
+          "mean": 3.293,
+          "min": 0.17,
+          "max": 3.67
+        },
+        {
+          "param_code": "P-CUR",
+          "equipment": "TQ-013",
+          "n": 15692,
+          "mean": 3.292,
+          "min": 0.19,
+          "max": 3.67
+        },
+        {
+          "param_code": "P-CUR",
+          "equipment": "TQ-014",
+          "n": 15692,
+          "mean": 3.293,
+          "min": 0.19,
+          "max": 3.66
+        },
+        {
+          "param_code": "P-CUR",
+          "equipment": "TQ-015",
+          "n": 15692,
+          "mean": 3.293,
+          "min": 0.2,
+          "max": 3.67
+        },
+        {
+          "param_code": "P-CUR",
+          "equipment": "TQ-016",
+          "n": 15692,
+          "mean": 3.293,
+          "min": 0.18,
+          "max": 3.69
+        },
+        {
+          "param_code": "P-CUR",
+          "equipment": "TQ-017",
+          "n": 15692,
+          "mean": 3.293,
+          "min": 0.21,
+          "max": 3.7
+        },
+        {
+          "param_code": "P-CUR",
+          "equipment": "TQ-018",
+          "n": 15692,
+          "mean": 3.293,
+          "min": 0.2,
+          "max": 3.67
+        },
+        {
+          "param_code": "P-CUR",
+          "equipment": "TQ-019",
+          "n": 15692,
+          "mean": 3.293,
+          "min": 0.18,
+          "max": 3.7
+        },
+        {
+          "param_code": "P-CUR",
+          "equipment": "TQ-020",
+          "n": 15692,
+          "mean": 3.294,
+          "min": 0.2,
+          "max": 3.67
+        },
+        {
+          "param_code": "P-CUR",
+          "equipment": "TQ-021",
+          "n": 15692,
+          "mean": 3.292,
+          "min": 0.19,
+          "max": 3.66
+        },
+        {
+          "param_code": "P-CUR",
+          "equipment": "TQ-022",
+          "n": 15692,
+          "mean": 3.293,
+          "min": 0.23,
+          "max": 3.66
+        },
+        {
+          "param_code": "P-CUR",
+          "equipment": "TQ-023",
+          "n": 15692,
+          "mean": 3.292,
+          "min": 0.2,
+          "max": 3.66
+        },
+        {
+          "param_code": "P-CUR",
+          "equipment": "TQ-024",
+          "n": 15692,
+          "mean": 3.292,
+          "min": 0.17,
+          "max": 3.64
+        },
+        {
+          "param_code": "P-CUR",
+          "equipment": "TQ-025",
+          "n": 15692,
+          "mean": 3.292,
+          "min": 0.21,
+          "max": 3.68
+        },
+        {
+          "param_code": "P-CUR",
+          "equipment": "TQ-026",
+          "n": 15692,
+          "mean": 3.293,
+          "min": 0.18,
+          "max": 3.67
+        },
+        {
+          "param_code": "P-CURW",
+          "equipment": "WD-011",
+          "n": 15692,
+          "mean": 9.17,
+          "min": -0.03,
+          "max": 10.21
+        },
+        {
+          "param_code": "P-CURW",
+          "equipment": "WD-012",
+          "n": 15692,
+          "mean": 9.168,
+          "min": -0.04,
+          "max": 10.17
+        },
+        {
+          "param_code": "P-CURW",
+          "equipment": "WD-013",
+          "n": 15692,
+          "mean": 9.167,
+          "min": -0.08,
+          "max": 10.2
+        },
+        {
+          "param_code": "P-CURW",
+          "equipment": "WD-014",
+          "n": 15692,
+          "mean": 9.169,
+          "min": -0.07,
+          "max": 10.24
+        },
+        {
+          "param_code": "P-CYC",
+          "equipment": "WD-011",
+          "n": 15692,
+          "mean": 11.998,
+          "min": 10.85,
+          "max": 13.31
+        },
+        {
+          "param_code": "P-CYC",
+          "equipment": "WD-012",
+          "n": 15692,
+          "mean": 12.003,
+          "min": 10.97,
+          "max": 13.07
+        },
+        {
+          "param_code": "P-CYC",
+          "equipment": "WD-013",
+          "n": 15692,
+          "mean": 11.998,
+          "min": 10.95,
+          "max": 13.22
+        },
+        {
+          "param_code": "P-CYC",
+          "equipment": "WD-014",
+          "n": 15692,
+          "mean": 11.998,
+          "min": 10.92,
+          "max": 13.42
+        },
+        {
+          "param_code": "P-FLOW",
+          "equipment": "PT-011",
+          "n": 15692,
+          "mean": 366.758,
+          "min": 4.57,
+          "max": 409.87
+        },
+        {
+          "param_code": "P-FLOW",
+          "equipment": "PT-012",
+          "n": 15692,
+          "mean": 366.694,
+          "min": 4.55,
+          "max": 410.03
+        },
+        {
+          "param_code": "P-FLOW",
+          "equipment": "PT-013",
+          "n": 15692,
+          "mean": 366.859,
+          "min": 4.58,
+          "max": 407.51
+        },
+        {
+          "param_code": "P-FLOW",
+          "equipment": "PT-014",
+          "n": 15692,
+          "mean": 366.962,
+          "min": 4.56,
+          "max": 413.86
+        },
+        {
+          "param_code": "P-FORC",
+          "equipment": "WD-011",
+          "n": 15692,
+          "mean": 3.09,
+          "min": -0.05,
+          "max": 3.45
+        },
+        {
+          "param_code": "P-FORC",
+          "equipment": "WD-012",
+          "n": 15692,
+          "mean": 3.09,
+          "min": -0.07,
+          "max": 3.47
+        },
+        {
+          "param_code": "P-FORC",
+          "equipment": "WD-013",
+          "n": 15692,
+          "mean": 3.091,
+          "min": -0.06,
+          "max": 3.46
+        },
+        {
+          "param_code": "P-FORC",
+          "equipment": "WD-014",
+          "n": 15692,
+          "mean": 3.091,
+          "min": -0.05,
+          "max": 3.46
+        },
+        {
+          "param_code": "P-HUM",
+          "equipment": "PT-011",
+          "n": 15692,
+          "mean": 54.64,
+          "min": 40.91,
+          "max": 58.92
+        },
+        {
+          "param_code": "P-HUM",
+          "equipment": "PT-012",
+          "n": 15692,
+          "mean": 54.639,
+          "min": 40.76,
+          "max": 59.09
+        },
+        {
+          "param_code": "P-HUM",
+          "equipment": "PT-013",
+          "n": 15692,
+          "mean": 54.65,
+          "min": 41.07,
+          "max": 59.26
+        },
+        {
+          "param_code": "P-HUM",
+          "equipment": "PT-014",
+          "n": 15692,
+          "mean": 54.644,
+          "min": 41.2,
+          "max": 59.89
+        },
+        {
+          "param_code": "P-HV",
+          "equipment": "PT-011",
+          "n": 15692,
+          "mean": 82.343,
+          "min": 9.06,
+          "max": 91.99
+        },
+        {
+          "param_code": "P-HV",
+          "equipment": "PT-012",
+          "n": 15692,
+          "mean": 82.374,
+          "min": 9.09,
+          "max": 91.4
+        },
+        {
+          "param_code": "P-HV",
+          "equipment": "PT-013",
+          "n": 15692,
+          "mean": 82.373,
+          "min": 9.06,
+          "max": 92.17
+        },
+        {
+          "param_code": "P-HV",
+          "equipment": "PT-014",
+          "n": 15692,
+          "mean": 82.36,
+          "min": 9.1,
+          "max": 91.5
+        },
+        {
+          "param_code": "P-SPD",
+          "equipment": "TQ-011",
+          "n": 15692,
+          "mean": 313.773,
+          "min": 4.49,
+          "max": 347.86
+        },
+        {
+          "param_code": "P-SPD",
+          "equipment": "TQ-012",
+          "n": 15692,
+          "mean": 313.808,
+          "min": 4.51,
+          "max": 348.33
+        },
+        {
+          "param_code": "P-SPD",
+          "equipment": "TQ-013",
+          "n": 15692,
+          "mean": 313.815,
+          "min": 4.51,
+          "max": 350.63
+        },
+        {
+          "param_code": "P-SPD",
+          "equipment": "TQ-014",
+          "n": 15692,
+          "mean": 313.724,
+          "min": 4.5,
+          "max": 350.78
+        },
+        {
+          "param_code": "P-SPD",
+          "equipment": "TQ-015",
+          "n": 15692,
+          "mean": 313.712,
+          "min": 4.51,
+          "max": 351.92
+        },
+        {
+          "param_code": "P-SPD",
+          "equipment": "TQ-016",
+          "n": 15692,
+          "mean": 313.718,
+          "min": 4.56,
+          "max": 351.02
+        },
+        {
+          "param_code": "P-SPD",
+          "equipment": "TQ-017",
+          "n": 15692,
+          "mean": 313.678,
+          "min": 4.62,
+          "max": 350.78
+        },
+        {
+          "param_code": "P-SPD",
+          "equipment": "TQ-018",
+          "n": 15692,
+          "mean": 313.786,
+          "min": 4.62,
+          "max": 352.59
+        },
+        {
+          "param_code": "P-SPD",
+          "equipment": "TQ-019",
+          "n": 15692,
+          "mean": 313.759,
+          "min": 4.57,
+          "max": 348.91
+        },
+        {
+          "param_code": "P-SPD",
+          "equipment": "TQ-020",
+          "n": 15692,
+          "mean": 313.777,
+          "min": 4.54,
+          "max": 349.27
+        },
+        {
+          "param_code": "P-SPD",
+          "equipment": "TQ-021",
+          "n": 15692,
+          "mean": 313.772,
+          "min": 4.55,
+          "max": 347.77
+        },
+        {
+          "param_code": "P-SPD",
+          "equipment": "TQ-022",
+          "n": 15692,
+          "mean": 313.722,
+          "min": 4.37,
+          "max": 350.79
+        },
+        {
+          "param_code": "P-SPD",
+          "equipment": "TQ-023",
+          "n": 15692,
+          "mean": 313.793,
+          "min": 4.56,
+          "max": 348.14
+        },
+        {
+          "param_code": "P-SPD",
+          "equipment": "TQ-024",
+          "n": 15692,
+          "mean": 313.68,
+          "min": 4.56,
+          "max": 350.93
+        },
+        {
+          "param_code": "P-SPD",
+          "equipment": "TQ-025",
+          "n": 15692,
+          "mean": 313.7,
+          "min": 4.47,
+          "max": 357.09
+        },
+        {
+          "param_code": "P-SPD",
+          "equipment": "TQ-026",
+          "n": 15692,
+          "mean": 313.713,
+          "min": 4.45,
+          "max": 353.49
+        },
+        {
+          "param_code": "P-TMP",
+          "equipment": "PT-011",
+          "n": 15692,
+          "mean": 141.271,
+          "min": 36.39,
+          "max": 155.59
+        },
+        {
+          "param_code": "P-TMP",
+          "equipment": "PT-012",
+          "n": 15692,
+          "mean": 141.283,
+          "min": 36.66,
+          "max": 156.35
+        },
+        {
+          "param_code": "P-TMP",
+          "equipment": "PT-013",
+          "n": 15692,
+          "mean": 141.326,
+          "min": 36.11,
+          "max": 156.88
+        },
+        {
+          "param_code": "P-TMP",
+          "equipment": "PT-014",
+          "n": 15692,
+          "mean": 141.334,
+          "min": 36.9,
+          "max": 156.38
+        },
+        {
+          "param_code": "P-TMP",
+          "equipment": "TQ-011",
+          "n": 15692,
+          "mean": 37.541,
+          "min": 22.48,
+          "max": 40.82
+        },
+        {
+          "param_code": "P-TMP",
+          "equipment": "TQ-012",
+          "n": 15692,
+          "mean": 37.527,
+          "min": 22.55,
+          "max": 40.95
+        },
+        {
+          "param_code": "P-TMP",
+          "equipment": "TQ-013",
+          "n": 15692,
+          "mean": 37.537,
+          "min": 22.76,
+          "max": 40.81
+        },
+        {
+          "param_code": "P-TMP",
+          "equipment": "TQ-014",
+          "n": 15692,
+          "mean": 37.543,
+          "min": 22.98,
+          "max": 40.96
+        },
+        {
+          "param_code": "P-TMP",
+          "equipment": "TQ-015",
+          "n": 15692,
+          "mean": 37.546,
+          "min": 22.27,
+          "max": 40.85
+        },
+        {
+          "param_code": "P-TMP",
+          "equipment": "TQ-016",
+          "n": 15692,
+          "mean": 37.544,
+          "min": 22.58,
+          "max": 40.94
+        },
+        {
+          "param_code": "P-TMP",
+          "equipment": "TQ-017",
+          "n": 15692,
+          "mean": 37.553,
+          "min": 22.33,
+          "max": 41.14
+        },
+        {
+          "param_code": "P-TMP",
+          "equipment": "TQ-018",
+          "n": 15692,
+          "mean": 37.535,
+          "min": 22.79,
+          "max": 40.72
+        },
+        {
+          "param_code": "P-TMP",
+          "equipment": "TQ-019",
+          "n": 15692,
+          "mean": 37.537,
+          "min": 22.75,
+          "max": 41.23
+        },
+        {
+          "param_code": "P-TMP",
+          "equipment": "TQ-020",
+          "n": 15692,
+          "mean": 37.542,
+          "min": 23.06,
+          "max": 41.41
+        },
+        {
+          "param_code": "P-TMP",
+          "equipment": "TQ-021",
+          "n": 15692,
+          "mean": 37.547,
+          "min": 22.33,
+          "max": 40.81
+        },
+        {
+          "param_code": "P-TMP",
+          "equipment": "TQ-022",
+          "n": 15692,
+          "mean": 37.528,
+          "min": 23.06,
+          "max": 40.82
+        },
+        {
+          "param_code": "P-TMP",
+          "equipment": "TQ-023",
+          "n": 15692,
+          "mean": 37.541,
+          "min": 22.67,
+          "max": 41.0
+        },
+        {
+          "param_code": "P-TMP",
+          "equipment": "TQ-024",
+          "n": 15692,
+          "mean": 37.535,
+          "min": 23.33,
+          "max": 41.01
+        },
+        {
+          "param_code": "P-TMP",
+          "equipment": "TQ-025",
+          "n": 15692,
+          "mean": 37.545,
+          "min": 22.47,
+          "max": 40.97
+        },
+        {
+          "param_code": "P-TMP",
+          "equipment": "TQ-026",
+          "n": 15692,
+          "mean": 41.974,
+          "min": 23.58,
+          "max": 50.15
+        }
+      ]
+    },
+    "tightening_result": {
+      "measurement": "tightening_result",
+      "tag_keys": [
+        "line",
+        "point_id",
+        "shift",
+        "station",
+        "tool_id"
+      ],
+      "field_keys": [
+        "final_angle",
+        "final_torque",
+        "ok",
+        "peak_torque",
+        "vin"
+      ],
+      "param_tag": null,
+      "value_field": null,
+      "line_values": [
+        "总装-车门线",
+        "涂装-面漆线",
+        "焊装-车身线"
+      ],
+      "station_values": [
+        "LH-MOUNT-01",
+        "LH-SUB-02",
+        "LR-MOUNT-01",
+        "LR-SUB-02",
+        "P-PAIN-01",
+        "RH-MOUNT-01",
+        "RH-SUB-02",
+        "RR-MOUNT-01",
+        "RR-SUB-02",
+        "W-BODY-01",
+        "W-BODY-02",
+        "车间"
+      ]
+    }
+  }
+}

@@ -1,0 +1,211 @@
+{
+  "_meta": {
+    "kind": "graph_dictionary",
+    "probe_version": "1",
+    "probed_at": "2026-11-12 20:09:12",
+    "source": "neo4j:database=neo4j",
+    "database": "neo4j",
+    "n_labels": 9,
+    "n_relationship_types": 9,
+    "total_nodes": 4478,
+    "total_relationships": 4508
+  },
+  "_doc": "图谱只有 9 类节点、9 类关系，**关系上无属性**。所有语义由关系类型表达，所以查路径时不能靠属性过滤，只能靠类型。遍历深度请限制在 ≤5 跳：VIN→Batch→Supplier 只需 2 跳，但 Vehicle 上有 4108 个节点，无界遍历会爆炸。",
+  "_doc_of_material": "``OF_MATERIAL`` 是加载脚本按 BOM 推导出来的边（material→material 上下级），并非 MES 原始记录；用它回答「零部件从属」问题，不要当成装配关系。",
+  "labels": {
+    "Batch": {
+      "count": 5,
+      "properties": [
+        "lot",
+        "material_no",
+        "quality_flag",
+        "supplier_code"
+      ],
+      "sample": {
+        "lot": "LOT-2608-A",
+        "material_no": "BOM-LF-203",
+        "quality_flag": "OK",
+        "supplier_code": "SUP-T2-001"
+      }
+    },
+    "Defect": {
+      "count": 190,
+      "properties": [
+        "code",
+        "desc",
+        "id",
+        "severity"
+      ],
+      "sample": {
+        "severity": "一般",
+        "code": "D-HIGH",
+        "id": "QE0001",
+        "desc": "限位器-车身扭矩偏高（模拟记录）"
+      }
+    },
+    "Equipment": {
+      "count": 26,
+      "properties": [
+        "code",
+        "line",
+        "name",
+        "type"
+      ],
+      "sample": {
+        "code": "TQ-011",
+        "line": "总装-车门线",
+        "name": "伺服拧紧轴（铰链-车身）",
+        "type": "工具"
+      }
+    },
+    "FailureMode": {
+      "count": 12,
+      "properties": [
+        "dim",
+        "id",
+        "mode",
+        "rpn"
+      ],
+      "sample": {
+        "mode": "锁体扭矩不足",
+        "rpn": "280",
+        "dim": "参数层",
+        "id": "FM-001"
+      }
+    },
+    "Material": {
+      "count": 56,
+      "properties": [
+        "level",
+        "name",
+        "no"
+      ],
+      "sample": {
+        "no": "BOM-LF-000",
+        "level": "T1",
+        "name": "左前车门总成"
+      }
+    },
+    "Point": {
+      "count": 56,
+      "properties": [
+        "criticality",
+        "id",
+        "part",
+        "target_torque"
+      ],
+      "sample": {
+        "target_torque": "28",
+        "part": "铰链-车身上",
+        "criticality": "A",
+        "id": "LH-01"
+      }
+    },
+    "Station": {
+      "count": 11,
+      "properties": [
+        "code",
+        "line"
+      ],
+      "sample": {
+        "code": "LH-MOUNT-01",
+        "line": "总装-车门线"
+      }
+    },
+    "Supplier": {
+      "count": 14,
+      "properties": [
+        "code",
+        "level",
+        "name"
+      ],
+      "sample": {
+        "code": "SUP-T1-001",
+        "level": "T1",
+        "name": "安徽华翔车门系统（模拟）"
+      }
+    },
+    "Vehicle": {
+      "count": 4108,
+      "properties": [
+        "color",
+        "config",
+        "model",
+        "produce_date",
+        "vin"
+      ],
+      "sample": {
+        "color": "旭日曜金",
+        "produce_date": "2026-08-13",
+        "vin": "LJ1S800A26M000001",
+        "model": "S800",
+        "config": "行政加长版"
+      }
+    }
+  },
+  "relationships": {
+    "AFFECTS": {
+      "count": 12,
+      "node_pairs": [
+        "FailureMode->Equipment"
+      ],
+      "properties": []
+    },
+    "ASSEMBLED_WITH": {
+      "count": 4108,
+      "node_pairs": [
+        "Vehicle->Batch"
+      ],
+      "properties": []
+    },
+    "CHILD_OF": {
+      "count": 52,
+      "node_pairs": [
+        "Material->Material"
+      ],
+      "properties": []
+    },
+    "INSTALLED_AT": {
+      "count": 24,
+      "node_pairs": [
+        "Equipment->Station"
+      ],
+      "properties": []
+    },
+    "OCCURRED_ON": {
+      "count": 190,
+      "node_pairs": [
+        "Defect->Vehicle"
+      ],
+      "properties": []
+    },
+    "OF_MATERIAL": {
+      "count": 5,
+      "node_pairs": [
+        "Batch->Material"
+      ],
+      "properties": []
+    },
+    "PRODUCED_BY": {
+      "count": 5,
+      "node_pairs": [
+        "Batch->Supplier"
+      ],
+      "properties": []
+    },
+    "SUPPLIED_BY": {
+      "count": 56,
+      "node_pairs": [
+        "Material->Supplier"
+      ],
+      "properties": []
+    },
+    "TIGHTENED_BY": {
+      "count": 56,
+      "node_pairs": [
+        "Point->Equipment"
+      ],
+      "properties": []
+    }
+  }
+}

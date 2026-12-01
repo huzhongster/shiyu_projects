@@ -1,0 +1,33 @@
+{
+  "_comment": "AI智能问答附件（图片/文档）上传与解析限额。改本文件后需重启服务（启动时读一次，可用 clear_all() 热刷）。",
+  "_doc_limits": "max_files=单次最多附件数；max_mb=单文件上限；max_image_mb=图片单独上限（视觉模型对分辨率敏感，比文档更严）。",
+  "_doc_inline": "inline_chars=单个附件内联进 Prompt 的正文上限；inline_total_chars=整轮所有附件合计上限；inline_table_rows=表格预览行数。超出部分交给 attachment_read 工具按需读。",
+  "_doc_ttl": "ttl_days 只是惰性清理窗口：每次上传顺手删更早的文件与记录，不依赖调度器。",
+  "_doc_recent": "recent_context=true 表示把本会话最近几个附件的摘要行塞进 Prompt（不带全文），便于“刚才那个文件”这类指代。",
+  "max_files": 3,
+  "max_mb": 20,
+  "max_image_mb": 5,
+  "inline_chars": 6000,
+  "inline_total_chars": 12000,
+  "inline_table_rows": 20,
+  "inline_sheets": 3,
+  "parse_timeout_s": 30,
+  "mm_timeout_s": 60,
+  "ttl_days": 7,
+  "recent_context": true,
+  "allowed_exts": {
+    ".txt": "document",
+    ".md": "document",
+    ".csv": "document",
+    ".json": "document",
+    ".log": "document",
+    ".docx": "document",
+    ".xlsx": "document",
+    ".pdf": "document",
+    ".png": "image",
+    ".jpg": "image",
+    ".jpeg": "image",
+    ".webp": "image",
+    ".bmp": "image"
+  }
+}

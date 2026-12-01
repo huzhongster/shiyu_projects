@@ -1,0 +1,219 @@
+{
+  "version": "1.0",
+  "_comment": "供应商质量画像评分配置（可评审常量）。口径必须与 skills/_shared/jac_supplier_score.py::DEFAULT_CONFIG 一致（tests/test_supplier_score.py 会校验）。anchors 为升序 [[x, y], ...]，段间线性插值，两端 clamp。window.snapshot_days 与 poc_demo_data/generate_data.py::SCORE_WINDOW_DAYS、services/supplier_score.py::WINDOW_DAYS 三处必须相同。",
+  "window": {
+    "snapshot_days": 28,
+    "baseline_weeks": 8
+  },
+  "dims": [
+    {
+      "code": "incoming",
+      "name": "来料质量",
+      "weight": 25,
+      "indicators": [
+        {
+          "key": "iqc_pass_rate",
+          "name": "批次合格率",
+          "weight": 40,
+          "unit": "%",
+          "anchors": [[80, 0], [85, 40], [90, 60], [95, 80], [98, 95], [99.5, 100], [100, 100]]
+        },
+        {
+          "key": "iqc_ppm",
+          "name": "不合格 PPM",
+          "weight": 30,
+          "unit": "ppm",
+          "anchors": [[0, 100], [500, 100], [2000, 80], [5000, 50], [10000, 0]]
+        },
+        {
+          "key": "iqc_critical_cnt",
+          "name": "致命缺陷数",
+          "weight": 20,
+          "unit": "件",
+          "anchors": [[0, 100], [1, 0]]
+        },
+        {
+          "key": "iqc_repeat_rate",
+          "name": "重复不合格率",
+          "weight": 10,
+          "unit": "%",
+          "anchors": [[0, 100], [5, 80], [10, 60], [20, 30], [30, 0]]
+        }
+      ]
+    },
+    {
+      "code": "process",
+      "name": "过程能力",
+      "weight": 25,
+      "indicators": [
+        {
+          "key": "cpk_min",
+          "name": "最小 Cpk",
+          "weight": 40,
+          "unit": "",
+          "anchors": [[0, 0], [0.5, 0], [0.67, 40], [1.0, 70], [1.33, 90], [1.67, 100], [2.0, 100]]
+        },
+        {
+          "key": "spc_red",
+          "name": "SPC 红灯数",
+          "weight": 30,
+          "unit": "次",
+          "anchors": [[0, 100], [1, 85], [2, 70], [3, 50], [5, 20], [10, 0]]
+        },
+        {
+          "key": "spc_judge",
+          "name": "判异次数",
+          "weight": 20,
+          "unit": "次",
+          "anchors": [[0, 100], [1, 90], [3, 70], [6, 40], [10, 0]]
+        },
+        {
+          "key": "cpk_ok_pct",
+          "name": "Cpk 达标特性占比",
+          "weight": 10,
+          "unit": "%",
+          "anchors": [[0, 0], [50, 40], [80, 70], [90, 85], [95, 95], [100, 100]]
+        }
+      ]
+    },
+    {
+      "code": "delivery",
+      "name": "交付表现",
+      "weight": 15,
+      "indicators": [
+        {
+          "key": "otd_rate",
+          "name": "准时交付率",
+          "weight": 60,
+          "unit": "%",
+          "anchors": [[70, 0], [80, 35], [90, 65], [95, 85], [99, 100], [100, 100]]
+        },
+        {
+          "key": "avg_delay_days",
+          "name": "平均延迟天数",
+          "weight": 25,
+          "unit": "天",
+          "anchors": [[0, 100], [1, 85], [2, 70], [3, 50], [5, 20], [7, 0]]
+        },
+        {
+          "key": "shortage_rate",
+          "name": "缺件率",
+          "weight": 15,
+          "unit": "%",
+          "anchors": [[0, 100], [1, 85], [3, 60], [5, 40], [10, 0]]
+        }
+      ]
+    },
+    {
+      "code": "impact",
+      "name": "异常影响",
+      "weight": 15,
+      "indicators": [
+        {
+          "key": "stop_share_pct",
+          "name": "停机贡献占比",
+          "weight": 35,
+          "unit": "%",
+          "anchors": [[0, 100], [2, 85], [5, 60], [10, 20], [15, 0]]
+        },
+        {
+          "key": "abnormal_freq",
+          "name": "异常频次",
+          "weight": 25,
+          "unit": "次",
+          "anchors": [[0, 100], [3, 90], [6, 70], [10, 50], [20, 20], [30, 0]]
+        },
+        {
+          "key": "vin_count",
+          "name": "涉及 VIN 数",
+          "weight": 25,
+          "unit": "台",
+          "anchors": [[0, 100], [5, 90], [15, 70], [30, 45], [60, 20], [100, 0]]
+        },
+        {
+          "key": "rpn_avg",
+          "name": "RPN 均值",
+          "weight": 15,
+          "unit": "",
+          "anchors": [[1, 100], [2, 100], [3, 80], [4, 55], [5, 25], [6, 0]]
+        }
+      ]
+    },
+    {
+      "code": "rectify",
+      "name": "整改闭环",
+      "weight": 10,
+      "indicators": [
+        {
+          "key": "rw_close_rate",
+          "name": "闭环率",
+          "weight": 35,
+          "unit": "%",
+          "anchors": [[40, 0], [60, 55], [80, 80], [95, 95], [100, 100]]
+        },
+        {
+          "key": "rw_overdue",
+          "name": "超期工单数",
+          "weight": 30,
+          "unit": "张",
+          "anchors": [[0, 100], [1, 80], [3, 50], [5, 20], [8, 0]]
+        },
+        {
+          "key": "rw_8d_ontime_rate",
+          "name": "8D 及时率",
+          "weight": 20,
+          "unit": "%",
+          "anchors": [[50, 45], [70, 75], [90, 95], [95, 100], [100, 100]]
+        },
+        {
+          "key": "rw_recurrence",
+          "name": "复发次数",
+          "weight": 15,
+          "unit": "次",
+          "anchors": [[0, 100], [1, 85], [2, 70], [3, 50], [5, 20]]
+        }
+      ]
+    },
+    {
+      "code": "system",
+      "name": "体系准入",
+      "weight": 10,
+      "indicators": [
+        {
+          "key": "cert_days_left",
+          "name": "证书剩余有效期",
+          "weight": 40,
+          "unit": "天",
+          "anchors": [[0, 0], [30, 20], [60, 45], [90, 60], [180, 85], [365, 100], [999, 100]]
+        },
+        {
+          "key": "audit_score",
+          "name": "审核得分",
+          "weight": 40,
+          "unit": "分",
+          "anchors": [[60, 30], [75, 65], [85, 85], [90, 95], [95, 100], [100, 100]]
+        },
+        {
+          "key": "access_score",
+          "name": "准入级别",
+          "weight": 20,
+          "unit": "分",
+          "anchors": [[0, 0], [60, 60], [85, 85], [95, 95], [100, 100]]
+        }
+      ]
+    }
+  ],
+  "grades": [
+    { "grade": "A", "label": "优秀", "min": 90 },
+    { "grade": "B", "label": "良好", "min": 80 },
+    { "grade": "C", "label": "合格", "min": 70 },
+    { "grade": "D", "label": "预警", "min": 60 },
+    { "grade": "E", "label": "淘汰", "min": 0 }
+  ],
+  "risk_by_grade": { "A": "低", "B": "低", "C": "中", "D": "高", "E": "高" },
+  "veto": { "cap_grade": "D", "risk": "高" },
+  "penetration": { "own": 0.75, "child": 0.25 },
+  "risk_score": { "base": 100, "open_red": 2, "rw_overdue": 3, "veto": 5 },
+  "access_levels": { "战略": 100, "优选": 95, "合格": 85, "观察": 60, "淘汰": 0 },
+  "penalty_cap": 100
+}

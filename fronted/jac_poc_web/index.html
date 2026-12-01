@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>产业链协同制造与质量管控平台 · 尊界 S800 POC</title>
+  <style>
+    /* 首屏加载底色与主题二画布一致（#F7F5F5），避免白闪与原主题错位 */
+    html, body { margin: 0; background: #F7F5F5; color-scheme: light; }
+    /* 页面顶部 6px 品牌红条，与 dashboard.css 的 body::before 对齐 */
+    body::before {
+      content: ""; position: fixed; top: 0; left: 0; right: 0; height: 6px;
+      background: #CC000C; z-index: 60;
+    }
+    #boot-loading {
+      height: 100vh; display: flex; align-items: center; justify-content: center;
+      color: #666666; letter-spacing: 2px;
+      font: 14px/1.6 "Alibaba PuHuiTi 3.0", "PingFang SC", "Microsoft YaHei",
+        "Noto Sans SC", system-ui, sans-serif;
+    }
+  </style>
+</head>
+<body>
+  <div id="app"><div id="boot-loading" data-zh="产业链协同制造与质量管控平台加载中…"
+    data-en="Loading Industrial Chain Platform…">产业链协同制造与质量管控平台加载中…</div></div>
+  <script>
+    // 首屏语言在 JS 包加载前就要生效：读 localStorage 决定 <html lang>、标题与加载文案
+    (function () {
+      try {
+        var en = String(localStorage.getItem('appLanguage') || '').toLowerCase().indexOf('en') === 0;
+        if (en) {
+          document.documentElement.lang = 'en-US';
+          document.title = 'Industrial Chain Collaborative Manufacturing & Quality Control Platform · Zunjie S800 POC';
+          var boot = document.getElementById('boot-loading');
+          if (boot) boot.textContent = boot.getAttribute('data-en');
+        }
+      } catch (e) { /* 隐私模式忽略 */ }
+    })();
+  </script>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

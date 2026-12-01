@@ -1,0 +1,28 @@
+{
+  "_comment": "LLM 运行时配置。优先级：环境变量 > 本文件 > core/llm_runtime.py 内置默认值。API Key 请用 LLM_API_KEY 环境变量注入，不要写进本文件。",
+  "_doc_thinking": "DeepSeek v4 系列默认会输出推理内容（reasoning_content），会污染 SSE 的 token 流并让工具调用不稳定，因此显式关闭。",
+  "_doc_seed": "固定 seed 让同一问题的工具调用顺序可复现，便于回归测试；生产可按需置空。",
+  "llm": {
+    "model": "deepseek-v4-flash",
+    "base_url": "https://api.deepseek.com/v1",
+    "temperature": 0.1,
+    "max_tokens": 4096,
+    "timeout_s": 120,
+    "max_retries": 2,
+    "stream_usage": true,
+    "disable_thinking": true,
+    "seed": 20261112
+  },
+  "_doc_temperature": "0.1 而非 0：完全确定性会让模型在工具返回空结果时反复重试同一调用；0.1 保留一点点探索空间但结论稳定。",
+  "_doc_max_tokens": "4096 足够容纳「结论 + 口径 + 数据范围 + 表格」；再长的报告走 finalize_report 落盘，不走对话正文。",
+  "_doc_multimodal": "问答附件里的图片必须先用一次独立的视觉调用读成文字，再内联进主 Agent 的 HumanMessage —— 因为 llm_runtime 的中间件会把 image_url 等非文本块过滤掉。此处缺省全部继承上面的 llm（同端点同 key），可用 MM_MODEL / MM_BASE_URL / MM_API_KEY / MM_ENABLED 覆盖。",
+  "multimodal": {
+    "enabled": true,
+    "model": "deepseek-v4-flash",
+    "base_url": "https://api.deepseek.com/v1",
+    "timeout_s": 60,
+    "max_tokens": 800,
+    "max_image_mb": 5,
+    "disable_thinking": true
+  }
+}

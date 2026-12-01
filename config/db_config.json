@@ -1,0 +1,38 @@
+{
+  "_comment": "数据源连接配置。优先级：环境变量 JAC_DB_* / JAC_INFLUXDB_* / JAC_NEO4J_* > 本文件 > core/config_manager.py 内置默认值。本文件可入库（不含生产密码）；生产密码请用环境变量注入。",
+  "_doc_archive": "archive_* 指向 Agent 自身归档库 jac_agent，与 MES 库物理隔离。原因：poc_demo_data/sql/01_mysql_ddl.sql 含 DROP TABLE IF EXISTS，重灌 MES 数据会把同库的会话历史一起清掉。",
+  "mysql": {
+    "host": "127.0.0.1",
+    "port": 3306,
+    "user": "root",
+    "password": "123456",
+    "database": "jac_poc_mes",
+    "charset": "utf8mb4",
+    "connect_timeout": 10,
+    "read_timeout": 60
+  },
+  "archive_mysql": {
+    "host": "127.0.0.1",
+    "port": 3306,
+    "user": "root",
+    "password": "123456",
+    "database": "jac_agent",
+    "charset": "utf8mb4",
+    "connect_timeout": 10,
+    "read_timeout": 60
+  },
+  "influxdb": {
+    "url": "http://localhost:8086",
+    "org": "shiyu",
+    "bucket": "poc_ts",
+    "token": "",
+    "timeout_ms": 30000
+  },
+  "neo4j": {
+    "uri": "bolt://127.0.0.1:7687",
+    "user": "neo4j",
+    "password": "poc123456",
+    "database": "neo4j",
+    "max_connection_pool_size": 32
+  }
+}

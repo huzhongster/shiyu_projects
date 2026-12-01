@@ -1,0 +1,27 @@
+{
+  "name": "jac-poc-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "江淮汽车 产业链协同制造与质量管控平台（POC 演示看板，Vite + Vue3 工程化版）",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4173",
+    "test:md": "node --test scripts/markdown.test.mjs",
+    "test:att": "node --test scripts/attachment.test.mjs",
+    "test:i18n": "node scripts/i18n-check.mjs",
+    "test": "node --test scripts/*.test.mjs",
+    "export:pdf": "node scripts/export_pdf.mjs"
+  },
+  "dependencies": {
+    "echarts": "^5.5.1",
+    "vue": "^3.5.13",
+    "vue-i18n": "^11.4.2",
+    "vue-router": "^4.4.5"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.1",
+    "vite": "^5.4.11"
+  }
+}

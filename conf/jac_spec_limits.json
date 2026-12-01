@@ -1,0 +1,1079 @@
+{
+  "_meta": {
+    "probe_version": "1",
+    "probed_at": "2026-11-12 20:09:12",
+    "source": "mysql:jac_poc_mes.mes_process_route",
+    "points_total": 56,
+    "invalid_limits": [],
+    "reviewed": false
+  },
+  "_doc": "拧紧点规格限。**这是工艺给定的常数，不是统计推断结果**。任何 SPC/Cpk 计算必须直接引用此处的 lsl/usl；严禁用「均值 ±3σ」反推限值——那会把工序自身波动当成规格，导致能力指数永远约等于 1，失去诊断意义。",
+  "_doc_angle": "角度限只在 strategy=TC+TA 的点上有效；TC 策略点 angle 为 null，不要对 null 求差。",
+  "_doc_valid_flag": "limits_valid=false 表示 lower/target/upper 不满足严格递增，此类点必须从 Cpk 统计中排除并上报，不能静默当成有效限值。",
+  "points": {
+    "LH-01": {
+      "part_name": "铰链-车身上",
+      "torque": {
+        "target": 28.0,
+        "lsl": 25.2,
+        "usl": 30.8,
+        "tolerance": 5.6,
+        "half_width": 2.8
+      },
+      "angle": {
+        "target": 90.0,
+        "lsl": 75.0,
+        "usl": 105.0,
+        "tolerance": 30.0
+      },
+      "strategy": "TC+TA",
+      "criticality": "A",
+      "limits_valid": true
+    },
+    "LH-02": {
+      "part_name": "铰链-车身下",
+      "torque": {
+        "target": 28.0,
+        "lsl": 25.2,
+        "usl": 30.8,
+        "tolerance": 5.6,
+        "half_width": 2.8
+      },
+      "angle": {
+        "target": 90.0,
+        "lsl": 75.0,
+        "usl": 105.0,
+        "tolerance": 30.0
+      },
+      "strategy": "TC+TA",
+      "criticality": "A",
+      "limits_valid": true
+    },
+    "LH-03": {
+      "part_name": "铰链-车身左",
+      "torque": {
+        "target": 28.0,
+        "lsl": 25.2,
+        "usl": 30.8,
+        "tolerance": 5.6,
+        "half_width": 2.8
+      },
+      "angle": {
+        "target": 90.0,
+        "lsl": 75.0,
+        "usl": 105.0,
+        "tolerance": 30.0
+      },
+      "strategy": "TC+TA",
+      "criticality": "A",
+      "limits_valid": true
+    },
+    "LH-04": {
+      "part_name": "铰链-车身右",
+      "torque": {
+        "target": 28.0,
+        "lsl": 25.2,
+        "usl": 30.8,
+        "tolerance": 5.6,
+        "half_width": 2.8
+      },
+      "angle": {
+        "target": 90.0,
+        "lsl": 75.0,
+        "usl": 105.0,
+        "tolerance": 30.0
+      },
+      "strategy": "TC+TA",
+      "criticality": "A",
+      "limits_valid": true
+    },
+    "LH-05": {
+      "part_name": "铰链-门体上",
+      "torque": {
+        "target": 28.0,
+        "lsl": 25.2,
+        "usl": 30.8,
+        "tolerance": 5.6,
+        "half_width": 2.8
+      },
+      "angle": {
+        "target": 90.0,
+        "lsl": 75.0,
+        "usl": 105.0,
+        "tolerance": 30.0
+      },
+      "strategy": "TC+TA",
+      "criticality": "A",
+      "limits_valid": true
+    },
+    "LH-06": {
+      "part_name": "铰链-门体下",
+      "torque": {
+        "target": 28.0,
+        "lsl": 25.2,
+        "usl": 30.8,
+        "tolerance": 5.6,
+        "half_width": 2.8
+      },
+      "angle": {
+        "target": 90.0,
+        "lsl": 75.0,
+        "usl": 105.0,
+        "tolerance": 30.0
+      },
+      "strategy": "TC+TA",
+      "criticality": "A",
+      "limits_valid": true
+    },
+    "LH-07": {
+      "part_name": "限位器-车身",
+      "torque": {
+        "target": 12.0,
+        "lsl": 10.8,
+        "usl": 13.2,
+        "tolerance": 2.4,
+        "half_width": 1.2
+      },
+      "angle": {
+        "target": 60.0,
+        "lsl": 50.0,
+        "usl": 70.0,
+        "tolerance": 20.0
+      },
+      "strategy": "TC",
+      "criticality": "B",
+      "limits_valid": true
+    },
+    "LH-08": {
+      "part_name": "限位器-门体",
+      "torque": {
+        "target": 12.0,
+        "lsl": 10.8,
+        "usl": 13.2,
+        "tolerance": 2.4,
+        "half_width": 1.2
+      },
+      "angle": {
+        "target": 60.0,
+        "lsl": 50.0,
+        "usl": 70.0,
+        "tolerance": 20.0
+      },
+      "strategy": "TC",
+      "criticality": "B",
+      "limits_valid": true
+    },
+    "LH-09": {
+      "part_name": "锁体-1号",
+      "torque": {
+        "target": 8.0,
+        "lsl": 7.2,
+        "usl": 8.8,
+        "tolerance": 1.6,
+        "half_width": 0.8
+      },
+      "angle": {
+        "target": 45.0,
+        "lsl": 37.0,
+        "usl": 53.0,
+        "tolerance": 16.0
+      },
+      "strategy": "TC+TA",
+      "criticality": "A",
+      "limits_valid": true
+    },
+    "LH-10": {
+      "part_name": "锁体-2号",
+      "torque": {
+        "target": 8.0,
+        "lsl": 7.2,
+        "usl": 8.8,
+        "tolerance": 1.6,
+        "half_width": 0.8
+      },
+      "angle": {
+        "target": 45.0,
+        "lsl": 37.0,
+        "usl": 53.0,
+        "tolerance": 16.0
+      },
+      "strategy": "TC+TA",
+      "criticality": "A",
+      "limits_valid": true
+    },
+    "LH-11": {
+      "part_name": "锁体-3号",
+      "torque": {
+        "target": 8.0,
+        "lsl": 7.2,
+        "usl": 8.8,
+        "tolerance": 1.6,
+        "half_width": 0.8
+      },
+      "angle": {
+        "target": 45.0,
+        "lsl": 37.0,
+        "usl": 53.0,
+        "tolerance": 16.0
+      },
+      "strategy": "TC+TA",
+      "criticality": "A",
+      "limits_valid": true
+    },
+    "LH-12": {
+      "part_name": "升降器-1号",
+      "torque": {
+        "target": 8.0,
+        "lsl": 7.2,
+        "usl": 8.8,
+        "tolerance": 1.6,
+        "half_width": 0.8
+      },
+      "angle": {
+        "target": 45.0,
+        "lsl": 37.0,
+        "usl": 53.0,
+        "tolerance": 16.0
+      },
+      "strategy": "TC",
+      "criticality": "B",
+      "limits_valid": true
+    },
+    "LH-13": {
+      "part_name": "升降器-2号",
+      "torque": {
+        "target": 8.0,
+        "lsl": 7.2,
+        "usl": 8.8,
+        "tolerance": 1.6,
+        "half_width": 0.8
+      },
+      "angle": {
+        "target": 45.0,
+        "lsl": 37.0,
+        "usl": 53.0,
+        "tolerance": 16.0
+      },
+      "strategy": "TC",
+      "criticality": "B",
+      "limits_valid": true
+    },
+    "LH-14": {
+      "part_name": "防撞梁加强板",
+      "torque": {
+        "target": 8.0,
+        "lsl": 7.2,
+        "usl": 8.8,
+        "tolerance": 1.6,
+        "half_width": 0.8
+      },
+      "angle": {
+        "target": 45.0,
+        "lsl": 37.0,
+        "usl": 53.0,
+        "tolerance": 16.0
+      },
+      "strategy": "TC",
+      "criticality": "C",
+      "limits_valid": true
+    },
+    "LR-01": {
+      "part_name": "铰链-车身上",
+      "torque": {
+        "target": 28.0,
+        "lsl": 25.2,
+        "usl": 30.8,
+        "tolerance": 5.6,
+        "half_width": 2.8
+      },
+      "angle": {
+        "target": 90.0,
+        "lsl": 75.0,
+        "usl": 105.0,
+        "tolerance": 30.0
+      },
+      "strategy": "TC+TA",
+      "criticality": "A",
+      "limits_valid": true
+    },
+    "LR-02": {
+      "part_name": "铰链-车身下",
+      "torque": {
+        "target": 28.0,
+        "lsl": 25.2,
+        "usl": 30.8,
+        "tolerance": 5.6,
+        "half_width": 2.8
+      },
+      "angle": {
+        "target": 90.0,
+        "lsl": 75.0,
+        "usl": 105.0,
+        "tolerance": 30.0
+      },
+      "strategy": "TC+TA",
+      "criticality": "A",
+      "limits_valid": true
+    },
+    "LR-03": {
+      "part_name": "铰链-车身左",
+      "torque": {
+        "target": 28.0,
+        "lsl": 25.2,
+        "usl": 30.8,
+        "tolerance": 5.6,
+        "half_width": 2.8
+      },
+      "angle": {
+        "target": 90.0,
+        "lsl": 75.0,
+        "usl": 105.0,
+        "tolerance": 30.0
+      },
+      "strategy": "TC+TA",
+      "criticality": "A",
+      "limits_valid": true
+    },
+    "LR-04": {
+      "part_name": "铰链-车身右",
+      "torque": {
+        "target": 28.0,
+        "lsl": 25.2,
+        "usl": 30.8,
+        "tolerance": 5.6,
+        "half_width": 2.8
+      },
+      "angle": {
+        "target": 90.0,
+        "lsl": 75.0,
+        "usl": 105.0,
+        "tolerance": 30.0
+      },
+      "strategy": "TC+TA",
+      "criticality": "A",
+      "limits_valid": true
+    },
+    "LR-05": {
+      "part_name": "铰链-门体上",
+      "torque": {
+        "target": 28.0,
+        "lsl": 25.2,
+        "usl": 30.8,
+        "tolerance": 5.6,
+        "half_width": 2.8
+      },
+      "angle": {
+        "target": 90.0,
+        "lsl": 75.0,
+        "usl": 105.0,
+        "tolerance": 30.0
+      },
+      "strategy": "TC+TA",
+      "criticality": "A",
+      "limits_valid": true
+    },
+    "LR-06": {
+      "part_name": "铰链-门体下",
+      "torque": {
+        "target": 28.0,
+        "lsl": 25.2,
+        "usl": 30.8,
+        "tolerance": 5.6,
+        "half_width": 2.8
+      },
+      "angle": {
+        "target": 90.0,
+        "lsl": 75.0,
+        "usl": 105.0,
+        "tolerance": 30.0
+      },
+      "strategy": "TC+TA",
+      "criticality": "A",
+      "limits_valid": true
+    },
+    "LR-07": {
+      "part_name": "限位器-车身",
+      "torque": {
+        "target": 12.0,
+        "lsl": 10.8,
+        "usl": 13.2,
+        "tolerance": 2.4,
+        "half_width": 1.2
+      },
+      "angle": {
+        "target": 60.0,
+        "lsl": 50.0,
+        "usl": 70.0,
+        "tolerance": 20.0
+      },
+      "strategy": "TC",
+      "criticality": "B",
+      "limits_valid": true
+    },
+    "LR-08": {
+      "part_name": "限位器-门体",
+      "torque": {
+        "target": 12.0,
+        "lsl": 10.8,
+        "usl": 13.2,
+        "tolerance": 2.4,
+        "half_width": 1.2
+      },
+      "angle": {
+        "target": 60.0,
+        "lsl": 50.0,
+        "usl": 70.0,
+        "tolerance": 20.0
+      },
+      "strategy": "TC",
+      "criticality": "B",
+      "limits_valid": true
+    },
+    "LR-09": {
+      "part_name": "锁体-1号",
+      "torque": {
+        "target": 8.0,
+        "lsl": 7.2,
+        "usl": 8.8,
+        "tolerance": 1.6,
+        "half_width": 0.8
+      },
+      "angle": {
+        "target": 45.0,
+        "lsl": 37.0,
+        "usl": 53.0,
+        "tolerance": 16.0
+      },
+      "strategy": "TC+TA",
+      "criticality": "A",
+      "limits_valid": true
+    },
+    "LR-10": {
+      "part_name": "锁体-2号",
+      "torque": {
+        "target": 8.0,
+        "lsl": 7.2,
+        "usl": 8.8,
+        "tolerance": 1.6,
+        "half_width": 0.8
+      },
+      "angle": {
+        "target": 45.0,
+        "lsl": 37.0,
+        "usl": 53.0,
+        "tolerance": 16.0
+      },
+      "strategy": "TC+TA",
+      "criticality": "A",
+      "limits_valid": true
+    },
+    "LR-11": {
+      "part_name": "锁体-3号",
+      "torque": {
+        "target": 8.0,
+        "lsl": 7.2,
+        "usl": 8.8,
+        "tolerance": 1.6,
+        "half_width": 0.8
+      },
+      "angle": {
+        "target": 45.0,
+        "lsl": 37.0,
+        "usl": 53.0,
+        "tolerance": 16.0
+      },
+      "strategy": "TC+TA",
+      "criticality": "A",
+      "limits_valid": true
+    },
+    "LR-12": {
+      "part_name": "升降器-1号",
+      "torque": {
+        "target": 8.0,
+        "lsl": 7.2,
+        "usl": 8.8,
+        "tolerance": 1.6,
+        "half_width": 0.8
+      },
+      "angle": {
+        "target": 45.0,
+        "lsl": 37.0,
+        "usl": 53.0,
+        "tolerance": 16.0
+      },
+      "strategy": "TC",
+      "criticality": "B",
+      "limits_valid": true
+    },
+    "LR-13": {
+      "part_name": "升降器-2号",
+      "torque": {
+        "target": 8.0,
+        "lsl": 7.2,
+        "usl": 8.8,
+        "tolerance": 1.6,
+        "half_width": 0.8
+      },
+      "angle": {
+        "target": 45.0,
+        "lsl": 37.0,
+        "usl": 53.0,
+        "tolerance": 16.0
+      },
+      "strategy": "TC",
+      "criticality": "B",
+      "limits_valid": true
+    },
+    "LR-14": {
+      "part_name": "防撞梁加强板",
+      "torque": {
+        "target": 8.0,
+        "lsl": 7.2,
+        "usl": 8.8,
+        "tolerance": 1.6,
+        "half_width": 0.8
+      },
+      "angle": {
+        "target": 45.0,
+        "lsl": 37.0,
+        "usl": 53.0,
+        "tolerance": 16.0
+      },
+      "strategy": "TC",
+      "criticality": "C",
+      "limits_valid": true
+    },
+    "RH-01": {
+      "part_name": "铰链-车身上",
+      "torque": {
+        "target": 28.0,
+        "lsl": 25.2,
+        "usl": 30.8,
+        "tolerance": 5.6,
+        "half_width": 2.8
+      },
+      "angle": {
+        "target": 90.0,
+        "lsl": 75.0,
+        "usl": 105.0,
+        "tolerance": 30.0
+      },
+      "strategy": "TC+TA",
+      "criticality": "A",
+      "limits_valid": true
+    },
+    "RH-02": {
+      "part_name": "铰链-车身下",
+      "torque": {
+        "target": 28.0,
+        "lsl": 25.2,
+        "usl": 30.8,
+        "tolerance": 5.6,
+        "half_width": 2.8
+      },
+      "angle": {
+        "target": 90.0,
+        "lsl": 75.0,
+        "usl": 105.0,
+        "tolerance": 30.0
+      },
+      "strategy": "TC+TA",
+      "criticality": "A",
+      "limits_valid": true
+    },
+    "RH-03": {
+      "part_name": "铰链-车身左",
+      "torque": {
+        "target": 28.0,
+        "lsl": 25.2,
+        "usl": 30.8,
+        "tolerance": 5.6,
+        "half_width": 2.8
+      },
+      "angle": {
+        "target": 90.0,
+        "lsl": 75.0,
+        "usl": 105.0,
+        "tolerance": 30.0
+      },
+      "strategy": "TC+TA",
+      "criticality": "A",
+      "limits_valid": true
+    },
+    "RH-04": {
+      "part_name": "铰链-车身右",
+      "torque": {
+        "target": 28.0,
+        "lsl": 25.2,
+        "usl": 30.8,
+        "tolerance": 5.6,
+        "half_width": 2.8
+      },
+      "angle": {
+        "target": 90.0,
+        "lsl": 75.0,
+        "usl": 105.0,
+        "tolerance": 30.0
+      },
+      "strategy": "TC+TA",
+      "criticality": "A",
+      "limits_valid": true
+    },
+    "RH-05": {
+      "part_name": "铰链-门体上",
+      "torque": {
+        "target": 28.0,
+        "lsl": 25.2,
+        "usl": 30.8,
+        "tolerance": 5.6,
+        "half_width": 2.8
+      },
+      "angle": {
+        "target": 90.0,
+        "lsl": 75.0,
+        "usl": 105.0,
+        "tolerance": 30.0
+      },
+      "strategy": "TC+TA",
+      "criticality": "A",
+      "limits_valid": true
+    },
+    "RH-06": {
+      "part_name": "铰链-门体下",
+      "torque": {
+        "target": 28.0,
+        "lsl": 25.2,
+        "usl": 30.8,
+        "tolerance": 5.6,
+        "half_width": 2.8
+      },
+      "angle": {
+        "target": 90.0,
+        "lsl": 75.0,
+        "usl": 105.0,
+        "tolerance": 30.0
+      },
+      "strategy": "TC+TA",
+      "criticality": "A",
+      "limits_valid": true
+    },
+    "RH-07": {
+      "part_name": "限位器-车身",
+      "torque": {
+        "target": 12.0,
+        "lsl": 10.8,
+        "usl": 13.2,
+        "tolerance": 2.4,
+        "half_width": 1.2
+      },
+      "angle": {
+        "target": 60.0,
+        "lsl": 50.0,
+        "usl": 70.0,
+        "tolerance": 20.0
+      },
+      "strategy": "TC",
+      "criticality": "B",
+      "limits_valid": true
+    },
+    "RH-08": {
+      "part_name": "限位器-门体",
+      "torque": {
+        "target": 12.0,
+        "lsl": 10.8,
+        "usl": 13.2,
+        "tolerance": 2.4,
+        "half_width": 1.2
+      },
+      "angle": {
+        "target": 60.0,
+        "lsl": 50.0,
+        "usl": 70.0,
+        "tolerance": 20.0
+      },
+      "strategy": "TC",
+      "criticality": "B",
+      "limits_valid": true
+    },
+    "RH-09": {
+      "part_name": "锁体-1号",
+      "torque": {
+        "target": 8.0,
+        "lsl": 7.2,
+        "usl": 8.8,
+        "tolerance": 1.6,
+        "half_width": 0.8
+      },
+      "angle": {
+        "target": 45.0,
+        "lsl": 37.0,
+        "usl": 53.0,
+        "tolerance": 16.0
+      },
+      "strategy": "TC+TA",
+      "criticality": "A",
+      "limits_valid": true
+    },
+    "RH-10": {
+      "part_name": "锁体-2号",
+      "torque": {
+        "target": 8.0,
+        "lsl": 7.2,
+        "usl": 8.8,
+        "tolerance": 1.6,
+        "half_width": 0.8
+      },
+      "angle": {
+        "target": 45.0,
+        "lsl": 37.0,
+        "usl": 53.0,
+        "tolerance": 16.0
+      },
+      "strategy": "TC+TA",
+      "criticality": "A",
+      "limits_valid": true
+    },
+    "RH-11": {
+      "part_name": "锁体-3号",
+      "torque": {
+        "target": 8.0,
+        "lsl": 7.2,
+        "usl": 8.8,
+        "tolerance": 1.6,
+        "half_width": 0.8
+      },
+      "angle": {
+        "target": 45.0,
+        "lsl": 37.0,
+        "usl": 53.0,
+        "tolerance": 16.0
+      },
+      "strategy": "TC+TA",
+      "criticality": "A",
+      "limits_valid": true
+    },
+    "RH-12": {
+      "part_name": "升降器-1号",
+      "torque": {
+        "target": 8.0,
+        "lsl": 7.2,
+        "usl": 8.8,
+        "tolerance": 1.6,
+        "half_width": 0.8
+      },
+      "angle": {
+        "target": 45.0,
+        "lsl": 37.0,
+        "usl": 53.0,
+        "tolerance": 16.0
+      },
+      "strategy": "TC",
+      "criticality": "B",
+      "limits_valid": true
+    },
+    "RH-13": {
+      "part_name": "升降器-2号",
+      "torque": {
+        "target": 8.0,
+        "lsl": 7.2,
+        "usl": 8.8,
+        "tolerance": 1.6,
+        "half_width": 0.8
+      },
+      "angle": {
+        "target": 45.0,
+        "lsl": 37.0,
+        "usl": 53.0,
+        "tolerance": 16.0
+      },
+      "strategy": "TC",
+      "criticality": "B",
+      "limits_valid": true
+    },
+    "RH-14": {
+      "part_name": "防撞梁加强板",
+      "torque": {
+        "target": 8.0,
+        "lsl": 7.2,
+        "usl": 8.8,
+        "tolerance": 1.6,
+        "half_width": 0.8
+      },
+      "angle": {
+        "target": 45.0,
+        "lsl": 37.0,
+        "usl": 53.0,
+        "tolerance": 16.0
+      },
+      "strategy": "TC",
+      "criticality": "C",
+      "limits_valid": true
+    },
+    "RR-01": {
+      "part_name": "铰链-车身上",
+      "torque": {
+        "target": 28.0,
+        "lsl": 25.2,
+        "usl": 30.8,
+        "tolerance": 5.6,
+        "half_width": 2.8
+      },
+      "angle": {
+        "target": 90.0,
+        "lsl": 75.0,
+        "usl": 105.0,
+        "tolerance": 30.0
+      },
+      "strategy": "TC+TA",
+      "criticality": "A",
+      "limits_valid": true
+    },
+    "RR-02": {
+      "part_name": "铰链-车身下",
+      "torque": {
+        "target": 28.0,
+        "lsl": 25.2,
+        "usl": 30.8,
+        "tolerance": 5.6,
+        "half_width": 2.8
+      },
+      "angle": {
+        "target": 90.0,
+        "lsl": 75.0,
+        "usl": 105.0,
+        "tolerance": 30.0
+      },
+      "strategy": "TC+TA",
+      "criticality": "A",
+      "limits_valid": true
+    },
+    "RR-03": {
+      "part_name": "铰链-车身左",
+      "torque": {
+        "target": 28.0,
+        "lsl": 25.2,
+        "usl": 30.8,
+        "tolerance": 5.6,
+        "half_width": 2.8
+      },
+      "angle": {
+        "target": 90.0,
+        "lsl": 75.0,
+        "usl": 105.0,
+        "tolerance": 30.0
+      },
+      "strategy": "TC+TA",
+      "criticality": "A",
+      "limits_valid": true
+    },
+    "RR-04": {
+      "part_name": "铰链-车身右",
+      "torque": {
+        "target": 28.0,
+        "lsl": 25.2,
+        "usl": 30.8,
+        "tolerance": 5.6,
+        "half_width": 2.8
+      },
+      "angle": {
+        "target": 90.0,
+        "lsl": 75.0,
+        "usl": 105.0,
+        "tolerance": 30.0
+      },
+      "strategy": "TC+TA",
+      "criticality": "A",
+      "limits_valid": true
+    },
+    "RR-05": {
+      "part_name": "铰链-门体上",
+      "torque": {
+        "target": 28.0,
+        "lsl": 25.2,
+        "usl": 30.8,
+        "tolerance": 5.6,
+        "half_width": 2.8
+      },
+      "angle": {
+        "target": 90.0,
+        "lsl": 75.0,
+        "usl": 105.0,
+        "tolerance": 30.0
+      },
+      "strategy": "TC+TA",
+      "criticality": "A",
+      "limits_valid": true
+    },
+    "RR-06": {
+      "part_name": "铰链-门体下",
+      "torque": {
+        "target": 28.0,
+        "lsl": 25.2,
+        "usl": 30.8,
+        "tolerance": 5.6,
+        "half_width": 2.8
+      },
+      "angle": {
+        "target": 90.0,
+        "lsl": 75.0,
+        "usl": 105.0,
+        "tolerance": 30.0
+      },
+      "strategy": "TC+TA",
+      "criticality": "A",
+      "limits_valid": true
+    },
+    "RR-07": {
+      "part_name": "限位器-车身",
+      "torque": {
+        "target": 12.0,
+        "lsl": 10.8,
+        "usl": 13.2,
+        "tolerance": 2.4,
+        "half_width": 1.2
+      },
+      "angle": {
+        "target": 60.0,
+        "lsl": 50.0,
+        "usl": 70.0,
+        "tolerance": 20.0
+      },
+      "strategy": "TC",
+      "criticality": "B",
+      "limits_valid": true
+    },
+    "RR-08": {
+      "part_name": "限位器-门体",
+      "torque": {
+        "target": 12.0,
+        "lsl": 10.8,
+        "usl": 13.2,
+        "tolerance": 2.4,
+        "half_width": 1.2
+      },
+      "angle": {
+        "target": 60.0,
+        "lsl": 50.0,
+        "usl": 70.0,
+        "tolerance": 20.0
+      },
+      "strategy": "TC",
+      "criticality": "B",
+      "limits_valid": true
+    },
+    "RR-09": {
+      "part_name": "锁体-1号",
+      "torque": {
+        "target": 8.0,
+        "lsl": 7.2,
+        "usl": 8.8,
+        "tolerance": 1.6,
+        "half_width": 0.8
+      },
+      "angle": {
+        "target": 45.0,
+        "lsl": 37.0,
+        "usl": 53.0,
+        "tolerance": 16.0
+      },
+      "strategy": "TC+TA",
+      "criticality": "A",
+      "limits_valid": true
+    },
+    "RR-10": {
+      "part_name": "锁体-2号",
+      "torque": {
+        "target": 8.0,
+        "lsl": 7.2,
+        "usl": 8.8,
+        "tolerance": 1.6,
+        "half_width": 0.8
+      },
+      "angle": {
+        "target": 45.0,
+        "lsl": 37.0,
+        "usl": 53.0,
+        "tolerance": 16.0
+      },
+      "strategy": "TC+TA",
+      "criticality": "A",
+      "limits_valid": true
+    },
+    "RR-11": {
+      "part_name": "锁体-3号",
+      "torque": {
+        "target": 8.0,
+        "lsl": 7.2,
+        "usl": 8.8,
+        "tolerance": 1.6,
+        "half_width": 0.8
+      },
+      "angle": {
+        "target": 45.0,
+        "lsl": 37.0,
+        "usl": 53.0,
+        "tolerance": 16.0
+      },
+      "strategy": "TC+TA",
+      "criticality": "A",
+      "limits_valid": true
+    },
+    "RR-12": {
+      "part_name": "升降器-1号",
+      "torque": {
+        "target": 8.0,
+        "lsl": 7.2,
+        "usl": 8.8,
+        "tolerance": 1.6,
+        "half_width": 0.8
+      },
+      "angle": {
+        "target": 45.0,
+        "lsl": 37.0,
+        "usl": 53.0,
+        "tolerance": 16.0
+      },
+      "strategy": "TC",
+      "criticality": "B",
+      "limits_valid": true
+    },
+    "RR-13": {
+      "part_name": "升降器-2号",
+      "torque": {
+        "target": 8.0,
+        "lsl": 7.2,
+        "usl": 8.8,
+        "tolerance": 1.6,
+        "half_width": 0.8
+      },
+      "angle": {
+        "target": 45.0,
+        "lsl": 37.0,
+        "usl": 53.0,
+        "tolerance": 16.0
+      },
+      "strategy": "TC",
+      "criticality": "B",
+      "limits_valid": true
+    },
+    "RR-14": {
+      "part_name": "防撞梁加强板",
+      "torque": {
+        "target": 8.0,
+        "lsl": 7.2,
+        "usl": 8.8,
+        "tolerance": 1.6,
+        "half_width": 0.8
+      },
+      "angle": {
+        "target": 45.0,
+        "lsl": 37.0,
+        "usl": 53.0,
+        "tolerance": 16.0
+      },
+      "strategy": "TC",
+      "criticality": "C",
+      "limits_valid": true
+    }
+  }
+}

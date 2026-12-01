@@ -1,0 +1,961 @@
+{
+  "_meta": {
+    "kind": "enum_dictionary",
+    "probe_version": "1",
+    "probed_at": "2026-11-16 14:15:45",
+    "source": "mysql:jac_poc_mes（SELECT DISTINCT 实测）",
+    "n_enums": 48,
+    "skipped": []
+  },
+  "_doc": "业务枚举的**唯一权威清单**，全部来自实测 DISTINCT，不是文档照抄。写 SQL 时用这里的字面量，不要凭印象写（例如缺陷码实际没有 D-SLIP）。``null_rows`` 表示该列存在 NULL 的行数——NULL 不等于「其他」。",
+  "enums": {
+    "point_strategy": {
+      "table": "mes_process_route",
+      "column": "strategy",
+      "doc": "拧紧策略 TC=扭矩控制 / TC+TA=扭矩+角度",
+      "values": [
+        {
+          "value": "TC+TA",
+          "count": 36
+        },
+        {
+          "value": "TC",
+          "count": 20
+        }
+      ],
+      "null_rows": 0
+    },
+    "point_criticality": {
+      "table": "mes_process_route",
+      "column": "criticality",
+      "doc": "关键度 A/B/C（A 最严）",
+      "values": [
+        {
+          "value": "A",
+          "count": 36
+        },
+        {
+          "value": "B",
+          "count": 16
+        },
+        {
+          "value": "C",
+          "count": 4
+        }
+      ],
+      "null_rows": 0
+    },
+    "bolt_spec": {
+      "table": "mes_process_route",
+      "column": "bolt_spec",
+      "doc": "螺栓规格",
+      "values": [
+        {
+          "value": "M6×20",
+          "count": 28
+        },
+        {
+          "value": "M8×25",
+          "count": 24
+        },
+        {
+          "value": "M6×16",
+          "count": 4
+        }
+      ],
+      "null_rows": 0
+    },
+    "property_class": {
+      "table": "mes_process_route",
+      "column": "property_class",
+      "doc": "螺栓性能等级",
+      "values": [
+        {
+          "value": "8.8",
+          "count": 32
+        },
+        {
+          "value": "10.9",
+          "count": 24
+        }
+      ],
+      "null_rows": 0
+    },
+    "resource_type": {
+      "table": "mes_equipment",
+      "column": "resource_type",
+      "doc": "资源类型 工位/工具/设备",
+      "values": [
+        {
+          "value": "工具",
+          "count": 16
+        },
+        {
+          "value": "工位",
+          "count": 11
+        },
+        {
+          "value": "设备",
+          "count": 10
+        }
+      ],
+      "null_rows": 0
+    },
+    "resource_status": {
+      "table": "mes_equipment",
+      "column": "status",
+      "doc": "资源状态",
+      "values": [
+        {
+          "value": "在用",
+          "count": 37
+        }
+      ],
+      "null_rows": 0
+    },
+    "tighten_status": {
+      "table": "mes_tightening_result",
+      "column": "status_code",
+      "doc": "拧紧判定 OK/NOK",
+      "values": [
+        {
+          "value": "OK",
+          "count": 228867
+        },
+        {
+          "value": "NOK",
+          "count": 1181
+        }
+      ],
+      "null_rows": 0
+    },
+    "tighten_error": {
+      "table": "mes_tightening_result",
+      "column": "error_code",
+      "doc": "NOK 细分失效码",
+      "values": [
+        {
+          "value": "E-ANGLE",
+          "count": 419
+        },
+        {
+          "value": "E-LOW",
+          "count": 387
+        },
+        {
+          "value": "E-HIGH",
+          "count": 367
+        },
+        {
+          "value": "E-SLIP",
+          "count": 8
+        }
+      ],
+      "null_rows": 228867
+    },
+    "defect_code": {
+      "table": "mes_defect_event",
+      "column": "defect_code",
+      "doc": "缺陷代码（6 类，无 D-SLIP）",
+      "values": [
+        {
+          "value": "D-HIGH",
+          "count": 103
+        },
+        {
+          "value": "D-LOW",
+          "count": 41
+        },
+        {
+          "value": "D-ANG",
+          "count": 16
+        },
+        {
+          "value": "D-PT",
+          "count": 13
+        },
+        {
+          "value": "D-SEAL",
+          "count": 9
+        },
+        {
+          "value": "D-WD",
+          "count": 8
+        }
+      ],
+      "null_rows": 0
+    },
+    "defect_severity": {
+      "table": "mes_defect_event",
+      "column": "severity",
+      "doc": "缺陷严重度",
+      "values": [
+        {
+          "value": "一般",
+          "count": 144
+        },
+        {
+          "value": "轻微",
+          "count": 30
+        },
+        {
+          "value": "严重",
+          "count": 16
+        }
+      ],
+      "null_rows": 0
+    },
+    "detect_method": {
+      "table": "mes_defect_event",
+      "column": "detect_method",
+      "doc": "缺陷发现方式",
+      "values": [
+        {
+          "value": "在线拧紧",
+          "count": 144
+        },
+        {
+          "value": "下线评审",
+          "count": 46
+        }
+      ],
+      "null_rows": 0
+    },
+    "disposition": {
+      "table": "mes_defect_event",
+      "column": "disposition",
+      "doc": "缺陷处置方式",
+      "values": [
+        {
+          "value": "返修",
+          "count": 190
+        }
+      ],
+      "null_rows": 0
+    },
+    "supplier_level": {
+      "table": "mes_supplier",
+      "column": "level_code",
+      "doc": "供应商层级 T1/T2/T3",
+      "values": [
+        {
+          "value": "T1",
+          "count": 6
+        },
+        {
+          "value": "T2",
+          "count": 4
+        },
+        {
+          "value": "T3",
+          "count": 4
+        }
+      ],
+      "null_rows": 0
+    },
+    "supply_category": {
+      "table": "mes_supplier",
+      "column": "supply_cat",
+      "doc": "供货类别",
+      "values": [
+        {
+          "value": "车门总成",
+          "count": 1
+        },
+        {
+          "value": "铰链总成",
+          "count": 1
+        },
+        {
+          "value": "门锁总成",
+          "count": 1
+        },
+        {
+          "value": "升降器",
+          "count": 1
+        },
+        {
+          "value": "升降电机",
+          "count": 1
+        },
+        {
+          "value": "密封条",
+          "count": 1
+        },
+        {
+          "value": "高强度螺栓",
+          "count": 1
+        },
+        {
+          "value": "铰链锻件",
+          "count": 1
+        },
+        {
+          "value": "锁芯组件",
+          "count": 1
+        },
+        {
+          "value": "内板冲压件",
+          "count": 1
+        },
+        {
+          "value": "达克罗涂覆",
+          "count": 1
+        },
+        {
+          "value": "合金结构钢",
+          "count": 1
+        },
+        {
+          "value": "冷镦线材",
+          "count": 1
+        },
+        {
+          "value": "改性塑料",
+          "count": 1
+        }
+      ],
+      "null_rows": 0
+    },
+    "access_status": {
+      "table": "mes_supplier",
+      "column": "access_status",
+      "doc": "准入状态",
+      "values": [
+        {
+          "value": "合格",
+          "count": 13
+        },
+        {
+          "value": "观察",
+          "count": 1
+        }
+      ],
+      "null_rows": 0
+    },
+    "risk_level": {
+      "table": "mes_supplier_profile",
+      "column": "risk_level",
+      "doc": "画像风险等级 低/中/高",
+      "values": [
+        {
+          "value": "低",
+          "count": 28
+        },
+        {
+          "value": "中",
+          "count": 7
+        },
+        {
+          "value": "高",
+          "count": 7
+        }
+      ],
+      "null_rows": 0
+    },
+    "shift": {
+      "table": "mes_work_order",
+      "column": "shift",
+      "doc": "班次 A/B",
+      "values": [
+        {
+          "value": "A",
+          "count": 79
+        },
+        {
+          "value": "B",
+          "count": 79
+        }
+      ],
+      "null_rows": 0
+    },
+    "vehicle_model": {
+      "table": "mes_vehicle",
+      "column": "vehicle_model",
+      "doc": "车型",
+      "values": [
+        {
+          "value": "S800",
+          "count": 4108
+        }
+      ],
+      "null_rows": 0
+    },
+    "vehicle_status": {
+      "table": "mes_vehicle",
+      "column": "vehicle_status",
+      "doc": "整车状态",
+      "values": [
+        {
+          "value": "已下线",
+          "count": 4108
+        }
+      ],
+      "null_rows": 0
+    },
+    "fmea_dim": {
+      "table": "mes_fmea_failure_mode",
+      "column": "dim_category",
+      "doc": "失效四维分类",
+      "values": [
+        {
+          "value": "参数层",
+          "count": 3
+        },
+        {
+          "value": "硬件层",
+          "count": 3
+        },
+        {
+          "value": "工况层",
+          "count": 3
+        },
+        {
+          "value": "运维层",
+          "count": 3
+        }
+      ],
+      "null_rows": 0
+    },
+    "rectify_source": {
+      "table": "mes_rectify_order",
+      "column": "source",
+      "doc": "整改来源",
+      "values": [
+        {
+          "value": "供应商",
+          "count": 9
+        },
+        {
+          "value": "SPC判异",
+          "count": 4
+        },
+        {
+          "value": "缺陷",
+          "count": 3
+        },
+        {
+          "value": "预测维护",
+          "count": 1
+        }
+      ],
+      "null_rows": 0
+    },
+    "rectify_status": {
+      "table": "mes_rectify_order",
+      "column": "status",
+      "doc": "整改状态",
+      "values": [
+        {
+          "value": "已闭环",
+          "count": 14
+        },
+        {
+          "value": "进行中",
+          "count": 3
+        }
+      ],
+      "null_rows": 0
+    },
+    "truth_dim": {
+      "table": "poc_ground_truth",
+      "column": "truth_dim",
+      "doc": "真值维度",
+      "values": [
+        {
+          "value": "参数层",
+          "count": 2
+        },
+        {
+          "value": "硬件层",
+          "count": 2
+        },
+        {
+          "value": "运维层",
+          "count": 1
+        }
+      ],
+      "null_rows": 0
+    },
+    "gt_level": {
+      "table": "poc_ground_truth",
+      "column": "level_code",
+      "doc": "真值责任层级",
+      "values": [
+        {
+          "value": "本厂",
+          "count": 4
+        },
+        {
+          "value": "T2",
+          "count": 1
+        }
+      ],
+      "null_rows": 0
+    },
+    "gt_certainty": {
+      "table": "poc_ground_truth",
+      "column": "certainty",
+      "doc": "真值确定性",
+      "values": [
+        {
+          "value": "100%",
+          "count": 4
+        },
+        {
+          "value": "90%",
+          "count": 1
+        }
+      ],
+      "null_rows": 0
+    },
+    "iqc_judge": {
+      "table": "mes_iqc_inspection",
+      "column": "judge_result",
+      "doc": "IQC 判定",
+      "values": [
+        {
+          "value": "合格",
+          "count": 2772
+        },
+        {
+          "value": "不合格",
+          "count": 151
+        }
+      ],
+      "null_rows": 0
+    },
+    "iqc_inspect_type": {
+      "table": "mes_iqc_inspection",
+      "column": "inspect_type",
+      "doc": "IQC 检验类型 来料/加严",
+      "values": [
+        {
+          "value": "来料",
+          "count": 2906
+        },
+        {
+          "value": "加严",
+          "count": 17
+        }
+      ],
+      "null_rows": 0
+    },
+    "iqc_defect_level": {
+      "table": "mes_iqc_inspection",
+      "column": "defect_level",
+      "doc": "IQC 缺陷等级 致命/严重/轻微",
+      "values": [
+        {
+          "value": "轻微",
+          "count": 286
+        },
+        {
+          "value": "严重",
+          "count": 21
+        },
+        {
+          "value": "致命",
+          "count": 1
+        }
+      ],
+      "null_rows": 2615
+    },
+    "iqc_disposition": {
+      "table": "mes_iqc_inspection",
+      "column": "disposition",
+      "doc": "IQC 处置 接收/让步接收/退货",
+      "values": [
+        {
+          "value": "接收",
+          "count": 2772
+        },
+        {
+          "value": "让步接收",
+          "count": 106
+        },
+        {
+          "value": "退货",
+          "count": 45
+        }
+      ],
+      "null_rows": 0
+    },
+    "supplier_access_level": {
+      "table": "mes_supplier",
+      "column": "access_level",
+      "doc": "供应商准入等级 战略/优选/合格/观察/淘汰",
+      "values": [
+        {
+          "value": "合格",
+          "count": 6
+        },
+        {
+          "value": "优选",
+          "count": 5
+        },
+        {
+          "value": "战略",
+          "count": 2
+        },
+        {
+          "value": "观察",
+          "count": 1
+        }
+      ],
+      "null_rows": 0
+    },
+    "supplier_coop_status": {
+      "table": "mes_supplier",
+      "column": "coop_status",
+      "doc": "供应商合作状态",
+      "values": [
+        {
+          "value": "在供",
+          "count": 14
+        }
+      ],
+      "null_rows": 0
+    },
+    "supplier_certification": {
+      "table": "mes_supplier",
+      "column": "certification",
+      "doc": "供应商体系认证",
+      "values": [
+        {
+          "value": "IATF 16949",
+          "count": 10
+        },
+        {
+          "value": "ISO 9001",
+          "count": 4
+        }
+      ],
+      "null_rows": 0
+    },
+    "material_criticality": {
+      "table": "mes_supplier_material",
+      "column": "criticality",
+      "doc": "供货物料关键度 A/B/C",
+      "values": [
+        {
+          "value": "A",
+          "count": 18
+        },
+        {
+          "value": "B",
+          "count": 8
+        },
+        {
+          "value": "C",
+          "count": 3
+        }
+      ],
+      "null_rows": 0
+    },
+    "material_part_category": {
+      "table": "mes_supplier_material",
+      "column": "part_category",
+      "doc": "供货物料零件类别",
+      "values": [
+        {
+          "value": "高强度螺栓",
+          "count": 4
+        },
+        {
+          "value": "原材料",
+          "count": 3
+        },
+        {
+          "value": "车门总成",
+          "count": 2
+        },
+        {
+          "value": "车门内板",
+          "count": 2
+        },
+        {
+          "value": "铰链总成",
+          "count": 2
+        },
+        {
+          "value": "限位器",
+          "count": 2
+        },
+        {
+          "value": "门锁总成",
+          "count": 2
+        },
+        {
+          "value": "升降器",
+          "count": 2
+        },
+        {
+          "value": "密封条",
+          "count": 2
+        },
+        {
+          "value": "铰链锻件",
+          "count": 2
+        },
+        {
+          "value": "锁芯组件",
+          "count": 2
+        },
+        {
+          "value": "冲压件",
+          "count": 2
+        },
+        {
+          "value": "电机",
+          "count": 1
+        },
+        {
+          "value": "表面处理",
+          "count": 1
+        }
+      ],
+      "null_rows": 0
+    },
+    "supplier_chart_type": {
+      "table": "mes_supplier_metric_spec",
+      "column": "chart_type",
+      "doc": "供应商过程特性控制图类型",
+      "values": [
+        {
+          "value": "I-MR",
+          "count": 10
+        },
+        {
+          "value": "XBAR-R",
+          "count": 2
+        }
+      ],
+      "null_rows": 0
+    },
+    "audit_type": {
+      "table": "mes_supplier_audit",
+      "column": "audit_type",
+      "doc": "二方审核类型 体系/过程/产品/飞行检查",
+      "values": [
+        {
+          "value": "体系",
+          "count": 17
+        },
+        {
+          "value": "过程",
+          "count": 7
+        }
+      ],
+      "null_rows": 0
+    },
+    "audit_conclusion": {
+      "table": "mes_supplier_audit",
+      "column": "conclusion",
+      "doc": "审核结论",
+      "values": [
+        {
+          "value": "通过",
+          "count": 21
+        },
+        {
+          "value": "有条件通过",
+          "count": 3
+        }
+      ],
+      "null_rows": 0
+    },
+    "audit_grade": {
+      "table": "mes_supplier_audit",
+      "column": "grade",
+      "doc": "审核评级 A/B/C",
+      "values": [
+        {
+          "value": "B",
+          "count": 14
+        },
+        {
+          "value": "A",
+          "count": 9
+        },
+        {
+          "value": "C",
+          "count": 1
+        }
+      ],
+      "null_rows": 0
+    },
+    "rw_owner_type": {
+      "table": "mes_rectify_order",
+      "column": "owner_type",
+      "doc": "整改责任方 内部/供应商",
+      "values": [
+        {
+          "value": "供应商",
+          "count": 10
+        },
+        {
+          "value": "内部",
+          "count": 7
+        }
+      ],
+      "null_rows": 0
+    },
+    "rw_d8_stage": {
+      "table": "mes_rectify_order",
+      "column": "d8_stage",
+      "doc": "8D 当前阶段 D1-D8",
+      "values": [
+        {
+          "value": "D8",
+          "count": 7
+        },
+        {
+          "value": "D4",
+          "count": 1
+        },
+        {
+          "value": "D5",
+          "count": 1
+        },
+        {
+          "value": "D3",
+          "count": 1
+        }
+      ],
+      "null_rows": 7
+    },
+    "delivery_status": {
+      "table": "mes_supplier_delivery",
+      "column": "status",
+      "doc": "交付状态",
+      "values": [
+        {
+          "value": "已收货",
+          "count": 182
+        }
+      ],
+      "null_rows": 0
+    },
+    "transport_mode": {
+      "table": "mes_supplier_delivery",
+      "column": "transport_mode",
+      "doc": "运输方式",
+      "values": [
+        {
+          "value": "汽运",
+          "count": 121
+        },
+        {
+          "value": "铁路",
+          "count": 61
+        }
+      ],
+      "null_rows": 0
+    },
+    "health_root_cause": {
+      "table": "mes_equipment_health",
+      "column": "root_cause_cat",
+      "doc": "停机根因分类",
+      "values": [
+        {
+          "value": "计划保养",
+          "count": 1106
+        },
+        {
+          "value": "设备磨损",
+          "count": 158
+        }
+      ],
+      "null_rows": 0
+    },
+    "trace_direction": {
+      "table": "mes_trace_link",
+      "column": "direction",
+      "doc": "追溯方向 正向/反向",
+      "values": [
+        {
+          "value": "反向",
+          "count": 3
+        },
+        {
+          "value": "正向",
+          "count": 2
+        }
+      ],
+      "null_rows": 0
+    },
+    "spc_chart_type": {
+      "table": "mes_spc_event",
+      "column": "chart_type",
+      "doc": "SPC 控制图类型",
+      "values": [
+        {
+          "value": "I-MR",
+          "count": 30
+        }
+      ],
+      "null_rows": 0
+    },
+    "spc_alarm_level": {
+      "table": "mes_spc_event",
+      "column": "alarm_level",
+      "doc": "SPC 报警等级",
+      "values": [
+        {
+          "value": "预警",
+          "count": 14
+        },
+        {
+          "value": "红灯",
+          "count": 12
+        },
+        {
+          "value": "判异",
+          "count": 4
+        }
+      ],
+      "null_rows": 0
+    },
+    "spc_rule_name": {
+      "table": "mes_spc_event",
+      "column": "rule_name",
+      "doc": "SPC 判异规则名",
+      "values": [
+        {
+          "value": "单点超下限",
+          "count": 12
+        },
+        {
+          "value": "2/3点接近控制限",
+          "count": 9
+        },
+        {
+          "value": "连续5点同侧",
+          "count": 5
+        },
+        {
+          "value": "连续7点位于中心线同侧",
+          "count": 3
+        },
+        {
+          "value": "连续7点上升",
+          "count": 1
+        }
+      ],
+      "null_rows": 0
+    },
+    "spc_monitor_param": {
+      "table": "mes_spc_event",
+      "column": "monitor_param",
+      "doc": "SPC 监控参数",
+      "values": [
+        {
+          "value": "最终扭矩",
+          "count": 30
+        }
+      ],
+      "null_rows": 0
+    }
+  }
+}

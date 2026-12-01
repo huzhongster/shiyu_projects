@@ -1,0 +1,44 @@
+# ─────────────────────────────────────────────────────────────
+# 江淮 S800 multi-agent 依赖
+#
+# 全部使用 >= 而不钉版本：本服务跑在共享的 conda 环境
+# /root/anaconda3/envs/shiyu（Python 3.12）里，钉死版本会降级同机
+# 其他项目已安装的包。右侧注释是本机实测通过的版本。
+#
+# 安装：/root/anaconda3/envs/shiyu/bin/pip install -r requirements.txt
+# ─────────────────────────────────────────────────────────────
+
+# ── Web 服务 ──
+fastapi>=0.115.6            # 实测 0.115.6
+uvicorn[standard]>=0.34.0   # 实测 0.34.0
+pydantic>=2.10.4            # 实测 2.10.4
+python-multipart>=0.0.20
+aiofiles>=24.1.0
+httpx>=0.28.0
+brotli>=1.1.0               # br 解码：1.0.x 的 process() 不认 output_buffer_limit，会让 LLM 流时报 TypeError
+
+# ── Agent 框架 ──
+deepagents>=0.6.7           # 实测 0.6.7
+langchain>=1.3.2            # 实测 1.3.2
+langchain-core>=1.4.0       # 实测 1.4.0
+langchain-openai>=1.2.2
+langgraph>=1.2.2
+
+# ── 数据源 ──
+pymysql>=1.1.0              # MySQL（MES 事实库 + Agent 归档库）
+influxdb-client>=1.50.0     # 实测 1.50.0（InfluxDB 2.1.1）
+neo4j>=5.0                  # 实测 6.4.1（Neo4j 5.26 服务端）
+
+# ── 分析 / 报告 ──
+numpy>=2.0
+pandas>=2.2
+scipy>=1.13
+markdown2>=2.5.0            # 实测 2.5.5（报告 md → html）
+
+# ── 问答附件解析（core/doc_parse.py）──
+python-docx>=1.2.0          # 实测 1.2.0（.docx 段落 + 表格 + 内嵌图片计数）
+openpyxl>=3.0.10            # 实测 3.0.10（.xlsx 只读模式取表头与行数）
+pypdf>=5.0                  # 实测 7.1.1（.pdf 文本层；扫描件会提示需 OCR）
+
+# ── 测试 ──
+pytest>=8.0

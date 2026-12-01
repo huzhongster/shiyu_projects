@@ -1,0 +1,42 @@
+# ── 密钥与本地环境 ──
+.env
+*.pem
+*.key
+!conf/*.example.json
+
+# ── Python ──
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ── 运行时产物（技能脚本输出 / 会话工作区 / 报告）──
+log/
+data/uploads/
+data/log/
+*.log
+!skills/_shared/*.log
+
+# ── 前端依赖与构建产物 ──
+node_modules/
+fronted/jac_poc_web/dist/
+fronted/jac_poc_web/dist_e2e/
+
+# ── 数据生成产物（可由 generate_data.py 重建）──
+poc_demo_data/output/
+
+# ── 生成物（可用 tools/gen_dictionary.py 重建，不入库）──
+dict/*.sha256
+conf/jac_spec_limits.json.bak
+conf/jac_spec_limits.json.cc.lock
+
+# ── 编辑器 ──
+.vscode/
+.idea/
+.DS_Store
