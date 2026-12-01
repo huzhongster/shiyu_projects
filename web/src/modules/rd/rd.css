@@ -1,0 +1,228 @@
+/**
+ * 工程变更（RD-017~023）模块样式。
+ *
+ * 只补 cfg.css 覆盖不到的「审批链时间轴」和「影响分析徽标」两块，
+ * 其余布局（panel / kv / row / inline）一律复用 cfg.css，保持与配置中心一致。
+ */
+
+.rd-kpis {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.rd-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 16px;
+}
+
+.rd-grid--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.rd-full {
+  grid-column: 1 / -1;
+}
+
+/* ------------------------------------------------------------ 审批链 */
+.rd-chain {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rd-node {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border: 1px solid var(--cfg-border, #E7E3E0);
+  border-radius: 10px;
+  background: #FCFAF9;
+}
+
+.rd-node__seq {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 600;
+  color: #fff;
+  background: #C9C1BB;
+  flex: none;
+}
+
+.rd-node__main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.rd-node__title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--cfg-text, #211C19);
+}
+
+.rd-node__meta {
+  font-size: 12px;
+  color: var(--cfg-muted, #7A7370);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rd-node.is-current {
+  border-color: #F3D5C2;
+  background: #FFF7F2;
+}
+
+.rd-node.is-current .rd-node__seq {
+  background: #F2681F;
+}
+
+.rd-node.is-done .rd-node__seq {
+  background: #F79A6B;
+}
+
+.rd-node.is-reject {
+  border-color: #f2d5d5;
+  background: #fdf5f5;
+}
+
+.rd-node.is-reject .rd-node__seq {
+  background: #d9534f;
+}
+
+/* ------------------------------------------------------------ 影响分析 */
+.rd-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.rd-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  background: #F7F5F3;
+  color: #5B5551;
+}
+
+.rd-tag strong {
+  font-family: var(--cfg-mono, ui-monospace, monospace);
+  font-weight: 600;
+  color: #211C19;
+}
+
+.rd-tag.is-on {
+  background: #FFF2E9;
+  color: #A33C08;
+}
+
+.rd-hint {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--cfg-muted, #7A7370);
+}
+
+.rd-pick {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 420px;
+  overflow: auto;
+}
+
+.rd-pick__item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  border: 1px solid var(--cfg-border, #E7E3E0);
+  border-radius: 10px;
+  background: #fff;
+  cursor: pointer;
+  text-align: left;
+}
+
+.rd-pick__item:hover {
+  border-color: #F3D5C2;
+}
+
+.rd-pick__item.is-active {
+  border-color: #F2681F;
+  background: #FFF7F2;
+}
+
+.rd-pick__no {
+  font-family: var(--cfg-mono, ui-monospace, monospace);
+  font-size: 12px;
+  color: #A33C08;
+}
+
+.rd-pick__title {
+  font-size: 13px;
+  color: var(--cfg-text, #211C19);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rd-pick__meta {
+  font-size: 12px;
+  color: var(--cfg-muted, #7A7370);
+}
+
+/* ------------------------------------------------------------------ 图纸预览
+ * 水印是「整层平铺 + 半透明」而不是单条文字：截图 / 打印都会带上，
+ * 且不遮挡图形内容（pointer-events 关闭，交互仍落在 iframe 上）。 */
+.rd-preview {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line, #EEEEEE);
+  border-radius: var(--r-xs);
+  background: var(--fill-2, #F5F5F5);
+}
+
+.rd-preview__media {
+  display: block;
+  width: 100%;
+  max-height: 62vh;
+  object-fit: contain;
+}
+
+.rd-preview__frame {
+  display: block;
+  width: 100%;
+  height: 62vh;
+  border: 0;
+}
+
+.rd-preview__watermark {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: center;
+  gap: 48px 64px;
+  pointer-events: none;
+  transform: rotate(-24deg);
+  transform-origin: center;
+  color: color-mix(in srgb, var(--text-1) 22%, transparent);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}

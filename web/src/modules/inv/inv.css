@@ -1,0 +1,481 @@
+/**
+ * 库存管理（INV-01…INV-10）页面专有样式。
+ *
+ * 面板、字段、按钮、表格一律复用 `cfg.css`；这里只补 cfg.css 没有的：
+ * KPI 条、表单栅格、单据行编辑表格、风险条、恒等式校验行、盘点录数表格、预警等级。
+ */
+
+/* ---------------------------------------------------------------- KPI 条 */
+.inv-kpis {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+}
+
+.inv-kpi {
+  flex: 1 1 132px;
+  min-width: 132px;
+  padding: var(--sp-3) var(--sp-4);
+  border: 1px solid var(--line);
+  border-radius: var(--mob-r);
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+}
+
+.inv-kpi__label {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+  color: var(--text-3);
+  font-size: var(--fs-12);
+}
+
+.inv-kpi__value {
+  margin-top: 2px;
+  color: var(--text-1);
+  font-size: var(--fs-20);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.inv-kpi__value small {
+  margin-left: 2px;
+  color: var(--text-3);
+  font-size: var(--fs-12);
+  font-weight: 400;
+}
+
+.inv-kpi--danger .inv-kpi__value {
+  color: var(--danger);
+}
+
+.inv-kpi--warn .inv-kpi__value {
+  color: var(--warn);
+}
+
+.inv-kpi--brand .inv-kpi__value {
+  color: var(--brand-ink);
+}
+
+/* ---------------------------------------------------------------- 表单栅格 */
+.inv-section-title {
+  margin: var(--sp-4) 0 var(--sp-2);
+  color: var(--text-2);
+  font-size: var(--fs-13);
+  font-weight: 600;
+}
+
+.inv-section-title:first-child {
+  margin-top: 0;
+}
+
+.inv-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--sp-3);
+}
+
+.inv-form-grid--wide {
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+/* ---------------------------------------------------------------- 订单行 */
+.inv-lines {
+  border: 1px solid var(--line);
+  border-radius: var(--mob-r);
+  overflow: hidden;
+}
+
+.inv-lines__head,
+.inv-lines__row {
+  display: grid;
+  grid-template-columns: 32px minmax(160px, 2fr) 96px 104px 104px 32px;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-3);
+}
+
+.inv-lines__head {
+  background: var(--surface-2);
+  color: var(--text-3);
+  font-size: var(--fs-12);
+}
+
+.inv-lines__row {
+  border-top: 1px solid var(--line);
+}
+
+.inv-lines__row input,
+.inv-lines__row select {
+  width: 100%;
+}
+
+.inv-lines__seq {
+  color: var(--text-3);
+  font-size: var(--fs-12);
+  font-variant-numeric: tabular-nums;
+}
+
+.inv-lines__foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--sp-3);
+  margin-top: var(--sp-2);
+}
+
+.inv-total {
+  display: flex;
+  gap: var(--sp-4);
+  color: var(--text-2);
+  font-size: var(--fs-13);
+}
+
+.inv-total strong {
+  color: var(--text-1);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------------- 风险 / 进度 */
+.inv-risk-bar {
+  display: flex;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--surface-2);
+}
+
+.inv-risk-bar__seg {
+  height: 100%;
+  transition: width 0.3s ease;
+}
+
+.inv-risk-bar__seg--normal {
+  background: var(--success, #F2681F);
+}
+
+.inv-risk-bar__seg--warn {
+  background: var(--warn, #f59e0b);
+}
+
+.inv-risk-bar__seg--overdue {
+  background: var(--danger, #dc2626);
+}
+
+.inv-risk-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  color: var(--text-3);
+  font-size: var(--fs-12);
+}
+
+.inv-risk-legend i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 4px;
+  border-radius: 999px;
+}
+
+.inv-progress {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.inv-progress__bar {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--brand-500);
+  transition: width 0.3s ease;
+}
+
+.inv-note {
+  padding: var(--sp-2) var(--sp-3);
+  border-left: 3px solid var(--brand-500);
+  border-radius: var(--radius-sm, 6px);
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-size: var(--fs-12);
+  line-height: 1.6;
+}
+
+.inv-cash {
+  color: var(--text-1);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.inv-mini-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.inv-mini-list__item {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  font-size: var(--fs-12);
+}
+
+/* ---------------------------------------------------------------- 单据类型徽标 */
+.inv-doc-type {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 6px;
+  height: 18px;
+  border-radius: 4px;
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-size: var(--fs-12);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.inv-doc-type--in {
+  background: color-mix(in srgb, var(--success, #F2681F) 14%, transparent);
+  color: var(--success, #F2681F);
+}
+
+.inv-doc-type--out {
+  background: color-mix(in srgb, var(--brand-500) 14%, transparent);
+  color: var(--brand-ink);
+}
+
+.inv-doc-type--transfer {
+  background: color-mix(in srgb, var(--warn, #f59e0b) 16%, transparent);
+  color: var(--warn, #f59e0b);
+}
+
+.inv-doc-type--adjust {
+  background: color-mix(in srgb, var(--danger, #dc2626) 12%, transparent);
+  color: var(--danger, #dc2626);
+}
+
+/* ---------------------------------------------------------------- 恒等式校验（AC-INV-001） */
+.inv-identity {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: var(--sp-2) var(--sp-3);
+  padding: var(--sp-3);
+  border: 1px solid var(--line);
+  border-radius: var(--mob-r);
+  background: var(--surface-2);
+}
+
+.inv-identity__cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.inv-identity__label {
+  color: var(--text-3);
+  font-size: var(--fs-12);
+}
+
+.inv-identity__value {
+  color: var(--text-1);
+  font-size: var(--fs-15);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.inv-identity__value--diff {
+  color: var(--danger);
+}
+
+.inv-identity__verdict {
+  align-self: center;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: var(--fs-12);
+  font-weight: 600;
+}
+
+.inv-identity__verdict--ok {
+  background: color-mix(in srgb, var(--success, #F2681F) 16%, transparent);
+  color: var(--success, #F2681F);
+}
+
+.inv-identity__verdict--bad {
+  background: color-mix(in srgb, var(--danger, #dc2626) 14%, transparent);
+  color: var(--danger, #dc2626);
+}
+
+/* ---------------------------------------------------------------- 盘点差异 */
+.inv-diff-up {
+  color: var(--success, #F2681F);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.inv-diff-down {
+  color: var(--danger, #dc2626);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 盘点录数表格：书数只读、实数为输入框，窄屏自动换行。 */
+.inv-count-grid {
+  display: grid;
+  grid-template-columns: 32px minmax(140px, 2fr) minmax(80px, 1fr) minmax(96px, 1fr) minmax(96px, 1fr) 32px;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-3);
+}
+
+.inv-count-grid input {
+  width: 100%;
+}
+
+.inv-count-grid__head {
+  background: var(--surface-2);
+  color: var(--text-3);
+  font-size: var(--fs-12);
+}
+
+/* ---------------------------------------------------------------- 齐套树 */
+.inv-kitting-tree {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.inv-kitting-tree__row {
+  display: grid;
+  grid-template-columns: minmax(160px, 2fr) minmax(72px, 1fr) repeat(3, minmax(72px, 1fr)) 88px;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 4px var(--sp-2);
+  border-radius: var(--radius-sm, 6px);
+  font-size: var(--fs-12);
+}
+
+.inv-kitting-tree__row:hover {
+  background: var(--surface-2);
+}
+
+.inv-kitting-tree__name {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-1);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.inv-kitting-tree__level {
+  display: inline-block;
+  min-width: 34px;
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.inv-kitting-tree__indent {
+  display: inline-block;
+  width: 12px;
+  border-left: 1px dashed var(--line);
+  height: 10px;
+  margin-right: 4px;
+}
+
+.inv-kitting-tree__shortage {
+  color: var(--danger);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------------- 预警等级 */
+.inv-alert-level {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--fs-12);
+  font-weight: 600;
+}
+
+.inv-alert-level::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: currentColor;
+}
+
+.inv-alert-level--critical {
+  color: var(--danger, #dc2626);
+}
+
+.inv-alert-level--warn {
+  color: var(--warn, #f59e0b);
+}
+
+/* 预警缺口：缺口越大越宽，便于一眼看出补货优先级。 */
+.inv-alert-gap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 88px;
+}
+
+.inv-alert-gap span {
+  color: var(--text-3);
+  font-size: var(--fs-12);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------------- 批次 */
+.inv-batch-chip {
+  display: inline-block;
+  padding: 0 6px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--text-2);
+  font-size: var(--fs-12);
+  font-family: var(--font-mono, ui-monospace, monospace);
+}
+
+/* 临期 / 过期批次：用告警色区分，避免与普通批次混淆（F-PLT-003）。 */
+.inv-batch-chip--warn {
+  border-color: var(--warn, #d97706);
+  color: var(--warn, #d97706);
+}
+
+/* ---------------------------------------------------------------- 库存专有 */
+/* 数值列统一右对齐 + 等宽数字，便于纵向比对数量与金额。 */
+.inv-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 缺口数值强调（结存低于安全库存、齐套缺料）。 */
+.inv-shortage {
+  color: var(--danger);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 详情抽屉里的键值行，比 cfg-kv 稍紧凑，容纳更多字段。 */
+.inv-kv-tight {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--sp-2) var(--sp-4);
+}
+
+.inv-kv-tight dt {
+  color: var(--text-3);
+  font-size: var(--fs-12);
+}
+
+.inv-kv-tight dd {
+  margin: 0 0 var(--sp-2);
+  color: var(--text-1);
+  font-size: var(--fs-13);
+  font-variant-numeric: tabular-nums;
+}

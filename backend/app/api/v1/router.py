@@ -1,0 +1,102 @@
+"""API v1 路由注册。"""
+
+from fastapi import APIRouter
+
+from app.api.v1 import (
+    after_sales,
+    agents,
+    ai_ask,
+    ai_briefing,
+    andon,
+    auth,
+    billing,
+    config,
+    cost,
+    dashboards,
+    drawings,
+    export_jobs,
+    files,
+    finance,
+    health,
+    imports,
+    kiosk,
+    labels,
+    master,
+    meta,
+    mobile,
+    mrp,
+    open_admin,
+    open_api,
+    outsource,
+    packs,
+    purchase,
+    quality,
+    quotation,
+    rd,
+    report_defs,
+    reports,
+    sales,
+    scan,
+    schedule,
+    scrap,
+    screen,
+    stock,
+    system,
+    tasks,
+    tenants,
+    terms,
+    wage,
+    voice,
+    work_orders,
+    work_reports,
+)
+
+router = APIRouter()
+router.include_router(auth.router)
+router.include_router(tenants.router)
+router.include_router(billing.router)
+router.include_router(system.router)
+router.include_router(agents.router)
+router.include_router(master.router)
+router.include_router(work_orders.router)
+router.include_router(tasks.router)
+router.include_router(outsource.router)
+router.include_router(work_reports.router)
+router.include_router(labels.router)
+router.include_router(stock.router)
+router.include_router(wage.router)
+router.include_router(purchase.router)
+router.include_router(sales.router)
+router.include_router(quotation.router)
+router.include_router(quality.router)
+router.include_router(rd.router)
+router.include_router(drawings.router)
+router.include_router(schedule.router)
+router.include_router(andon.router)
+router.include_router(after_sales.router)
+router.include_router(voice.router)
+router.include_router(scrap.router)
+router.include_router(finance.router)
+router.include_router(cost.router)
+router.include_router(mrp.router)
+router.include_router(reports.router)
+router.include_router(report_defs.router)
+router.include_router(ai_ask.router)
+router.include_router(ai_briefing.router)
+router.include_router(dashboards.router)
+router.include_router(config.router)
+router.include_router(meta.router)
+router.include_router(terms.router)
+router.include_router(imports.router)
+router.include_router(packs.router)
+router.include_router(health.router)
+router.include_router(mobile.router)
+router.include_router(kiosk.router)
+router.include_router(screen.router)
+router.include_router(open_api.router)
+router.include_router(open_admin.router)
+router.include_router(scan.router)
+router.include_router(files.router)
+router.include_router(export_jobs.router)
+
+__all__ = ["router"]

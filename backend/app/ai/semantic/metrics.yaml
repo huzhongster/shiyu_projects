@@ -1,0 +1,145 @@
+# 指标口径卡（METRIC_CARD）
+#
+# 报表口径在本项目是**有唯一正确答案**的，不能让大模型自由发挥：
+#   * 报工计数分支：`is_reverse = 0 AND approve_status IN ('NONE','APPROVED')`
+#   * 产量只能来自 work_report.good_qty，不能用 work_order.good_qty_total（GAP-9）
+#
+# 渲染进提示词的 <metrics> 段，Planner 必须优先复用这里的表达式。
+
+version: 1
+
+# 所有报工类指标共用的基础过滤条件（渲染时拼进 WHERE）
+counted_predicate: "is_reverse = 0 AND approve_status IN ('NONE','APPROVED')"
+
+metrics:
+  output_qty:
+    label: 产量
+    aliases: [产量, 良品数, 良品产量, 产出, 合格产量, 做了多少]
+    base: work_report
+    expr: SUM(good_qty)
+    needs_counted: true
+    unit: 主单位
+    note: 统计产量一律用 work_report.good_qty，且必须带 counted 条件；不要用 work_order.good_qty_total
+
+  report_qty:
+    label: 报工数量
+    aliases: [报工量, 报工数, 上报数量]
+    base: work_report
+    expr: SUM(report_qty)
+    needs_counted: true
+    unit: 主单位
+    note: report_qty 是工人上报的总数（含不良）
+
+  defect_qty:
+    label: 不良数
+    aliases: [不良数, 不良品数, 次品数, 废品数, 不良数量]
+    base: work_report
+    expr: SUM(defect_qty)
+    needs_counted: true
+    unit: 主单位
+
+  yield_rate:
+    label: 良率
+    aliases: [良率, 合格率, 良品率, 直通率]
+    base: work_report
+    expr: "CASE WHEN SUM(report_qty) = 0 THEN 0 ELSE ROUND(SUM(good_qty) * 100.0 / SUM(report_qty), 2) END"
+    needs_counted: true
+    unit: "%"
+    note: 比率类指标不能跨维度先算后平均，必须用 SUM/SUM 现算
+
+  duration_minutes:
+    label: 工时分钟
+    aliases: [工时, 总工时, 耗时, 作业时长]
+    base: work_report
+    expr: SUM(duration_min)
+    needs_counted: true
+    unit: 分钟
+
+  piece_wage:
+    label: 计件工资
+    aliases: [计件工资, 工资, 工资金额, 应发工资]
+    base: work_report
+    expr: SUM(wage_amount)
+    needs_counted: true
+    unit: 元
+    note: work_report.wage_amount 是报工产生的计件金额；月工资合计请查 wage_detail.total_amount
+
+  payroll_total:
+    label: 应付工资合计
+    aliases: [工资合计, 应发工资, 实发工资, 工资总额]
+    base: wage_detail
+    expr: SUM(total_amount)
+    needs_counted: false
+    unit: 元
+
+  report_count:
+    label: 报工次数
+    aliases: [报工次数, 报工笔数]
+    base: work_report
+    expr: COUNT(*)
+    needs_counted: true
+    unit: 次
+
+  wo_count:
+    label: 工单数
+    aliases: [工单数, 订单数, 生产单数]
+    base: work_order
+    expr: COUNT(*)
+    needs_counted: false
+    unit: 张
+
+  wip_qty:
+    label: 在制数量
+    aliases: [在制, 在制数量, 未完成数量, 欠产]
+    base: work_order
+    expr: SUM(plan_qty) - SUM(COALESCE(good_qty_total, 0))
+    needs_counted: false
+    unit: 主单位
+    note: 仅在 running 工单上有意义，需配合 status = 'RUNNING'
+
+  stock_qty:
+    label: 库存结存
+    aliases: [库存, 库存量, 结存, 现有库存]
+    base: stock_balance
+    expr: SUM(qty)
+    needs_counted: false
+    unit: 主单位
+
+  purchase_amount:
+    label: 采购金额
+    aliases: [采购金额, 采购额, 采购总额]
+    base: purchase_order
+    expr: SUM(total_amount)
+    needs_counted: false
+    unit: 元
+    note: 只统计 status IN ('AUDITED','PARTIALLY_EXECUTED','CLOSED') 的单据，草稿与已取消不算
+
+  sales_amount:
+    label: 销售金额
+    aliases: [销售额, 销售金额, 营收, 订单金额]
+    base: sales_order
+    expr: SUM(total_amount)
+    needs_counted: false
+    unit: 元
+
+# 时间字段选择：不同问法的「本月」落到不同列，避免用错导致数据为空
+time_columns:
+  work_report: [report_date, end_at, start_at]
+  work_order: [created_at, plan_start_at, plan_end_at, finished_at]
+  work_order_task: [created_at, actual_start_at, actual_end_at]
+  stock_txn: [occurred_at]
+  purchase_order: [order_date, created_at]
+  sales_order: [order_date, created_at]
+  wage_detail: [work_date, period_month]
+  defect_record: [occurred_at, created_at]
+  rework_order: [created_at, finished_at]
+
+# 口径提示：写进提示词，防止模型「想当然」
+conventions:
+  - 产量/良率/工时/计件工资一律以 work_report 为事实表，不要用 work_order 上的冗余汇总列
+  - 报工必须排除冲销单（is_reverse = 0）且只统计免审计入与审批通过（approve_status IN ('NONE','APPROVED')）
+  - 比率类指标（良率、完成率）必须 SUM/SUM 现算，不能对已算好的比率再求平均
+  - report_defect 与 work_report JOIN 后，不要再对 work_report 的数量列做 SUM，会产生重复计数
+  - 库存方向：direction = 1 为入库，-1 为出库
+  - 金额与数量一律 DECIMAL，展示保留 2 位小数
+  - 所有查询必须带 tenant_id 过滤（系统会自动注入，不要手写）

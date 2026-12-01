@@ -1,0 +1,226 @@
+:root {
+  color-scheme: light;
+  /*
+   * 品牌色：熔岩橙（2026-11 换肤，原为黑湖同源绿 #00C07E）
+   * 使用纪律不变：只允许出现在「按钮填充 / 当前选中 / 进行中与已完成 / 进度条」四类位置。
+   */
+  --brand-500: #F2681F;
+  --brand-600: #D9540F;
+  --brand-active: #B8430F;
+  --brand-700: #8C3305;
+  --brand-400: #F79A6B;
+  --brand-50: #FFF4EC;
+  --brand-100: #FFE4D2;
+  --brand-soft: rgba(242, 104, 31, 0.12);
+  --brand-ink: #A33C08;
+  /* 深色侧栏改为暖褐黑，不再与品牌色同族 */
+  --sidebar-bg: #1A1008;
+  --sidebar-text: #A89E96;
+  --sidebar-hover: rgba(255, 255, 255, 0.06);
+  --sidebar-line: rgba(255, 255, 255, 0.08);
+  /* 中性色整体带 2° 暖调，避免橙品牌 + 冷灰的割裂感 */
+  --canvas: #FAF9F8;
+  --surface: #FFFFFF;
+  --line: #EEECEA;
+  --line-strong: #E7E3E0;
+  --fill-1: #FAF8F6;
+  --fill-2: #F5F3F1;
+  --fill-3: #EFEBE8;
+  --row-alert-bg: #FFF4F1;
+  --ring-track: #EFEDEA;
+  --border-control: #D9D5D1;
+  --control-hover: #F8B48A;
+  --text-1: #211C19;
+  --text-2: #5B5551;
+  --text-3: #9A938E;
+  --text-on-brand: #FFFFFF;
+  --header-text: #6E6762;
+  /*
+   * 语义色必须与品牌橙拉开距离：
+   * 原 --warn #FA8C16 与新品牌橙几乎同色，改用琥珀黄；danger 加深为砖红。
+   */
+  --danger: #D92D20;
+  --danger-hover: #B42318;
+  --danger-soft: rgba(217, 45, 32, 0.12);
+  --warn: #E0A100;
+  --warn-soft: rgba(224, 161, 0, 0.14);
+  --success: var(--brand-500);
+  --info: #0086FF;
+  --info-soft: rgba(0, 134, 255, 0.12);
+  --overlay: rgba(0, 0, 0, 0.45);
+  --overlay-loading: rgba(255, 255, 255, 0.7);
+  --elevation-border: rgba(0, 0, 0, 0.06);
+  /* 13px 操作链接走 ink，避免亮橙长时阅读疲劳，同时满足 AA 4.5:1 */
+  --link-action: var(--brand-ink);
+  /*
+   * 兼容层：少数模块（开盘平台、PDA、标签打印）历史引用了 --c-* 命名，
+   * 这些变量从未定义，一直靠 var() 里的绿灰 fallback 生效。统一映射到新令牌，
+   * 避免这些页面成为换肤漏网的老绿。
+   */
+  --c-bg: var(--canvas);
+  --c-surface: var(--surface);
+  --c-surface-soft: var(--fill-1);
+  --c-line: var(--line);
+  --c-line-strong: var(--line-strong);
+  --c-text: var(--text-1);
+  --c-muted: var(--text-2);
+  --c-danger: var(--danger);
+  --c-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --tag-1: #00C3E9;
+  --tag-2: #7877EC;
+  --tag-3: #FFAE00;
+  --tag-4: #0086FF;
+  --tag-5: #FF433A;
+  --tag-6: #00BDC2;
+  --tag-7: #0D9488;
+  --tag-8: #EC4899;
+  --status-running: #0086FF;
+  --status-idle: #C8C8C8;
+  --status-done: var(--brand-500);
+  --status-delay: var(--danger);
+  --scr-bg: #0F0A06;
+  --scr-panel: #1A1209;
+  --scr-line: rgba(255, 255, 255, 0.08);
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-7: 32px;
+  --sp-8: 40px;
+  --ctl-h-sm: 28px;
+  --ctl-h: 32px;
+  --ctl-h-lg: 40px;
+  --ctl-h-mob: 48px;
+  --ctl-h-pda: 44px;
+  --ctl-h-kiosk: 64px;
+  --row-h-sm: 40px;
+  --row-h: 52px;
+  --row-h-lg: 64px;
+  --row-h-kiosk: 72px;
+  --sidebar-w: 200px;
+  --sidebar-w-collapsed: 48px;
+  --drawer-w-narrow: 400px;
+  --drawer-w: 480px;
+  --drawer-w-lg: 640px;
+  --tree-w: 240px;
+  --header-h: 48px;
+  --page-title-h: 48px;
+  --content-pad: 20px;
+  --table-head-h: 40px;
+  --toolbar-h: 48px;
+  --pagination-h: 48px;
+  --modal-head-h: 56px;
+  --modal-foot-h: 64px;
+  --modal-w-sm: 480px;
+  --modal-w-md: 560px;
+  --modal-w-lg: 720px;
+  --modal-w-xl: 960px;
+  --icon-sm: 16px;
+  --icon-lg: 20px;
+  --touch-min: 44px;
+  --r-xs: 2px;
+  --r-sm: 4px;
+  --r-nav: 6px;
+  --mob-r: 8px;
+  --r-full: 999px;
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-2: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --shadow-3: 0 8px 24px rgba(0, 0, 0, 0.12);
+  --shadow-drawer: -4px 0 16px rgba(0, 0, 0, 0.08);
+  --ring-brand: 0 0 0 2px rgba(242, 104, 31, 0.26);
+  --ring-field: 0 0 0 2px rgba(242, 104, 31, 0.18);
+  --ring-error: 0 0 0 2px rgba(217, 45, 32, 0.14);
+  --ring-info: 0 0 0 3px rgba(0, 134, 255, 0.16);
+  --fs-40: 40px;
+  --fs-20: 20px;
+  --fs-16: 16px;
+  --fs-14: 14px;
+  --fs-13: 13px;
+  --fs-12: 12px;
+  --fs-10: 10px;
+  --lh-tight: 20px;
+  --lh-body: 21px;
+  --mob-nav-h: 44px;
+  --mob-tab-h: 49px;
+  --mob-pad: 16px;
+  --mob-gap: 12px;
+  --mob-btn-h: 48px;
+  --mob-input-h: 44px;
+  --mob-safe-bottom: 34px;
+  --mob-t-xs: 12px;
+  --mob-t-s: 13px;
+  --mob-t: 15px;
+  --mob-t-l: 17px;
+  --mob-t-xl: 20px;
+  --mob-t-2xl: 32px;
+  --mob-t-3xl: 48px;
+  --mob-t-body: var(--mob-t);
+  --mob-t-sub: var(--mob-t-s);
+  --mob-t-code: var(--mob-t-xs);
+  --mob-t-title: var(--mob-t-l);
+  --mob-t-num: var(--mob-t-2xl);
+  --mob-t-num-xl: var(--mob-t-3xl);
+  --kiosk-fs-body: 21px;
+  --kiosk-fs-title: 32px;
+  --kiosk-fs-num: 64px;
+  --kiosk-input-h: 56px;
+  --kiosk-btn-h: 64px;
+  --scr-scale: 2;
+  --font-cn: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Consolas, monospace;
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --dur-slow: 300ms;
+  --dur-skeleton: 1200ms;
+  --dur-spin: 800ms;
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --z-sticky: 100;
+  --z-dropdown: 1000;
+  --z-drawer: 1500;
+  --z-modal: 2000;
+  --z-tooltip: 2600;
+  --z-toast: 3000;
+}
+
+[data-device='mobile'],
+.device-mobile {
+  --content-pad: var(--mob-pad);
+  --ctl-h: var(--mob-input-h);
+  --ctl-h-lg: var(--mob-btn-h);
+  --row-h: var(--row-h-lg);
+}
+
+[data-device='pda'],
+.device-pda {
+  --content-pad: var(--mob-pad);
+  --ctl-h: var(--ctl-h-pda);
+  --ctl-h-lg: var(--ctl-h-pda);
+}
+
+[data-device='kiosk'],
+.device-kiosk {
+  --canvas: var(--sidebar-bg);
+  --surface: var(--sidebar-bg);
+  --text-1: #FFFFFF;
+  --text-2: #FFFFFF;
+  --text-3: var(--sidebar-text);
+  --fs-13: var(--kiosk-fs-body);
+  --fs-20: var(--kiosk-fs-title);
+  --fs-40: var(--kiosk-fs-num);
+  --ctl-h: var(--kiosk-input-h);
+  --ctl-h-lg: var(--kiosk-btn-h);
+  --row-h: var(--row-h-kiosk);
+}
+
+[data-device='screen'],
+.device-screen {
+  --canvas: var(--scr-bg);
+  --surface: var(--scr-panel);
+  --line: var(--scr-line);
+  --line-strong: var(--scr-line);
+  --text-1: #FFFFFF;
+  --text-2: #FFFFFF;
+}

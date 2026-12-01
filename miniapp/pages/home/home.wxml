@@ -1,0 +1,67 @@
+<view class="page">
+  <!-- 今日收入 -->
+  <view class="card wage">
+    <view class="wage__row">
+      <view>
+        <view class="wage__label">今日工资</view>
+        <view class="wage__value">¥{{wage.today}}</view>
+      </view>
+      <view class="wage__right">
+        <view class="wage__label">本月</view>
+        <view class="wage__month">¥{{wage.month}}</view>
+      </view>
+    </view>
+    <view class="wage__foot">
+      <text>今日已报 {{wage.reportCount}} 单</text>
+      <text wx:if="{{bound}}" class="wage__who">{{employeeName}} · {{employeeNo}}</text>
+    </view>
+  </view>
+
+  <view wx:if="{{!bound}}" class="warn-bar" bindtap="goBind">
+    还没有绑定工牌，报工和我的任务都无法取数。点这里绑定 ›
+  </view>
+
+  <view wx:if="{{error}}" class="error-bar">{{error}}</view>
+
+  <!-- 主操作 -->
+  <view class="btn btn--primary btn--lg" bindtap="onScan">扫一扫 · 报工</view>
+
+  <view wx:if="{{voiceEnabled}}" class="btn btn--ghost" bindtap="goVoice">🎙 语音报工（不用扫码）</view>
+  <view wx:else class="hint">{{voiceHint}}</view>
+
+  <!-- 我的待报工序 -->
+  <view class="card" style="margin-top: 32rpx;">
+    <view class="card__title">我的待报工序</view>
+    <view wx:if="{{loading}}" class="empty">加载中…</view>
+    <view wx:elif="{{!tasks.length}}" class="empty">暂时没有派给你的工序</view>
+    <view wx:for="{{tasks}}" wx:key="id" class="task" data-id="{{item.id}}" bindtap="onTapTask">
+      <view class="task__main">
+        <view class="task__title">{{item.processName || '工序'}} <text class="tag">{{item.statusLabel}}</text></view>
+        <view class="task__sub">{{item.woNo || '—'}} · {{item.productName || ''}}</view>
+      </view>
+      <view class="task__qty">
+        <view class="task__qtynum">{{item.remainingQty}}</view>
+        <view class="muted">剩余</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 最近报工 -->
+  <view class="card">
+    <view class="card__title">最近报工 <text class="muted" bindtap="goReports">全部 ›</text></view>
+    <view wx:if="{{!recent.length}}" class="empty">今天还没报过工</view>
+    <view wx:for="{{recent}}" wx:key="id" class="row">
+      <view class="row__label">{{item.processName || '报工'}}</view>
+      <view class="row__value">
+        {{item.goodQty}}<text wx:if="{{item.defectQty > 0}}" class="muted"> / 不良 {{item.defectQty}}</text>
+        <text class="muted"> · {{item.timeText}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="foot-links">
+    <text bindtap="goReports">我的报工</text>
+    <text class="foot-links__dot">·</text>
+    <text bindtap="goMine">我的</text>
+  </view>
+</view>

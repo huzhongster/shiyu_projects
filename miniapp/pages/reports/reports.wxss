@@ -1,0 +1,48 @@
+.report {
+  padding: 24rpx;
+}
+
+.report__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12rpx;
+}
+
+.report__process {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #111827;
+}
+
+.report__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: 26rpx;
+  color: #4b5563;
+}
+
+.report__wo {
+  color: #9ca3af;
+}
+
+.report__qty {
+  font-weight: 600;
+  color: #0f766e;
+}
+
+.report__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 12rpx;
+  padding-top: 12rpx;
+  border-top: 1rpx solid #f3f4f6;
+  font-size: 24rpx;
+}
+
+.report__wage {
+  font-weight: 700;
+  color: #111827;
+}

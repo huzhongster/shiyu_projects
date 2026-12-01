@@ -1,0 +1,477 @@
+# 表级语义 overlay（手工维护，随代码入仓）
+#
+# 这里只写「模型从 DDL 里看不出来的东西」：
+#   * 中文名与业务别名（用户口语里怎么叫）
+#   * 字段的业务含义、单位、枚举中文标签
+#   * 哪些字段是「量」可以聚合、哪些是「维度」可以分组
+#
+# 字段的中文名优先取本文件的 `label`；没有则回退
+# `app/services/report_def_service.py:FIELD_LABELS`；再没有则回退蛇形列名。
+#
+# 注意：本文件**不含任何租户信息**。租户自定义字段在运行期由
+# `card_assembler` 从 `custom_field` 表注入。
+
+version: 1
+
+tables:
+  # ---------------------------------------------------------------- 工单
+  work_order:
+    label: 生产工单
+    desc: 一次生产任务，含计划数、完工数、交期与状态
+    kind: fact
+    entity: work_order
+    aliases: [工单, 生产订单, 生产任务, 订单]
+    fields:
+      wo_no: {label: 工单编号, aliases: [单号, 工单号]}
+      status:
+        label: 工单状态
+        enum:
+          DRAFT: 待生产
+          RUNNING: 生产中
+          FINISHED: 已完工
+          CANCELLED: 已取消
+          SPLIT: 已拆分
+          MERGED: 已合并
+          DELETED: 已删除
+      priority:
+        label: 优先级
+        enum: {LOW: 低, NORMAL: 普通, HIGH: 高, URGENT: 加急}
+      source:
+        label: 工单来源
+        enum: {MANUAL: 手工创建, SALES: 销售生成, IMPORT: 导入, SEED: 演示数据}
+      plan_qty: {label: 计划数量, unit: 主单位}
+      output_qty_total: {label: 产出数量合计, unit: 主单位, note: 含不良，报表口径请直接用报工表}
+      good_qty_total:
+        label: 良品数合计
+        unit: 主单位
+        note: 冗余汇总列，可能滞后；统计产量请用 work_report 的 good_qty（GAP-9）
+      defect_qty_total: {label: 不良数合计, unit: 主单位}
+      report_count: {label: 报工次数, unit: 次}
+      is_delayed: {label: 是否延期}
+      product_name: {label: 产品名称, aliases: [产品, 品名]}
+      customer_name: {label: 客户, aliases: [客户名称]}
+      plan_start_at: {label: 计划开工时间}
+      plan_end_at: {label: 计划完工时间, aliases: [交期, 计划交期]}
+      actual_start_at: {label: 实际开工时间}
+      actual_end_at: {label: 实际完工时间}
+      finished_at: {label: 完工时间}
+
+  # ---------------------------------------------------------------- 工单任务
+  work_order_task:
+    label: 工单工序任务
+    desc: 工单按工艺路线拆出的每一道工序任务
+    kind: fact
+    entity: task
+    aliases: [任务, 工序任务, 派工单, 派工]
+    fields:
+      task_type:
+        label: 任务类型
+        enum: {NORMAL: 普通, REWORK: 返工, OUTSOURCE_RETURN: 委外回厂}
+      status:
+        label: 任务状态
+        enum:
+          PENDING: 待派工
+          READY: 可开工
+          DISPATCHED: 已派工
+          RUNNING: 生产中
+          DONE: 已完工
+          SKIPPED: 已跳过
+      plan_qty: {label: 计划数量, unit: 主单位}
+      good_qty: {label: 良品数, unit: 主单位}
+      defect_qty: {label: 不良数, unit: 主单位}
+      dispatched_qty: {label: 派工数量, unit: 主单位}
+      process_name_snapshot: {label: 工序名称, aliases: [工序]}
+      assignee_name: {label: 执行人, aliases: [负责人, 工人]}
+      assignee_type: {label: 执行人类型, enum: {EMPLOYEE: 员工, TEAM: 班组}}
+      is_last: {label: 是否末道工序}
+      is_key: {label: 是否关键工序}
+      actual_start_at: {label: 实际开工时间}
+      actual_end_at: {label: 实际完工时间}
+
+  # ---------------------------------------------------------------- 报工（核心事实表）
+  work_report:
+    label: 报工记录
+    desc: 工人每道工序的报工流水，是产量、良率、工时、计件工资的唯一事实来源
+    kind: fact
+    entity: work_report
+    aliases: [报工, 报工记录, 产量记录, 生产记录, 计件记录]
+    fields:
+      report_no: {label: 报工单号, aliases: [报工编号]}
+      report_qty: {label: 报工数量, unit: 主单位, aliases: [产量, 报工数]}
+      good_qty: {label: 良品数, unit: 主单位, aliases: [良品数量, 合格数, 正品数]}
+      defect_qty: {label: 不良数, unit: 主单位, aliases: [不良数量, 次品数, 废品数]}
+      duration_min: {label: 工时分钟, unit: 分钟, aliases: [工时, 耗时]}
+      pricing_type:
+        label: 计价方式
+        enum: {PIECE: 计件, TIME: 计时, POINT: 计点, METRIC: 计量}
+      unit_price: {label: 单价, unit: 元/主单位}
+      wage_amount: {label: 计件工资, unit: 元, aliases: [工资, 计件金额]}
+      report_date: {label: 报工日期, aliases: [日期, 生产日期]}
+      start_at: {label: 开始时间}
+      end_at: {label: 结束时间}
+      approve_status:
+        label: 审批状态
+        enum:
+          NONE: 免审计入
+          PENDING: 待审批
+          APPROVED: 已通过
+          REJECTED: 已驳回
+          REVERSED: 已冲销
+      is_reverse: {label: 是否冲销红冲单}
+      reporter_name: {label: 报工人, aliases: [工人, 员工]}
+      source:
+        label: 报工来源
+        enum: {WEB: 网页, MOBILE: 移动端, PDA: PDA, KIOSK: 工位机, IMPORT: 导入, OUTSOURCE: 委外, SEED: 演示数据}
+      wo_no: {label: 工单编号}
+      wo_id: {label: 工单ID}
+      task_id: {label: 工序任务ID}
+      product_id: {label: 产品ID}
+      process_id: {label: 工序ID}
+      reporter_id: {label: 员工ID}
+      reporter_user_id: {label: 报工人账号ID}
+      point_qty: {label: 点数, unit: 点, note: 计点单价制下用于算工资}
+      metric_value: {label: 计量值, note: 计量单价制下用于算工资}
+      metric_unit_id: {label: 计量单位ID}
+      metric_unit_name: {label: 计量单位}
+      approver_id: {label: 审核人ID}
+      approver_name: {label: 审核人}
+      approved_at: {label: 审核时间}
+      reject_reason: {label: 驳回原因}
+      is_counted: {label: 是否计入产量}
+      price_missing: {label: 缺价标记, note: 1 表示当时没取到单价，工资需补算}
+      wage_locked: {label: 工资已锁定}
+      device: {label: 报工设备标识}
+      device_id: {label: 设备ID}
+      client_uuid: {label: 客户端幂等标识}
+      import_batch_no: {label: 导入批次号}
+      sop_viewed_at: {label: SOP查看时间}
+      reverses_id: {label: 被冲销的原报工ID}
+      reversed_by: {label: 冲销操作人ID}
+      reverse_reason: {label: 冲销原因}
+      reverse_reason_code: {label: 冲销原因码}
+      defect_items: {label: 不良明细快照, note: JSON 数组，统计请用 report_defect 表}
+      pay_snapshot: {label: 计价快照, note: JSON，报工当时的单价/方案快照}
+      input_qty: {label: 录入数量, note: 单位换算前用户输入的原始数量}
+      input_unit_id: {label: 录入单位ID}
+      input_unit_name: {label: 录入单位}
+      unit_rate_snapshot: {label: 换算率快照}
+
+  # ---------------------------------------------------------------- 不良明细
+  report_defect:
+    label: 报工不良明细
+    desc: 一次报工中每种不良项的明细数量
+    kind: fact
+    entity: report_defect
+    aliases: [不良明细, 不良项, 缺陷明细]
+    fields:
+      qty: {label: 不良数量, unit: 主单位, aliases: [数量]}
+      defect_item_name: {label: 不良项, aliases: [不良项名称, 缺陷名称]}
+      responsibility: {label: 责任归属, enum: {WORKER: 工人, PROCESS: 工序, MATERIAL: 材料, DESIGN: 设计, EQUIPMENT: 设备, OTHER: 其他}}
+
+  defect_item:
+    label: 不良项主数据
+    desc: 不良项目字典，含责任归属与是否扣款
+    kind: dim
+    entity: defect_item
+    aliases: [不良项, 缺陷项, 不良字典]
+    fields:
+      code: {label: 不良项编码}
+      name: {label: 不良项名称, aliases: [名称]}
+      category: {label: 不良分类, enum: {PROCESS: 工序不良, MATERIAL: 材料不良, DESIGN: 设计不良, OTHER: 其他}}
+      responsibility: {label: 责任归属}
+      deduct: {label: 是否扣款}
+      status: {label: 状态, enum: {ACTIVE: 启用, INACTIVE: 停用}}
+
+  defect_record:
+    label: 不良记录
+    desc: 生产过程中发现的不良单，含处置与返工闭环
+    kind: fact
+    entity: defect_record
+    aliases: [不良单, 缺陷记录, 不良品]
+    fields:
+      defect_item_name: {label: 不良项}
+      qty: {label: 不良数量, unit: 主单位}
+      status:
+        label: 处置状态
+        enum: {OPEN: 待处理, HANDLING: 处理中, CLOSED: 已关闭, VOID: 已作废}
+      handling:
+        label: 处置方式
+        enum: {REWORK: 返工, SCRAP: 报废, CONCESSION: 让步接收, RETURN: 退货, REPAIR: 返修}
+      handler_name: {label: 处理人}
+      occurred_at: {label: 发生时间}
+      handled_at: {label: 处理完成时间}
+      responsibility: {label: 责任归属}
+      source: {label: 来源, enum: {REPORT: 报工, INSPECTION: 检验, MANUAL: 手工, STOCK: 库存}}
+
+  # ---------------------------------------------------------------- 库存
+  stock_txn:
+    label: 库存流水
+    desc: 所有出入库动作的流水账，direction=1 入库、-1 出库
+    kind: fact
+    entity: stock_txn
+    aliases: [库存流水, 出入库, 库存变动, 流水账]
+    fields:
+      txn_no: {label: 流水号}
+      direction:
+        label: 出入库方向
+        note: 1=入库，-1=出库；统计入库量用 direction=1，出库量用 direction=-1
+      qty: {label: 数量, unit: 主单位}
+      amount: {label: 金额, unit: 元}
+      unit_cost: {label: 单位成本, unit: 元}
+      biz_type:
+        label: 业务类型
+        enum:
+          PROD_IN: 生产入库
+          PUR_IN: 采购入库
+          SALES_OUT: 销售出库
+          PICK: 生产领料
+          PICK_OUT: 生产领料
+          OUT_MANUAL: 手工出库
+          IN_MANUAL: 手工入库
+          ADJUST_IN: 盘盈
+          ADJUST_OUT: 盘亏
+          OTHER_IN: 其他入库
+          OTHER_IN_VOID: 其他入库作废
+          OPENING: 期初
+      product_name: {label: 产品名称}
+      warehouse_id: {label: 仓库ID}
+      batch_no: {label: 批次号}
+      occurred_at: {label: 发生时间, aliases: [时间, 日期]}
+
+  stock_balance:
+    label: 库存余额
+    desc: 当前时点的库存结存，按产品+仓库+批次维度
+    kind: fact
+    entity: stock_balance
+    aliases: [库存余额, 结存, 现有库存, 库存]
+    fields:
+      qty: {label: 结存数量, unit: 主单位, aliases: [库存数量, 现有量]}
+      locked_qty: {label: 锁定量, unit: 主单位}
+      avg_cost: {label: 平均成本, unit: 元}
+      batch_no: {label: 批次号}
+
+  # ---------------------------------------------------------------- 采购销售
+  purchase_order:
+    label: 采购订单
+    desc: 向供应商下的采购单，含到货与金额
+    kind: fact
+    entity: purchase_order
+    aliases: [采购单, 采购, 采购订单]
+    fields:
+      po_no: {label: 采购单号}
+      status:
+        label: 采购状态
+        enum:
+          DRAFT: 草稿
+          PENDING_AUDIT: 待审核
+          AUDITED: 已审核
+          PARTIALLY_EXECUTED: 部分执行
+          CLOSED: 已关闭
+          REJECTED: 已驳回
+          CANCELLED: 已取消
+      total_qty: {label: 采购数量, unit: 主单位}
+      total_amount: {label: 采购金额, unit: 元, aliases: [金额, 采购额]}
+      tax_amount: {label: 税额, unit: 元}
+      received_qty: {label: 已到货数量, unit: 主单位}
+      supplier_name: {label: 供应商}
+      order_date: {label: 下单日期, aliases: [日期]}
+      expect_date: {label: 预计到货日期, aliases: [到货日期]}
+
+  sales_order:
+    label: 销售订单
+    desc: 客户订单，含交付与发货进度
+    kind: fact
+    entity: sales_order
+    aliases: [销售单, 销售订单, 客户订单]
+    fields:
+      so_no: {label: 销售单号}
+      status:
+        label: 销售状态
+        enum:
+          DRAFT: 草稿
+          PENDING_AUDIT: 待审核
+          AUDITED: 已审核
+          PARTIALLY_EXECUTED: 部分执行
+          CLOSED: 已关闭
+          REJECTED: 已驳回
+          CANCELLED: 已取消
+      total_qty: {label: 订单数量, unit: 主单位}
+      total_amount: {label: 订单金额, unit: 元, aliases: [金额, 销售额]}
+      shipped_qty: {label: 已发货数量, unit: 主单位}
+      customer_name: {label: 客户}
+      order_date: {label: 下单日期, aliases: [日期]}
+      delivery_date: {label: 交货日期, aliases: [交期]}
+
+  # ---------------------------------------------------------------- 工资
+  wage_detail:
+    label: 工资明细
+    desc: 按员工按天按月的计件/计时工资明细
+    kind: fact
+    entity: wage_detail
+    aliases: [工资, 工资明细, 薪资, 计件工资, 工资单]
+    fields:
+      employee_no: {label: 工号}
+      employee_name: {label: 员工姓名, aliases: [员工, 姓名]}
+      work_date: {label: 工作日期}
+      period_month: {label: 工资月份, aliases: [月份, 期间]}
+      piece_qty: {label: 计件数量, unit: 主单位}
+      piece_amount: {label: 计件金额, unit: 元}
+      time_minutes: {label: 计时分钟, unit: 分钟}
+      time_amount: {label: 计时金额, unit: 元}
+      point_qty: {label: 计点数量}
+      point_amount: {label: 计点金额, unit: 元}
+      metric_value: {label: 计量值}
+      adjust_amount: {label: 调整金额, unit: 元}
+      deduct_amount: {label: 扣款金额, unit: 元}
+      total_amount: {label: 应付工资, unit: 元, aliases: [实发工资, 工资合计]}
+      report_count: {label: 报工次数, unit: 次}
+      locked: {label: 是否已锁定}
+
+  # ---------------------------------------------------------------- 主数据
+  employee:
+    label: 员工
+    desc: 员工档案，含部门、班组、计薪方式
+    kind: dim
+    entity: employee
+    aliases: [员工, 工人, 人员, 职工]
+    fields:
+      employee_no: {label: 工号}
+      name: {label: 员工姓名, aliases: [姓名, 员工]}
+      position: {label: 岗位}
+      pay_type: {label: 计薪方式, enum: {PIECE: 计件, TIME: 计时, POINT: 计点, METRIC: 计量, MIXED: 混合}}
+      hourly_rate: {label: 时薪, unit: 元/小时}
+      entry_date: {label: 入职日期}
+      status: {label: 员工状态, enum: {ACTIVE: 在职, INACTIVE: 离职, LEAVE: 休假}}
+      dept_id: {label: 部门ID}
+      team_id: {label: 班组ID}
+
+  product:
+    label: 产品
+    desc: 产品与物料档案
+    kind: dim
+    entity: product
+    aliases: [产品, 物料, 品号, 货品]
+    fields:
+      code: {label: 产品编码, aliases: [品号, 编号]}
+      name: {label: 产品名称, aliases: [品名, 名称]}
+      spec: {label: 规格型号, aliases: [规格]}
+      category: {label: 产品分类}
+      product_type: {label: 产品类型, enum: {FINISHED: 成品, MATERIAL: 材料, SEMI: 半成品}}
+      trace_mode: {label: 追溯方式, enum: {NONE: 不追溯, BATCH: 批次, SERIAL: 序列号}}
+      safety_stock: {label: 安全库存, unit: 主单位}
+      standard_cost: {label: 标准成本, unit: 元}
+      status: {label: 产品状态, enum: {ACTIVE: 启用, INACTIVE: 停用}}
+
+  process:
+    label: 工序
+    desc: 工序主数据，含计价方式与标准工时
+    kind: dim
+    entity: process
+    aliases: [工序, 加工工序]
+    fields:
+      code: {label: 工序编码}
+      name: {label: 工序名称, aliases: [名称]}
+      category: {label: 工序分类}
+      pricing_type: {label: 计价方式, enum: {PIECE: 计件, TIME: 计时, POINT: 计点, METRIC: 计量}}
+      standard_minutes: {label: 标准工时, unit: 分钟}
+      status: {label: 工序状态, enum: {ACTIVE: 启用, INACTIVE: 停用}}
+
+  customer:
+    label: 客户
+    desc: 客户档案
+    kind: dim
+    entity: customer
+    aliases: [客户, 顾客]
+    fields:
+      code: {label: 客户编码}
+      name: {label: 客户名称, aliases: [名称]}
+      contact: {label: 联系人}
+      credit_limit: {label: 信用额度, unit: 元}
+      status: {label: 状态, enum: {ACTIVE: 启用, INACTIVE: 停用}}
+
+  supplier:
+    label: 供应商
+    desc: 供应商档案
+    kind: dim
+    entity: supplier
+    aliases: [供应商, 厂商]
+    fields:
+      code: {label: 供应商编码}
+      name: {label: 供应商名称, aliases: [名称]}
+      contact: {label: 联系人}
+      status: {label: 状态, enum: {ACTIVE: 启用, INACTIVE: 停用}}
+
+  warehouse:
+    label: 仓库
+    desc: 仓库档案
+    kind: dim
+    entity: warehouse
+    aliases: [仓库, 库房]
+    fields:
+      code: {label: 仓库编码}
+      name: {label: 仓库名称, aliases: [名称]}
+      type: {label: 仓库类型, enum: {RAW: 原料仓, WIP: 在制仓, FINISHED: 成品仓, DEFECT: 不良品仓, OTHER: 其他}}
+      is_default: {label: 是否默认仓}
+
+  team:
+    label: 班组
+    desc: 生产班组
+    kind: dim
+    entity: team
+    aliases: [班组, 小组, 团队]
+    fields:
+      code: {label: 班组编码}
+      name: {label: 班组名称, aliases: [名称]}
+
+  dept:
+    label: 部门
+    desc: 部门组织树
+    kind: dim
+    entity: dept
+    aliases: [部门, 车间, 科室]
+    fields:
+      code: {label: 部门编码}
+      name: {label: 部门名称, aliases: [名称]}
+      level: {label: 层级}
+
+  route:
+    label: 工艺路线
+    desc: 产品的加工工序序列
+    kind: dim
+    entity: route
+    aliases: [工艺路线, 路线, 工艺]
+    fields:
+      code: {label: 路线编码}
+      name: {label: 路线名称, aliases: [名称]}
+      version_no: {label: 版本号}
+
+  rework_order:
+    label: 返工单
+    desc: 不良品返工的处理单
+    kind: fact
+    entity: rework_order
+    aliases: [返工单, 返修单, 返工]
+    fields:
+      rw_no: {label: 返工单号}
+      qty: {label: 返工数量, unit: 主单位}
+      done_qty: {label: 已返工数量, unit: 主单位}
+      scrap_qty: {label: 报废数量, unit: 主单位}
+      status:
+        label: 返工状态
+        enum: {DRAFT: 草稿, IN_PROGRESS: 处理中, COMPLETED: 已完成, SCRAPPED: 已报废, CANCELLED: 已取消}
+      assignee_name: {label: 返工人}
+      hours: {label: 返工工时, unit: 小时}
+      cost: {label: 返工成本, unit: 元}
+
+  unit:
+    label: 计量单位
+    desc: 计量单位与换算关系
+    kind: dim
+    entity: unit
+    aliases: [单位, 计量单位]
+    fields:
+      code: {label: 单位编码}
+      name: {label: 单位名称, aliases: [名称]}
+      dimension: {label: 量纲}
+      rate: {label: 换算率}
+      convert_type: {label: 换算方式, enum: {FIXED: 固定换算, FLOAT: 浮动换算}}

@@ -1,0 +1,540 @@
+/**
+ * 质量与设备（QC-01…QC-05、EQ-01…EQ-02）页面专有样式。
+ *
+ * 面板、字段、按钮、表格一律复用 `cfg.css`；
+ * 这里只补 cfg.css 没有的：KPI 条、表单栅格、追溯时间轴、稼动率仪表、
+ * 版本链、检验项子表与打印样式。
+ */
+
+/* ---------------------------------------------------------------- KPI 条 */
+.qc-kpis {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+}
+
+.qc-kpi {
+  flex: 1 1 132px;
+  min-width: 132px;
+  padding: var(--sp-3) var(--sp-4);
+  border: 1px solid var(--line);
+  border-radius: var(--mob-r);
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+}
+
+.qc-kpi__label {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+  color: var(--text-3);
+  font-size: var(--fs-12);
+}
+
+.qc-kpi__value {
+  margin-top: 2px;
+  color: var(--text-1);
+  font-size: var(--fs-20);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.qc-kpi__value small {
+  margin-left: 2px;
+  color: var(--text-3);
+  font-size: var(--fs-12);
+  font-weight: 400;
+}
+
+.qc-kpi--danger .qc-kpi__value {
+  color: var(--danger);
+}
+
+.qc-kpi--warn .qc-kpi__value {
+  color: var(--warn);
+}
+
+.qc-kpi--brand .qc-kpi__value {
+  color: var(--brand-ink);
+}
+
+/* ---------------------------------------------------------------- 表单栅格 */
+.qc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-3) var(--sp-4);
+}
+
+.qc-grid--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.qc-grid__full {
+  grid-column: 1 / -1;
+}
+
+.qc-section-title {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin: var(--sp-2) 0 0;
+  padding-bottom: var(--sp-2);
+  border-bottom: 1px dashed var(--line);
+  color: var(--text-1);
+  font-size: var(--fs-13);
+  font-weight: 600;
+}
+
+.qc-section-title__hint {
+  color: var(--text-3);
+  font-size: var(--fs-12);
+  font-weight: 400;
+}
+
+/* ---------------------------------------------------------------- 子表 */
+.qc-subtable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-12);
+}
+
+.qc-subtable th,
+.qc-subtable td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.qc-subtable th {
+  background: var(--fill-2);
+  color: var(--header-text);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.qc-subtable td .cfg-input,
+.qc-subtable td .cfg-select {
+  height: var(--ctl-h-sm);
+  padding: 0 6px;
+}
+
+.qc-subtable__num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------------- 追溯时间轴 */
+.qc-trace-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.qc-trace-search {
+  display: flex;
+  flex: 1 1 320px;
+  gap: var(--sp-2);
+  min-width: 280px;
+}
+
+.qc-node-types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+.qc-node-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-full);
+  background: var(--surface);
+  color: var(--text-2);
+  font-size: var(--fs-12);
+  cursor: pointer;
+  transition: all var(--dur-fast) var(--ease-standard);
+}
+
+.qc-node-chip__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--r-full);
+  background: var(--dot, var(--text-3));
+}
+
+.qc-node-chip.is-active {
+  border-color: var(--dot, var(--brand-500));
+  background: color-mix(in srgb, var(--dot, var(--brand-500)) 10%, #fff);
+  color: var(--text-1);
+  font-weight: 600;
+}
+
+.qc-node-chip.is-off {
+  color: var(--text-3);
+  opacity: 0.6;
+}
+
+.qc-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2) var(--sp-6);
+  padding: var(--sp-3) var(--sp-4);
+  border: 1px solid var(--line);
+  border-radius: var(--mob-r);
+  background: linear-gradient(180deg, var(--brand-50), var(--surface));
+}
+
+.qc-summary__item {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  color: var(--text-3);
+  font-size: var(--fs-12);
+}
+
+.qc-summary__item strong {
+  color: var(--text-1);
+  font-size: var(--fs-14);
+  font-variant-numeric: tabular-nums;
+}
+
+.qc-timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+
+.qc-timeline__date {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  align-self: flex-start;
+  padding: 2px 10px;
+  border-radius: var(--r-full);
+  background: var(--fill-2);
+  color: var(--text-2);
+  font-size: var(--fs-12);
+  font-variant-numeric: tabular-nums;
+}
+
+.qc-timeline__gap {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  color: var(--text-3);
+  font-size: var(--fs-12);
+}
+
+.qc-timeline__gap::before,
+.qc-timeline__gap::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: repeating-linear-gradient(90deg, var(--line-strong) 0 6px, transparent 6px 12px);
+}
+
+.qc-tl-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: var(--sp-2);
+}
+
+.qc-tl-item__rail {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.qc-tl-item__rail::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: -18px;
+  width: 2px;
+  background: var(--line-strong);
+}
+
+.qc-tl-item:last-child .qc-tl-item__rail::before {
+  display: none;
+}
+
+.qc-tl-item__dot {
+  position: relative;
+  z-index: 1;
+  width: 12px;
+  height: 12px;
+  margin-top: 14px;
+  border: 3px solid var(--surface);
+  border-radius: var(--r-full);
+  background: var(--dot, var(--brand-500));
+  box-shadow: 0 0 0 2px var(--dot, var(--brand-500));
+}
+
+.qc-tl-item__card {
+  padding: var(--sp-3);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--dot, var(--brand-500));
+  border-radius: var(--mob-r);
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+  transition: box-shadow var(--dur-fast) var(--ease-standard);
+}
+
+.qc-tl-item__card:hover {
+  box-shadow: var(--shadow-2);
+}
+
+.qc-tl-item__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.qc-tl-item__title {
+  color: var(--text-1);
+  font-size: var(--fs-13);
+  font-weight: 600;
+}
+
+.qc-tl-item__code {
+  color: var(--text-3);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: var(--fs-12);
+}
+
+.qc-tl-item__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1) var(--sp-4);
+  margin-top: 6px;
+  color: var(--text-2);
+  font-size: var(--fs-12);
+}
+
+.qc-tl-item__meta dl {
+  display: contents;
+}
+
+.qc-tl-item__qty {
+  margin-left: auto;
+  color: var(--text-1);
+  font-size: var(--fs-13);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------------- 稼动率 */
+.qc-meter {
+  position: relative;
+  overflow: hidden;
+  height: 8px;
+  border-radius: var(--r-full);
+  background: var(--ring-track);
+}
+
+.qc-meter__bar {
+  height: 100%;
+  border-radius: var(--r-full);
+  background: linear-gradient(90deg, var(--brand-500), var(--brand-active));
+  transition: width var(--dur-base) var(--ease-standard);
+}
+
+.qc-meter__bar--warn {
+  background: linear-gradient(90deg, var(--warn), var(--danger));
+}
+
+.qc-gauge {
+  --pct: 0;
+  display: grid;
+  place-items: center;
+  width: 132px;
+  height: 132px;
+  border-radius: var(--r-full);
+  background: conic-gradient(
+    var(--brand-500) calc(var(--pct) * 1%),
+    var(--ring-track) calc(var(--pct) * 1%)
+  );
+}
+
+.qc-gauge__inner {
+  display: grid;
+  place-items: center;
+  width: 104px;
+  height: 104px;
+  border-radius: var(--r-full);
+  background: var(--surface);
+  text-align: center;
+}
+
+.qc-gauge__value {
+  color: var(--text-1);
+  font-size: var(--fs-20);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.qc-gauge__label {
+  color: var(--text-3);
+  font-size: var(--fs-10);
+}
+
+.qc-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 96px;
+  padding-top: var(--sp-2);
+}
+
+.qc-bars__col {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  height: 100%;
+  justify-content: flex-end;
+}
+
+.qc-bars__bar {
+  width: 100%;
+  max-width: 34px;
+  min-height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: linear-gradient(180deg, var(--brand-500), var(--brand-50));
+}
+
+.qc-bars__bar--warn {
+  background: linear-gradient(180deg, var(--warn), var(--warn-soft));
+}
+
+.qc-bars__col.is-today .qc-bars__bar {
+  outline: 1px dashed var(--brand-500);
+  outline-offset: 1px;
+}
+
+.qc-bars__label {
+  color: var(--text-3);
+  font-size: var(--fs-10);
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- 版本链 */
+.qc-version {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-3);
+  padding: var(--sp-3);
+  border: 1px solid var(--line);
+  border-radius: var(--mob-r);
+  background: var(--surface);
+}
+
+.qc-version.is-current {
+  border-color: var(--brand-500);
+  background: var(--brand-50);
+}
+
+.qc-version__no {
+  flex: none;
+  min-width: 44px;
+  color: var(--text-1);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: var(--fs-13);
+  font-weight: 700;
+}
+
+.qc-version__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.qc-version__content {
+  margin-top: 6px;
+  padding: 8px 10px;
+  border-radius: var(--r-sm);
+  background: var(--fill-2);
+  color: var(--text-2);
+  font-size: var(--fs-12);
+  white-space: pre-wrap;
+}
+
+.qc-scroll {
+  max-height: 340px;
+  overflow: auto;
+}
+
+.qc-sop-content {
+  padding: var(--sp-3);
+  border: 1px solid var(--line);
+  border-radius: var(--mob-r);
+  background: var(--fill-2);
+  color: var(--text-2);
+  font-size: var(--fs-13);
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+.qc-empty {
+  display: grid;
+  place-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-8) var(--sp-4);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--mob-r);
+  color: var(--text-3);
+  font-size: var(--fs-13);
+  text-align: center;
+}
+
+.qc-print-only {
+  display: none;
+}
+
+/* ---------------------------------------------------------------- 响应式 */
+@media (max-width: 1180px) {
+  .qc-grid,
+  .qc-grid--3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------------------------------------------------------------- 打印 */
+@media print {
+  .qc-trace-bar,
+  .qc-node-types,
+  .cfg-head__right,
+  .cfg-offline,
+  .app-shell__sidebar,
+  .app-shell__header {
+    display: none !important;
+  }
+
+  .qc-print-only {
+    display: block;
+  }
+
+  .qc-tl-item__card {
+    box-shadow: none;
+    break-inside: avoid;
+  }
+
+  .cfg-page,
+  .cfg-body,
+  .cfg-col,
+  .qc-timeline {
+    display: block !important;
+    overflow: visible !important;
+    height: auto !important;
+    max-height: none !important;
+  }
+}

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.vite/
+*.local
+.DS_Store
+
+# Playwright E2E 产物
+.vite-e2e/
+e2e-results/
+e2e-report/

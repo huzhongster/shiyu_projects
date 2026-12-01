@@ -1,0 +1,100 @@
+.wage {
+  background: linear-gradient(135deg, #0f766e, #115e59);
+  color: #fff;
+}
+
+.wage__row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.wage__label {
+  font-size: 24rpx;
+  opacity: 0.8;
+}
+
+.wage__value {
+  font-size: 64rpx;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-top: 8rpx;
+}
+
+.wage__right {
+  text-align: right;
+}
+
+.wage__month {
+  font-size: 34rpx;
+  font-weight: 600;
+  margin-top: 8rpx;
+}
+
+.wage__foot {
+  margin-top: 20rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  justify-content: space-between;
+  font-size: 24rpx;
+  opacity: 0.9;
+}
+
+.wage__who {
+  opacity: 0.85;
+}
+
+.task {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22rpx 0;
+  border-bottom: 1rpx solid #f0f1f3;
+}
+
+.task:last-child {
+  border-bottom: none;
+}
+
+.task__main {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.task__title {
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.task__sub {
+  margin-top: 6rpx;
+  font-size: 24rpx;
+  color: #9ca3af;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.task__qty {
+  flex: 0 0 auto;
+  text-align: right;
+  margin-left: 20rpx;
+}
+
+.task__qtynum {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #0f766e;
+}
+
+.foot-links {
+  text-align: center;
+  color: #6b7280;
+  font-size: 26rpx;
+  padding: 20rpx 0 40rpx;
+}
+
+.foot-links__dot {
+  margin: 0 16rpx;
+}

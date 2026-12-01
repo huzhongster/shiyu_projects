@@ -1,0 +1,488 @@
+/**
+ * 生产管理模块样式（前缀 wo-）。
+ *
+ * 只做「本模块特有」的视觉：KPI 条、工单头卡、进度条、工序时间线、车间卡片流。
+ * 通用面板 / 表格 / 字段仍复用 `cfg.css`，保证与基础数据、库存、采购一致。
+ */
+
+/* ---------------------------------------------------------------- KPI 条 */
+.wo-kpis {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+}
+
+.wo-kpi {
+  position: relative;
+  flex: 1 1 128px;
+  min-width: 128px;
+  padding: var(--sp-3) var(--sp-4) var(--sp-3) calc(var(--sp-4) + 4px);
+  border: 1px solid var(--line);
+  border-radius: var(--mob-r);
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+  overflow: hidden;
+}
+
+.wo-kpi::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: var(--line-strong);
+}
+
+.wo-kpi--brand::before { background: var(--brand-500); }
+.wo-kpi--warn::before { background: var(--warn); }
+.wo-kpi--danger::before { background: var(--danger); }
+.wo-kpi--done::before { background: var(--success); }
+
+.wo-kpi__label {
+  color: var(--text-3);
+  font-size: var(--fs-12);
+  white-space: nowrap;
+}
+
+.wo-kpi__value {
+  margin-top: 2px;
+  color: var(--text-1);
+  font-size: var(--fs-20);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.wo-kpi__value small {
+  margin-left: 2px;
+  color: var(--text-3);
+  font-size: var(--fs-12);
+  font-weight: 400;
+}
+
+.wo-kpi--brand .wo-kpi__value { color: var(--brand-ink); }
+.wo-kpi--warn .wo-kpi__value { color: var(--warn); }
+.wo-kpi--danger .wo-kpi__value { color: var(--danger); }
+.wo-kpi--done .wo-kpi__value { color: var(--success); }
+
+/* ---------------------------------------------------------------- 工单头卡 */
+.wo-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  padding: var(--sp-4);
+  border: 1px solid var(--line);
+  border-radius: var(--mob-r);
+  background:
+    linear-gradient(180deg, var(--brand-50) 0%, var(--surface) 62%);
+  box-shadow: var(--shadow-1);
+}
+
+.wo-hero__main { min-width: 0; }
+
+.wo-hero__no {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-20);
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: var(--text-1);
+}
+
+.wo-hero__product {
+  margin-top: var(--sp-1);
+  color: var(--text-2);
+  font-size: var(--fs-13);
+}
+
+.wo-hero__tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-top: var(--sp-2);
+}
+
+.wo-hero__side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--sp-2);
+  min-width: 180px;
+}
+
+.wo-hero__qty {
+  font-size: var(--fs-20);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-1);
+}
+
+.wo-hero__qty small {
+  margin-left: 3px;
+  color: var(--text-3);
+  font-size: var(--fs-12);
+  font-weight: 400;
+}
+
+/* ---------------------------------------------------------------- 进度条 */
+.wo-progress {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-width: 120px;
+}
+
+.wo-progress__track {
+  position: relative;
+  flex: 1;
+  height: 6px;
+  border-radius: var(--r-full);
+  background: var(--ring-track);
+  overflow: hidden;
+}
+
+.wo-progress__bar {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: var(--r-full);
+  background: linear-gradient(90deg, var(--brand-500), var(--brand-600));
+  transition: width var(--dur-base) var(--ease-standard);
+}
+
+.wo-progress__bar--warn { background: linear-gradient(90deg, var(--warn), #FF6A00); }
+.wo-progress__bar--done { background: linear-gradient(90deg, var(--brand-500), var(--success)); }
+
+.wo-progress__text {
+  flex: 0 0 auto;
+  min-width: 38px;
+  color: var(--text-2);
+  font-size: var(--fs-12);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/* ---------------------------------------------------------------- 工序泳道 */
+.wo-rail {
+  padding: var(--sp-3) var(--sp-4);
+  border: 1px solid var(--line);
+  border-radius: var(--mob-r);
+  background: var(--surface);
+  overflow-x: auto;
+}
+
+.wo-rail__hint {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-2);
+  color: var(--text-3);
+  font-size: var(--fs-12);
+}
+
+.wo-node-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.wo-node {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--line);
+  border-radius: var(--mob-r);
+  background: var(--surface);
+}
+
+.wo-node--active {
+  border-color: var(--brand-500);
+  box-shadow: var(--ring-brand);
+}
+
+.wo-node__seq {
+  flex: 0 0 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--r-full);
+  background: var(--fill-2);
+  color: var(--text-2);
+  font-size: var(--fs-12);
+  font-variant-numeric: tabular-nums;
+}
+
+.wo-node__main { flex: 1; min-width: 0; }
+
+.wo-node__name {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  color: var(--text-1);
+  font-size: var(--fs-13);
+  font-weight: 600;
+}
+
+.wo-node__meta {
+  color: var(--text-3);
+  font-size: var(--fs-12);
+}
+
+/* ---------------------------------------------------------------- 表单栅格 */
+.wo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: var(--sp-3);
+}
+
+.wo-grid--wide {
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.wo-section-title {
+  margin: var(--sp-4) 0 var(--sp-2);
+  color: var(--text-2);
+  font-size: var(--fs-13);
+  font-weight: 600;
+}
+
+.wo-section-title:first-child { margin-top: 0; }
+
+.wo-kv {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding: 6px 0;
+  border-bottom: 1px dashed var(--line);
+  font-size: var(--fs-13);
+}
+
+.wo-kv:last-child { border-bottom: 0; }
+
+.wo-kv__label { color: var(--text-3); }
+.wo-kv__value {
+  color: var(--text-1);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/* ---------------------------------------------------------------- 领退料 */
+.wo-line-input {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+}
+
+.wo-line-input .cfg-input {
+  width: 96px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.wo-shortage { color: var(--danger); font-weight: 600; }
+.wo-ok { color: var(--success); font-weight: 600; }
+.wo-muted { color: var(--text-3); }
+
+.wo-flow {
+  display: flex;
+  align-items: stretch;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+}
+
+.wo-flow__cell {
+  flex: 1 1 96px;
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--line);
+  border-radius: var(--mob-r);
+  background: var(--surface);
+  text-align: center;
+}
+
+.wo-flow__label { color: var(--text-3); font-size: var(--fs-12); }
+.wo-flow__value {
+  margin-top: 2px;
+  font-size: var(--fs-16);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.wo-flow__cell--out .wo-flow__value { color: var(--danger); }
+.wo-flow__cell--in .wo-flow__value { color: var(--info); }
+.wo-flow__cell--net .wo-flow__value { color: var(--brand-ink); }
+
+/* ---------------------------------------------------------------- 车间卡片流 */
+.wo-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--sp-3);
+}
+
+.wo-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  padding: var(--sp-3) var(--sp-4);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--mob-r);
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+  transition: box-shadow var(--dur-fast) var(--ease-standard);
+}
+
+.wo-card:hover { box-shadow: var(--shadow-2); }
+
+.wo-card--running { border-left: 3px solid var(--info); }
+.wo-card--ready { border-left: 3px solid var(--warn); }
+.wo-card--done { border-left: 3px solid var(--success); }
+
+.wo-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+}
+
+.wo-card__no {
+  font-family: var(--font-mono);
+  font-size: var(--fs-14);
+  font-weight: 700;
+}
+
+.wo-card__title {
+  color: var(--text-1);
+  font-size: var(--fs-14);
+  font-weight: 600;
+}
+
+.wo-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1) var(--sp-3);
+  color: var(--text-3);
+  font-size: var(--fs-12);
+}
+
+.wo-card__nums {
+  display: flex;
+  gap: var(--sp-4);
+}
+
+.wo-card__num { min-width: 64px; }
+.wo-card__num span { display: block; color: var(--text-3); font-size: var(--fs-12); }
+.wo-card__num strong {
+  font-size: var(--fs-20);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-1);
+}
+
+.wo-card__ops {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+/* ---------------------------------------------------------------- 车间工位屏 */
+.wo-kiosk {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  min-height: 100vh;
+  padding: var(--sp-4) var(--sp-6) var(--sp-6);
+  background: var(--canvas);
+  color: var(--text-1);
+}
+
+.wo-kiosk__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding-bottom: var(--sp-3);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.wo-kiosk__title {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  font-size: var(--fs-20);
+  font-weight: 700;
+}
+
+.wo-kiosk__clock {
+  font-family: var(--font-mono);
+  font-size: var(--fs-20);
+  font-variant-numeric: tabular-nums;
+  color: var(--brand-500);
+}
+
+.wo-kiosk__metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--sp-3);
+}
+
+.wo-kiosk__metric {
+  padding: var(--sp-3) var(--sp-4);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--mob-r);
+  background: var(--surface);
+}
+
+.wo-kiosk__metric span { color: var(--sidebar-text); font-size: var(--fs-12); }
+.wo-kiosk__metric strong {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--fs-20);
+  font-variant-numeric: tabular-nums;
+}
+
+.wo-kiosk .wo-card {
+  border-color: var(--line-strong);
+  background: var(--surface);
+}
+
+.wo-kiosk .wo-card__no,
+.wo-kiosk .wo-card__title { color: var(--text-1); }
+
+.wo-kiosk .wo-card__meta { color: var(--sidebar-text); }
+
+.wo-kiosk__empty {
+  padding: var(--sp-8) 0;
+  color: var(--sidebar-text);
+  font-size: var(--fs-13);
+  text-align: center;
+}
+
+/* ---------------------------------------------------------------- 杂项 */
+.wo-toolbar-note {
+  color: var(--text-3);
+  font-size: var(--fs-12);
+}
+
+.wo-inline-tags {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.wo-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: var(--r-full);
+  background: var(--text-3);
+}
+
+.wo-dot--running { background: var(--info); }
+.wo-dot--warn { background: var(--warn); }
+.wo-dot--done { background: var(--success); }
+.wo-dot--delay { background: var(--danger); }

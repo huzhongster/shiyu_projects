@@ -1,0 +1,366 @@
+/**
+ * 采购管理（PUR-01…PUR-06）页面专有样式。
+ *
+ * 面板、字段、按钮、表格一律复用 `cfg.css`；这里只补 cfg.css 没有的：
+ * KPI 条、表单栅格、订单行编辑表格、风险条、进度条、收货单打印样式。
+ */
+
+/* ---------------------------------------------------------------- KPI 条 */
+.pur-kpis {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+}
+
+.pur-kpi {
+  flex: 1 1 132px;
+  min-width: 132px;
+  padding: var(--sp-3) var(--sp-4);
+  border: 1px solid var(--line);
+  border-radius: var(--mob-r);
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+}
+
+.pur-kpi__label {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+  color: var(--text-3);
+  font-size: var(--fs-12);
+}
+
+.pur-kpi__value {
+  margin-top: 2px;
+  color: var(--text-1);
+  font-size: var(--fs-20);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.pur-kpi__value small {
+  margin-left: 2px;
+  color: var(--text-3);
+  font-size: var(--fs-12);
+  font-weight: 400;
+}
+
+.pur-kpi--danger .pur-kpi__value {
+  color: var(--danger);
+}
+
+.pur-kpi--warn .pur-kpi__value {
+  color: var(--warn);
+}
+
+.pur-kpi--brand .pur-kpi__value {
+  color: var(--brand-ink);
+}
+
+/* ---------------------------------------------------------------- 表单栅格 */
+.pur-section-title {
+  margin: var(--sp-4) 0 var(--sp-2);
+  color: var(--text-2);
+  font-size: var(--fs-13);
+  font-weight: 600;
+}
+
+.pur-section-title:first-child {
+  margin-top: 0;
+}
+
+.pur-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--sp-3);
+}
+
+.pur-form-grid--wide {
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+/* ---------------------------------------------------------------- 订单行 */
+.pur-lines {
+  border: 1px solid var(--line);
+  border-radius: var(--mob-r);
+  overflow: hidden;
+}
+
+.pur-lines__head,
+.pur-lines__row {
+  display: grid;
+  grid-template-columns: 32px minmax(150px, 2fr) 92px 128px 96px 104px 32px;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-3);
+}
+
+.pur-lines__head {
+  background: var(--surface-2);
+  color: var(--text-3);
+  font-size: var(--fs-12);
+}
+
+.pur-lines__row {
+  border-top: 1px solid var(--line);
+}
+
+.pur-lines__row input,
+.pur-lines__row select {
+  width: 100%;
+}
+
+.pur-lines__seq {
+  color: var(--text-3);
+  font-size: var(--fs-12);
+  font-variant-numeric: tabular-nums;
+}
+
+.pur-lines__foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--sp-3);
+  margin-top: var(--sp-2);
+}
+
+.pur-total {
+  display: flex;
+  gap: var(--sp-4);
+  color: var(--text-2);
+  font-size: var(--fs-13);
+}
+
+.pur-total strong {
+  color: var(--text-1);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------------- 风险 / 进度 */
+.pur-risk-bar {
+  display: flex;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--surface-2);
+}
+
+.pur-risk-bar__seg {
+  height: 100%;
+  transition: width 0.3s ease;
+}
+
+.pur-risk-bar__seg--normal {
+  background: var(--success, #F2681F);
+}
+
+.pur-risk-bar__seg--warn {
+  background: var(--warn, #f59e0b);
+}
+
+.pur-risk-bar__seg--overdue {
+  background: var(--danger, #dc2626);
+}
+
+.pur-risk-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  color: var(--text-3);
+  font-size: var(--fs-12);
+}
+
+.pur-risk-legend i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 4px;
+  border-radius: 999px;
+}
+
+.pur-progress {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.pur-progress__bar {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--brand);
+  transition: width 0.3s ease;
+}
+
+.pur-note {
+  padding: var(--sp-2) var(--sp-3);
+  border-left: 3px solid var(--brand);
+  border-radius: var(--radius-sm, 6px);
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-size: var(--fs-12);
+  line-height: 1.6;
+}
+
+.pur-cash {
+  color: var(--text-1);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.pur-mini-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pur-mini-list__item {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  font-size: var(--fs-12);
+}
+
+/* ---------------------------------------------------------------- 送货单打印 */
+.pur-print {
+  padding: var(--sp-4);
+  background: #fff;
+  color: #111;
+  font-size: 12px;
+}
+
+.pur-print__title {
+  margin: 0 0 var(--sp-2);
+  text-align: center;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+}
+
+.pur-print__meta {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px 24px;
+  margin-bottom: var(--sp-3);
+}
+
+.pur-print table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.pur-print th,
+.pur-print td {
+  padding: 4px 6px;
+  border: 1px solid #333;
+  text-align: left;
+}
+
+.pur-print th {
+  background: #f2f2f2;
+}
+
+.pur-print td.num,
+.pur-print th.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.pur-print__foot {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: var(--sp-4);
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  .pur-print,
+  .pur-print * {
+    visibility: visible;
+  }
+
+  .pur-print {
+    position: fixed;
+    inset: 0;
+    padding: 0;
+  }
+
+  .pur-print__actions {
+    display: none;
+  }
+}
+
+/* ---------------------------------------------------------------- 采购专有 */
+/* 数值列统一右对齐 + 等宽数字，便于纵向比对数量与金额。 */
+.pur-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 行内“部分到货 / 未到货”进度单元：进度条 + 百分比，宽度固定不撑破表格。 */
+.pur-cell-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 72px;
+}
+
+.pur-cell-progress span {
+  color: var(--text-3);
+  font-size: var(--fs-12);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 来料不良录入：一行内放“合格数 / 不良数 / 处置方式”，窄屏自动换行。 */
+.pur-defect-grid {
+  display: grid;
+  grid-template-columns: 32px repeat(3, minmax(72px, 1fr)) minmax(120px, 1.4fr) 32px;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.pur-defect-grid input,
+.pur-defect-grid select {
+  width: 100%;
+}
+
+.pur-defect-grid__head {
+  color: var(--text-3);
+  font-size: var(--fs-12);
+}
+
+/* 补货建议为 0 的行整体淡化，视线聚焦到真正缺料的行。 */
+.pur-replenish__row--ok td {
+  opacity: 0.55;
+}
+
+/* 缺口数值强调。 */
+.pur-shortage {
+  color: var(--danger);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 详情抽屉里的键值行，比 cfg-kv 稍紧凑，容纳更多字段。 */
+.pur-kv-tight {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--sp-2) var(--sp-4);
+}
+
+.pur-kv-tight dt {
+  color: var(--text-3);
+  font-size: var(--fs-12);
+}
+
+.pur-kv-tight dd {
+  margin: 0 0 var(--sp-2);
+  color: var(--text-1);
+  font-size: var(--fs-13);
+  font-variant-numeric: tabular-nums;
+}

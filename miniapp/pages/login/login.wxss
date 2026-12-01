@@ -1,0 +1,23 @@
+.brand {
+  padding: 80rpx 0 60rpx;
+  text-align: center;
+}
+
+.brand__logo {
+  font-size: 96rpx;
+  line-height: 1;
+  margin-bottom: 20rpx;
+}
+
+.brand__title {
+  font-size: 48rpx;
+  font-weight: 700;
+  color: #0f766e;
+  letter-spacing: 2rpx;
+}
+
+.brand__sub {
+  margin-top: 12rpx;
+  color: #6b7280;
+  font-size: 26rpx;
+}

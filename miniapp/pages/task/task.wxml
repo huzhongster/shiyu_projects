@@ -1,0 +1,69 @@
+<view class="page">
+  <view wx:if="{{loading}}" class="card empty">正在解析二维码…</view>
+
+  <block wx:elif="{{error}}">
+    <view class="card">
+      <view class="error-bar">{{error}}</view>
+      <view class="btn btn--primary" bindtap="onRetry">重新识别</view>
+      <view class="hint">若反复失败，请让主管在后台重新打印工单二维码。</view>
+    </view>
+  </block>
+
+  <!-- 扫到的是工牌码 -->
+  <block wx:elif="{{type === 'EMPLOYEE'}}">
+    <view class="card">
+      <view class="card__title">这是一张工牌码</view>
+      <view class="row">
+        <view class="row__label">工号</view>
+        <view class="row__value">{{employeeNo}}</view>
+      </view>
+      <view class="row">
+        <view class="row__label">姓名</view>
+        <view class="row__value">{{employeeName}}</view>
+      </view>
+      <view class="btn btn--primary" bindtap="goBind">绑定为我的工牌</view>
+    </view>
+  </block>
+
+  <block wx:else>
+    <!-- 工单信息 -->
+    <view class="card">
+      <view class="card__title">工单 {{wo.woNo}}</view>
+      <view class="row">
+        <view class="row__label">产品</view>
+        <view class="row__value">{{wo.productName || '—'}}</view>
+      </view>
+      <view class="row">
+        <view class="row__label">计划数量</view>
+        <view class="row__value">{{wo.planQty || '—'}}</view>
+      </view>
+      <view class="row">
+        <view class="row__label">工单状态</view>
+        <view class="row__value"><text class="tag">{{wo.statusLabel || wo.status}}</text></view>
+      </view>
+    </view>
+
+    <!-- 工序列表 -->
+    <view class="card">
+      <view class="card__title">选择要报工的工序</view>
+      <view wx:if="{{!tasks.length}}" class="empty">该工单还没有工序，请联系计划员</view>
+      <view wx:for="{{tasks}}" wx:key="id" class="task {{item.disabled ? 'task--off' : ''}}"
+            data-id="{{item.id}}" data-status="{{item.status}}" bindtap="onTapTask">
+        <view class="task__seq">{{index + 1}}</view>
+        <view class="task__main">
+          <view class="task__title">
+            {{item.processName}}
+            <text class="tag {{item.status === 'DONE' ? 'tag--done' : ''}}">{{item.statusLabel}}</text>
+          </view>
+          <view class="task__sub">计划 {{item.planQty}} · 已报 {{item.goodQty}}</view>
+        </view>
+        <view class="task__qty">
+          <view class="task__qtynum">{{item.remainingQty}}</view>
+          <view class="muted">剩余</view>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{!bound}}" class="warn-bar" bindtap="goBind">还没绑定工牌，报工会被拦下。点这里绑定 ›</view>
+  </block>
+</view>

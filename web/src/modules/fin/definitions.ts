@@ -1,0 +1,58 @@
+import type { PageDefinition } from '@/pages/_engine/schemaFactory'
+
+export const pageDefinitions: PageDefinition[] = [
+  {
+    id: 'FIN-01',
+    title: '应收账款',
+    kind: 'L',
+    module: 'fin',
+    moduleLabel: '财务成本',
+    breadcrumbs: ['财务成本', '应收账款'],
+    contentHeader: false,
+  },
+  {
+    id: 'FIN-02',
+    title: '应付账款',
+    kind: 'L',
+    module: 'fin',
+    moduleLabel: '财务成本',
+    breadcrumbs: ['财务成本', '应付账款'],
+    contentHeader: false,
+  },
+  {
+    id: 'FIN-03',
+    title: '收付款核销',
+    kind: 'L',
+    module: 'fin',
+    moduleLabel: '财务成本',
+    breadcrumbs: ['财务成本', '收付款核销'],
+    contentHeader: false,
+  },
+  {
+    id: 'FIN-04',
+    title: '账龄分析',
+    kind: 'L',
+    module: 'fin',
+    moduleLabel: '财务成本',
+    breadcrumbs: ['财务成本', '账龄分析'],
+    contentHeader: false,
+  },
+  {
+    id: 'FIN-05',
+    title: '客户对账单',
+    kind: 'L',
+    module: 'fin',
+    moduleLabel: '财务成本',
+    breadcrumbs: ['财务成本', '客户对账单'],
+    contentHeader: false,
+  },
+  {
+    id: 'FIN-06',
+    title: '订单毛利',
+    kind: 'L',
+    module: 'fin',
+    moduleLabel: '财务成本',
+    breadcrumbs: ['财务成本', '订单毛利'],
+    contentHeader: false,
+  },
+]

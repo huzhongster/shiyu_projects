@@ -1,0 +1,37 @@
+.who {
+  display: flex;
+  align-items: center;
+}
+
+.who__avatar {
+  width: 110rpx;
+  height: 110rpx;
+  border-radius: 50%;
+  background: #0f766e;
+  color: #fff;
+  font-size: 44rpx;
+  font-weight: 700;
+  text-align: center;
+  line-height: 110rpx;
+  margin-right: 24rpx;
+}
+
+.who__name {
+  font-size: 36rpx;
+  font-weight: 700;
+}
+
+.who__sub {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: #9ca3af;
+}
+
+.perm {
+  margin-top: 12rpx;
+  line-height: 2;
+}
+
+.perm .tag {
+  margin: 0 10rpx 10rpx 0;
+}

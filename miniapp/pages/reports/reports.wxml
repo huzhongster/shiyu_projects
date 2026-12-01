@@ -1,0 +1,23 @@
+<view class="page">
+  <view wx:if="{{error}}" class="error-bar">{{error}}</view>
+
+  <view wx:if="{{!list.length && !loading}}" class="card empty">今天还没报过工</view>
+
+  <view wx:for="{{list}}" wx:key="id" class="card report">
+    <view class="report__head">
+      <text class="report__process">{{item.processName || '报工'}}</text>
+      <text class="tag {{item.statusClass}}">{{item.statusText}}</text>
+    </view>
+    <view class="report__row">
+      <text class="report__wo">{{item.woNo || '—'}}</text>
+      <text class="report__qty">合格 {{item.goodQty}}<text wx:if="{{item.hasDefect}}"> · 不良 {{item.defectQty}}</text></text>
+    </view>
+    <view class="report__foot">
+      <text class="muted">{{item.timeText}}</text>
+      <text class="report__wage">¥{{item.wage}}</text>
+    </view>
+  </view>
+
+  <view wx:if="{{loading}}" class="empty">加载中…</view>
+  <view wx:elif="{{finished && list.length}}" class="empty">没有更多了</view>
+</view>

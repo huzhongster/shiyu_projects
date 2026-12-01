@@ -1,0 +1,9 @@
+{
+  // E2E 用独立的 tsconfig：`tsc` 只做编辑器提示，`playwright test` 自己转译 TS。
+  // 不并进根 tsconfig，避免 E2E 的 Node API（process 等）污染前端产物的类型环境。
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "types": ["node"]
+  },
+  "include": ["./**/*.ts", "../playwright.config.ts"]
+}

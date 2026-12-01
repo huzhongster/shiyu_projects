@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#1A1008" />
+    <meta name="description" content="草莓工业AI小工单生产协同系统" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23F2681F'/%3E%3Cpath d='M16 7.5l6 4.8v8.4l-6 4.8-6-4.8v-8.4z' fill='none' stroke='%23FFFFFF' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+    <title>草莓工业AI小工单</title>
+    <style>
+      .boot-guard {
+        box-sizing: border-box;
+        margin: 48px auto;
+        max-width: 720px;
+        padding: 20px 24px;
+        border: 1px solid #E7E3E0;
+        border-radius: 4px;
+        background: #fff;
+        color: #211C19;
+        font: 14px/1.7 -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      }
+      .boot-guard h1 { margin: 0 0 8px; font-size: 16px; }
+      .boot-guard p { margin: 0 0 12px; color: #5B5551; }
+      .boot-guard pre {
+        margin: 0 0 16px;
+        padding: 12px;
+        max-height: 260px;
+        overflow: auto;
+        border-radius: 4px;
+        background: #FAF8F6;
+        color: #B42318;
+        font: 12px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace;
+        white-space: pre-wrap;
+        word-break: break-all;
+      }
+      .boot-guard button {
+        height: 32px;
+        padding: 0 16px;
+        border: 1px solid #F2681F;
+        border-radius: 4px;
+        background: #F2681F;
+        color: #fff;
+        font-size: 14px;
+        cursor: pointer;
+      }
+    </style>
+    <script>
+      /**
+       * 启动兜底：模块加载失败 / 运行时异常时把白屏换成可读的错误面板。
+       * 白屏时浏览器控制台常常看不到有效堆栈，这里统一收集并展示。
+       */
+      ;(function () {
+        var problems = []
+        var shown = false
+
+        function record(text) {
+          if (!text) return
+          if (problems.indexOf(text) < 0) problems.push(text)
+        }
+
+        window.addEventListener(
+          'error',
+          function (event) {
+            var target = event.target
+            if (target && target.tagName === 'SCRIPT') {
+              record('脚本加载失败：' + (target.src || '(inline)'))
+              return
+            }
+            record(
+              (event.message || '脚本错误') +
+                (event.filename ? '\n  at ' + event.filename + ':' + event.lineno : ''),
+            )
+          },
+          true,
+        )
+
+        window.addEventListener('unhandledrejection', function (event) {
+          var reason = event.reason
+          record('未处理的 Promise 异常：' + (reason && reason.message ? reason.message : String(reason)))
+        })
+
+        function render() {
+          if (shown) return
+          shown = true
+          var app = document.getElementById('app')
+          if (!app) return
+          var box = document.createElement('div')
+          box.className = 'boot-guard'
+          var detail = problems.length
+            ? problems.join('\n\n')
+            : '页面脚本没有执行，可能是缓存了旧版本文件，或开发服务器未响应。'
+          box.innerHTML =
+            '<h1>页面加载失败</h1>' +
+            '<p>前端脚本未能正常启动。请先尝试「强制重新加载」；若仍然失败，请把下面的信息反馈给开发同学。</p>' +
+            '<pre></pre>' +
+            '<button type="button">强制重新加载</button>'
+          box.querySelector('pre').textContent = detail
+          box.querySelector('button').addEventListener('click', function () {
+            location.replace(location.pathname + location.search + '_r=' + Date.now())
+          })
+          app.innerHTML = ''
+          app.appendChild(box)
+        }
+
+        // 启动 6 秒后容器仍为空，认定为白屏
+        window.setTimeout(function () {
+          var app = document.getElementById('app')
+          if (app && app.childElementCount === 0) render()
+        }, 6000)
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

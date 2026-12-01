@@ -1,0 +1,797 @@
+<!doctype html>
+<html lang="zh">
+<head>
+	<meta charset="utf-8">
+	<title>小工单WEB端系统生产管理设置(1)工单设置、工单查询-黑湖小工单</title>
+<meta name="keywords" content="车间管理系统,工厂管理软件,生产管理系统,生产管理软件">
+<meta name="description" content="工单模块为生产任务展示页面，可在此页面上新增单据，查看、操作已有任务单据。工单管理界面可以清晰的查看产品任务计划开始时间、结束时间、生产进度、计划个数、实际个数、良品数、不良品数、报工时长、执行状态等数据，包括任务是否延期等信息。1、创建工单一个工单对应一个产品，工单编号不可重复，订单中有多个商品的情">
+<link rel="shortcut icon" href="/template/default/other/favicon.ico" type="image/x-icon">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,shrink-to-fit=no">
+<link rel="canonical" href="https://www.xiaogongdan.net/37.html" />
+	<link rel="stylesheet" href="/template/default/css/bootstrap.min.css">
+	<link rel="stylesheet" href="/template/default/css/iconfont2.css">
+	<link rel="stylesheet" href="/template/default/css/iconfont.css">
+	<link rel="stylesheet" href="/template/default/css/aoyun.css">
+	<link rel="stylesheet" href="/template/default/css/swiper.min.css">
+	<link rel="stylesheet" href="/template/default/css/animate.css">
+	<script src="/template/default/js/jquery-1.12.4.min.js"></script>
+	<script src="/template/default/js/modernizr.min.js" type="text/javascript"></script>
+	<link rel="stylesheet" href="/template/default/css/slick.css">
+	<link rel="stylesheet" href="/template/default/css/style.css">
+	<script src="/template/default/js/jquery.SuperSlide.2.1.1.js"></script>
+</head>
+
+<body>
+	<!-- head -->
+	<nav class="navbar navbar-light fixed-top navbar-expand-lg ">
+	<div class="container on">
+		<a class="navbar-brand" href="/">
+			<img src="/template/default/images/logo.png" class="logo-sm-height" id="normal-logo" alt="超低成本轻量级透明化工厂生产车间管理系统">
+			<img src="/template/default/images/logo-fixed.png" class="logo-sm-height" id="logo" alt="超低成本轻量级透明化工厂生产车间管理系统" style="display:none;">
+		</a>
+		<button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav"
+			 aria-expanded="false" aria-label="Toggle navigation">
+			<img src="/template/default/images/menu@2x.png" class="menuico">
+		</button>
+		<div class="public-nav">
+			<div class="collapse navbar-collapse justify-content-end " id="navbarNav">
+				<button class="navbar-toggler menumobile " type="button" data-toggle="collapse" data-target="#navbarNav"
+					aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+					<img src="/template/default/images/icon_close_pre.png" class="closeico">
+				</button>
+				<!-- 导航栏目 -->
+				<ul class="navbar-nav">
+					<li class="nav-item ">
+						<a class="nav-link" href="/">首页</a>
+					</li>
+					
+					<li class="nav-item ">
+						<a class="nav-link" href="/product/">产品中心</a>
+						
+						<div class="subMenu" style="display: none;"></div>
+						
+					</li>
+					
+					<li class="nav-item ">
+						<a class="nav-link" href="/case/">案例与动态</a>
+						
+						<div class="subMenu">
+							<ul class="subMenu-ul">
+								
+								<li>
+									<h4>
+										<a href="/case/" class="title">
+											<span>客户案例</span>
+											<i class="iconfont icon-youjiantou_huaban"></i>
+										</a>
+									</h4>
+								</li>
+								
+								<li>
+									<h4>
+										<a href="/info/" class="title">
+											<span>新闻动态</span>
+											<i class="iconfont icon-youjiantou_huaban"></i>
+										</a>
+									</h4>
+								</li>
+								
+							</ul>
+						</div>
+						
+					</li>
+					
+					<li class="nav-item  active ">
+						<a class="nav-link" href="/support/">支持与帮助</a>
+						
+						<div class="subMenu">
+							<ul class="subMenu-ul">
+								
+								<li>
+									<h4>
+										<a href="/support/" class="title">
+											<span>常见问题</span>
+											<i class="iconfont icon-youjiantou_huaban"></i>
+										</a>
+									</h4>
+								</li>
+								
+								<li>
+									<h4>
+										<a href="/use/" class="title">
+											<span>使用教程</span>
+											<i class="iconfont icon-youjiantou_huaban"></i>
+										</a>
+									</h4>
+								</li>
+								
+							</ul>
+						</div>
+						
+					</li>
+					
+					<li class="nav-item ">
+						<a class="nav-link" href="/about/">关于小工单</a>
+						
+						<div class="subMenu" style="display: none;"></div>
+						
+					</li>
+					
+				</ul>
+				<div class="nav-right">
+					<dl>
+						<dd class="free"><a href="https://www.xiaogongdan.net/apply/" target="_blank" rel="nofollow">免费演示</a></dd>
+					</dl>
+				</div>
+			</div> 
+		</div>
+	</div>
+</nav>
+	<script src="/template/default/js/swiper.min.js"></script>
+	<script>
+		var channel = location.search
+		var storage = window.localStorage
+		if (channel) {
+			storage['channel'] = channel
+		}
+	</script>
+	<script>
+		var logo = document.getElementById("logo")
+		var logofixed = document.getElementById("normal-logo")
+		$(document).ready(function () {
+			$(window).scroll(function () {
+				if ($(window).scrollTop() > 80) {
+					$('.navbar').addClass('position-bg');
+					logo.style.display = "block";
+					logofixed.style.display = "none";
+
+				} else {
+					$('.navbar').removeClass('position-bg');
+					logo.style.display = "none";
+					logofixed.style.display = "block"
+				}
+			})
+		})
+		if (navigator.userAgent.indexOf('Mac OS X') !== -1) {
+			$('body').addClass('mac');
+		} else {
+			$('body').addClass('pc');
+		}
+		jQuery(".slideMenuBox").slide({});
+	</script>
+
+	<!-- banner -->
+	<div class="jumbotron jumbotron-fluid " data-background="/static/upload/image/20220426/1650958868941029.jpg">
+		<div class="container text-position">
+			<div class="position-absolute  position-cus text-light">
+				<h1 class="fs-20  fs-sm-40 wow slideInUp">使用教程</h1>
+			</div>
+		</div>
+	</div>
+
+	<!-- 内容 -->
+	<div class="bg-white py-calc newsBigbox">
+		<div class="container contentfive" id="contentfive">
+			<div class="tab-top">
+				<!-- position -->
+				<div class="site-map">
+					<div class="wrap" flex="je">
+						<div class="box" flex="ac">
+							<span class="icon"></span>
+							<a class="a" href="/">首页</a>
+							<span class="jt">&gt;</span>
+							<a class="a" href="/use/">使用教程</a>
+							<span class="jt">&gt;</span>
+							<a class="a" href="/37.html">小工单WEB端系统生产管理设置(1)工单设置、工单查询</a>
+						</div>
+					</div>
+				</div>
+				
+				<!-- 分类导航 -->
+				<div class="slideTxtBox">
+					<div class="sonsort hd">
+						<ul>
+							
+							<li> <a href="/info/" >新闻动态 </a></li>
+							
+							
+							<li> <a href="/case/" >客户案例 </a></li>
+							
+							
+							<li> <a href="/support/" >常见问题 </a></li>
+							
+							
+							<li> <a href="/use/"  class="info" >使用教程 </a></li>
+							
+						</ul>
+					</div>
+				</div>
+				<script>
+					$("#news03").click(function () {
+						// $(".Pdetail_part2 h2").removeClass('active');
+						// $("#news03").addClass('active');
+						//设置定时器
+						timer = setInterval(function () {
+							var osTop = document.getElementById('contentfive').offsetTop - 64;//获取内容距离顶部的高度
+							var meicigaodu = window.pageYOffset;//当前高度
+							var ispeed; //每次执行滚动的高度
+							if (Math.abs(meicigaodu - osTop) > 500) {
+								ispeed = Math.floor(osTop / 2);
+							}
+							else {
+								ispeed = Math.floor(osTop / 6);
+							}
+							if (meicigaodu >= osTop) {
+								if ((meicigaodu - osTop) > ispeed) {
+									meicigaodu -= ispeed;
+								}
+								else {
+									meicigaodu = osTop;
+								}
+								document.documentElement.scrollTop = document.body.scrollTop = meicigaodu;//滚动条距离顶部的高度
+								if (osTop >= meicigaodu) {
+									clearInterval(timer);
+								}
+							}
+							else {
+								if ((ispeed + meicigaodu) < osTop) {
+									meicigaodu += ispeed;
+								}
+								else {
+									meicigaodu = osTop;
+								}
+								document.documentElement.scrollTop = document.body.scrollTop = meicigaodu;//滚动条距离顶部的高度
+								if (osTop <= meicigaodu) {
+									clearInterval(timer);
+								}
+							}
+						}, 60);
+					});
+				</script>
+			</div>
+
+			<div class="slideTxtBox" id="slideTxtBox">
+				<div class="bd">
+					<!-- 左侧 -->
+					<div class="newsinfor">
+						<h1 class="text-left fs-sm-28 fs-20 mt-3">小工单WEB端系统生产管理设置(1)工单设置、工单查询</h1>
+						<div class="text-secondary mb-3">
+							日期：2022-05-26&nbsp;&nbsp;&nbsp;
+							作者：工小单&nbsp;&nbsp;&nbsp;
+							访问量：17400&nbsp;&nbsp;&nbsp;
+							<!-- 分享 -->
+							<div class="hsnewspage_fx">生成海报</div>
+							<div class="hsnews_share">
+								<div class="hsnews_share_item">
+									<div class="hsnews_tanchuang">
+										<div class="hsnewtc_bg" style="background-image: url(/static/upload/image/20220526/1653529620184910.png);">
+											<h3>小工单WEB端系统生产管理设置(1)工单设置、工单查询</h3>
+										</div>
+										<div class="hsnewtc_desc">
+											<div class="hsnews_desc_icon">
+												<div class="hsnewsicon_left">工小单</div>
+												<div class="hsnewsicon_right">2022-05-26 09:43:23</div>
+											</div>
+											<div class="hsnews_desc_item">
+												<p>工单模块为生产任务展示页面，可在此页面上新增单据，查看、操作已有任务单据。工单管理界面可以清晰的查看产品任务计划开始时间、结束时间、生产进度、计划个数、实际个数、良品数、不良品数、报工 ...</p>
+												<div class="hsnews_tc_ewm">
+													<div class="hsnews_tc_ewm_left"><img src="/template/default/images/logo-fixed.png" /></div>
+													<div class="hsnews_tc_ewm_left hsnews_tc_ewm_right">
+														<img src="/core/qrcode.php?string=https%3A%2F%2Fwww.xiaogongdan.net%2F37.html" class="qrcode" alt="二维码">
+													</div>
+												</div>
+												<div class="hsnews_tc_close">
+													<img src="/template/default/images/close_bg.png" />
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div> 
+							<script>
+								$('.hsnewspage_fx').click(function(){
+									$('.hsnews_share').fadeIn();
+								})
+								$('.hsnews_tc_close').click(function(){
+									$('.hsnews_share').hide();
+								})
+							</script>
+							<div class="info-fr">
+								<div class="bdsharebuttonbox bdshare-button-style0-16">
+									<a rel="nofollow" title="分享到新浪微博" href="http://service.weibo.com/share/share.php?url=小工单WEB端系统生产管理设置(1)工单设置、工单查询&amp;pic=/static/upload/image/20220526/1653529620184910.png" target="_blank" id="bds_tsina"></a>
+									<a rel="nofollow" title="分享到QQ好友" href="https://connect.qq.com/widget/shareqq/index.html?url=/37.html&amp;title=小工单WEB端系统生产管理设置(1)工单设置、工单查询" target="_blank" id="bds-qqim"></a>
+									<a rel="nofollow" title="分享到QQ空间" href="http://sns.qzone.qq.com/cgi-bin/qzshare/cgi_qzshare_onekey?url=https://www.xiaogongdan.net/37.html&title=小工单WEB端系统生产管理设置(1)工单设置、工单查询-黑湖小工单&pics=https://www.xiaogongdan.net/static/upload/image/20220526/1653529620184910.png&summary=工单模块为生产任务展示页面，可在此页面上新增单据，查看、操作已有任务单据。工单管理界面可以清晰的查看产品任务计划开始时间、结束时间、生产进度、计划个数、实际个数、良品数、不良品数、报工时长、执行状态等数据，包括任务是否延期等信息。1、创建工单一个工单对应一个产品，工单编号不可重复，订单中有多个商品的情&site=合树科技有限公司&desc=工单模块为生产任务展示页面，可在此页面上新增单据，查看、操作已有任务单据。工单管理界面可以清晰的查看产品任务计划开始时间、结束时间、生产进度、计划个数、实际个数、良品数、不良品数、报工时长、执行状态等数据，包括任务是否延期等信息。1、创建工单一个工单对应一个产品，工单编号不可重复，订单中有多个商品的情" target="_blank" id="bds_qzone"></a>
+									<a title="分享到微信" href="javascript:;" id="bds_weixin"></a>
+									<div class="news_wxewm">
+										<img src="/core/qrcode.php?string=https%3A%2F%2Fwww.xiaogongdan.net%2F37.html" class="qrcode" alt="二维码">
+										<p>微信扫码分享</p>
+									</div>
+								</div>			
+							</div>
+						</div>
+						<div class="content"> <p style="white-space: normal; text-indent: 2em;">工单模块为生产任务展示页面，可在此页面上新增单据，查看、操作已有任务单据。工单管理界面可以清晰的查看产品任务计划开始时间、结束时间、生产进度、计划个数、实际个数、良品数、不良品数、报工时长、执行状态等数据，包括任务是否延期等信息。</p><p style="white-space: normal; text-align: center; text-indent: 2em;"><img class="rich_pages wxw-img" src="/static/upload/image/20220526/1653529620184910.png" alt="1.png" style="margin: 0px; padding: 0px; outline: 0px; max-width: 100%; vertical-align: bottom; box-sizing: border-box !important; overflow-wrap: break-word !important; height: auto !important; width: 677px !important; visibility: visible !important;" title="1653529620184910.png"/></p><p style="white-space: normal;"><br/></p><p style="white-space: normal; text-indent: 2em;"><strong>1、创建工单</strong><br style="margin: 0px; padding: 0px; outline: 0px; max-width: 100%; box-sizing: border-box !important; overflow-wrap: break-word !important;"/></p><p style="white-space: normal; text-indent: 2em;">一个工单对应一个产品，工单编号不可重复，订单中有多个商品的情况，工单编号可以设置为“订单编号-01”，“订单编号-02”的形式。</p><p style="white-space: normal; text-align: center; text-indent: 2em;"><img class="rich_pages wxw-img" src="/static/upload/image/20220526/1653529635158750.png" alt="2.png" style="margin: 0px; padding: 0px; outline: 0px; max-width: 100%; vertical-align: bottom; box-sizing: border-box !important; overflow-wrap: break-word !important; height: auto !important; width: 677px !important; visibility: visible !important;" title="1653529635158750.png"/></p><p style="white-space: normal;"><br/></p><p style="white-space: normal; text-indent: 2em;">点击“工单-创建工单”按钮，填写工单编号、产品、计划数等字段等信息（带*的为必填项），若基础数据--产品定义里面有关联过工艺路线，则在下方生产任务部分，会自动显示该产品默认的工序路线，需要修改的话，在右侧选择工序或工艺流程后，点击保存即可。<br style="margin: 0px; padding: 0px; outline: 0px; max-width: 100%; box-sizing: border-box !important; overflow-wrap: break-word !important;"/></p><p style="white-space: normal; text-indent: 2em;">“从工序中选择”：弹窗中显示在基础资料--工序中添加工序信息，如生产流程不固定，每次工单变动较大则可以由此操作，选择工序时支持多选。</p><p style="white-space: normal; text-indent: 2em;">“从模板中选择”：弹窗中显示在基础资料--工艺路线中添加的信息，如每次下单后，都按照同样的流程生产，则可以由此选择。</p><p style="white-space: normal; text-indent: 2em;">“保存为模板”：将当前页面显示的工序重新生成一个工艺路线，保存至基础资料--工艺路线中。</p><p style="white-space: normal; text-indent: 2em;">编辑：点击工序后的编辑，可以对该道工序进行编辑，对报工数配比、计划数、计划开始时间进行修改。</p><p style="white-space: normal; text-indent: 2em;">删除：可以该道工序</p><p style="white-space: normal; text-indent: 2em;">调整工序顺序：鼠标放置于该道工序上，鼠标会变成“十”字箭头，这时鼠标左键点住拖动，即可改变该道工序的顺序。</p><p style="white-space: normal; text-indent: 2em;"><strong>2、批量导入</strong></p><p style="white-space: normal; text-indent: 2em;">1）点击导入后，下载《导入工单模板》</p><p style="white-space: normal; text-indent: 2em;">2）按照模板第一行提示，填写数据保存，将对应信息填入或粘贴进模板。为保证导入成功，模板需使用纯文本或数字。信息输入完毕并保存。</p><p style="white-space: normal; text-indent: 2em;">3）点击下方“上传文件”按钮，选择已保存的excel文档，点击“开始导入”即可。导入模板文件类型为：XLSX，不超过10M。</p><p style="white-space: normal; text-indent: 2em;">覆盖导入：按照工单编号对系统工单进行更新，将原有工单内容变更新导入模板上的数据。</p><p style="white-space: normal; text-align: center; text-indent: 2em;"><img class="rich_pages wxw-img" src="/static/upload/image/20220526/1653529649640134.png" alt="3.png" style="margin: 0px; padding: 0px; outline: 0px; max-width: 100%; vertical-align: bottom; box-sizing: border-box !important; overflow-wrap: break-word !important; height: auto !important; width: 677px !important; visibility: visible !important;" title="1653529649640134.png"/></p><p style="white-space: normal; text-align: center; text-indent: 2em;"><img class="rich_pages wxw-img" src="/static/upload/image/20220526/1653529661202234.png" alt="4.png" style="margin: 0px; padding: 0px; outline: 0px; max-width: 100%; vertical-align: bottom; box-sizing: border-box !important; overflow-wrap: break-word !important; height: auto !important; width: 677px !important; visibility: visible !important;" title="1653529661202234.png"/></p><p style="white-space: normal;"><br/></p><p style="white-space: normal; text-indent: 2em;">4）导入数据结束后，查看导入日志（确保导入的数据是否全部导入完成）</p><p style="white-space: normal; text-indent: 2em;">若导入结果显示“导入失败”，可点击右侧“查看”按钮，查询失败原因，在模板中修改后重新上传。</p><p style="white-space: normal; text-indent: 2em;">若导入结果显示“导入成功”，则工单信息已录入系统中。</p><p style="white-space: normal; text-align: center; text-indent: 2em;"><img class="rich_pages wxw-img" src="/static/upload/image/20220526/1653529673141309.png" alt="5.png" style="margin: 0px; padding: 0px; outline: 0px; max-width: 100%; vertical-align: bottom; box-sizing: border-box !important; overflow-wrap: break-word !important; height: auto !important; width: 677px !important; visibility: visible !important;" title="1653529673141309.png"/></p><p style="white-space: normal;"><br/></p><p style="white-space: normal; text-indent: 2em;"><strong>3、工单查询</strong></p><p style="white-space: normal; text-indent: 2em;">点击红框中的按钮，在浮窗中勾选字段，即可按照该字段生成筛选条件，进行筛选（工单、任务、报工、产品、工序页面皆可按照此方式筛选）</p><p style="white-space: normal; text-indent: 2em;"><img class="rich_pages wxw-img" src="/static/upload/image/20220526/1653529689655877.png" alt="6.png" style="margin: 0px; padding: 0px; outline: 0px; max-width: 100%; vertical-align: bottom; box-sizing: border-box !important; overflow-wrap: break-word !important; height: auto !important; width: 677px !important; visibility: visible !important;" title="1653529689655877.png"/><img class="rich_pages wxw-img" src="/static/upload/image/20220526/1653529703157647.png" alt="7.png" style="margin: 0px; padding: 0px; outline: 0px; max-width: 100%; vertical-align: bottom; box-sizing: border-box !important; overflow-wrap: break-word !important; height: auto !important; width: 271px !important; visibility: visible !important;" title="1653529703157647.png"/></p><p style="white-space: normal;"><br/></p><p style="white-space: normal; text-indent: 2em;">创建方案：在弹出的窗口中填写方案名称、使用范围（选择生产人员后，生产人员在APP端只能看到管理员设置的筛选方案的数据，减少了生产人员看到的数据量），点击添加筛选条件后，勾选数据，点击确定-，然后再输入筛选内容后，点击确定就可以按照设置的筛选条件和内容查询数据。</p><p style="white-space: normal; text-indent: 2em;">特别备注：如果需要生产人员在APP端也能看到全部数据，可以不设置筛选方案或在“使用范围”设置“全部人”。</p><p style="white-space: normal; text-align: center; text-indent: 2em;"><img class="rich_pages wxw-img" src="/static/upload/image/20220526/1653529717104404.png" alt="8.png" style="margin: 0px; padding: 0px; outline: 0px; max-width: 100%; vertical-align: bottom; box-sizing: border-box !important; overflow-wrap: break-word !important; height: auto !important; width: 641px !important; visibility: visible !important;" title="1653529717104404.png"/></p><p style="white-space: normal; text-indent: 2em;">生产进度：在工单页面的“生产进度”字段具有跳转功能，点击“生产进度”每道工序的圆圈可以跳转到报工页面，并在该页面筛选出已点工序的信息。</p><p style="white-space: normal; text-align: center; text-indent: 2em;"><img class="rich_pages wxw-img" src="/static/upload/image/20220526/1653529730147436.png" alt="9.png" style="margin: 0px; padding: 0px; outline: 0px; max-width: 100%; vertical-align: bottom; box-sizing: border-box !important; overflow-wrap: break-word !important; height: auto !important; width: 677px !important; visibility: visible !important;" title="1653529730147436.png"/></p><p style="white-space: normal; text-align: center; text-indent: 2em;"><img class="rich_pages wxw-img" src="/static/upload/image/20220526/1653529742697212.png" alt="10.png" style="margin: 0px; padding: 0px; outline: 0px; max-width: 100%; vertical-align: bottom; box-sizing: border-box !important; overflow-wrap: break-word !important; height: auto !important; width: 677px !important; visibility: visible !important;" title="1653529742697212.png"/></p><p style="white-space: normal;"><br/></p><div class="okr-block-clipboard" style="white-space: normal;"></div><p style="white-space: normal; text-indent: 2em;">操作日志：可查询工单变更记录、删除记录等信息</p><div style="white-space: pre;"><div class="image-uploaded gallery"><p style="text-align: center; text-indent: 2em;"><img src="/static/upload/image/20220526/1653529816189324.png" title="1653529816189324.png" alt="11.png" width="683" height="270" style="width: 683px; height: 270px;"/></p><p><br/></p></div></div><p style="white-space: normal; text-indent: 2em;"><strong>4、其他操作功能</strong><br style="margin: 0px; padding: 0px; outline: 0px; max-width: 100%; box-sizing: border-box !important; overflow-wrap: break-word !important;"/></p><p style="white-space: normal;"><br/></p><p style="white-space: normal; text-indent: 2em;">1）批量操作：可对多个工单批量开始、批量撤回、批量结束、批量取消、批量打印、批量删除（删除之后不可找回，请谨慎操作）操作。<br style="margin: 0px; padding: 0px; outline: 0px; max-width: 100%; box-sizing: border-box !important; overflow-wrap: break-word !important;"/></p><p style="white-space: normal; text-indent: 2em;">2）导出：可以导出工单列表或者是工单明细，“导出明细”功能，支持导出工单中所有的系统字段和自定义字段，并且可以将该工单中包含工序的系统字段和自定义字段一并导出</p><p style="white-space: normal; text-indent: 2em;">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;①不选择工单点击导出相当于全部导出；</p><p style="white-space: normal; text-indent: 2em;">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;②勾选部分/筛选后点击导出则导出所选择的工单；</p><p style="white-space: normal; text-indent: 2em;">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;③导出时不能操作系统，关闭弹窗会导致导出失败。</p><p style="white-space: normal; text-align: center; text-indent: 2em;"><img class="rich_pages wxw-img" src="/static/upload/image/20220526/1653529832480526.png" alt="12.png" style="margin: 0px; padding: 0px; outline: 0px; max-width: 100%; vertical-align: bottom; box-sizing: border-box !important; overflow-wrap: break-word !important; height: auto !important; width: 677px !important; visibility: visible !important;" title="1653529832480526.png"/></p><p style="white-space: normal;"><br/></p><p style="white-space: normal; text-indent: 2em;">3）编辑打印模板：可以对当前使用的打印模板进行编辑修改。操作为先点击“下载”，下载打印模板文件，在下载的EXCEL文件中更新打印样式，然后在点击“上传”，将此文件上传到系统中，点击“确定”后则系统中的打印模板更新。</p><p style="white-space: normal; text-align: center; text-indent: 2em;"><img class="rich_pages wxw-img" src="/static/upload/image/20220526/1653529845115993.png" alt="13.png" style="margin: 0px; padding: 0px; outline: 0px; max-width: 100%; vertical-align: bottom; box-sizing: border-box !important; overflow-wrap: break-word !important; height: auto !important; width: 677px !important; visibility: visible !important;" title="1653529845115993.png"/></p><p style="white-space: normal;"><br/></p><p style="white-space: normal; text-indent: 2em;">4）单号：点击单号可以进入编辑工单页面，对工单进行编辑修改，右上角“查看操作记录”，可以看到工单的操作时间、操作用户、操作类型、操作详情等信息<br style="margin: 0px; padding: 0px; outline: 0px; max-width: 100%; box-sizing: border-box !important; overflow-wrap: break-word !important;"/></p><p style="white-space: normal; text-align: center; text-indent: 2em;"><img class="rich_pages wxw-img" src="/static/upload/image/20220526/1653529859173225.png" alt="14.png" style="margin: 0px; padding: 0px; outline: 0px; max-width: 100%; vertical-align: bottom; box-sizing: border-box !important; overflow-wrap: break-word !important; height: auto !important; width: 677px !important; visibility: visible !important;" title="1653529859173225.png"/></p><p style="white-space: normal; text-indent: 2em;">5）开始：工单创建成功后需要点击开始，工单状态变更为“执行中”，才可以在报工时看到该工单信息。<br style="margin: 0px; padding: 0px; outline: 0px; max-width: 100%; box-sizing: border-box !important; overflow-wrap: break-word !important;"/></p><p style="white-space: normal; text-indent: 2em;">6）撤回：工单状态为“执行中”点击撤回后，工单状态重新变更为“未开始”，报工时无法选择该工单。</p><p style="white-space: normal; text-indent: 2em;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;工单状态为“已结束”点击撤回后，工单状态重新变更为“执行中”。</p><p style="white-space: normal; text-indent: 2em;">7）结束：工单生产完成后，点击“结束”按钮，后续员工无法对该工单进行操作。如工单结束后需要重新更新，可点击“撤回”按钮，工单会重新变更为“执行中”，可重新对工单进行操作。</p><p style="white-space: normal; text-indent: 2em;">8）取消：点击取消后，工单状态变更为“已取消”，已取消的订单无法重新恢复，如后续需要重新开始，可点击“复制”按钮，重新生成一张订单，修改工单编号、时间等信息后提交。</p><p style="white-space: normal; text-indent: 2em;">9）打印：可在弹窗中选择打印模板将工单信息打印出来。左侧模板为“旧打印模板”，可以选择后直接点击打印。右侧模板为“新打印模板”，需要点击下载，将表格下载到本地电脑后，在本地电脑上打开EXCEL文件打印。</p><p style="white-space: normal; text-indent: 2em;">10）复制：点击复制后按照原工单信息，重新生成一张工单，新的工单中工单编号为系统自动生成，时间为当前系统时间，皆可根据需要进行修改其他内容不变。</p><p style="white-space: normal; text-indent: 2em;">11）删除：从系统中将该工单信息删除，删除之后无法找回。</p><p style="white-space: normal; text-align: center; text-indent: 2em;"><img class="rich_pages wxw-img" src="/static/upload/image/20220526/1653529871198297.png" alt="15.png" style="margin: 0px; padding: 0px; outline: 0px; max-width: 100%; vertical-align: bottom; box-sizing: border-box !important; overflow-wrap: break-word !important; height: auto !important; width: 677px !important; visibility: visible !important;" title="1653529871198297.png"/></p> </div>
+						<style>
+							.content h2{font-size: 24px;border-left: 4px solid #1e9d5a;padding: 0 0 0 10px;font-weight: 700;margin: 25px 0 20px;line-height: 26px;color: #333;}
+							.content h3{font-size: 18px;font-weight: 700;padding: 20px 0 0px;display: -webkit-inline-box;color: #333;position: relative;z-index: 16;line-height: 30px;cursor: pointer;}
+							.content h3::before{position: absolute;top: 52px;left: 0;z-index: -1;width: 32%;height: 2px;background: #1e9d5a;content: " ";border-radius: 20px;transition: all .5s;}
+							.content h3:hover::before{width: 100%;transition: all .5s;}
+							.content h4{font-size: 18px;padding: 5px 10px;font-weight: 600;margin: 15px 0;color: #333;background: #eee;}
+							.content p a{font-weight: bold;color: #1e9d5a;}
+							.content p img{height: auto !important;}
+							.slideTxtBox .content .bd ul{margin-top:0 !important;margin-bottom: 12px !important;}
+							.slideTxtBox .content li{border-bottom: none !important;padding:0 !important;display: revert;line-height: 30px !important;}
+							.slideTxtBox .content li p{padding-top:0px !important;display: block;}
+						</style>
+
+						<div class="hsnewsdianzhan">
+							<a class="btn-likes hsnewspage_icodz" href="javascript:;" onclick="fnDianzan()">
+								<img src="/template/default/images/dianzhan.png" />
+								<span>赞 (6)</span>
+							</a>
+						</div>
+						<script>
+							function fnDianzan() {
+								var url = '/api.php/do/likes';
+								$.ajax({
+									type: 'POST',
+									url: url,
+									dataType: 'json',
+									data: {
+										appid: 'admin',
+										timestamp: '1793184885',
+										signature: 'dab47e97106215ed09566497c0c8093f',
+										id:'37'
+									},
+									success: function (response, status) {
+										console.log(response)
+										if (response.code) {
+											//获取数据成功
+											//此处对页面已经显示的24+1，注意JS中需要转换为数字，才能进行+1，否则会是字符串拼接。
+											alert(response.data);
+											location.reload();
+										} else {
+											//返回错误数据
+											alert(response.data);
+										}
+									},
+									error: function (xhr, status, error) {
+										//返回数据异常
+										alert('返回数据异常！');
+									}
+								});
+							}
+						</script>
+						<div class="c-tags">
+							Tags：
+							 
+							<a href="/tag/%E9%BB%91%E6%B9%96%E5%B0%8F%E5%B7%A5%E5%8D%95">黑湖小工单</a>&nbsp;
+							 
+							<a href="/tag/%E5%B0%8F%E5%B7%A5%E5%8D%95%E4%BD%BF%E7%94%A8%E6%95%99%E7%A8%8B">小工单使用教程</a>&nbsp;
+							 
+							<a href="/tag/%E9%BB%91%E6%B9%96%E5%B0%8F%E5%B7%A5%E5%8D%95%E6%93%8D%E4%BD%9C%E8%AF%B4%E6%98%8E">黑湖小工单操作说明</a>&nbsp;
+							 
+							<a href="/tag/%E9%BB%91%E6%B9%96%E5%B0%8F%E5%B7%A5%E5%8D%95%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E4%B9%A6">黑湖小工单使用说明书</a>&nbsp;
+							
+						</div>
+						<div class="viewnews">
+							<div class="lh-2 next-pre">
+								<p>上一篇：<a href="/38.html">小工单WEB端系统生产管理设置(2)任务设置、分配、查询</a></p>
+								<p>下一篇：<a href="/36.html">小工单WEB端系统初始化配置(5)绩效工资配置</a></p>
+							</div>
+							<div class="more-a"> <a href="/use/">浏览更多 >></a></div>
+						</div>
+					</div>
+					<!-- 右侧 -->
+					<div class="rightTopic">
+    <!-- 搜索 -->
+    <div class="searchr">
+        <form action="/search/" method="get">
+            <div class="input"><input type="text" placeholder="请输入关键词" name="keyword"></div>
+            <button id="search-news" type="submit"></button>
+        </form>
+    </div>
+    <!-- 推荐 -->
+    <div class="list right-border">
+        <div class="fr">
+            <div class="m on">推荐文章</div>
+        </div>
+        
+        <div class="li">
+            <a href="/63.html"><img src="/static/upload/image/20220804/1659593041187752.jpg" alt="黑湖小工单手机端使用指南"></a>
+            <div class="p">黑湖小工单手机端使用指南</div>
+        </div>
+        
+        <div class="li">
+            <a href="/37.html"><img src="/static/upload/image/20220526/1653529620184910.png" alt="小工单WEB端系统生产管理设置(1)工单设置、工单查询"></a>
+            <div class="p">小工单WEB端系统生产管理设置(1)工单设置、工单查询</div>
+        </div>
+        
+        <div class="li">
+            <a href="/62.html"><img src="/static/upload/image/20220804/1659589943763922.png" alt="黑湖小工单网页端使用指南"></a>
+            <div class="p">黑湖小工单网页端使用指南</div>
+        </div>
+        
+    </div>
+    <!-- 热门 -->
+    <div class="right-border hot">
+        <div class="fr">
+            <div class="m on">热门文章</div>
+        </div>
+        <div class="kt">
+            <div class="Gli">
+                
+                <a href="/174.html">
+                    <div class="p">黑湖小工单的优点和缺点有哪些，是如何管生产的？</div>
+                    <div class="em">2023-11-17</div>
+                </a>
+                
+                <a href="/32.html">
+                    <div class="p">小工单WEB端系统初始化配置(1)创建单位、定义产品</div>
+                    <div class="em">2022-05-25</div>
+                </a>
+                
+                <a href="/132.html">
+                    <div class="p">黑湖小工单软件价格（一年多少钱）</div>
+                    <div class="em">2023-01-30</div>
+                </a>
+                
+                <a href="/63.html">
+                    <div class="p">黑湖小工单手机端使用指南</div>
+                    <div class="em">2022-08-04</div>
+                </a>
+                
+                <a href="/39.html">
+                    <div class="p">小工单WEB端系统生产管理设置(3)生产报工设置</div>
+                    <div class="em">2022-05-26</div>
+                </a>
+                
+                <a href="/175.html">
+                    <div class="p">快工单和黑湖小工单对比，哪个好？</div>
+                    <div class="em">2023-11-20</div>
+                </a>
+                
+            </div>
+        </div>
+    </div>
+    <!-- 标签 -->
+    <div class="caiBox">
+        <div class="h2">热门标签</div>
+        <div class="mk">
+            
+            <a href="/tag/%E9%BB%91%E6%B9%96%E5%B0%8F%E5%B7%A5%E5%8D%95" title="黑湖小工单">黑湖小工单</a>
+            
+            <a href="/tag/%E9%BB%91%E6%B9%96%E6%99%BA%E9%80%A0" title="黑湖智造">黑湖智造</a>
+            
+            <a href="/tag/%E7%94%9F%E4%BA%A7%E9%80%8F%E6%98%8E%E5%8C%96" title="生产透明化">生产透明化</a>
+            
+            <a href="/tag/%E8%BD%A6%E9%97%B4%E7%AE%A1%E7%90%86%E7%9C%8B%E6%9D%BF" title="车间管理看板">车间管理看板</a>
+            
+            <a href="/tag/%E7%94%9F%E4%BA%A7%E8%BF%BD%E6%BA%AF%E7%B3%BB%E7%BB%9F" title="生产追溯系统">生产追溯系统</a>
+            
+            <a href="/tag/%E5%B7%A5%E5%8E%82%E6%95%B0%E5%AD%97%E5%8C%96" title="工厂数字化">工厂数字化</a>
+            
+            <a href="/tag/%E6%89%8B%E6%9C%BA%E6%8A%A5%E5%B7%A5" title="手机报工">手机报工</a>
+            
+            <a href="/tag/%E8%BD%A6%E9%97%B4%E7%AE%A1%E7%90%86" title="车间管理">车间管理</a>
+            
+            <a href="/tag/%E7%A7%BB%E5%8A%A8%E6%8A%A5%E5%B7%A5" title="移动报工">移动报工</a>
+            
+            <a href="/tag/%E7%94%9F%E4%BA%A7%E8%BF%9B%E5%BA%A6%E7%AE%A1%E7%90%86" title="生产进度管理">生产进度管理</a>
+            
+            <a href="/tag/%E5%B7%A5%E8%B5%84%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F" title="工资管理系统">工资管理系统</a>
+            
+            <a href="/tag/%E7%94%9F%E4%BA%A7%E5%8D%8F%E5%90%8C" title="生产协同">生产协同</a>
+            
+            <a href="/tag/%E4%B8%8D%E8%89%AF%E5%93%81%E7%AE%A1%E6%8E%A7" title="不良品管控">不良品管控</a>
+            
+            <a href="/tag/%E7%94%9F%E4%BA%A7%E8%BF%9B%E5%BA%A6%E7%AE%A1%E6%8E%A7" title="生产进度管控">生产进度管控</a>
+            
+            <a href="/tag/%E5%B7%A5%E5%8D%95%E7%AE%A1%E7%90%86" title="工单管理">工单管理</a>
+            
+            <a href="/tag/%E7%94%B5%E5%AD%90%E5%B7%A5%E5%8D%95" title="电子工单">电子工单</a>
+            
+            <a href="/tag/%E6%88%90%E6%9C%AC%E7%AE%A1%E6%8E%A7" title="成本管控">成本管控</a>
+            
+            <a href="/tag/%E9%BB%91%E6%B9%96%E5%B0%8F%E5%B7%A5%E5%8D%95%E5%AE%A2%E6%88%B7%E6%A1%88%E4%BE%8B" title="黑湖小工单客户案例">黑湖小工单客户案例</a>
+            
+            <a href="/tag/%E7%94%9F%E4%BA%A7%E6%8A%A5%E5%B7%A5%E7%B3%BB%E7%BB%9F" title="生产报工系统">生产报工系统</a>
+            
+            <a href="/tag/%E7%A7%BB%E5%8A%A8%E6%8A%A5%E5%B7%A5%E7%B3%BB%E7%BB%9F" title="移动报工系统">移动报工系统</a>
+            
+            <a href="/tag/%E9%BB%91%E6%B9%96%E7%A7%91%E6%8A%80" title="黑湖科技">黑湖科技</a>
+            
+            <a href="/tag/%E5%B0%8F%E5%B7%A5%E5%8D%95%E6%96%B0%E7%89%88%E6%9C%AC" title="小工单新版本">小工单新版本</a>
+            
+            <a href="/tag/%E7%94%9F%E4%BA%A7%E6%8A%A5%E5%B7%A5" title="生产报工">生产报工</a>
+            
+            <a href="/tag/%E8%BD%A6%E9%97%B4%E6%8A%A5%E5%B7%A5" title="车间报工">车间报工</a>
+            
+            <a href="/tag/%E8%BD%A6%E9%97%B4%E6%8A%A5%E5%B7%A5%E7%B3%BB%E7%BB%9F" title="车间报工系统">车间报工系统</a>
+            
+            <a href="/tag/%E6%89%8B%E6%9C%BA%E6%8A%A5%E5%B7%A5%E7%B3%BB%E7%BB%9F" title="手机报工系统">手机报工系统</a>
+            
+            <a href="/tag/%E6%89%8B%E6%9C%BA%E6%8A%A5%E5%B7%A5APP" title="手机报工APP">手机报工APP</a>
+            
+            <a href="/tag/%E6%89%93%E5%8D%B0%E8%AE%BE%E7%BD%AE" title="打印设置">打印设置</a>
+            
+            <a href="/tag/%E7%94%9F%E4%BA%A7%E6%8A%A5%E8%A1%A8%E7%9C%8B%E6%9D%BF" title="生产报表看板">生产报表看板</a>
+            
+            <a href="/tag/%E7%94%9F%E4%BA%A7%E8%BF%9B%E5%BA%A6%E8%BF%BD%E6%BA%AF" title="生产进度追溯">生产进度追溯</a>
+            
+            <a href="/tag/%E7%94%9F%E4%BA%A7%E6%95%B0%E6%8D%AE%E5%90%8C%E6%AD%A5" title="生产数据同步">生产数据同步</a>
+            
+            <a href="/tag/%E4%BB%93%E5%BA%93%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F" title="仓库管理系统">仓库管理系统</a>
+            
+            <a href="/tag/%E7%94%9F%E4%BA%A7%E7%9C%8B%E6%9D%BF%E7%B3%BB%E7%BB%9F" title="生产看板系统">生产看板系统</a>
+            
+            <a href="/tag/%E5%B0%8F%E5%B7%A5%E5%8D%95%E5%AE%A2%E6%88%B7%E6%A1%88%E4%BE%8B" title="小工单客户案例">小工单客户案例</a>
+            
+            <a href="/tag/%E9%BB%91%E6%B9%96%E5%B0%8F%E5%B7%A5%E5%8D%95%E6%89%8B%E6%9C%BA%E7%AB%AF" title="黑湖小工单手机端">黑湖小工单手机端</a>
+            
+            <a href="/tag/%E5%B0%8F%E5%B7%A5%E5%8D%95%E4%BD%BF%E7%94%A8%E6%95%99%E7%A8%8B" title="小工单使用教程">小工单使用教程</a>
+            
+            <a href="/tag/%E9%BB%91%E6%B9%96%E5%B0%8F%E5%B7%A5%E5%8D%95%E6%93%8D%E4%BD%9C%E8%AF%B4%E6%98%8E" title="黑湖小工单操作说明">黑湖小工单操作说明</a>
+            
+            <a href="/tag/%E9%BB%91%E6%B9%96%E5%B0%8F%E5%B7%A5%E5%8D%95%E6%93%8D%E4%BD%9C%E8%AF%B4%E6%98%8E%E4%B9%A6" title="黑湖小工单操作说明书">黑湖小工单操作说明书</a>
+            
+            <a href="/tag/%E9%BB%91%E6%B9%96%E5%B0%8F%E5%B7%A5%E5%8D%95%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E4%B9%A6" title="黑湖小工单使用说明书">黑湖小工单使用说明书</a>
+            
+            <a href="/tag/%E9%BB%91%E6%B9%96%E5%B0%8F%E5%B7%A5%E5%8D%95%E7%BD%91%E9%A1%B5%E7%AB%AF" title="黑湖小工单网页端">黑湖小工单网页端</a>
+            
+            <a href="/tag/%E9%BB%91%E6%B9%96%E5%B0%8F%E5%B7%A5%E5%8D%95%E5%A4%9A%E5%B0%91%E9%92%B1" title="黑湖小工单多少钱">黑湖小工单多少钱</a>
+            
+            <a href="/tag/%E9%BB%91%E6%B9%96%E5%B0%8F%E5%B7%A5%E5%8D%95%E4%BB%B7%E6%A0%BC" title="黑湖小工单价格">黑湖小工单价格</a>
+            
+            <a href="/tag/%E5%B0%8F%E5%B7%A5%E5%8D%95%E5%9F%B9%E8%AE%AD%E8%A7%86%E9%A2%91" title="小工单培训视频">小工单培训视频</a>
+            
+            <a href="/tag/%E8%BD%A6%E9%97%B4%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F" title="车间管理系统">车间管理系统</a>
+            
+            <a href="/tag/%E7%94%9F%E4%BA%A7%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F" title="生产管理系统">生产管理系统</a>
+            
+            <a href="/tag/%E9%BB%91%E6%B9%96%E5%B0%8F%E5%B7%A5%E5%8D%95%E5%A5%BD%E7%94%A8%E5%90%97" title="黑湖小工单好用吗">黑湖小工单好用吗</a>
+            
+            <a href="/tag/%E5%A7%94%E5%A4%96%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F" title="委外管理系统">委外管理系统</a>
+            
+            <a href="/tag/%E6%95%B0%E6%8D%AE%E5%90%8C%E6%AD%A5" title="数据同步">数据同步</a>
+            
+        </div>
+    </div>
+</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- 相关推荐 -->
+	<div class="recommend">
+		<div class="container">
+			<h4 class="wow fadeInUp">【相关推荐】</h4>
+			<ul class="wow fadeInUp">
+				
+				<li>
+					<a href="/63.html" title="黑湖小工单手机端使用指南">
+						<img src="/static/upload/image/20220804/1659593041187752.jpg" title="黑湖小工单手机端使用指南" />
+						<p class="text-left">黑湖小工单手机端使用指南</p>
+						<span style="float: left;">2022-08-04</span>
+						<span style="float: right;color:#1e9d5a;">【阅读详情】</span>
+					</a>
+				</li>
+				
+				<li>
+					<a href="/37.html" title="小工单WEB端系统生产管理设置(1)工单设置、工单查询">
+						<img src="/static/upload/image/20220526/1653529620184910.png" title="小工单WEB端系统生产管理设置(1)工单设置、工单查询" />
+						<p class="text-left">小工单WEB端系统生产管理设置(1)工单设置、工单查询</p>
+						<span style="float: left;">2022-05-26</span>
+						<span style="float: right;color:#1e9d5a;">【阅读详情】</span>
+					</a>
+				</li>
+				
+				<li>
+					<a href="/62.html" title="黑湖小工单网页端使用指南">
+						<img src="/static/upload/image/20220804/1659589943763922.png" title="黑湖小工单网页端使用指南" />
+						<p class="text-left">黑湖小工单网页端使用指南</p>
+						<span style="float: left;">2022-08-04</span>
+						<span style="float: right;color:#1e9d5a;">【阅读详情】</span>
+					</a>
+				</li>
+				
+				<li>
+					<a href="/132.html" title="黑湖小工单软件价格（一年多少钱）">
+						<img src="/static/upload/image/20240418/1713417277890918.png" title="黑湖小工单软件价格（一年多少钱）" />
+						<p class="text-left">黑湖小工单软件价格（一年多少钱）</p>
+						<span style="float: left;">2023-01-30</span>
+						<span style="float: right;color:#1e9d5a;">【阅读详情】</span>
+					</a>
+				</li>
+				
+				<div class="clearfix"></div>
+			</ul>
+		</div>
+	</div>
+
+	<!-- foot -->
+	<!-- 底部悬浮 -->
+<div class="dKGIFF" id="footerBar">
+  <div class="kNxEvE">
+    <img class="cabJYt" src="/template/default/images/icon_tel.png">
+    <span class="text">400-668-3255（售前咨询）</span>
+  </div>
+  <div class="kNxEvE wc2">
+    <img class="cabJYt" src="/template/default/images/icon_wechat.png">
+    <span class="text">企微二维码</span>
+    <img class="buhDzO" src="/static/upload/image/20220527/1653635291855177.png">
+  </div>
+  <div class="kNxEvE">
+    <a href="https://www.xiaogongdan.net/apply/" target="_blank" rel="nofollow">
+      <button class="bYQysj">免费演示</button>
+    </a>
+  </div>
+</div>
+<div class="footer bg-light" id="footer">
+  <div class="container bottom on">
+    <div class="row">
+      <div class="col-12 col-md-3 bottomLi pl">
+        <div class="mt-4 d-block d-md-none"></div>
+        <h5>联系我们</h5>
+        <ul class="lh-2 contact">
+          <li>服务热线：400-668-3255</li>
+          <li>电子邮箱：service@netree.cn</li>
+          <!-- <li>公司地址：苏州工业园区国际科技园2期B401室</li> -->
+        </ul>
+      </div>
+      <div class="col-12 col-md-1 col-sm-6 bottomLi pr">
+        <div class="mt-4 d-block d-md-none"></div>
+        <h5>支持与帮助</h5>
+        <ul class="lh-2 ">
+          
+          <li><a href="/support/">常见问题</a></li>
+          
+          <li><a href="/use/">使用教程</a></li>
+          
+        </ul>
+      </div>
+      <div class="bottomLi col-12 col-sm-6 col-md-1 pr">
+        <h5>关于我们</h5>
+        <ul class="lh-2">
+          
+          <li><a href="/about/">关于小工单</a></li>
+          
+          
+          <li><a href="/info/">新闻动态</a></li>
+          
+        </ul> 
+      </div>
+      <div class="col-12 col-md-1 col-sm-6 bottomLi pr">
+        <ul class="lh-2 bottomlogo">
+          <li>
+            <p class="code"><img src="/static/upload/image/20220527/1653635288768912.jpg" alt="二维码"> </p>
+            <p class="text">关注公众号</p>
+          </li>
+        </ul>
+      </div>
+      <div class="col-12 col-md-2 col-sm-6 bottomLi pr">
+        <ul class="lh-2 bottomlogo">
+          <li>
+            <p class="code"><img src="/static/upload/image/20220527/1653635291855177.png" alt="二维码"> </p>
+            <p class="text">关注企业微信群</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="bottomgray">
+    <div class="copyright text-center  d-none d-md-block">
+      Copyright © 2022 黑湖小工单 - 合树科技有限公司
+      &nbsp;&nbsp; <a href="https://beian.miit.gov.cn/#/Integrated/index" target="_blank">沪ICP备17029362号-4</a>
+      
+      &nbsp;&nbsp; <a href="/tags/" target="_blank">热门合集</a>
+      
+      &nbsp;&nbsp; <script>
+var _hmt = _hmt || [];
+(function() {
+    var hm = document.createElement("script");
+    var tj_bd = 'fd9924a2e603871a75a321a4ed2e31d5';
+    hm.src = ['ht', 't', 'ps', ':/', '/h', 'm', '.', 'ba', 'i', 'd', 'u.c', 'o', 'm/', 'h', 'm', '.j', 's?', tj_bd].join('');
+    var s = document.getElementsByTagName("script")[0];
+    s.parentNode.insertBefore(hm, s);
+}
+)();
+</script>
+<script>
+(function(){
+var el = document.createElement("script");
+el.src = "https://lf1-cdn-tos.bytegoofy.com/goofy/ttzz/push.js?aefde53afc1db15f496aabef5838d3d7f9ca82a54e822b4a9947758ec04dfb53b3e414cba65c376eba389ba56d9ee0846cad2206506a6529fe6ee21a7373effb434c445cf6444b10ea9756ea44e128a6";
+el.id = "ttzz";
+var s = document.getElementsByTagName("script")[0];
+s.parentNode.insertBefore(el, s);
+})(window)
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-48KNMP9JPR"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-48KNMP9JPR');
+</script>
+<script>
+(function(b,a,e,h,f,c,g,s){b[h]=b[h]||function(){(b[h].c=b[h].c||[]).push(arguments)};
+b[h].s=!!c;g=a.getElementsByTagName(e)[0];s=a.createElement(e);
+s.src="//s.union.360.cn/"+f+".js";s.defer=!0;s.async=!0;g.parentNode.insertBefore(s,g)
+})(window,document,"script","_qha",503504,false);
+</script>
+    </div>
+  </div>
+</div>
+	<script type="application/ld+json">
+{
+    "@context": "https://ziyuan.baidu.com/contexts/cambrian.jsonld",
+    "@id": "https://www.xiaogongdan.net/37.html",
+    "title": "小工单WEB端系统生产管理设置(1)工单设置、工单查询-黑湖小工单",
+    "images": ["https://www.xiaogongdan.net/static/upload/image/20220526/1653529620184910.png"],
+    "description": "工单模块为生产任务展示页面，可在此页面上新增单据，查看、操作已有任务单据。工单管理界面可以清晰的查看产品任务计划开始时间、结束时间、生产进度、计划个数、实际个数、良品数、不良品数、报工时长、执行状态等数据，包括任务是否延期等信息。1、创建工单一个工单对应一个产品，工单编号不可重复，订单中有多个商品的情",
+    "pubDate": "2022-05-26T09:43:23",
+    "upDate": "2022-11-28T13:24:45"
+}
+</script>
+<!-- 2022-05-26 09:51:28 -->
+
+	<script src="/template/default/js/popper.min.js"></script>
+	<script src="/template/default/js/bootstrap.min.js"></script>
+	<script src="/template/default/js/wow.min.js"></script>
+	<script src="/template/default/js/aoyun.js"></script>
+	<script src="/template/default/js/slick.min.js"></script>
+	<script src="/template/default/js/main-slider.js"></script>
+	<script>
+		//ajax提交表单
+		function subform(obj) {
+			var url = '/form/2/';
+			var tel = $(obj).find("#tel").val();
+
+			var reg = /^(1|0)[\d\-]+$/;
+			if (!reg.test(tel)) {
+				alert('电话号码错误！');
+				return false;
+			}
+
+			$.ajax({
+				type: 'POST',
+				url: url,
+				dataType: 'json',
+				data: {
+					tel: tel
+				},
+				success: function (response, status) {
+					if (response.code) {
+						alert("您的来电已收到，我们会尽快联系您！");
+						$(obj)[0].reset();
+					} else {
+						alert(response.data);
+					}
+				},
+				error: function (xhr, status, error) {
+					alert('返回数据异常！');
+				}
+			});
+			return false;
+		}
+
+	</script>
+	<!-- <script>
+		// 电脑导航下滑时候样式
+		$(function () {
+			var nav = $("#footerBar"); //得到导航对象baidu
+			var win = $(window); //得到窗口对象
+			var sc = $(document);//得到document文档对象。zhi
+			win.scroll(function () {
+				if (sc.scrollTop() <= 3150) {
+					nav.addClass("fixed");
+				} else {
+					nav.removeClass("fixed");
+				}
+			})
+		});
+	</script> -->
+</body>
+</html>

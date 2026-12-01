@@ -1,0 +1,118 @@
+<view class="page page--bar">
+  <view wx:if="{{loadingForm && !taskId}}" class="card empty">加载中…</view>
+  <view wx:if="{{error}}" class="error-bar">{{error}}</view>
+
+  <!-- ============ 当前工序 ============ -->
+  <view class="card" wx:if="{{taskId}}">
+    <view class="row">
+      <view class="row__label">工单</view>
+      <view class="row__value">{{woNo || '—'}}</view>
+    </view>
+    <view class="row">
+      <view class="row__label">工序</view>
+      <view class="row__value">{{processName || '—'}}</view>
+    </view>
+    <view class="row">
+      <view class="row__label">剩余可报</view>
+      <view class="row__value">{{remainingQty}}</view>
+    </view>
+  </view>
+  <view class="card" wx:else>
+    <view class="card__title">不用扫码，说一句就行</view>
+    <view class="hint">例如「三号机加工一百二十件，坏了两个」。识别后系统自动找工单和工序，找不到会让你选。</view>
+  </view>
+
+  <!-- ============ 语音区 ============ -->
+  <view class="voice">
+    <view class="voice__bubble" wx:if="{{voiceText}}">
+      <view class="voice__head">
+        <text class="voice__label">识别结果</text>
+        <text wx:if="{{voiceStatusLabel}}" class="tag tag--warn">{{voiceStatusLabel}}</text>
+      </view>
+      <view class="voice__text">{{voiceText}}</view>
+      <view class="voice__tags" wx:if="{{filledTags.length}}">
+        <text wx:for="{{filledTags}}" wx:key="*this" class="tag tag--done">{{item}}</text>
+      </view>
+    </view>
+
+    <view wx:if="{{degradedText}}" class="warn-bar">{{degradedText}}</view>
+
+    <view class="mic {{recording ? 'mic--on' : ''}} {{(!voiceEnabled || transcribing || parsing) ? 'mic--off' : ''}}"
+          bindtouchstart="onPressStart" bindtouchend="onPressEnd" bindtouchcancel="onPressEnd">
+      <view class="mic__icon">{{recording ? '●' : '🎙'}}</view>
+      <view class="mic__label">{{micLabel}}</view>
+      <view wx:if="{{recording}}" class="mic__clock">{{recordClock}}</view>
+    </view>
+
+    <view class="hint voice__hint">{{voiceHint}}</view>
+  </view>
+
+  <!-- ============ 澄清 ============ -->
+  <view class="card" wx:if="{{questions.length}}">
+    <view class="card__title">还需要确认</view>
+    <view wx:for="{{questions}}" wx:key="field" class="question">· {{item.question}}</view>
+    <view wx:if="{{taskCandidates.length}}" class="cands">
+      <view wx:for="{{taskCandidates}}" wx:key="taskId" class="cand"
+            data-id="{{item.taskId}}" bindtap="onPickCandidate">
+        <view class="cand__title">{{item.processName || '工序'}} <text class="tag">{{item.statusLabel || item.status}}</text></view>
+        <view class="cand__sub">计划 {{item.planQty}} · 已报 {{item.goodQty}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ============ 数量 ============ -->
+  <view class="card">
+    <view class="card__title">报工数量</view>
+
+    <view class="field">
+      <view class="field__label">合格数</view>
+      <input class="input input--qty" type="digit" value="{{goodQty}}"
+             placeholder="0" bindinput="onGoodInput" />
+    </view>
+
+    <view class="field">
+      <view class="field__label">不良数</view>
+      <input class="input input--qty" type="digit" value="{{defectQty}}"
+             placeholder="0" bindinput="onDefectInput" />
+    </view>
+
+    <view class="field" wx:if="{{defectQtyNum > 0}}">
+      <view class="field__label">不良原因（必选）</view>
+      <picker range="{{defectNames}}" value="{{defectIndex}}" bindchange="onDefectItemChange">
+        <view class="picker">
+          {{defectIndex >= 0 ? defectNames[defectIndex] : '请选择不良项'}}
+          <text class="picker__arrow">›</text>
+        </view>
+      </picker>
+    </view>
+
+    <view wx:if="{{showManual}}">
+      <view class="field">
+        <view class="field__label">语音不可用？手打一句话</view>
+        <textarea class="textarea" value="{{manualText}}" auto-height maxlength="200"
+                  placeholder="例如：三号机加工120件坏了2件" bindinput="onManualInput" />
+      </view>
+      <view class="btn btn--ghost btn--sm" bindtap="onManualParse">解析这句话</view>
+    </view>
+    <view wx:else class="hint" bindtap="onToggleManual">语音用不了？点这里手打</view>
+  </view>
+
+  <!-- ============ 工资预览 ============ -->
+  <view class="card preview" wx:if="{{taskId}}">
+    <view class="row">
+      <view class="row__label">预计计件工资</view>
+      <view class="row__value preview__wage">¥{{preview.wage}}</view>
+    </view>
+    <view wx:if="{{preview.priceMissing}}" class="hint">该产品/工序还没有计价规则，提交后由主管补算。</view>
+    <view wx:if="{{preview.overReport}}" class="warn-bar">合格数已超过剩余可报数量，请复核。</view>
+  </view>
+
+  <view wx:if="{{forceHint}}" class="warn-bar">{{forceHint}}</view>
+</view>
+
+<!-- ============ 底部提交 ============ -->
+<view class="bottom-bar">
+  <view class="btn btn--primary btn--lg {{(!canSubmit || submitting) ? 'btn--disabled' : ''}}" bindtap="onSubmit">
+    {{submitting ? '提交中…' : (forceSubmit ? '确认无误，仍然提交' : '确认提交报工')}}
+  </view>
+</view>

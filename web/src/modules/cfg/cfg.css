@@ -1,0 +1,952 @@
+/* CFG 自定义配置模块共享样式（全局，类名统一 cfg- 前缀） */
+
+/*
+ * 配置中心的按钮令牌。
+ * 必须声明在 :root：抽屉/弹窗通过 Teleport 挂到 body，拿不到 .cfg-page 上的局部变量。
+ */
+:root {
+  /* 主按钮：品牌橙渐变 + 内高光 + 双层投影 */
+  --cfg-grad-primary: linear-gradient(180deg, #F97E38 0%, #F2681F 100%);
+  --cfg-grad-primary-hover: linear-gradient(180deg, #FA8C4B 0%, #F2681F 100%);
+  --cfg-grad-primary-active: linear-gradient(180deg, #D9540F 0%, #B8430F 100%);
+  --cfg-grad-danger: linear-gradient(180deg, #f04438 0%, #d92d20 100%);
+  --cfg-grad-danger-hover: linear-gradient(180deg, #f97066 0%, #e02a1e 100%);
+  --cfg-shadow-primary: 0 1px 2px rgba(140, 51, 5, 0.28), 0 6px 14px -6px rgba(242, 104, 31, 0.55);
+  --cfg-shadow-primary-hover: 0 2px 4px rgba(140, 51, 5, 0.3), 0 10px 20px -8px rgba(242, 104, 31, 0.65);
+  --cfg-inset-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+
+  /* 柔和浅橙底：次级按钮 / soft 按钮 / 行内 brand 胶囊 */
+  --cfg-soft-bg: #FFF2E9;
+  --cfg-soft-bg-hover: #FFE6D6;
+  --cfg-soft-bg-active: #FFD8BE;
+  --cfg-soft-border: rgba(242, 104, 31, 0.28);
+  --cfg-soft-fg: #A33C08;
+
+  /* 语义色 */
+  --cfg-warn-fg: #8A6300;
+  --cfg-warn-bg: rgba(224, 161, 0, 0.14);
+  --cfg-warn-border: rgba(224, 161, 0, 0.42);
+  --cfg-danger: #d92d20;
+  --cfg-danger-bg: rgba(217, 45, 32, 0.1);
+  --cfg-danger-border: rgba(217, 45, 32, 0.34);
+
+  /* 形状与焦点 */
+  --cfg-r-btn: var(--r-nav);
+  --cfg-chip-h: 26px;
+  --cfg-chip-r: var(--r-full);
+  --cfg-ring: 0 0 0 3px rgba(242, 104, 31, 0.28);
+
+  /* 面板 / 列表 / 卡片层次 */
+  --cfg-grad-panel-head: linear-gradient(180deg, #FFFCFA 0%, #FDF4ED 100%);
+  --cfg-list-track: #f7f6f5;
+  --cfg-card-shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
+  --cfg-card-shadow-hover: 0 6px 16px -6px rgba(16, 24, 40, 0.16);
+  --cfg-list-active-shadow: 0 4px 12px -4px rgba(242, 104, 31, 0.42);
+  --cfg-kv-line: rgba(0, 0, 0, 0.06);
+  --cfg-meter-bar: linear-gradient(90deg, #F97E38 0%, #D9540F 100%);
+}
+
+.cfg-page {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: calc(100vh - var(--header-h) - var(--page-title-h));
+}
+
+.cfg-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  min-height: var(--toolbar-h);
+  padding: var(--sp-2) var(--content-pad);
+  border-bottom: 1px solid var(--line-strong);
+  background: var(--surface);
+}
+
+.cfg-head__left {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--sp-3);
+  min-width: 0;
+}
+
+.cfg-head__right {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+.cfg-body {
+  display: grid;
+  gap: var(--sp-4);
+  padding: var(--sp-4) var(--content-pad);
+  align-content: start;
+}
+
+.cfg-body--single { grid-template-columns: minmax(0, 1fr); }
+.cfg-body--two { grid-template-columns: 320px minmax(0, 1fr); }
+.cfg-body--right { grid-template-columns: minmax(0, 1fr) 280px; }
+.cfg-body--three { grid-template-columns: 320px minmax(0, 1fr) 280px; }
+
+@media (max-width: 1366px) {
+  .cfg-body--three { grid-template-columns: 280px minmax(0, 1fr) 260px; }
+}
+
+@media (max-width: 1200px) {
+  .cfg-body--three,
+  .cfg-body--right { grid-template-columns: minmax(0, 1fr); }
+  .cfg-body--two { grid-template-columns: 260px minmax(0, 1fr); }
+}
+
+.cfg-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  min-width: 0;
+}
+
+.cfg-panel {
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: var(--cfg-card-shadow);
+  overflow: hidden;
+}
+
+.cfg-panel__head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  min-height: 46px;
+  padding: 0 14px 0 18px;
+  border-bottom: 1px solid var(--line);
+  background: var(--cfg-grad-panel-head);
+  color: var(--text-1);
+  font-size: var(--fs-14, 14px);
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.cfg-panel__head::before {
+  position: absolute;
+  top: 50%;
+  left: 10px;
+  width: 3px;
+  height: 16px;
+  border-radius: 2px;
+  background: var(--cfg-grad-primary);
+  content: '';
+  transform: translateY(-50%);
+}
+
+/* 面板标题行内的数量 / 副标题：保持轻量，不抢标题 */
+.cfg-panel__head .cfg-muted {
+  color: var(--text-3);
+  font-size: var(--fs-12);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.cfg-panel__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  padding: var(--sp-3);
+}
+
+.cfg-panel__body--tight { padding: 0; }
+
+.cfg-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  min-width: 0;
+  font-size: var(--fs-13);
+}
+
+.cfg-field__label { color: var(--text-1); font-weight: 600; }
+
+.cfg-field__label em {
+  margin-right: 2px;
+  color: var(--danger);
+  font-style: normal;
+}
+
+.cfg-field__hint { color: var(--text-3); font-size: var(--fs-12); }
+.cfg-field__error { color: var(--danger); font-size: var(--fs-12); }
+
+.cfg-input,
+.cfg-select,
+.cfg-textarea {
+  box-sizing: border-box;
+  width: 100%;
+  height: 34px;
+  padding: 0 var(--sp-2);
+  border: 1px solid var(--border-control);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text-1);
+  font: inherit;
+  transition:
+    border-color var(--dur-fast) var(--ease-standard),
+    box-shadow var(--dur-fast) var(--ease-standard);
+}
+
+.cfg-input:hover,
+.cfg-select:hover,
+.cfg-textarea:hover { border-color: var(--cfg-soft-border); }
+
+.cfg-select {
+  padding-right: 28px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%235A5A5A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 9px center;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.cfg-input:focus,
+.cfg-select:focus,
+.cfg-textarea:focus {
+  border-color: var(--brand-500);
+  outline: none;
+  box-shadow: var(--ring-field);
+}
+
+.cfg-input:disabled,
+.cfg-select:disabled,
+.cfg-textarea:disabled,
+.cfg-input[readonly] {
+  background: var(--fill-2);
+  color: var(--text-3);
+}
+
+.cfg-textarea {
+  height: auto;
+  min-height: 72px;
+  padding: var(--sp-2);
+  border-radius: 6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: var(--fs-12);
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.cfg-textarea--mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+.cfg-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: calc(100vh - 240px);
+  padding: 6px;
+  overflow-y: auto;
+  border-radius: 8px;
+  background: var(--cfg-list-track);
+}
+
+.cfg-list__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 1px 1px rgba(16, 24, 40, 0.03);
+  color: var(--text-2);
+  cursor: pointer;
+  font-size: var(--fs-13);
+  text-align: left;
+  transition:
+    background-color var(--dur-fast) var(--ease-standard),
+    border-color var(--dur-fast) var(--ease-standard),
+    box-shadow var(--dur-fast) var(--ease-standard),
+    color var(--dur-fast) var(--ease-standard),
+    transform var(--dur-fast) var(--ease-standard);
+}
+
+.cfg-list__item:hover {
+  border-color: var(--cfg-soft-border);
+  background: #FFFCFA;
+  box-shadow: var(--cfg-card-shadow-hover);
+  transform: translateX(1px);
+}
+
+.cfg-list__item.is-active {
+  position: relative;
+  border-color: rgba(242, 104, 31, 0.45);
+  background: linear-gradient(90deg, #FFF2E9 0%, #FFFCFA 100%);
+  box-shadow: var(--cfg-list-active-shadow);
+  color: var(--cfg-soft-fg);
+  font-weight: 600;
+}
+
+.cfg-list__item.is-active::before {
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: -1px;
+  width: 3px;
+  border-radius: 0 2px 2px 0;
+  background: var(--brand-500);
+  content: '';
+}
+
+/* 列表项左侧图标：浅绿圆角方块，选中时变实心渐变 */
+.cfg-list__icon {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--cfg-soft-bg);
+  color: var(--cfg-soft-fg);
+  transition:
+    background-color var(--dur-fast) var(--ease-standard),
+    color var(--dur-fast) var(--ease-standard);
+}
+
+.cfg-list__item.is-active .cfg-list__icon {
+  background: var(--cfg-grad-primary);
+  color: var(--text-on-brand);
+  box-shadow: var(--cfg-inset-highlight);
+}
+
+/* 列表项右侧计数胶囊 */
+.cfg-list__count {
+  flex: 0 0 auto;
+  min-width: 22px;
+  padding: 0 6px;
+  border-radius: var(--cfg-chip-r);
+  background: var(--fill-2);
+  color: var(--text-2);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  line-height: 18px;
+  text-align: center;
+}
+
+.cfg-list__item.is-active .cfg-list__count {
+  background: var(--cfg-soft-bg-hover);
+  color: var(--cfg-soft-fg);
+}
+
+/* 列表分组标题：小号加粗黑体 + 右侧渐隐细线 */
+.cfg-list__group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 6px 3px;
+  color: var(--text-1);
+  font-size: var(--fs-12);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.cfg-list__group::after {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--line-strong) 0%, transparent 100%);
+  content: '';
+}
+
+.cfg-list__group:first-child { padding-top: 2px; }
+
+/* 列表项小徽章（如「默认」） */
+.cfg-list__badge {
+  flex: 0 0 auto;
+  padding: 0 6px;
+  border: 1px solid var(--cfg-soft-border);
+  border-radius: var(--cfg-chip-r);
+  background: var(--cfg-soft-bg);
+  color: var(--cfg-soft-fg);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 16px;
+}
+
+/* 列表项右侧的等宽示例文本（如单号样例） */
+.cfg-list__sample {
+  flex: 0 0 auto;
+  max-width: 120px;
+  padding: 1px 6px;
+  overflow: hidden;
+  border-radius: var(--cfg-chip-r);
+  background: var(--fill-2);
+  color: var(--text-2);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cfg-list__item.is-active .cfg-list__sample {
+  background: var(--cfg-soft-bg-hover);
+  color: var(--cfg-soft-fg);
+}
+
+/* 列表项序号（1/2/3 圆形标记） */
+.cfg-list__rank {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--cfg-soft-border);
+  border-radius: 50%;
+  background: var(--cfg-soft-bg);
+  color: var(--cfg-soft-fg);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.cfg-list__item.is-active .cfg-list__rank {
+  border-color: transparent;
+  background: var(--cfg-grad-primary);
+  color: var(--text-on-brand);
+}
+
+.cfg-list__item-main {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cfg-list__item-sub {
+  display: block;
+  color: var(--text-3);
+  font-size: var(--fs-12);
+  font-weight: 400;
+}
+
+.cfg-list__item-ops { display: flex; align-items: center; gap: var(--sp-1); }
+
+.cfg-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.cfg-stack { display: flex; flex-direction: column; gap: var(--sp-2); }
+
+.cfg-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  padding: 6px 0;
+  border-bottom: 1px dashed var(--cfg-kv-line);
+  color: var(--text-2);
+  font-size: var(--fs-13);
+}
+
+.cfg-row:last-child { border-bottom: 0; }
+
+/* 行首名称（字段名、规则名等）：加粗加黑，与右侧值拉开层次 */
+.cfg-row > span:first-child {
+  color: var(--text-1);
+  font-weight: 600;
+}
+
+/* 键值行：左侧加粗标签，右侧深色值 */
+.cfg-kv { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); }
+.cfg-kv__label { flex: 0 0 auto; color: var(--text-2); font-size: var(--fs-12); font-weight: 600; }
+.cfg-kv__value { color: var(--text-1); font-weight: 600; text-align: right; }
+
+.cfg-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: var(--fs-12);
+}
+
+.cfg-muted { color: var(--text-3); font-size: var(--fs-12); }
+.cfg-strong { color: var(--text-1); font-weight: 700; }
+.cfg-danger { color: var(--danger); }
+
+.cfg-taglist { display: flex; flex-wrap: wrap; gap: var(--sp-1); }
+
+.cfg-offline {
+  margin: var(--sp-2) var(--content-pad) 0;
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--warn);
+  border-radius: var(--r-sm);
+  background: var(--warn-soft);
+  color: var(--text-1);
+  font-size: var(--fs-12);
+}
+
+.cfg-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+/* 表格「操作」列：行内胶囊容器，右对齐、不换行 */
+.cfg-ops {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+/* 列宽较大的操作列（编辑/启用/删除三枚胶囊） */
+.cfg-ops--wide { gap: 4px; }
+
+/* 兼容保留：旧的行内文字按钮，新页面请使用 CfgAction 组件 */
+.cfg-link {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--link-action);
+  cursor: pointer;
+  font: inherit;
+  font-size: var(--fs-13);
+}
+
+.cfg-link:disabled { color: var(--text-3); cursor: not-allowed; }
+.cfg-link--danger { color: var(--danger); }
+
+.cfg-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-2);
+  cursor: pointer;
+  font-size: var(--fs-13);
+  transition: color var(--dur-fast) var(--ease-standard);
+}
+
+.cfg-check:hover { color: var(--text-1); }
+
+.cfg-check input[type='checkbox'] {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  accent-color: var(--brand-500);
+}
+
+.cfg-empty {
+  padding: var(--sp-6);
+  border: 1px dashed var(--line-strong);
+  border-radius: 8px;
+  background: var(--cfg-list-track);
+  color: var(--text-3);
+  font-size: var(--fs-13);
+  text-align: center;
+}
+
+.cfg-phone {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mob-gap);
+  box-sizing: border-box;
+  width: 375px;
+  max-width: 100%;
+  height: 667px;
+  padding: 16px;
+  overflow-y: auto;
+  border: 8px solid #1b1b1b;
+  border-radius: 24px;
+  background: var(--canvas);
+}
+
+.cfg-phone__card {
+  padding: var(--sp-3);
+  border-radius: var(--mob-r);
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+}
+
+.cfg-phone__title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--text-1);
+  font-size: var(--fs-16);
+  font-weight: 700;
+}
+
+.cfg-phone__fields {
+  margin-top: var(--sp-1);
+  color: var(--text-3);
+  font-size: var(--fs-12);
+}
+
+.cfg-preview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  min-height: 240px;
+  padding: var(--sp-4);
+  border: 1px dashed var(--border-control);
+  border-radius: 8px;
+  background: var(--canvas);
+  overflow: auto;
+}
+
+/* 预览区单条字段卡：浅绿描边 + 类型徽标 */
+.cfg-preview-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  padding: 8px 10px;
+  border: 1px solid var(--cfg-soft-border);
+  border-radius: 8px;
+  background: #FFFCFA;
+  font-size: var(--fs-13);
+}
+
+.cfg-preview-card__label { min-width: 0; overflow: hidden; color: var(--text-1); font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+
+.cfg-preview-card__type {
+  flex: 0 0 auto;
+  padding: 0 6px;
+  border-radius: var(--cfg-chip-r);
+  background: var(--cfg-soft-bg);
+  color: var(--cfg-soft-fg);
+  font-size: 11px;
+  line-height: 18px;
+}
+
+/* 行内布尔开关（进报表 / 可筛选）：点击即切换 */
+.cfg-flag {
+  min-width: 34px;
+  padding: 1px 8px;
+  border: 1px solid var(--border-control);
+  border-radius: var(--cfg-chip-r);
+  background: var(--surface);
+  color: var(--text-3);
+  font-size: var(--fs-xs);
+  line-height: 18px;
+  cursor: pointer;
+}
+
+.cfg-flag.is-on {
+  border-color: var(--cfg-soft-border);
+  background: var(--cfg-soft-bg);
+  color: var(--cfg-soft-fg);
+  font-weight: 600;
+}
+
+/* 代码 / 模板预览块 */
+.cfg-preview-code {
+  max-height: 260px;
+  margin: 0;
+  padding: var(--sp-3);
+  overflow: auto;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--fill-2);
+  color: var(--text-1);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: var(--fs-12);
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+.cfg-canvas {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  min-height: 320px;
+  padding: var(--sp-3);
+  border: 1px dashed var(--border-control);
+  border-radius: var(--r-sm);
+  background: var(--canvas);
+}
+
+.cfg-canvas__group {
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+}
+
+.cfg-canvas__group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  min-height: var(--ctl-h);
+  padding: 0 var(--sp-3);
+  border-bottom: 1px solid var(--line);
+  color: var(--text-1);
+  font-size: var(--fs-14, 14px);
+  font-weight: 700;
+}
+
+/* 分组名称输入框本身就是一个标题：加粗加黑 */
+.cfg-canvas__group-head .cfg-input {
+  color: var(--text-1);
+  font-size: var(--fs-14, 14px);
+  font-weight: 700;
+}
+
+.cfg-canvas__fields {
+  display: grid;
+  gap: var(--sp-2);
+  padding: var(--sp-3);
+}
+
+.cfg-canvas__field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  min-height: var(--ctl-h);
+  padding: 0 var(--sp-2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: 0 1px 1px rgba(16, 24, 40, 0.03);
+  color: var(--text-2);
+  font-size: var(--fs-13);
+}
+
+/* 画布字段名称：加粗加黑，与右侧操作按钮区分 */
+.cfg-canvas__field > span:first-child {
+  color: var(--text-1);
+  font-weight: 600;
+}
+
+.cfg-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  padding: 3px 10px;
+  border: 1px solid var(--cfg-soft-border);
+  border-radius: var(--r-full);
+  background: var(--cfg-soft-bg);
+  color: var(--cfg-soft-fg);
+  cursor: pointer;
+  font-size: var(--fs-12);
+  transition:
+    background-color var(--dur-fast) var(--ease-standard),
+    border-color var(--dur-fast) var(--ease-standard),
+    color var(--dur-fast) var(--ease-standard);
+}
+
+.cfg-chip:hover {
+  border-color: var(--brand-500);
+  background: var(--cfg-soft-bg-hover);
+  color: var(--cfg-soft-fg);
+}
+
+.cfg-chip--static { cursor: default; }
+.cfg-chip--static:hover { background: var(--cfg-soft-bg); }
+
+/* 红色强调 chip（CFG-02 新建布局的「新建中」标识） */
+.cfg-chip--danger {
+  border-color: rgba(217, 45, 32, 0.45);
+  background: var(--danger-soft);
+  color: var(--danger);
+  font-weight: 700;
+}
+
+.cfg-chip--danger:hover {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+/* 醒目红色提示条：醒目底色 + 左侧红色色条，用于需要立刻被看到的提醒 */
+.cfg-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-3);
+  padding: 10px 12px;
+  border: 1px solid rgba(217, 45, 32, 0.38);
+  border-left: 4px solid var(--danger);
+  border-radius: var(--r-xs);
+  background: var(--danger-soft);
+  box-shadow: 0 6px 18px -10px rgba(217, 45, 32, 0.65);
+  color: var(--danger);
+  font-size: var(--fs-13);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.cfg-alert__icon {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: var(--danger);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.cfg-alert__text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.cfg-alert__close {
+  flex: 0 0 auto;
+  border: 0;
+  background: transparent;
+  color: var(--danger);
+  cursor: pointer;
+  font-size: var(--fs-15);
+  line-height: 1;
+  opacity: 0.75;
+}
+
+.cfg-alert__close:hover { opacity: 1; }
+
+/* ---------------------------------------------------------------- 统计与表格（CFG-09） */
+.cfg-stats {
+  display: grid;
+  gap: var(--sp-3);
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.cfg-stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  padding: var(--sp-3);
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: var(--cfg-card-shadow);
+}
+
+.cfg-stat__label { color: var(--text-1); font-size: var(--fs-13); font-weight: 600; }
+
+.cfg-stat__head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cfg-stat__icon {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: var(--cfg-soft-bg);
+  color: var(--cfg-soft-fg);
+}
+
+.cfg-stat__value {
+  color: var(--text-1);
+  font-size: var(--fs-20, 20px);
+  font-weight: 700;
+}
+
+.cfg-meter {
+  height: 6px;
+  overflow: hidden;
+  border-radius: var(--r-full);
+  background: var(--line);
+}
+
+.cfg-meter__bar {
+  height: 100%;
+  border-radius: var(--r-full);
+  background: var(--cfg-meter-bar);
+  transition: width 0.2s ease;
+}
+
+.cfg-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-13);
+}
+
+.cfg-table th,
+.cfg-table td {
+  padding: var(--sp-2) var(--sp-3);
+  border-bottom: 1px solid var(--line);
+  color: var(--text-2);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.cfg-table th {
+  color: var(--text-1);
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  background: var(--fill-2);
+}
+
+.cfg-table tbody tr { transition: background-color var(--dur-fast) var(--ease-standard); }
+.cfg-table tbody tr:hover td { background: #FFFCFA; }
+
+.cfg-table tr.is-active td {
+  background: var(--brand-50);
+  color: var(--brand-ink);
+}
+
+.cfg-table tr.is-active td:first-child {
+  box-shadow: inset 3px 0 0 var(--brand-500);
+  font-weight: 600;
+}
+
+/* ---------------------------------------------------------------- 手机预览补充（CFG-08） */
+.cfg-phone__bar {
+  flex: none;
+  padding: var(--sp-2) 0;
+  color: var(--text-1);
+  font-size: var(--fs-14, 14px);
+  font-weight: 700;
+  text-align: center;
+}
+
+.cfg-phone__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--sp-2);
+  min-height: 0;
+}
+
+.cfg-phone__card-title { color: var(--text-1); font-size: var(--fs-13); font-weight: 700; }
+
+.cfg-phone__card-value {
+  display: block;
+  margin-top: var(--sp-1);
+  color: var(--text-3);
+  font-size: var(--fs-12);
+}
+
+.cfg-phone__actions {
+  display: flex;
+  flex: none;
+  gap: var(--sp-2);
+  padding-top: var(--sp-2);
+}
+
+.cfg-phone__action {
+  flex: 1;
+  padding: var(--sp-1) 0;
+  border-radius: var(--r-sm);
+  background: var(--brand-500);
+  color: #fff;
+  font-size: var(--fs-12);
+  text-align: center;
+}

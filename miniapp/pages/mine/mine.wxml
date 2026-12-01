@@ -1,0 +1,53 @@
+<view class="page">
+  <view wx:if="{{error}}" class="error-bar">{{error}}</view>
+
+  <view class="card who">
+    <view class="who__avatar">{{avatarText}}</view>
+    <view class="who__main">
+      <view class="who__name">{{displayName}}</view>
+      <view class="who__sub">{{account}} · {{tenantName || tenantCode}}</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card__title">工牌</view>
+    <view wx:if="{{bound}}">
+      <view class="row">
+        <view class="row__label">工号</view>
+        <view class="row__value">{{employee.employeeNo}}</view>
+      </view>
+      <view class="row">
+        <view class="row__label">姓名</view>
+        <view class="row__value">{{employee.name}}</view>
+      </view>
+      <view class="btn btn--ghost btn--sm" bindtap="goBind">换绑 / 解绑</view>
+    </view>
+    <view wx:else>
+      <view class="empty">还没绑定工牌</view>
+      <view class="btn btn--primary btn--sm" bindtap="goBind">去绑定</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card__title">角色与权限</view>
+    <view class="row">
+      <view class="row__label">角色</view>
+      <view class="row__value">{{roleText}}</view>
+    </view>
+    <view class="perm" wx:if="{{permissions.length}}">
+      <text wx:for="{{permissions}}" wx:key="*this" class="tag">{{item}}</text>
+    </view>
+    <view class="hint" wx:else>当前账号没有配置任何权限，请联系管理员。</view>
+  </view>
+
+  <view class="card">
+    <view class="card__title">快捷入口</view>
+    <view class="row" bindtap="goReports">
+      <view class="row__label">我的报工</view>
+      <view class="row__value">›</view>
+    </view>
+  </view>
+
+  <view class="btn btn--danger" bindtap="onLogout">退出登录</view>
+  <view class="hint" style="text-align:center">版本 {{version}}</view>
+</view>

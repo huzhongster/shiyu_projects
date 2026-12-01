@@ -1,0 +1,838 @@
+/**
+ * 基础数据（BAS-01 / BAS-02）页面专有样式。
+ *
+ * 面板、字段、按钮、表格一律复用 `cfg.css`；这里只补它没有的：
+ * 表单栅格、换算关系展示行、只读标记、单位选择行编辑器。
+ */
+
+/* ---------------------------------------------------------------- 表单栅格 */
+.bas-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-3) var(--sp-4);
+}
+
+.bas-form-grid--full > * {
+  grid-column: 1 / -1;
+}
+
+/* ---------------------------------------------------------------- 说明条 */
+.bas-hint {
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-sm, 6px);
+  color: var(--text-2);
+  background: var(--fill-2);
+  font-size: var(--fs-12);
+  line-height: 1.7;
+}
+
+.bas-hint b {
+  color: var(--text-1);
+}
+
+/* ---------------------------------------------------------------- 换算关系 */
+.bas-ratio {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-1);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.bas-ratio__eq {
+  color: var(--text-3);
+  font-weight: 400;
+}
+
+.bas-ratio__aux {
+  color: var(--text-2);
+  font-weight: 500;
+}
+
+/* ---------------------------------------------------------------- 单位行编辑 */
+.bas-unit-row input.cfg-input {
+  width: 100%;
+  height: var(--ctl-h-sm, 30px);
+  padding: 0 8px;
+  text-align: right;
+}
+
+.bas-unit-row input.cfg-input[readonly] {
+  background: var(--fill-2);
+  color: var(--text-3);
+}
+
+.bas-unit-row td {
+  vertical-align: middle;
+}
+
+.bas-unit-row .cfg-select {
+  height: var(--ctl-h-sm, 30px);
+  min-width: 140px;
+}
+
+.bas-flag {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 999px;
+  color: var(--brand-ink);
+  background: var(--brand-50, #FFF4EC);
+  font-size: var(--fs-12);
+  font-weight: 600;
+}
+
+.bas-flag--muted {
+  color: var(--text-3);
+  background: var(--fill-2);
+  font-weight: 500;
+}
+
+/* ---------------------------------------------------------------- 左右两栏 */
+.bas-product-list {
+  max-height: 520px;
+  overflow-y: auto;
+}
+
+.bas-product-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  padding: var(--sp-2) var(--sp-3);
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-standard);
+}
+
+.bas-product-item:hover {
+  background: var(--fill-2);
+}
+
+.bas-product-item.is-active {
+  background: var(--brand-50, #FFF4EC);
+  box-shadow: inset 3px 0 0 var(--brand-500, #F2681F);
+}
+
+.bas-product-item__name {
+  overflow: hidden;
+  color: var(--text-1);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bas-product-item__meta {
+  display: flex;
+  gap: var(--sp-2);
+  color: var(--text-3);
+  font-size: var(--fs-12);
+}
+
+.bas-empty-state {
+  padding: var(--sp-8) var(--sp-4);
+  color: var(--text-3);
+  text-align: center;
+  font-size: var(--fs-13);
+}
+
+/* ---------------------------------------------------------------- 产品档案表单 */
+.bas-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  padding: var(--sp-4);
+}
+
+.bas-form__row {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.bas-form__row > span {
+  color: var(--text-2);
+  font-size: var(--fs-13);
+}
+
+.bas-form__row > input,
+.bas-form__row > select {
+  width: 100%;
+}
+
+/* ================================================================ 以下为
+   BAS-03 ~ BAS-13 升级新增：指标条、左列表、详情块、明细行子表、状态小件。 */
+
+.bas-form-grid--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* ---------------------------------------------------------------- 指标条 */
+.bas-stats {
+  margin-bottom: var(--sp-3);
+}
+
+.bas-stat--brand .cfg-stat__icon {
+  background: var(--brand-50);
+  color: var(--brand-ink);
+}
+
+.bas-stat--warn .cfg-stat__icon {
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+
+.bas-stat--danger .cfg-stat__icon {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.cfg-stat__value small,
+.bas-strip__value small {
+  margin-left: 3px;
+  color: var(--text-3);
+  font-size: var(--fs-12);
+  font-weight: 500;
+}
+
+/* 单行紧凑条：双栏工作台页用它替代卡片，避免挤压右侧详情 */
+.bas-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2) var(--sp-5);
+  align-items: center;
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.bas-strip__cell {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+}
+
+.bas-strip__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-2);
+  font-size: var(--fs-12);
+  white-space: nowrap;
+}
+
+.bas-strip__value {
+  color: var(--text-1);
+  font-size: var(--fs-16, 16px);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.bas-tone--brand {
+  color: var(--brand-ink);
+}
+
+.bas-tone--warn {
+  color: var(--warn);
+}
+
+.bas-tone--danger {
+  color: var(--danger);
+}
+
+/* ---------------------------------------------------------------- 空态 */
+.bas-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-8) var(--sp-4);
+  color: var(--text-3);
+  text-align: center;
+}
+
+.bas-empty__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--r-full);
+  background: var(--fill-2);
+  color: var(--text-3);
+}
+
+.bas-empty__title {
+  margin: 0;
+  color: var(--text-2);
+  font-size: var(--fs-13);
+  font-weight: 600;
+}
+
+.bas-empty__hint {
+  max-width: 360px;
+  margin: 0;
+  font-size: var(--fs-12);
+  line-height: 1.7;
+}
+
+.bas-empty--compact {
+  flex-direction: row;
+  justify-content: center;
+  gap: var(--sp-2);
+  padding: var(--sp-3);
+}
+
+.bas-empty--compact .bas-empty__icon {
+  width: 28px;
+  height: 28px;
+}
+
+.bas-empty--compact .bas-empty__title {
+  font-size: var(--fs-12);
+  font-weight: 500;
+}
+
+/* ---------------------------------------------------------------- 左栏列表 */
+.bas-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 620px;
+  overflow-y: auto;
+  padding: var(--sp-2);
+}
+
+.bas-rail__item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  width: 100%;
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease-standard),
+    border-color var(--dur-fast) var(--ease-standard);
+}
+
+.bas-rail__item:hover {
+  background: var(--fill-2);
+}
+
+.bas-rail__item.is-active {
+  border-color: var(--brand-500);
+  background: var(--brand-50);
+}
+
+.bas-rail__main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+
+.bas-rail__name {
+  overflow: hidden;
+  color: var(--text-1);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bas-rail__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  color: var(--text-3);
+  font-size: var(--fs-12);
+}
+
+.bas-rail__empty {
+  padding: var(--sp-6) var(--sp-3);
+  color: var(--text-3);
+  text-align: center;
+  font-size: var(--fs-12);
+}
+
+/* ---------------------------------------------------------------- 详情块 */
+.bas-detail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+.bas-detail__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+}
+
+.bas-detail__title {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+
+.bas-detail__title h3 {
+  margin: 0;
+  color: var(--text-1);
+  font-size: var(--fs-16);
+  font-weight: 700;
+}
+
+.bas-detail__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.bas-detail__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--sp-2) var(--sp-4);
+}
+
+/* ---------------------------------------------------------------- 小件 */
+.bas-code {
+  padding: 1px 6px;
+  border-radius: var(--r-sm);
+  color: var(--brand-ink);
+  background: var(--brand-50);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: var(--fs-12);
+  font-weight: 600;
+}
+
+.bas-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 7px;
+  border-radius: var(--r-full);
+  color: var(--text-2);
+  background: var(--fill-2);
+  font-size: var(--fs-12);
+  white-space: nowrap;
+}
+
+.bas-chip--brand {
+  color: var(--brand-ink);
+  background: var(--brand-50);
+}
+
+.bas-chip--warn {
+  color: var(--warn);
+  background: var(--warn-soft);
+}
+
+.bas-chip--danger {
+  color: var(--danger);
+  background: var(--danger-soft);
+}
+
+.bas-meter {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-width: 120px;
+}
+
+.bas-meter__track {
+  flex: 1 1 auto;
+  height: 6px;
+  overflow: hidden;
+  border-radius: var(--r-full);
+  background: var(--line);
+}
+
+.bas-meter__bar {
+  height: 100%;
+  border-radius: var(--r-full);
+  background: var(--brand-500);
+  transition: width 0.2s ease;
+}
+
+.bas-meter__text {
+  flex: 0 0 auto;
+  color: var(--text-2);
+  font-size: var(--fs-12);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------------- 明细子表 */
+.bas-lines {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+
+.bas-lines__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+}
+
+.bas-lines__title {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--sp-2);
+  color: var(--text-1);
+  font-size: var(--fs-13);
+  font-weight: 700;
+}
+
+.bas-lines__title small {
+  color: var(--text-3);
+  font-size: var(--fs-12);
+  font-weight: 500;
+}
+
+.bas-lines__ops {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.bas-lines__scroll {
+  overflow: auto;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.bas-lines__table {
+  min-width: 100%;
+}
+
+.bas-lines__table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--fill-2);
+  white-space: nowrap;
+}
+
+.bas-lines__table td {
+  vertical-align: middle;
+}
+
+.bas-lines__table td.is-right,
+.bas-lines__table th.is-right {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.bas-lines__table td.is-center,
+.bas-lines__table th.is-center {
+  text-align: center;
+}
+
+.bas-lines__seq {
+  width: 40px;
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.bas-lines__action {
+  width: 104px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.bas-lines__empty {
+  padding: var(--sp-6) var(--sp-3);
+  color: var(--text-3);
+  font-size: var(--fs-12);
+  text-align: center;
+}
+
+.bas-lines__table tfoot td,
+.bas-lines__table tfoot th {
+  background: var(--fill-2);
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+/* 抽屉里的明细行要能直接编辑，控件压缩到 ctl-h-sm 以免行高过大 */
+.bas-lines__table input.cfg-input,
+.bas-lines__table select.cfg-select {
+  width: 100%;
+  height: var(--ctl-h-sm);
+  padding: 0 6px;
+  font-size: var(--fs-12);
+}
+
+.bas-lines__table .cfg-check {
+  white-space: nowrap;
+  font-size: var(--fs-12);
+}
+
+/* ------------------------------------------------ BAS-05 工序链（只读展示） */
+.bas-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.bas-flow__step {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-full);
+  background: var(--fill-2);
+  color: var(--text-1);
+  font-size: var(--fs-12);
+  white-space: nowrap;
+}
+
+.bas-flow__step.is-last {
+  border-color: var(--line-strong);
+  background: var(--surface);
+}
+
+.bas-flow__step.is-main {
+  border-color: var(--brand-500);
+  background: var(--brand-50);
+  color: var(--brand-ink);
+}
+
+.bas-flow__idx {
+  color: var(--text-3);
+  font-size: var(--fs-10);
+}
+
+.bas-flow__arrow {
+  color: var(--text-3);
+  font-size: var(--fs-12);
+}
+
+/* ------------------------------------------- BAS-05 抽屉里的工序卡片编辑 */
+.bas-step {
+  padding: var(--sp-3);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+}
+
+.bas-step + .bas-step {
+  margin-top: var(--sp-2);
+}
+
+.bas-step__head {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.bas-step__idx {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--r-full);
+  background: var(--fill-2);
+  color: var(--text-2);
+  font-size: var(--fs-12);
+}
+
+.bas-step__main {
+  flex: 1;
+  min-width: 0;
+}
+
+.bas-step__ops {
+  display: flex;
+  flex: none;
+  gap: var(--sp-1);
+}
+
+.bas-step__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-2);
+  margin-top: var(--sp-2);
+}
+
+.bas-step__adv {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-2);
+  margin-top: var(--sp-2);
+  padding-top: var(--sp-2);
+  border-top: 1px dashed var(--line);
+}
+
+/* 卡片里的字段标签小一号，避免 640 抽屉里过于拥挤 */
+.bas-step .cfg-field__label {
+  font-size: var(--fs-12);
+}
+
+.bas-step .cfg-field__hint {
+  font-size: var(--fs-10);
+}
+
+.bas-step .cfg-input,
+.bas-step .cfg-select {
+  height: var(--ctl-h-sm);
+  font-size: var(--fs-12);
+}
+
+
+/* ------------------------------------------------- 标准 CRUD 页面外壳 */
+.bas-crud__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-3);
+  border-bottom: 1px solid var(--line);
+}
+
+.bas-crud__toolbar .cfg-input {
+  flex: 1 1 220px;
+  min-width: 180px;
+}
+
+.bas-crud__toolbar .cfg-select {
+  flex: 0 0 128px;
+}
+
+.bas-crud__wrap {
+  overflow: auto;
+  max-height: calc(100vh - 320px);
+}
+
+.bas-crud__wrap .cfg-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.bas-crud__ops {
+  width: 132px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.bas-crud__ops .cfg-link + .cfg-link {
+  margin-left: var(--sp-2);
+}
+
+.bas-crud__num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 抽屉表单里的整行字段 / 数字输入 + 单位后缀 */
+.bas-field--full {
+  grid-column: 1 / -1;
+}
+
+.bas-field__num {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.bas-field__num .cfg-input {
+  flex: 1 1 auto;
+}
+
+.bas-field__check {
+  height: var(--ctl-h);
+}
+
+/* 计价方案 · 阶梯区间可视化 */
+.bas-tierbar {
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+  margin-bottom: var(--sp-2);
+}
+
+.bas-tierbar__seg {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 56px;
+  padding: 5px var(--sp-2);
+  overflow: hidden;
+  border-radius: var(--r-sm);
+  background: var(--fill-2);
+  transition: background-color var(--dur-fast) var(--ease-standard);
+}
+
+.bas-tierbar__seg.is-hit {
+  background: var(--brand-500);
+}
+
+.bas-tierbar__lv {
+  overflow: hidden;
+  color: var(--text-1);
+  font-size: var(--fs-12);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bas-tierbar__price {
+  color: var(--text-3);
+  font-size: var(--fs-12);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.bas-tierbar__seg.is-hit .bas-tierbar__lv,
+.bas-tierbar__seg.is-hit .bas-tierbar__price {
+  color: #fff;
+}
+
+.bas-tierbar__axis {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-3);
+  color: var(--text-2);
+  font-size: var(--fs-12);
+}
+
+/* 试算明细表 */
+.bas-breakdown td {
+  font-variant-numeric: tabular-nums;
+}
+
+.bas-breakdown td:first-child {
+  color: var(--text-2);
+}
+
+.bas-chip__sub{margin:0 4px;color:inherit;opacity:.72;font-size:var(--fs-12)}

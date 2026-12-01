@@ -1,0 +1,3997 @@
+{
+ "version": "1.0.0",
+ "builtAt": "2026-11-09T15:56:52",
+ "sourceFingerprint": "0eaa21bb19f662012f0d945efbfc74b63a8752e0529173801c8b9ef82f0ea084",
+ "generator": "tools/build_schema_card.py",
+ "sampled": true,
+ "tableCount": 22,
+ "countedPredicate": "is_reverse = 0 AND approve_status IN ('NONE','APPROVED')",
+ "timeColumns": {
+  "work_report": [
+   "report_date",
+   "end_at",
+   "start_at"
+  ],
+  "work_order": [
+   "created_at",
+   "plan_start_at",
+   "plan_end_at",
+   "finished_at"
+  ],
+  "work_order_task": [
+   "created_at",
+   "actual_start_at",
+   "actual_end_at"
+  ],
+  "stock_txn": [
+   "occurred_at"
+  ],
+  "purchase_order": [
+   "order_date",
+   "created_at"
+  ],
+  "sales_order": [
+   "order_date",
+   "created_at"
+  ],
+  "wage_detail": [
+   "work_date",
+   "period_month"
+  ],
+  "defect_record": [
+   "occurred_at",
+   "created_at"
+  ],
+  "rework_order": [
+   "created_at",
+   "finished_at"
+  ]
+ },
+ "conventions": [
+  "产量/良率/工时/计件工资一律以 work_report 为事实表，不要用 work_order 上的冗余汇总列",
+  "报工必须排除冲销单（is_reverse = 0）且只统计免审计入与审批通过（approve_status IN ('NONE','APPROVED')）",
+  "比率类指标（良率、完成率）必须 SUM/SUM 现算，不能对已算好的比率再求平均",
+  "report_defect 与 work_report JOIN 后，不要再对 work_report 的数量列做 SUM，会产生重复计数",
+  "库存方向：direction = 1 为入库，-1 为出库",
+  "金额与数量一律 DECIMAL，展示保留 2 位小数",
+  "所有查询必须带 tenant_id 过滤（系统会自动注入，不要手写）"
+ ],
+ "metrics": {
+  "output_qty": {
+   "label": "产量",
+   "aliases": [
+    "产量",
+    "良品数",
+    "良品产量",
+    "产出",
+    "合格产量",
+    "做了多少"
+   ],
+   "base": "work_report",
+   "expr": "SUM(good_qty)",
+   "unit": "主单位",
+   "note": "统计产量一律用 work_report.good_qty，且必须带 counted 条件；不要用 work_order.good_qty_total",
+   "needs_counted": true
+  },
+  "report_qty": {
+   "label": "报工数量",
+   "aliases": [
+    "报工量",
+    "报工数",
+    "上报数量"
+   ],
+   "base": "work_report",
+   "expr": "SUM(report_qty)",
+   "unit": "主单位",
+   "note": "report_qty 是工人上报的总数（含不良）",
+   "needs_counted": true
+  },
+  "defect_qty": {
+   "label": "不良数",
+   "aliases": [
+    "不良数",
+    "不良品数",
+    "次品数",
+    "废品数",
+    "不良数量"
+   ],
+   "base": "work_report",
+   "expr": "SUM(defect_qty)",
+   "unit": "主单位",
+   "note": null,
+   "needs_counted": true
+  },
+  "yield_rate": {
+   "label": "良率",
+   "aliases": [
+    "良率",
+    "合格率",
+    "良品率",
+    "直通率"
+   ],
+   "base": "work_report",
+   "expr": "CASE WHEN SUM(report_qty) = 0 THEN 0 ELSE ROUND(SUM(good_qty) * 100.0 / SUM(report_qty), 2) END",
+   "unit": "%",
+   "note": "比率类指标不能跨维度先算后平均，必须用 SUM/SUM 现算",
+   "needs_counted": true
+  },
+  "duration_minutes": {
+   "label": "工时分钟",
+   "aliases": [
+    "工时",
+    "总工时",
+    "耗时",
+    "作业时长"
+   ],
+   "base": "work_report",
+   "expr": "SUM(duration_min)",
+   "unit": "分钟",
+   "note": null,
+   "needs_counted": true
+  },
+  "piece_wage": {
+   "label": "计件工资",
+   "aliases": [
+    "计件工资",
+    "工资",
+    "工资金额",
+    "应发工资"
+   ],
+   "base": "work_report",
+   "expr": "SUM(wage_amount)",
+   "unit": "元",
+   "note": "work_report.wage_amount 是报工产生的计件金额；月工资合计请查 wage_detail.total_amount",
+   "needs_counted": true
+  },
+  "payroll_total": {
+   "label": "应付工资合计",
+   "aliases": [
+    "工资合计",
+    "应发工资",
+    "实发工资",
+    "工资总额"
+   ],
+   "base": "wage_detail",
+   "expr": "SUM(total_amount)",
+   "unit": "元",
+   "note": null,
+   "needs_counted": false
+  },
+  "report_count": {
+   "label": "报工次数",
+   "aliases": [
+    "报工次数",
+    "报工笔数"
+   ],
+   "base": "work_report",
+   "expr": "COUNT(*)",
+   "unit": "次",
+   "note": null,
+   "needs_counted": true
+  },
+  "wo_count": {
+   "label": "工单数",
+   "aliases": [
+    "工单数",
+    "订单数",
+    "生产单数"
+   ],
+   "base": "work_order",
+   "expr": "COUNT(*)",
+   "unit": "张",
+   "note": null,
+   "needs_counted": false
+  },
+  "wip_qty": {
+   "label": "在制数量",
+   "aliases": [
+    "在制",
+    "在制数量",
+    "未完成数量",
+    "欠产"
+   ],
+   "base": "work_order",
+   "expr": "SUM(plan_qty) - SUM(COALESCE(good_qty_total, 0))",
+   "unit": "主单位",
+   "note": "仅在 running 工单上有意义，需配合 status = 'RUNNING'",
+   "needs_counted": false
+  },
+  "stock_qty": {
+   "label": "库存结存",
+   "aliases": [
+    "库存",
+    "库存量",
+    "结存",
+    "现有库存"
+   ],
+   "base": "stock_balance",
+   "expr": "SUM(qty)",
+   "unit": "主单位",
+   "note": null,
+   "needs_counted": false
+  },
+  "purchase_amount": {
+   "label": "采购金额",
+   "aliases": [
+    "采购金额",
+    "采购额",
+    "采购总额"
+   ],
+   "base": "purchase_order",
+   "expr": "SUM(total_amount)",
+   "unit": "元",
+   "note": "只统计 status IN ('AUDITED','PARTIALLY_EXECUTED','CLOSED') 的单据，草稿与已取消不算",
+   "needs_counted": false
+  },
+  "sales_amount": {
+   "label": "销售金额",
+   "aliases": [
+    "销售额",
+    "销售金额",
+    "营收",
+    "订单金额"
+   ],
+   "base": "sales_order",
+   "expr": "SUM(total_amount)",
+   "unit": "元",
+   "note": null,
+   "needs_counted": false
+  }
+ },
+ "tables": [
+  {
+   "name": "work_order",
+   "label": "生产工单",
+   "desc": "一次生产任务，含计划数、完工数、交期与状态",
+   "kind": "fact",
+   "entity": "work_order",
+   "aliases": [
+    "工单",
+    "生产订单",
+    "生产任务",
+    "订单"
+   ],
+   "feature": null,
+   "queryable": true,
+   "fields": [
+    {
+     "name": "id",
+     "label": "ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "wo_no",
+     "label": "工单编号",
+     "type": "TEXT",
+     "semantic": "dimension",
+     "aliases": [
+      "单号",
+      "工单号"
+     ]
+    },
+    {
+     "name": "product_id",
+     "label": "产品ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "product_code",
+     "label": "产品编号",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "product_name",
+     "label": "产品名称",
+     "type": "TEXT",
+     "semantic": "dimension",
+     "aliases": [
+      "产品",
+      "品名"
+     ]
+    },
+    {
+     "name": "product_spec",
+     "label": "产品规格",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "plan_qty",
+     "label": "计划数量",
+     "type": "NUMBER",
+     "semantic": "measure",
+     "unit": "主单位"
+    },
+    {
+     "name": "unit_id",
+     "label": "单位ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "unit_name",
+     "label": "单位",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "route_id",
+     "label": "工艺路线ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "bom_id",
+     "label": "BOM ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "status",
+     "label": "工单状态",
+     "type": "TEXT",
+     "semantic": "enum",
+     "enum": {
+      "DRAFT": "待生产",
+      "RUNNING": "生产中",
+      "FINISHED": "已完工",
+      "CANCELLED": "已取消",
+      "SPLIT": "已拆分",
+      "MERGED": "已合并",
+      "DELETED": "已删除"
+     }
+    },
+    {
+     "name": "priority",
+     "label": "优先级",
+     "type": "TEXT",
+     "semantic": "enum",
+     "enum": {
+      "LOW": "低",
+      "NORMAL": "普通",
+      "HIGH": "高",
+      "URGENT": "加急"
+     }
+    },
+    {
+     "name": "source",
+     "label": "工单来源",
+     "type": "TEXT",
+     "semantic": "enum",
+     "enum": {
+      "MANUAL": "手工创建",
+      "SALES": "销售生成",
+      "IMPORT": "导入",
+      "SEED": "演示数据"
+     }
+    },
+    {
+     "name": "customer_id",
+     "label": "客户ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "customer_name",
+     "label": "客户",
+     "type": "TEXT",
+     "semantic": "dimension",
+     "aliases": [
+      "客户名称"
+     ]
+    },
+    {
+     "name": "sales_order_id",
+     "label": "销售订单ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "sales_line_id",
+     "label": "sales_line_id",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "plan_start_at",
+     "label": "计划开工时间",
+     "type": "DATETIME",
+     "semantic": "time"
+    },
+    {
+     "name": "plan_end_at",
+     "label": "计划完工时间",
+     "type": "DATETIME",
+     "semantic": "time",
+     "aliases": [
+      "交期",
+      "计划交期"
+     ]
+    },
+    {
+     "name": "actual_start_at",
+     "label": "实际开工时间",
+     "type": "DATETIME",
+     "semantic": "time"
+    },
+    {
+     "name": "actual_end_at",
+     "label": "实际完工时间",
+     "type": "DATETIME",
+     "semantic": "time"
+    },
+    {
+     "name": "good_qty_total",
+     "label": "良品数合计",
+     "type": "NUMBER",
+     "semantic": "measure",
+     "unit": "主单位",
+     "note": "冗余汇总列，可能滞后；统计产量请用 work_report 的 good_qty（GAP-9）"
+    },
+    {
+     "name": "output_qty_total",
+     "label": "产出数量合计",
+     "type": "NUMBER",
+     "semantic": "measure",
+     "unit": "主单位",
+     "note": "含不良，报表口径请直接用报工表"
+    },
+    {
+     "name": "defect_qty_total",
+     "label": "不良数合计",
+     "type": "NUMBER",
+     "semantic": "measure",
+     "unit": "主单位"
+    },
+    {
+     "name": "report_count",
+     "label": "报工次数",
+     "type": "INT",
+     "semantic": "measure",
+     "unit": "次"
+    },
+    {
+     "name": "is_delayed",
+     "label": "是否延期",
+     "type": "INT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "split_from_id",
+     "label": "拆分来源工单ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "merged_into_id",
+     "label": "合并至工单ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "cancel_reason",
+     "label": "取消原因",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "cancelled_at",
+     "label": "取消时间",
+     "type": "DATETIME",
+     "semantic": "time"
+    },
+    {
+     "name": "finished_at",
+     "label": "完工时间",
+     "type": "DATETIME",
+     "semantic": "time"
+    },
+    {
+     "name": "planned_at",
+     "label": "planned_at",
+     "type": "DATETIME",
+     "semantic": "time"
+    },
+    {
+     "name": "dispatched_at",
+     "label": "dispatched_at",
+     "type": "DATETIME",
+     "semantic": "time"
+    },
+    {
+     "name": "paused_at",
+     "label": "paused_at",
+     "type": "DATETIME",
+     "semantic": "time"
+    },
+    {
+     "name": "pause_reason",
+     "label": "pause_reason",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "received_at",
+     "label": "received_at",
+     "type": "DATETIME",
+     "semantic": "time"
+    },
+    {
+     "name": "received_qty",
+     "label": "已收货数量",
+     "type": "NUMBER",
+     "semantic": "measure"
+    },
+    {
+     "name": "owner_user_id",
+     "label": "负责人账号",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "dept_id",
+     "label": "部门ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "cf_ext",
+     "label": "cf_ext",
+     "type": "JSON",
+     "semantic": "dimension"
+    },
+    {
+     "name": "created_at",
+     "label": "创建时间",
+     "type": "DATETIME",
+     "semantic": "time"
+    },
+    {
+     "name": "updated_at",
+     "label": "更新时间",
+     "type": "DATETIME",
+     "semantic": "time"
+    }
+   ],
+   "joins": [
+    {
+     "to": "work_order_task",
+     "cond": "{left}.wo_id = {right}.id",
+     "dir": "入",
+     "many": true,
+     "hint": "多个工序任务属于一张工单"
+    },
+    {
+     "to": "work_report",
+     "cond": "{left}.wo_id = {right}.id",
+     "dir": "入",
+     "many": true,
+     "hint": "一条工单有多条报工"
+    },
+    {
+     "to": "product",
+     "cond": "{left}.product_id = {right}.id",
+     "dir": "出",
+     "many": true,
+     "hint": "工单对应一个产品"
+    },
+    {
+     "to": "customer",
+     "cond": "{left}.customer_id = {right}.id",
+     "dir": "出",
+     "many": true,
+     "hint": "工单对应一个客户"
+    },
+    {
+     "to": "route",
+     "cond": "{left}.route_id = {right}.id",
+     "dir": "出",
+     "many": true,
+     "hint": "工单使用一条工艺路线"
+    },
+    {
+     "to": "dept",
+     "cond": "{left}.dept_id = {right}.id",
+     "dir": "出",
+     "many": true,
+     "hint": "工单归属一个部门"
+    },
+    {
+     "to": "defect_record",
+     "cond": "{left}.wo_id = {right}.id",
+     "dir": "入",
+     "many": true,
+     "hint": "不良记录归属一张工单"
+    },
+    {
+     "to": "rework_order",
+     "cond": "{left}.wo_id = {right}.id",
+     "dir": "入",
+     "many": true,
+     "hint": "返工单归属一张工单"
+    }
+   ]
+  },
+  {
+   "name": "work_order_task",
+   "label": "工单工序任务",
+   "desc": "工单按工艺路线拆出的每一道工序任务",
+   "kind": "fact",
+   "entity": "task",
+   "aliases": [
+    "任务",
+    "工序任务",
+    "派工单",
+    "派工"
+   ],
+   "feature": null,
+   "queryable": true,
+   "fields": [
+    {
+     "name": "id",
+     "label": "ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "wo_id",
+     "label": "工单ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "seq",
+     "label": "工序顺序号",
+     "type": "INT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "process_id",
+     "label": "工序ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "process_name_snapshot",
+     "label": "工序名称",
+     "type": "TEXT",
+     "semantic": "dimension",
+     "aliases": [
+      "工序"
+     ]
+    },
+    {
+     "name": "process_code_snapshot",
+     "label": "工序编码",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "status",
+     "label": "任务状态",
+     "type": "TEXT",
+     "semantic": "enum",
+     "enum": {
+      "PENDING": "待派工",
+      "READY": "可开工",
+      "DISPATCHED": "已派工",
+      "RUNNING": "生产中",
+      "DONE": "已完工",
+      "SKIPPED": "已跳过"
+     }
+    },
+    {
+     "name": "task_type",
+     "label": "任务类型",
+     "type": "TEXT",
+     "semantic": "enum",
+     "enum": {
+      "NORMAL": "普通",
+      "REWORK": "返工",
+      "OUTSOURCE_RETURN": "委外回厂"
+     }
+    },
+    {
+     "name": "plan_qty",
+     "label": "计划数量",
+     "type": "NUMBER",
+     "semantic": "measure",
+     "unit": "主单位"
+    },
+    {
+     "name": "good_qty",
+     "label": "良品数",
+     "type": "NUMBER",
+     "semantic": "measure",
+     "unit": "主单位"
+    },
+    {
+     "name": "defect_qty",
+     "label": "不良数",
+     "type": "NUMBER",
+     "semantic": "measure",
+     "unit": "主单位"
+    },
+    {
+     "name": "dispatched_qty",
+     "label": "派工数量",
+     "type": "NUMBER",
+     "semantic": "measure",
+     "unit": "主单位"
+    },
+    {
+     "name": "assignee_type",
+     "label": "执行人类型",
+     "type": "TEXT",
+     "semantic": "enum",
+     "enum": {
+      "EMPLOYEE": "员工",
+      "TEAM": "班组"
+     }
+    },
+    {
+     "name": "assignee_id",
+     "label": "执行人ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "assignee_name",
+     "label": "执行人",
+     "type": "TEXT",
+     "semantic": "dimension",
+     "aliases": [
+      "负责人",
+      "工人"
+     ]
+    },
+    {
+     "name": "assigned_at",
+     "label": "派工时间",
+     "type": "DATETIME",
+     "semantic": "time"
+    },
+    {
+     "name": "claimed_by",
+     "label": "领取人",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "claimed_at",
+     "label": "领取时间",
+     "type": "DATETIME",
+     "semantic": "time"
+    },
+    {
+     "name": "plan_start_at",
+     "label": "计划开工",
+     "type": "DATETIME",
+     "semantic": "time"
+    },
+    {
+     "name": "plan_end_at",
+     "label": "计划完工",
+     "type": "DATETIME",
+     "semantic": "time"
+    },
+    {
+     "name": "actual_start_at",
+     "label": "实际开工时间",
+     "type": "DATETIME",
+     "semantic": "time"
+    },
+    {
+     "name": "actual_end_at",
+     "label": "实际完工时间",
+     "type": "DATETIME",
+     "semantic": "time"
+    },
+    {
+     "name": "is_last",
+     "label": "是否末道工序",
+     "type": "INT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "is_key",
+     "label": "是否关键工序",
+     "type": "INT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "pre_task_ids",
+     "label": "前置任务",
+     "type": "JSON",
+     "semantic": "dimension"
+    },
+    {
+     "name": "rework_to",
+     "label": "返工目标任务ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "outsource_order_id",
+     "label": "委外单ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "outsource_status",
+     "label": "委外状态",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "device_id",
+     "label": "设备ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "qr_code",
+     "label": "二维码",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "cf_ext",
+     "label": "cf_ext",
+     "type": "JSON",
+     "semantic": "dimension"
+    },
+    {
+     "name": "created_at",
+     "label": "创建时间",
+     "type": "DATETIME",
+     "semantic": "time"
+    },
+    {
+     "name": "updated_at",
+     "label": "更新时间",
+     "type": "DATETIME",
+     "semantic": "time"
+    }
+   ],
+   "joins": [
+    {
+     "to": "work_order",
+     "cond": "{left}.wo_id = {right}.id",
+     "dir": "出",
+     "many": true,
+     "hint": "多个工序任务属于一张工单"
+    },
+    {
+     "to": "work_report",
+     "cond": "{left}.task_id = {right}.id",
+     "dir": "入",
+     "many": true,
+     "hint": "一次报工属于一道工序任务"
+    }
+   ]
+  },
+  {
+   "name": "work_report",
+   "label": "报工记录",
+   "desc": "工人每道工序的报工流水，是产量、良率、工时、计件工资的唯一事实来源",
+   "kind": "fact",
+   "entity": "work_report",
+   "aliases": [
+    "报工",
+    "报工记录",
+    "产量记录",
+    "生产记录",
+    "计件记录"
+   ],
+   "feature": null,
+   "queryable": true,
+   "fields": [
+    {
+     "name": "id",
+     "label": "ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "report_no",
+     "label": "报工单号",
+     "type": "TEXT",
+     "semantic": "dimension",
+     "aliases": [
+      "报工编号"
+     ]
+    },
+    {
+     "name": "wo_id",
+     "label": "工单ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "wo_no",
+     "label": "工单编号",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "task_id",
+     "label": "工序任务ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "process_id",
+     "label": "工序ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "product_id",
+     "label": "产品ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "reporter_id",
+     "label": "员工ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "reporter_name",
+     "label": "报工人",
+     "type": "TEXT",
+     "semantic": "dimension",
+     "aliases": [
+      "工人",
+      "员工"
+     ]
+    },
+    {
+     "name": "reporter_user_id",
+     "label": "报工人账号ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "report_qty",
+     "label": "报工数量",
+     "type": "NUMBER",
+     "semantic": "measure",
+     "unit": "主单位",
+     "aliases": [
+      "产量",
+      "报工数"
+     ]
+    },
+    {
+     "name": "good_qty",
+     "label": "良品数",
+     "type": "NUMBER",
+     "semantic": "measure",
+     "unit": "主单位",
+     "aliases": [
+      "良品数量",
+      "合格数",
+      "正品数"
+     ]
+    },
+    {
+     "name": "defect_qty",
+     "label": "不良数",
+     "type": "NUMBER",
+     "semantic": "measure",
+     "unit": "主单位",
+     "aliases": [
+      "不良数量",
+      "次品数",
+      "废品数"
+     ]
+    },
+    {
+     "name": "defect_items",
+     "label": "不良明细快照",
+     "type": "JSON",
+     "semantic": "dimension",
+     "note": "JSON 数组，统计请用 report_defect 表"
+    },
+    {
+     "name": "start_at",
+     "label": "开始时间",
+     "type": "DATETIME",
+     "semantic": "time"
+    },
+    {
+     "name": "end_at",
+     "label": "结束时间",
+     "type": "DATETIME",
+     "semantic": "time"
+    },
+    {
+     "name": "duration_min",
+     "label": "工时分钟",
+     "type": "MONEY",
+     "semantic": "measure",
+     "unit": "分钟",
+     "aliases": [
+      "工时",
+      "耗时"
+     ]
+    },
+    {
+     "name": "pricing_type",
+     "label": "计价方式",
+     "type": "TEXT",
+     "semantic": "enum",
+     "enum": {
+      "PIECE": "计件",
+      "TIME": "计时",
+      "POINT": "计点",
+      "METRIC": "计量"
+     }
+    },
+    {
+     "name": "unit_price",
+     "label": "单价",
+     "type": "NUMBER",
+     "semantic": "measure",
+     "unit": "元/主单位"
+    },
+    {
+     "name": "point_qty",
+     "label": "点数",
+     "type": "NUMBER",
+     "semantic": "measure",
+     "unit": "点",
+     "note": "计点单价制下用于算工资"
+    },
+    {
+     "name": "metric_value",
+     "label": "计量值",
+     "type": "NUMBER",
+     "semantic": "measure",
+     "note": "计量单价制下用于算工资"
+    },
+    {
+     "name": "metric_unit_id",
+     "label": "计量单位ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "metric_unit_name",
+     "label": "计量单位",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "report_date",
+     "label": "报工日期",
+     "type": "DATE",
+     "semantic": "time",
+     "aliases": [
+      "日期",
+      "生产日期"
+     ]
+    },
+    {
+     "name": "wage_amount",
+     "label": "计件工资",
+     "type": "MONEY",
+     "semantic": "measure",
+     "unit": "元",
+     "aliases": [
+      "工资",
+      "计件金额"
+     ]
+    },
+    {
+     "name": "pay_snapshot",
+     "label": "计价快照",
+     "type": "JSON",
+     "semantic": "dimension",
+     "note": "JSON，报工当时的单价/方案快照"
+    },
+    {
+     "name": "price_missing",
+     "label": "缺价标记",
+     "type": "INT",
+     "semantic": "dimension",
+     "note": "1 表示当时没取到单价，工资需补算"
+    },
+    {
+     "name": "approve_status",
+     "label": "审批状态",
+     "type": "TEXT",
+     "semantic": "enum",
+     "enum": {
+      "NONE": "免审计入",
+      "PENDING": "待审批",
+      "APPROVED": "已通过",
+      "REJECTED": "已驳回",
+      "REVERSED": "已冲销"
+     }
+    },
+    {
+     "name": "approver_id",
+     "label": "审核人ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "approver_name",
+     "label": "审核人",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "approved_at",
+     "label": "审核时间",
+     "type": "DATETIME",
+     "semantic": "time"
+    },
+    {
+     "name": "reject_reason",
+     "label": "驳回原因",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "is_counted",
+     "label": "是否计入产量",
+     "type": "INT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "source",
+     "label": "报工来源",
+     "type": "TEXT",
+     "semantic": "enum",
+     "enum": {
+      "WEB": "网页",
+      "MOBILE": "移动端",
+      "PDA": "PDA",
+      "KIOSK": "工位机",
+      "IMPORT": "导入",
+      "OUTSOURCE": "委外",
+      "SEED": "演示数据"
+     }
+    },
+    {
+     "name": "device",
+     "label": "报工设备标识",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "device_id",
+     "label": "设备ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "client_uuid",
+     "label": "客户端幂等标识",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "import_batch_no",
+     "label": "导入批次号",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "sop_viewed_at",
+     "label": "SOP查看时间",
+     "type": "DATETIME",
+     "semantic": "time"
+    },
+    {
+     "name": "is_reverse",
+     "label": "是否冲销红冲单",
+     "type": "INT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "reverses_id",
+     "label": "被冲销的原报工ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "reversed_by",
+     "label": "冲销操作人ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "reverse_reason",
+     "label": "冲销原因",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "reverse_reason_code",
+     "label": "冲销原因码",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "wage_locked",
+     "label": "工资已锁定",
+     "type": "INT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "cf_ext",
+     "label": "cf_ext",
+     "type": "JSON",
+     "semantic": "dimension"
+    },
+    {
+     "name": "input_qty",
+     "label": "录入数量",
+     "type": "NUMBER",
+     "semantic": "measure",
+     "note": "单位换算前用户输入的原始数量"
+    },
+    {
+     "name": "input_unit_id",
+     "label": "录入单位ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "input_unit_name",
+     "label": "录入单位",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "unit_rate_snapshot",
+     "label": "换算率快照",
+     "type": "NUMBER",
+     "semantic": "measure"
+    },
+    {
+     "name": "created_at",
+     "label": "创建时间",
+     "type": "DATETIME",
+     "semantic": "time"
+    },
+    {
+     "name": "updated_at",
+     "label": "更新时间",
+     "type": "DATETIME",
+     "semantic": "time"
+    }
+   ],
+   "joins": [
+    {
+     "to": "work_order",
+     "cond": "{left}.wo_id = {right}.id",
+     "dir": "出",
+     "many": true,
+     "hint": "一条工单有多条报工"
+    },
+    {
+     "to": "work_order_task",
+     "cond": "{left}.task_id = {right}.id",
+     "dir": "出",
+     "many": true,
+     "hint": "一次报工属于一道工序任务"
+    },
+    {
+     "to": "report_defect",
+     "cond": "{left}.report_id = {right}.id",
+     "dir": "入",
+     "many": true,
+     "hint": "一次报工可有多条不良明细；与主表 JOIN 后不可再对报工表做 SUM，会重复计数"
+    },
+    {
+     "to": "process",
+     "cond": "{left}.process_id = {right}.id",
+     "dir": "出",
+     "many": true,
+     "hint": "报工对应一道工序"
+    },
+    {
+     "to": "employee",
+     "cond": "{left}.reporter_id = {right}.id",
+     "dir": "出",
+     "many": true,
+     "hint": "报工由一个员工提交"
+    },
+    {
+     "to": "product",
+     "cond": "{left}.product_id = {right}.id",
+     "dir": "出",
+     "many": true,
+     "hint": "报工对应一个产品"
+    }
+   ]
+  },
+  {
+   "name": "report_defect",
+   "label": "报工不良明细",
+   "desc": "一次报工中每种不良项的明细数量",
+   "kind": "fact",
+   "entity": "report_defect",
+   "aliases": [
+    "不良明细",
+    "不良项",
+    "缺陷明细"
+   ],
+   "feature": null,
+   "queryable": true,
+   "fields": [
+    {
+     "name": "id",
+     "label": "ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "report_id",
+     "label": "报工单ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "defect_item_id",
+     "label": "不良项ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "defect_item_name",
+     "label": "不良项",
+     "type": "TEXT",
+     "semantic": "dimension",
+     "aliases": [
+      "不良项名称",
+      "缺陷名称"
+     ]
+    },
+    {
+     "name": "qty",
+     "label": "不良数量",
+     "type": "NUMBER",
+     "semantic": "measure",
+     "unit": "主单位",
+     "aliases": [
+      "数量"
+     ]
+    },
+    {
+     "name": "responsibility",
+     "label": "责任归属",
+     "type": "TEXT",
+     "semantic": "enum",
+     "enum": {
+      "WORKER": "工人",
+      "PROCESS": "工序",
+      "MATERIAL": "材料",
+      "DESIGN": "设计",
+      "EQUIPMENT": "设备",
+      "OTHER": "其他"
+     }
+    },
+    {
+     "name": "created_at",
+     "label": "创建时间",
+     "type": "DATETIME",
+     "semantic": "time"
+    },
+    {
+     "name": "updated_at",
+     "label": "更新时间",
+     "type": "DATETIME",
+     "semantic": "time"
+    }
+   ],
+   "joins": [
+    {
+     "to": "work_report",
+     "cond": "{left}.report_id = {right}.id",
+     "dir": "出",
+     "many": true,
+     "hint": "一次报工可有多条不良明细；与主表 JOIN 后不可再对报工表做 SUM，会重复计数"
+    },
+    {
+     "to": "defect_item",
+     "cond": "{left}.defect_item_id = {right}.id",
+     "dir": "出",
+     "many": true,
+     "hint": "不良明细引用不良项字典"
+    }
+   ]
+  },
+  {
+   "name": "defect_item",
+   "label": "不良项主数据",
+   "desc": "不良项目字典，含责任归属与是否扣款",
+   "kind": "dim",
+   "entity": "defect_item",
+   "aliases": [
+    "不良项",
+    "缺陷项",
+    "不良字典"
+   ],
+   "feature": null,
+   "queryable": true,
+   "fields": [
+    {
+     "name": "id",
+     "label": "ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "code",
+     "label": "不良项编码",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "name",
+     "label": "不良项名称",
+     "type": "TEXT",
+     "semantic": "dimension",
+     "aliases": [
+      "名称"
+     ]
+    },
+    {
+     "name": "category",
+     "label": "不良分类",
+     "type": "TEXT",
+     "semantic": "enum",
+     "enum": {
+      "PROCESS": "工序不良",
+      "MATERIAL": "材料不良",
+      "DESIGN": "设计不良",
+      "OTHER": "其他"
+     }
+    },
+    {
+     "name": "responsibility",
+     "label": "责任归属",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "deduct",
+     "label": "是否扣款",
+     "type": "MONEY",
+     "semantic": "measure"
+    },
+    {
+     "name": "status",
+     "label": "状态",
+     "type": "TEXT",
+     "semantic": "enum",
+     "enum": {
+      "ACTIVE": "启用",
+      "INACTIVE": "停用"
+     }
+    },
+    {
+     "name": "created_at",
+     "label": "创建时间",
+     "type": "DATETIME",
+     "semantic": "time"
+    },
+    {
+     "name": "updated_at",
+     "label": "更新时间",
+     "type": "DATETIME",
+     "semantic": "time"
+    }
+   ],
+   "joins": [
+    {
+     "to": "report_defect",
+     "cond": "{left}.defect_item_id = {right}.id",
+     "dir": "入",
+     "many": true,
+     "hint": "不良明细引用不良项字典"
+    },
+    {
+     "to": "defect_record",
+     "cond": "{left}.defect_item_id = {right}.id",
+     "dir": "入",
+     "many": true,
+     "hint": "不良记录引用不良项字典"
+    }
+   ]
+  },
+  {
+   "name": "defect_record",
+   "label": "不良记录",
+   "desc": "生产过程中发现的不良单，含处置与返工闭环",
+   "kind": "fact",
+   "entity": "defect_record",
+   "aliases": [
+    "不良单",
+    "缺陷记录",
+    "不良品"
+   ],
+   "feature": null,
+   "queryable": true,
+   "fields": [
+    {
+     "name": "id",
+     "label": "ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "wo_id",
+     "label": "工单ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "wo_no",
+     "label": "工单编号",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "task_id",
+     "label": "任务ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "report_id",
+     "label": "报工单ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "process_id",
+     "label": "工序ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "process_name",
+     "label": "工序",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "product_id",
+     "label": "产品ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "product_name",
+     "label": "产品名称",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "defect_item_id",
+     "label": "不良项ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "defect_item_name",
+     "label": "不良项",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "qty",
+     "label": "不良数量",
+     "type": "NUMBER",
+     "semantic": "measure",
+     "unit": "主单位"
+    },
+    {
+     "name": "responsibility",
+     "label": "责任归属",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "handler_employee_id",
+     "label": "handler_employee_id",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "handler_name",
+     "label": "处理人",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "status",
+     "label": "处置状态",
+     "type": "TEXT",
+     "semantic": "enum",
+     "enum": {
+      "OPEN": "待处理",
+      "HANDLING": "处理中",
+      "CLOSED": "已关闭",
+      "VOID": "已作废"
+     }
+    },
+    {
+     "name": "handling",
+     "label": "处置方式",
+     "type": "TEXT",
+     "semantic": "enum",
+     "enum": {
+      "REWORK": "返工",
+      "SCRAP": "报废",
+      "CONCESSION": "让步接收",
+      "RETURN": "退货",
+      "REPAIR": "返修"
+     }
+    },
+    {
+     "name": "handled_at",
+     "label": "处理完成时间",
+     "type": "DATETIME",
+     "semantic": "time"
+    },
+    {
+     "name": "note",
+     "label": "备注",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "source",
+     "label": "来源",
+     "type": "TEXT",
+     "semantic": "enum",
+     "enum": {
+      "REPORT": "报工",
+      "INSPECTION": "检验",
+      "MANUAL": "手工",
+      "STOCK": "库存"
+     }
+    },
+    {
+     "name": "finder_id",
+     "label": "finder_id",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "finder_name",
+     "label": "finder_name",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "occurred_at",
+     "label": "发生时间",
+     "type": "DATETIME",
+     "semantic": "time"
+    },
+    {
+     "name": "photo_urls",
+     "label": "photo_urls",
+     "type": "JSON",
+     "semantic": "dimension"
+    },
+    {
+     "name": "voided_at",
+     "label": "voided_at",
+     "type": "DATETIME",
+     "semantic": "time"
+    },
+    {
+     "name": "void_reason",
+     "label": "void_reason",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "voided_by",
+     "label": "voided_by",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "created_at",
+     "label": "创建时间",
+     "type": "DATETIME",
+     "semantic": "time"
+    },
+    {
+     "name": "updated_at",
+     "label": "更新时间",
+     "type": "DATETIME",
+     "semantic": "time"
+    }
+   ],
+   "joins": [
+    {
+     "to": "work_order",
+     "cond": "{left}.wo_id = {right}.id",
+     "dir": "出",
+     "many": true,
+     "hint": "不良记录归属一张工单"
+    },
+    {
+     "to": "defect_item",
+     "cond": "{left}.defect_item_id = {right}.id",
+     "dir": "出",
+     "many": true,
+     "hint": "不良记录引用不良项字典"
+    },
+    {
+     "to": "rework_order",
+     "cond": "{left}.defect_record_id = {right}.id",
+     "dir": "入",
+     "many": true,
+     "hint": "返工单来源于一条不良记录"
+    }
+   ]
+  },
+  {
+   "name": "stock_txn",
+   "label": "库存流水",
+   "desc": "所有出入库动作的流水账，direction=1 入库、-1 出库",
+   "kind": "fact",
+   "entity": "stock_txn",
+   "aliases": [
+    "库存流水",
+    "出入库",
+    "库存变动",
+    "流水账"
+   ],
+   "feature": null,
+   "queryable": true,
+   "fields": [
+    {
+     "name": "id",
+     "label": "ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "txn_no",
+     "label": "流水号",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "product_id",
+     "label": "产品ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "product_code",
+     "label": "产品编号",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "product_name",
+     "label": "产品名称",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "warehouse_id",
+     "label": "仓库ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "location_id",
+     "label": "库位ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "batch_no",
+     "label": "批次号",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "direction",
+     "label": "出入库方向",
+     "type": "INT",
+     "semantic": "dimension",
+     "note": "1=入库，-1=出库；统计入库量用 direction=1，出库量用 direction=-1"
+    },
+    {
+     "name": "qty",
+     "label": "数量",
+     "type": "NUMBER",
+     "semantic": "measure",
+     "unit": "主单位"
+    },
+    {
+     "name": "unit_id",
+     "label": "单位ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "unit_name",
+     "label": "单位",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "unit_cost",
+     "label": "单位成本",
+     "type": "NUMBER",
+     "semantic": "measure",
+     "unit": "元"
+    },
+    {
+     "name": "amount",
+     "label": "金额",
+     "type": "MONEY",
+     "semantic": "measure",
+     "unit": "元"
+    },
+    {
+     "name": "biz_type",
+     "label": "业务类型",
+     "type": "TEXT",
+     "semantic": "enum",
+     "enum": {
+      "PROD_IN": "生产入库",
+      "PUR_IN": "采购入库",
+      "SALES_OUT": "销售出库",
+      "PICK": "生产领料",
+      "PICK_OUT": "生产领料",
+      "OUT_MANUAL": "手工出库",
+      "IN_MANUAL": "手工入库",
+      "ADJUST_IN": "盘盈",
+      "ADJUST_OUT": "盘亏",
+      "OTHER_IN": "其他入库",
+      "OTHER_IN_VOID": "其他入库作废",
+      "OPENING": "期初"
+     }
+    },
+    {
+     "name": "biz_id",
+     "label": "业务ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "biz_no",
+     "label": "业务单号",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "biz_line_id",
+     "label": "业务行ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "balance_after",
+     "label": "结存数量",
+     "type": "NUMBER",
+     "semantic": "measure"
+    },
+    {
+     "name": "operator_id",
+     "label": "操作人ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "occurred_at",
+     "label": "发生时间",
+     "type": "DATETIME",
+     "semantic": "time",
+     "aliases": [
+      "时间",
+      "日期"
+     ]
+    },
+    {
+     "name": "input_qty",
+     "label": "input_qty",
+     "type": "NUMBER",
+     "semantic": "measure"
+    },
+    {
+     "name": "input_unit_id",
+     "label": "input_unit_id",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "input_unit_name",
+     "label": "input_unit_name",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "unit_rate_snapshot",
+     "label": "unit_rate_snapshot",
+     "type": "NUMBER",
+     "semantic": "measure"
+    },
+    {
+     "name": "created_at",
+     "label": "创建时间",
+     "type": "DATETIME",
+     "semantic": "time"
+    },
+    {
+     "name": "updated_at",
+     "label": "更新时间",
+     "type": "DATETIME",
+     "semantic": "time"
+    }
+   ],
+   "joins": [
+    {
+     "to": "product",
+     "cond": "{left}.product_id = {right}.id",
+     "dir": "出",
+     "many": true,
+     "hint": "库存流水对应一个产品"
+    },
+    {
+     "to": "warehouse",
+     "cond": "{left}.warehouse_id = {right}.id",
+     "dir": "出",
+     "many": true,
+     "hint": "库存流水对应一个仓库"
+    }
+   ]
+  },
+  {
+   "name": "stock_balance",
+   "label": "库存余额",
+   "desc": "当前时点的库存结存，按产品+仓库+批次维度",
+   "kind": "fact",
+   "entity": "stock_balance",
+   "aliases": [
+    "库存余额",
+    "结存",
+    "现有库存",
+    "库存"
+   ],
+   "feature": null,
+   "queryable": true,
+   "fields": [
+    {
+     "name": "id",
+     "label": "ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "product_id",
+     "label": "产品ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "warehouse_id",
+     "label": "仓库ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "location_id",
+     "label": "库位ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "batch_no",
+     "label": "批次号",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "unit_id",
+     "label": "单位ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "qty",
+     "label": "结存数量",
+     "type": "NUMBER",
+     "semantic": "measure",
+     "unit": "主单位",
+     "aliases": [
+      "库存数量",
+      "现有量"
+     ]
+    },
+    {
+     "name": "locked_qty",
+     "label": "锁定量",
+     "type": "NUMBER",
+     "semantic": "measure",
+     "unit": "主单位"
+    },
+    {
+     "name": "avg_cost",
+     "label": "平均成本",
+     "type": "NUMBER",
+     "semantic": "measure",
+     "unit": "元"
+    },
+    {
+     "name": "created_at",
+     "label": "创建时间",
+     "type": "DATETIME",
+     "semantic": "time"
+    },
+    {
+     "name": "updated_at",
+     "label": "更新时间",
+     "type": "DATETIME",
+     "semantic": "time"
+    }
+   ],
+   "joins": [
+    {
+     "to": "product",
+     "cond": "{left}.product_id = {right}.id",
+     "dir": "出",
+     "many": true,
+     "hint": "库存余额对应一个产品"
+    },
+    {
+     "to": "warehouse",
+     "cond": "{left}.warehouse_id = {right}.id",
+     "dir": "出",
+     "many": true,
+     "hint": "库存余额对应一个仓库"
+    }
+   ]
+  },
+  {
+   "name": "purchase_order",
+   "label": "采购订单",
+   "desc": "向供应商下的采购单，含到货与金额",
+   "kind": "fact",
+   "entity": "purchase_order",
+   "aliases": [
+    "采购单",
+    "采购",
+    "采购订单"
+   ],
+   "feature": null,
+   "queryable": true,
+   "fields": [
+    {
+     "name": "id",
+     "label": "ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "po_no",
+     "label": "采购单号",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "supplier_id",
+     "label": "供应商ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "supplier_name",
+     "label": "供应商",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "status",
+     "label": "采购状态",
+     "type": "TEXT",
+     "semantic": "enum",
+     "enum": {
+      "DRAFT": "草稿",
+      "PENDING_AUDIT": "待审核",
+      "AUDITED": "已审核",
+      "PARTIALLY_EXECUTED": "部分执行",
+      "CLOSED": "已关闭",
+      "REJECTED": "已驳回",
+      "CANCELLED": "已取消"
+     }
+    },
+    {
+     "name": "order_date",
+     "label": "下单日期",
+     "type": "DATE",
+     "semantic": "time",
+     "aliases": [
+      "日期"
+     ]
+    },
+    {
+     "name": "expect_date",
+     "label": "预计到货日期",
+     "type": "DATE",
+     "semantic": "time",
+     "aliases": [
+      "到货日期"
+     ]
+    },
+    {
+     "name": "warehouse_id",
+     "label": "仓库ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "total_qty",
+     "label": "采购数量",
+     "type": "NUMBER",
+     "semantic": "measure",
+     "unit": "主单位"
+    },
+    {
+     "name": "total_amount",
+     "label": "采购金额",
+     "type": "MONEY",
+     "semantic": "measure",
+     "unit": "元",
+     "aliases": [
+      "金额",
+      "采购额"
+     ]
+    },
+    {
+     "name": "tax_amount",
+     "label": "税额",
+     "type": "MONEY",
+     "semantic": "measure",
+     "unit": "元"
+    },
+    {
+     "name": "received_qty",
+     "label": "已到货数量",
+     "type": "NUMBER",
+     "semantic": "measure",
+     "unit": "主单位"
+    },
+    {
+     "name": "buyer_id",
+     "label": "采购员ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "audited_at",
+     "label": "审核时间",
+     "type": "DATETIME",
+     "semantic": "time"
+    },
+    {
+     "name": "audited_by",
+     "label": "审核人",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "closed_at",
+     "label": "关闭时间",
+     "type": "DATETIME",
+     "semantic": "time"
+    },
+    {
+     "name": "note",
+     "label": "备注",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "cf_ext",
+     "label": "cf_ext",
+     "type": "JSON",
+     "semantic": "dimension"
+    },
+    {
+     "name": "created_at",
+     "label": "创建时间",
+     "type": "DATETIME",
+     "semantic": "time"
+    },
+    {
+     "name": "updated_at",
+     "label": "更新时间",
+     "type": "DATETIME",
+     "semantic": "time"
+    }
+   ],
+   "joins": [
+    {
+     "to": "supplier",
+     "cond": "{left}.supplier_id = {right}.id",
+     "dir": "出",
+     "many": true,
+     "hint": "采购单对应一个供应商"
+    }
+   ]
+  },
+  {
+   "name": "sales_order",
+   "label": "销售订单",
+   "desc": "客户订单，含交付与发货进度",
+   "kind": "fact",
+   "entity": "sales_order",
+   "aliases": [
+    "销售单",
+    "销售订单",
+    "客户订单"
+   ],
+   "feature": null,
+   "queryable": true,
+   "fields": [
+    {
+     "name": "id",
+     "label": "ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "so_no",
+     "label": "销售单号",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "customer_id",
+     "label": "客户ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "customer_name",
+     "label": "客户",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "status",
+     "label": "销售状态",
+     "type": "TEXT",
+     "semantic": "enum",
+     "enum": {
+      "DRAFT": "草稿",
+      "PENDING_AUDIT": "待审核",
+      "AUDITED": "已审核",
+      "PARTIALLY_EXECUTED": "部分执行",
+      "CLOSED": "已关闭",
+      "REJECTED": "已驳回",
+      "CANCELLED": "已取消"
+     }
+    },
+    {
+     "name": "order_date",
+     "label": "下单日期",
+     "type": "DATE",
+     "semantic": "time",
+     "aliases": [
+      "日期"
+     ]
+    },
+    {
+     "name": "delivery_date",
+     "label": "交货日期",
+     "type": "DATE",
+     "semantic": "time",
+     "aliases": [
+      "交期"
+     ]
+    },
+    {
+     "name": "warehouse_id",
+     "label": "仓库ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "total_qty",
+     "label": "订单数量",
+     "type": "NUMBER",
+     "semantic": "measure",
+     "unit": "主单位"
+    },
+    {
+     "name": "total_amount",
+     "label": "订单金额",
+     "type": "MONEY",
+     "semantic": "measure",
+     "unit": "元",
+     "aliases": [
+      "金额",
+      "销售额"
+     ]
+    },
+    {
+     "name": "shipped_qty",
+     "label": "已发货数量",
+     "type": "NUMBER",
+     "semantic": "measure",
+     "unit": "主单位"
+    },
+    {
+     "name": "salesman_id",
+     "label": "业务员ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "audited_at",
+     "label": "审核时间",
+     "type": "DATETIME",
+     "semantic": "time"
+    },
+    {
+     "name": "audited_by",
+     "label": "审核人",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "closed_at",
+     "label": "关闭时间",
+     "type": "DATETIME",
+     "semantic": "time"
+    },
+    {
+     "name": "address",
+     "label": "address",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "source_quote_id",
+     "label": "source_quote_id",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "source_quote_no",
+     "label": "source_quote_no",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "note",
+     "label": "备注",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "cf_ext",
+     "label": "cf_ext",
+     "type": "JSON",
+     "semantic": "dimension"
+    },
+    {
+     "name": "created_at",
+     "label": "创建时间",
+     "type": "DATETIME",
+     "semantic": "time"
+    },
+    {
+     "name": "updated_at",
+     "label": "更新时间",
+     "type": "DATETIME",
+     "semantic": "time"
+    }
+   ],
+   "joins": [
+    {
+     "to": "customer",
+     "cond": "{left}.customer_id = {right}.id",
+     "dir": "出",
+     "many": true,
+     "hint": "销售单对应一个客户"
+    }
+   ]
+  },
+  {
+   "name": "wage_detail",
+   "label": "工资明细",
+   "desc": "按员工按天按月的计件/计时工资明细",
+   "kind": "fact",
+   "entity": "wage_detail",
+   "aliases": [
+    "工资",
+    "工资明细",
+    "薪资",
+    "计件工资",
+    "工资单"
+   ],
+   "feature": null,
+   "queryable": true,
+   "fields": [
+    {
+     "name": "id",
+     "label": "ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "employee_id",
+     "label": "员工ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "employee_no",
+     "label": "工号",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "employee_name",
+     "label": "员工姓名",
+     "type": "TEXT",
+     "semantic": "dimension",
+     "aliases": [
+      "员工",
+      "姓名"
+     ]
+    },
+    {
+     "name": "work_date",
+     "label": "工作日期",
+     "type": "DATE",
+     "semantic": "time"
+    },
+    {
+     "name": "period_month",
+     "label": "工资月份",
+     "type": "TEXT",
+     "semantic": "dimension",
+     "aliases": [
+      "月份",
+      "期间"
+     ]
+    },
+    {
+     "name": "piece_qty",
+     "label": "计件数量",
+     "type": "NUMBER",
+     "semantic": "measure",
+     "unit": "主单位"
+    },
+    {
+     "name": "piece_amount",
+     "label": "计件金额",
+     "type": "MONEY",
+     "semantic": "measure",
+     "unit": "元"
+    },
+    {
+     "name": "time_minutes",
+     "label": "计时分钟",
+     "type": "MONEY",
+     "semantic": "measure",
+     "unit": "分钟"
+    },
+    {
+     "name": "time_amount",
+     "label": "计时金额",
+     "type": "MONEY",
+     "semantic": "measure",
+     "unit": "元"
+    },
+    {
+     "name": "point_qty",
+     "label": "计点数量",
+     "type": "NUMBER",
+     "semantic": "measure"
+    },
+    {
+     "name": "point_amount",
+     "label": "计点金额",
+     "type": "MONEY",
+     "semantic": "measure",
+     "unit": "元"
+    },
+    {
+     "name": "metric_value",
+     "label": "计量值",
+     "type": "NUMBER",
+     "semantic": "measure"
+    },
+    {
+     "name": "adjust_amount",
+     "label": "调整金额",
+     "type": "MONEY",
+     "semantic": "measure",
+     "unit": "元"
+    },
+    {
+     "name": "deduct_amount",
+     "label": "扣款金额",
+     "type": "MONEY",
+     "semantic": "measure",
+     "unit": "元"
+    },
+    {
+     "name": "round_adjust",
+     "label": "取整调整",
+     "type": "MONEY",
+     "semantic": "measure"
+    },
+    {
+     "name": "tier_applied",
+     "label": "tier_applied",
+     "type": "JSON",
+     "semantic": "dimension"
+    },
+    {
+     "name": "total_amount",
+     "label": "应付工资",
+     "type": "MONEY",
+     "semantic": "measure",
+     "unit": "元",
+     "aliases": [
+      "实发工资",
+      "工资合计"
+     ]
+    },
+    {
+     "name": "report_count",
+     "label": "报工次数",
+     "type": "INT",
+     "semantic": "measure",
+     "unit": "次"
+    },
+    {
+     "name": "detail",
+     "label": "明细",
+     "type": "JSON",
+     "semantic": "dimension"
+    },
+    {
+     "name": "locked",
+     "label": "是否已锁定",
+     "type": "INT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "created_at",
+     "label": "创建时间",
+     "type": "DATETIME",
+     "semantic": "time"
+    },
+    {
+     "name": "updated_at",
+     "label": "更新时间",
+     "type": "DATETIME",
+     "semantic": "time"
+    }
+   ],
+   "joins": [
+    {
+     "to": "employee",
+     "cond": "{left}.employee_id = {right}.id",
+     "dir": "出",
+     "many": true,
+     "hint": "工资明细归属一个员工"
+    }
+   ]
+  },
+  {
+   "name": "employee",
+   "label": "员工",
+   "desc": "员工档案，含部门、班组、计薪方式",
+   "kind": "dim",
+   "entity": "employee",
+   "aliases": [
+    "员工",
+    "工人",
+    "人员",
+    "职工"
+   ],
+   "feature": null,
+   "queryable": true,
+   "fields": [
+    {
+     "name": "id",
+     "label": "ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "employee_no",
+     "label": "工号",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "name",
+     "label": "员工姓名",
+     "type": "TEXT",
+     "semantic": "dimension",
+     "aliases": [
+      "姓名",
+      "员工"
+     ]
+    },
+    {
+     "name": "phone",
+     "label": "手机号",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "user_id",
+     "label": "账号ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "dept_id",
+     "label": "部门ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "team_id",
+     "label": "班组ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "position",
+     "label": "岗位",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "pay_type",
+     "label": "计薪方式",
+     "type": "TEXT",
+     "semantic": "enum",
+     "enum": {
+      "PIECE": "计件",
+      "TIME": "计时",
+      "POINT": "计点",
+      "METRIC": "计量",
+      "MIXED": "混合"
+     }
+    },
+    {
+     "name": "pay_scheme_id",
+     "label": "薪酬方案ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "hourly_rate",
+     "label": "时薪",
+     "type": "NUMBER",
+     "semantic": "measure",
+     "unit": "元/小时"
+    },
+    {
+     "name": "entry_date",
+     "label": "入职日期",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "status",
+     "label": "员工状态",
+     "type": "TEXT",
+     "semantic": "enum",
+     "enum": {
+      "ACTIVE": "在职",
+      "INACTIVE": "离职",
+      "LEAVE": "休假"
+     }
+    },
+    {
+     "name": "created_at",
+     "label": "创建时间",
+     "type": "DATETIME",
+     "semantic": "time"
+    },
+    {
+     "name": "updated_at",
+     "label": "更新时间",
+     "type": "DATETIME",
+     "semantic": "time"
+    }
+   ],
+   "joins": [
+    {
+     "to": "work_report",
+     "cond": "{left}.reporter_id = {right}.id",
+     "dir": "入",
+     "many": true,
+     "hint": "报工由一个员工提交"
+    },
+    {
+     "to": "wage_detail",
+     "cond": "{left}.employee_id = {right}.id",
+     "dir": "入",
+     "many": true,
+     "hint": "工资明细归属一个员工"
+    },
+    {
+     "to": "dept",
+     "cond": "{left}.dept_id = {right}.id",
+     "dir": "出",
+     "many": true,
+     "hint": "员工归属一个部门"
+    },
+    {
+     "to": "team",
+     "cond": "{left}.team_id = {right}.id",
+     "dir": "出",
+     "many": true,
+     "hint": "员工归属一个班组"
+    }
+   ]
+  },
+  {
+   "name": "product",
+   "label": "产品",
+   "desc": "产品与物料档案",
+   "kind": "dim",
+   "entity": "product",
+   "aliases": [
+    "产品",
+    "物料",
+    "品号",
+    "货品"
+   ],
+   "feature": null,
+   "queryable": true,
+   "fields": [
+    {
+     "name": "id",
+     "label": "ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "code",
+     "label": "产品编码",
+     "type": "TEXT",
+     "semantic": "dimension",
+     "aliases": [
+      "品号",
+      "编号"
+     ]
+    },
+    {
+     "name": "name",
+     "label": "产品名称",
+     "type": "TEXT",
+     "semantic": "dimension",
+     "aliases": [
+      "品名",
+      "名称"
+     ]
+    },
+    {
+     "name": "spec",
+     "label": "规格型号",
+     "type": "TEXT",
+     "semantic": "dimension",
+     "aliases": [
+      "规格"
+     ]
+    },
+    {
+     "name": "category",
+     "label": "产品分类",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "unit_id",
+     "label": "单位ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "unit_name",
+     "label": "单位",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "product_type",
+     "label": "产品类型",
+     "type": "TEXT",
+     "semantic": "enum",
+     "enum": {
+      "FINISHED": "成品",
+      "MATERIAL": "材料",
+      "SEMI": "半成品"
+     }
+    },
+    {
+     "name": "trace_mode",
+     "label": "追溯方式",
+     "type": "TEXT",
+     "semantic": "enum",
+     "enum": {
+      "NONE": "不追溯",
+      "BATCH": "批次",
+      "SERIAL": "序列号"
+     }
+    },
+    {
+     "name": "unit_mode",
+     "label": "unit_mode",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "safety_stock",
+     "label": "安全库存",
+     "type": "NUMBER",
+     "semantic": "measure",
+     "unit": "主单位"
+    },
+    {
+     "name": "shelf_life_days",
+     "label": "shelf_life_days",
+     "type": "INT",
+     "semantic": "measure"
+    },
+    {
+     "name": "expiry_warning_days",
+     "label": "expiry_warning_days",
+     "type": "INT",
+     "semantic": "measure"
+    },
+    {
+     "name": "standard_cost",
+     "label": "标准成本",
+     "type": "NUMBER",
+     "semantic": "measure",
+     "unit": "元"
+    },
+    {
+     "name": "pick_policy",
+     "label": "pick_policy",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "require_iqc",
+     "label": "require_iqc",
+     "type": "INT",
+     "semantic": "measure"
+    },
+    {
+     "name": "require_fqc",
+     "label": "require_fqc",
+     "type": "INT",
+     "semantic": "measure"
+    },
+    {
+     "name": "require_oqc",
+     "label": "require_oqc",
+     "type": "INT",
+     "semantic": "measure"
+    },
+    {
+     "name": "default_warehouse_id",
+     "label": "default_warehouse_id",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "default_route_id",
+     "label": "default_route_id",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "image_url",
+     "label": "image_url",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "status",
+     "label": "产品状态",
+     "type": "TEXT",
+     "semantic": "enum",
+     "enum": {
+      "ACTIVE": "启用",
+      "INACTIVE": "停用"
+     }
+    },
+    {
+     "name": "cf_ext",
+     "label": "cf_ext",
+     "type": "JSON",
+     "semantic": "dimension"
+    },
+    {
+     "name": "created_at",
+     "label": "创建时间",
+     "type": "DATETIME",
+     "semantic": "time"
+    },
+    {
+     "name": "updated_at",
+     "label": "更新时间",
+     "type": "DATETIME",
+     "semantic": "time"
+    }
+   ],
+   "joins": [
+    {
+     "to": "work_order",
+     "cond": "{left}.product_id = {right}.id",
+     "dir": "入",
+     "many": true,
+     "hint": "工单对应一个产品"
+    },
+    {
+     "to": "work_report",
+     "cond": "{left}.product_id = {right}.id",
+     "dir": "入",
+     "many": true,
+     "hint": "报工对应一个产品"
+    },
+    {
+     "to": "stock_txn",
+     "cond": "{left}.product_id = {right}.id",
+     "dir": "入",
+     "many": true,
+     "hint": "库存流水对应一个产品"
+    },
+    {
+     "to": "stock_balance",
+     "cond": "{left}.product_id = {right}.id",
+     "dir": "入",
+     "many": true,
+     "hint": "库存余额对应一个产品"
+    }
+   ]
+  },
+  {
+   "name": "process",
+   "label": "工序",
+   "desc": "工序主数据，含计价方式与标准工时",
+   "kind": "dim",
+   "entity": "process",
+   "aliases": [
+    "工序",
+    "加工工序"
+   ],
+   "feature": null,
+   "queryable": true,
+   "fields": [
+    {
+     "name": "id",
+     "label": "ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "code",
+     "label": "工序编码",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "name",
+     "label": "工序名称",
+     "type": "TEXT",
+     "semantic": "dimension",
+     "aliases": [
+      "名称"
+     ]
+    },
+    {
+     "name": "category",
+     "label": "工序分类",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "default_unit_id",
+     "label": "default_unit_id",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "pricing_type",
+     "label": "计价方式",
+     "type": "TEXT",
+     "semantic": "enum",
+     "enum": {
+      "PIECE": "计件",
+      "TIME": "计时",
+      "POINT": "计点",
+      "METRIC": "计量"
+     }
+    },
+    {
+     "name": "standard_minutes",
+     "label": "标准工时",
+     "type": "NUMBER",
+     "semantic": "measure",
+     "unit": "分钟"
+    },
+    {
+     "name": "require_approve",
+     "label": "require_approve",
+     "type": "INT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "require_sop",
+     "label": "require_sop",
+     "type": "INT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "allow_over_report",
+     "label": "allow_over_report",
+     "type": "INT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "require_first_inspection",
+     "label": "require_first_inspection",
+     "type": "INT",
+     "semantic": "measure"
+    },
+    {
+     "name": "status",
+     "label": "工序状态",
+     "type": "TEXT",
+     "semantic": "enum",
+     "enum": {
+      "ACTIVE": "启用",
+      "INACTIVE": "停用"
+     }
+    },
+    {
+     "name": "created_at",
+     "label": "创建时间",
+     "type": "DATETIME",
+     "semantic": "time"
+    },
+    {
+     "name": "updated_at",
+     "label": "更新时间",
+     "type": "DATETIME",
+     "semantic": "time"
+    }
+   ],
+   "joins": [
+    {
+     "to": "work_report",
+     "cond": "{left}.process_id = {right}.id",
+     "dir": "入",
+     "many": true,
+     "hint": "报工对应一道工序"
+    }
+   ]
+  },
+  {
+   "name": "customer",
+   "label": "客户",
+   "desc": "客户档案",
+   "kind": "dim",
+   "entity": "customer",
+   "aliases": [
+    "客户",
+    "顾客"
+   ],
+   "feature": null,
+   "queryable": true,
+   "fields": [
+    {
+     "name": "id",
+     "label": "ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "code",
+     "label": "客户编码",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "name",
+     "label": "客户名称",
+     "type": "TEXT",
+     "semantic": "dimension",
+     "aliases": [
+      "名称"
+     ]
+    },
+    {
+     "name": "contact",
+     "label": "联系人",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "phone",
+     "label": "手机号",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "address",
+     "label": "address",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "credit_limit",
+     "label": "信用额度",
+     "type": "MONEY",
+     "semantic": "measure",
+     "unit": "元"
+    },
+    {
+     "name": "status",
+     "label": "状态",
+     "type": "TEXT",
+     "semantic": "enum",
+     "enum": {
+      "ACTIVE": "启用",
+      "INACTIVE": "停用"
+     }
+    },
+    {
+     "name": "cf_ext",
+     "label": "cf_ext",
+     "type": "JSON",
+     "semantic": "dimension"
+    },
+    {
+     "name": "created_at",
+     "label": "创建时间",
+     "type": "DATETIME",
+     "semantic": "time"
+    },
+    {
+     "name": "updated_at",
+     "label": "更新时间",
+     "type": "DATETIME",
+     "semantic": "time"
+    }
+   ],
+   "joins": [
+    {
+     "to": "work_order",
+     "cond": "{left}.customer_id = {right}.id",
+     "dir": "入",
+     "many": true,
+     "hint": "工单对应一个客户"
+    },
+    {
+     "to": "sales_order",
+     "cond": "{left}.customer_id = {right}.id",
+     "dir": "入",
+     "many": true,
+     "hint": "销售单对应一个客户"
+    }
+   ]
+  },
+  {
+   "name": "supplier",
+   "label": "供应商",
+   "desc": "供应商档案",
+   "kind": "dim",
+   "entity": "supplier",
+   "aliases": [
+    "供应商",
+    "厂商"
+   ],
+   "feature": null,
+   "queryable": true,
+   "fields": [
+    {
+     "name": "id",
+     "label": "ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "code",
+     "label": "供应商编码",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "name",
+     "label": "供应商名称",
+     "type": "TEXT",
+     "semantic": "dimension",
+     "aliases": [
+      "名称"
+     ]
+    },
+    {
+     "name": "contact",
+     "label": "联系人",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "phone",
+     "label": "手机号",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "address",
+     "label": "address",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "status",
+     "label": "状态",
+     "type": "TEXT",
+     "semantic": "enum",
+     "enum": {
+      "ACTIVE": "启用",
+      "INACTIVE": "停用"
+     }
+    },
+    {
+     "name": "cf_ext",
+     "label": "cf_ext",
+     "type": "JSON",
+     "semantic": "dimension"
+    },
+    {
+     "name": "created_at",
+     "label": "创建时间",
+     "type": "DATETIME",
+     "semantic": "time"
+    },
+    {
+     "name": "updated_at",
+     "label": "更新时间",
+     "type": "DATETIME",
+     "semantic": "time"
+    }
+   ],
+   "joins": [
+    {
+     "to": "purchase_order",
+     "cond": "{left}.supplier_id = {right}.id",
+     "dir": "入",
+     "many": true,
+     "hint": "采购单对应一个供应商"
+    }
+   ]
+  },
+  {
+   "name": "warehouse",
+   "label": "仓库",
+   "desc": "仓库档案",
+   "kind": "dim",
+   "entity": "warehouse",
+   "aliases": [
+    "仓库",
+    "库房"
+   ],
+   "feature": null,
+   "queryable": true,
+   "fields": [
+    {
+     "name": "id",
+     "label": "ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "code",
+     "label": "仓库编码",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "name",
+     "label": "仓库名称",
+     "type": "TEXT",
+     "semantic": "dimension",
+     "aliases": [
+      "名称"
+     ]
+    },
+    {
+     "name": "type",
+     "label": "仓库类型",
+     "type": "TEXT",
+     "semantic": "enum",
+     "enum": {
+      "RAW": "原料仓",
+      "WIP": "在制仓",
+      "FINISHED": "成品仓",
+      "DEFECT": "不良品仓",
+      "OTHER": "其他"
+     }
+    },
+    {
+     "name": "dept_id",
+     "label": "部门ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "address",
+     "label": "address",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "manager_employee_id",
+     "label": "manager_employee_id",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "is_default",
+     "label": "是否默认仓",
+     "type": "INT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "status",
+     "label": "状态",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "created_at",
+     "label": "创建时间",
+     "type": "DATETIME",
+     "semantic": "time"
+    },
+    {
+     "name": "updated_at",
+     "label": "更新时间",
+     "type": "DATETIME",
+     "semantic": "time"
+    }
+   ],
+   "joins": [
+    {
+     "to": "stock_txn",
+     "cond": "{left}.warehouse_id = {right}.id",
+     "dir": "入",
+     "many": true,
+     "hint": "库存流水对应一个仓库"
+    },
+    {
+     "to": "stock_balance",
+     "cond": "{left}.warehouse_id = {right}.id",
+     "dir": "入",
+     "many": true,
+     "hint": "库存余额对应一个仓库"
+    }
+   ]
+  },
+  {
+   "name": "team",
+   "label": "班组",
+   "desc": "生产班组",
+   "kind": "dim",
+   "entity": "team",
+   "aliases": [
+    "班组",
+    "小组",
+    "团队"
+   ],
+   "feature": null,
+   "queryable": true,
+   "fields": [
+    {
+     "name": "id",
+     "label": "ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "code",
+     "label": "班组编码",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "name",
+     "label": "班组名称",
+     "type": "TEXT",
+     "semantic": "dimension",
+     "aliases": [
+      "名称"
+     ]
+    },
+    {
+     "name": "dept_id",
+     "label": "部门ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "leader_employee_id",
+     "label": "leader_employee_id",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "status",
+     "label": "状态",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "created_at",
+     "label": "创建时间",
+     "type": "DATETIME",
+     "semantic": "time"
+    },
+    {
+     "name": "updated_at",
+     "label": "更新时间",
+     "type": "DATETIME",
+     "semantic": "time"
+    }
+   ],
+   "joins": [
+    {
+     "to": "employee",
+     "cond": "{left}.team_id = {right}.id",
+     "dir": "入",
+     "many": true,
+     "hint": "员工归属一个班组"
+    }
+   ]
+  },
+  {
+   "name": "dept",
+   "label": "部门",
+   "desc": "部门组织树",
+   "kind": "dim",
+   "entity": "dept",
+   "aliases": [
+    "部门",
+    "车间",
+    "科室"
+   ],
+   "feature": null,
+   "queryable": true,
+   "fields": [
+    {
+     "name": "id",
+     "label": "ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "parent_id",
+     "label": "parent_id",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "code",
+     "label": "部门编码",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "name",
+     "label": "部门名称",
+     "type": "TEXT",
+     "semantic": "dimension",
+     "aliases": [
+      "名称"
+     ]
+    },
+    {
+     "name": "level",
+     "label": "层级",
+     "type": "INT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "level_path",
+     "label": "level_path",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "leader_user_id",
+     "label": "leader_user_id",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "sort_no",
+     "label": "sort_no",
+     "type": "INT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "status",
+     "label": "状态",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "created_at",
+     "label": "创建时间",
+     "type": "DATETIME",
+     "semantic": "time"
+    },
+    {
+     "name": "updated_at",
+     "label": "更新时间",
+     "type": "DATETIME",
+     "semantic": "time"
+    }
+   ],
+   "joins": [
+    {
+     "to": "work_order",
+     "cond": "{left}.dept_id = {right}.id",
+     "dir": "入",
+     "many": true,
+     "hint": "工单归属一个部门"
+    },
+    {
+     "to": "employee",
+     "cond": "{left}.dept_id = {right}.id",
+     "dir": "入",
+     "many": true,
+     "hint": "员工归属一个部门"
+    }
+   ]
+  },
+  {
+   "name": "route",
+   "label": "工艺路线",
+   "desc": "产品的加工工序序列",
+   "kind": "dim",
+   "entity": "route",
+   "aliases": [
+    "工艺路线",
+    "路线",
+    "工艺"
+   ],
+   "feature": null,
+   "queryable": true,
+   "fields": [
+    {
+     "name": "id",
+     "label": "ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "code",
+     "label": "路线编码",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "name",
+     "label": "路线名称",
+     "type": "TEXT",
+     "semantic": "dimension",
+     "aliases": [
+      "名称"
+     ]
+    },
+    {
+     "name": "product_id",
+     "label": "产品ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "version_no",
+     "label": "版本号",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "is_default",
+     "label": "is_default",
+     "type": "INT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "status",
+     "label": "状态",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "main_last_step_id",
+     "label": "main_last_step_id",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "created_at",
+     "label": "创建时间",
+     "type": "DATETIME",
+     "semantic": "time"
+    },
+    {
+     "name": "updated_at",
+     "label": "更新时间",
+     "type": "DATETIME",
+     "semantic": "time"
+    }
+   ],
+   "joins": [
+    {
+     "to": "work_order",
+     "cond": "{left}.route_id = {right}.id",
+     "dir": "入",
+     "many": true,
+     "hint": "工单使用一条工艺路线"
+    }
+   ]
+  },
+  {
+   "name": "rework_order",
+   "label": "返工单",
+   "desc": "不良品返工的处理单",
+   "kind": "fact",
+   "entity": "rework_order",
+   "aliases": [
+    "返工单",
+    "返修单",
+    "返工"
+   ],
+   "feature": null,
+   "queryable": true,
+   "fields": [
+    {
+     "name": "id",
+     "label": "ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "rw_no",
+     "label": "返工单号",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "defect_record_id",
+     "label": "defect_record_id",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "wo_id",
+     "label": "工单ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "wo_no",
+     "label": "工单编号",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "task_id",
+     "label": "任务ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "process_id",
+     "label": "工序ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "process_name",
+     "label": "工序",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "product_id",
+     "label": "产品ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "product_name",
+     "label": "产品名称",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "defect_item_name",
+     "label": "不良项",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "qty",
+     "label": "返工数量",
+     "type": "NUMBER",
+     "semantic": "measure",
+     "unit": "主单位"
+    },
+    {
+     "name": "done_qty",
+     "label": "已返工数量",
+     "type": "NUMBER",
+     "semantic": "measure",
+     "unit": "主单位"
+    },
+    {
+     "name": "status",
+     "label": "返工状态",
+     "type": "TEXT",
+     "semantic": "enum",
+     "enum": {
+      "DRAFT": "草稿",
+      "IN_PROGRESS": "处理中",
+      "COMPLETED": "已完成",
+      "SCRAPPED": "已报废",
+      "CANCELLED": "已取消"
+     }
+    },
+    {
+     "name": "assignee_employee_id",
+     "label": "assignee_employee_id",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "assignee_name",
+     "label": "返工人",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "reason",
+     "label": "reason",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "started_at",
+     "label": "started_at",
+     "type": "DATETIME",
+     "semantic": "time"
+    },
+    {
+     "name": "finished_at",
+     "label": "完工时间",
+     "type": "DATETIME",
+     "semantic": "time"
+    },
+    {
+     "name": "scrap_qty",
+     "label": "报废数量",
+     "type": "NUMBER",
+     "semantic": "measure",
+     "unit": "主单位"
+    },
+    {
+     "name": "scrap_reason",
+     "label": "scrap_reason",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "plan_finish_at",
+     "label": "plan_finish_at",
+     "type": "DATETIME",
+     "semantic": "time"
+    },
+    {
+     "name": "owner_process_id",
+     "label": "owner_process_id",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "hours",
+     "label": "返工工时",
+     "type": "MONEY",
+     "semantic": "measure",
+     "unit": "小时"
+    },
+    {
+     "name": "cost",
+     "label": "返工成本",
+     "type": "MONEY",
+     "semantic": "measure",
+     "unit": "元"
+    },
+    {
+     "name": "backfilled",
+     "label": "backfilled",
+     "type": "INT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "backfilled_at",
+     "label": "backfilled_at",
+     "type": "DATETIME",
+     "semantic": "time"
+    },
+    {
+     "name": "backfill_report_id",
+     "label": "backfill_report_id",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "created_at",
+     "label": "创建时间",
+     "type": "DATETIME",
+     "semantic": "time"
+    },
+    {
+     "name": "updated_at",
+     "label": "更新时间",
+     "type": "DATETIME",
+     "semantic": "time"
+    }
+   ],
+   "joins": [
+    {
+     "to": "work_order",
+     "cond": "{left}.wo_id = {right}.id",
+     "dir": "出",
+     "many": true,
+     "hint": "返工单归属一张工单"
+    },
+    {
+     "to": "defect_record",
+     "cond": "{left}.defect_record_id = {right}.id",
+     "dir": "出",
+     "many": true,
+     "hint": "返工单来源于一条不良记录"
+    }
+   ]
+  },
+  {
+   "name": "unit",
+   "label": "计量单位",
+   "desc": "计量单位与换算关系",
+   "kind": "dim",
+   "entity": "unit",
+   "aliases": [
+    "单位",
+    "计量单位"
+   ],
+   "feature": null,
+   "queryable": true,
+   "fields": [
+    {
+     "name": "id",
+     "label": "ID",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "code",
+     "label": "单位编码",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "name",
+     "label": "单位名称",
+     "type": "TEXT",
+     "semantic": "dimension",
+     "aliases": [
+      "名称"
+     ]
+    },
+    {
+     "name": "dimension",
+     "label": "量纲",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "rate",
+     "label": "换算率",
+     "type": "NUMBER",
+     "semantic": "measure"
+    },
+    {
+     "name": "base_unit_id",
+     "label": "base_unit_id",
+     "type": "INT",
+     "semantic": "id"
+    },
+    {
+     "name": "decimal_places",
+     "label": "decimal_places",
+     "type": "INT",
+     "semantic": "measure"
+    },
+    {
+     "name": "is_base",
+     "label": "是否基本单位",
+     "type": "INT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "convert_type",
+     "label": "换算方式",
+     "type": "TEXT",
+     "semantic": "enum",
+     "enum": {
+      "FIXED": "固定换算",
+      "FLOAT": "浮动换算"
+     }
+    },
+    {
+     "name": "allow_entry",
+     "label": "允许录入",
+     "type": "INT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "status",
+     "label": "状态",
+     "type": "TEXT",
+     "semantic": "dimension"
+    },
+    {
+     "name": "created_at",
+     "label": "创建时间",
+     "type": "DATETIME",
+     "semantic": "time"
+    },
+    {
+     "name": "updated_at",
+     "label": "更新时间",
+     "type": "DATETIME",
+     "semantic": "time"
+    }
+   ],
+   "joins": []
+  }
+ ]
+}

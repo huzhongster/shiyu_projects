@@ -1,0 +1,68 @@
+## 32000+ 高成长制造企业的数字化合伙人
+黑湖科技
+
+- 華閏医药 CR PHARMA
+- 公 Slopec
+- 中国兵器
+- 农夫山泉 NONGFU SPRING
+- 蒙牛
+- McDonald's
+- Audi
+- 中国中车 CRRC
+- 蜜雪冰城
+- PeG
+- Tesla
+- 立
+- BAOWU 中国宝武
+- 海天 HAI TIAN GROUP
+- 亞大 CHINAUST
+- Volkswagen
+- [模糊: WORK]
+- 謝裕大 Since 1875
+- 沪上阿姨
+- 广汽 HONDA
+- 瑕三九 CR SANJIU
+- 金沙河集团 JINSHAHE GROUP
+- Walmart 沃尔玛
+- adidas
+- gohmows 强生
+- L'ORÉAL 巴黎欧莱雅
+- Valmet
+- 瑞驰集团 RICH GROUP
+- A.O.史密斯
+- MI
+- Starbucks
+- ABInBev 百英博
+- 維益
+- 開能 Canature
+- 吉凯恩
+- 豫粮集团 YULIANG GROUP
+- Howell 花冠
+- 哈尔滨啤酒 HARBIN
+- HAIBO
+- GEARTORQUE 金而泰机械
+- Johotech
+- ENORSON 艾诺森
+- JYD
+- WOLEAD
+- 海闳
+- OFber
+- HUAM
+- LifeAngel
+- 双汇电力 JS Electric
+- KAI...MING
+- 晶泰 PINTAI
+- power sironic
+- CRYSOUND 兆华电子
+- HONGXIN
+- YUCHENG
+- KOVIN 科维诺
+- QR△YNICE
+- 雷尼司
+- KABEL 凯波科技
+- 5imz 三L 森普升盐 专业LED驱动电源研发制造商
+- IKvant 领先体育
+- 飞达管业
+
+上海黑湖科技有限公司
+Copyright@2021 Black Lake A11 Rights Reserved

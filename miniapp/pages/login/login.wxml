@@ -1,0 +1,33 @@
+<view class="page">
+  <view class="brand">
+    <view class="brand__logo">🍓</view>
+    <view class="brand__title">草莓小工单</view>
+    <view class="brand__sub">扫一扫 / 说一句话 就能报工</view>
+  </view>
+
+  <view class="card">
+    <view wx:if="{{error}}" class="error-bar">{{error}}</view>
+
+    <view class="field">
+      <view class="field__label">工厂编码</view>
+      <input class="input" value="{{tenantCode}}" placeholder="F001" bindinput="onTenantInput" />
+    </view>
+
+    <view class="field">
+      <view class="field__label">账号</view>
+      <input class="input" value="{{account}}" placeholder="工号或登录账号" bindinput="onAccountInput" />
+    </view>
+
+    <view class="field">
+      <view class="field__label">密码</view>
+      <input class="input" value="{{password}}" password placeholder="登录密码"
+             bindinput="onPasswordInput" bindconfirm="onSubmit" />
+    </view>
+
+    <view class="btn btn--primary {{loading ? 'btn--disabled' : ''}}" bindtap="onSubmit">
+      {{loading ? '登录中…' : '登 录'}}
+    </view>
+
+    <view class="hint">账号由车间主管在后台开通。忘记密码或账号被锁，请联系管理员重置。</view>
+  </view>
+</view>

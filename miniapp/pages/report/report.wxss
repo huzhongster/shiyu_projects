@@ -1,0 +1,161 @@
+.page--bar {
+  padding-bottom: 180rpx;
+}
+
+/* ---------- 语音 ---------- */
+.voice {
+  text-align: center;
+  padding: 10rpx 0 20rpx;
+}
+
+.voice__bubble {
+  text-align: left;
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 2rpx 12rpx rgba(15, 118, 110, 0.08);
+}
+
+.voice__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12rpx;
+}
+
+.voice__label {
+  font-size: 24rpx;
+  color: #9ca3af;
+}
+
+.voice__text {
+  font-size: 30rpx;
+  line-height: 1.5;
+  color: #111827;
+}
+
+.voice__tags {
+  margin-top: 14rpx;
+}
+
+.voice__hint {
+  text-align: center;
+  margin-top: 12rpx;
+}
+
+.mic {
+  width: 220rpx;
+  height: 220rpx;
+  margin: 8rpx auto 0;
+  border-radius: 50%;
+  background: #0f766e;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12rpx 32rpx rgba(15, 118, 110, 0.32);
+}
+
+.mic--on {
+  background: #dc2626;
+  box-shadow: 0 0 0 12rpx rgba(220, 38, 38, 0.16), 0 12rpx 32rpx rgba(220, 38, 38, 0.3);
+  transform: scale(1.04);
+}
+
+.mic--off {
+  opacity: 0.45;
+}
+
+.mic__icon {
+  font-size: 56rpx;
+  line-height: 1;
+}
+
+.mic__label {
+  margin-top: 10rpx;
+  font-size: 26rpx;
+}
+
+.mic__clock {
+  margin-top: 6rpx;
+  font-size: 30rpx;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 澄清 ---------- */
+.question {
+  font-size: 26rpx;
+  color: #b45309;
+  line-height: 1.7;
+}
+
+.cands {
+  margin-top: 12rpx;
+}
+
+.cand {
+  padding: 20rpx;
+  margin-top: 12rpx;
+  border: 1rpx solid #e5e7eb;
+  border-radius: 12rpx;
+}
+
+.cand__title {
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.cand__sub {
+  margin-top: 6rpx;
+  font-size: 24rpx;
+  color: #9ca3af;
+}
+
+/* ---------- 表单 ---------- */
+.picker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 80rpx;
+  padding: 0 20rpx;
+  background: #f9fafb;
+  border-radius: 12rpx;
+  font-size: 30rpx;
+  color: #111827;
+}
+
+.picker__arrow {
+  color: #9ca3af;
+  font-size: 36rpx;
+}
+
+.textarea {
+  width: 100%;
+  min-height: 120rpx;
+  padding: 18rpx 20rpx;
+  box-sizing: border-box;
+  background: #f9fafb;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+}
+
+/* ---------- 预览 ---------- */
+.preview__wage {
+  font-size: 38rpx;
+  font-weight: 700;
+  color: #0f766e;
+}
+
+/* ---------- 底部条 ---------- */
+.bottom-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 20rpx 32rpx calc(20rpx + env(safe-area-inset-bottom));
+  background: #fff;
+  box-shadow: 0 -4rpx 16rpx rgba(0, 0, 0, 0.06);
+}

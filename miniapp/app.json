@@ -1,0 +1,27 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/home/home",
+    "pages/bind/bind",
+    "pages/task/task",
+    "pages/report/report",
+    "pages/success/success",
+    "pages/reports/reports",
+    "pages/mine/mine"
+  ],
+  "window": {
+    "navigationBarTitleText": "草莓小工单",
+    "navigationBarBackgroundColor": "#0f766e",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f5f6f8",
+    "enablePullDownRefresh": false
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "permission": {
+    "scope.record": {
+      "desc": "语音报工需要麦克风权限，录音只用于本次识别"
+    }
+  },
+  "requiredPrivateInfos": []
+}

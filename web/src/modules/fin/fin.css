@@ -1,0 +1,255 @@
+/**
+ * 财务成本（FIN-01…FIN-06）页面专有样式。
+ *
+ * 面板、字段、按钮、表格一律复用 `cfg.css`；这里只补 KPI 条、分档条、
+ * 表单栅格、金额高亮与抽屉明细。
+ */
+
+/* ---------------------------------------------------------------- KPI 条 */
+.fin-kpis {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+}
+
+.fin-kpi {
+  flex: 1 1 132px;
+  min-width: 132px;
+  padding: var(--sp-3) var(--sp-4);
+  border: 1px solid var(--line);
+  border-radius: var(--mob-r);
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+}
+
+.fin-kpi__label {
+  color: var(--text-3);
+  font-size: var(--fs-12);
+}
+
+.fin-kpi__value {
+  margin-top: 2px;
+  color: var(--text-1);
+  font-size: var(--fs-20);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.fin-kpi__value small {
+  margin-left: 2px;
+  color: var(--text-3);
+  font-size: var(--fs-12);
+  font-weight: 400;
+}
+
+.fin-kpi__hint {
+  margin-top: 2px;
+  color: var(--text-3);
+  font-size: var(--fs-12);
+}
+
+.fin-kpi--danger .fin-kpi__value {
+  color: var(--danger);
+}
+
+.fin-kpi--warn .fin-kpi__value {
+  color: var(--warn);
+}
+
+.fin-kpi--brand .fin-kpi__value {
+  color: var(--brand-ink);
+}
+
+/* ---------------------------------------------------------------- 栅格 */
+.fin-section-title {
+  margin: var(--sp-4) 0 var(--sp-2);
+  color: var(--text-2);
+  font-size: var(--fs-13);
+  font-weight: 600;
+}
+
+.fin-section-title:first-child {
+  margin-top: 0;
+}
+
+.fin-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--sp-3);
+}
+
+.fin-form-grid--wide {
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+/* ---------------------------------------------------------------- 分档条 */
+.fin-bucket {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fin-bucket__row {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr) 96px;
+  align-items: center;
+  gap: var(--sp-2);
+  color: var(--text-2);
+  font-size: var(--fs-12);
+}
+
+.fin-bucket__track {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--surface-2);
+}
+
+.fin-bucket__bar {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--brand), var(--brand-ink));
+  transition: width 0.3s ease;
+}
+
+.fin-bucket__bar--warn {
+  background: linear-gradient(90deg, #f59e0b, #d97706);
+}
+
+.fin-bucket__bar--danger {
+  background: linear-gradient(90deg, #ef4444, #b91c1c);
+}
+
+.fin-bucket__amount {
+  color: var(--text-1);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/* ---------------------------------------------------------------- 明细 */
+.fin-detail {
+  display: grid;
+  gap: var(--sp-2);
+}
+
+.fin-detail__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding-bottom: 6px;
+  border-bottom: 1px dashed var(--line);
+  color: var(--text-2);
+  font-size: var(--fs-12);
+}
+
+.fin-detail__row:last-child {
+  border-bottom: 0;
+}
+
+.fin-detail__row strong {
+  color: var(--text-1);
+  font-variant-numeric: tabular-nums;
+}
+
+.fin-strong {
+  color: var(--text-1);
+  font-weight: 700;
+}
+
+.fin-money {
+  font-variant-numeric: tabular-nums;
+}
+
+.fin-loss {
+  color: var(--danger);
+  font-weight: 700;
+}
+
+.fin-gain {
+  color: var(--success, #F2681F);
+  font-weight: 700;
+}
+
+.fin-note {
+  color: var(--text-3);
+  font-size: var(--fs-12);
+  line-height: 1.6;
+}
+
+.fin-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.fin-alloc {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-2) 0;
+  border-bottom: 1px dashed var(--line);
+}
+
+.fin-alloc:last-child {
+  border-bottom: 0;
+}
+
+.fin-alloc__main {
+  flex: 1;
+  min-width: 0;
+}
+
+.fin-alloc__main b {
+  display: block;
+  overflow: hidden;
+  color: var(--text-1);
+  font-size: var(--fs-13);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fin-alloc__main span {
+  color: var(--text-3);
+  font-size: var(--fs-12);
+}
+
+.fin-alloc .app-input {
+  width: 108px;
+}
+
+.fin-run-result {
+  display: grid;
+  gap: var(--sp-3);
+}
+
+.fin-trace {
+  max-height: 320px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--mob-r);
+}
+
+.fin-trace table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-12);
+}
+
+.fin-trace th,
+.fin-trace td {
+  padding: 6px var(--sp-2);
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.fin-trace th {
+  position: sticky;
+  top: 0;
+  color: var(--text-1);
+  background: var(--canvas);
+}

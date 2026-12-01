@@ -1,0 +1,292 @@
+/**
+ * 销售管理（SAL-01…SAL-06）页面专有样式。
+ *
+ * 面板、字段、按钮、表格一律复用 `cfg.css`；这里只补 cfg.css 没有的：
+ * KPI 条、表单栅格、订单行编辑表格、风险条、进度条、送货单打印样式。
+ */
+
+/* ---------------------------------------------------------------- KPI 条 */
+.sal-kpis {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+}
+
+.sal-kpi {
+  flex: 1 1 132px;
+  min-width: 132px;
+  padding: var(--sp-3) var(--sp-4);
+  border: 1px solid var(--line);
+  border-radius: var(--mob-r);
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+}
+
+.sal-kpi__label {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+  color: var(--text-3);
+  font-size: var(--fs-12);
+}
+
+.sal-kpi__value {
+  margin-top: 2px;
+  color: var(--text-1);
+  font-size: var(--fs-20);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.sal-kpi__value small {
+  margin-left: 2px;
+  color: var(--text-3);
+  font-size: var(--fs-12);
+  font-weight: 400;
+}
+
+.sal-kpi--danger .sal-kpi__value {
+  color: var(--danger);
+}
+
+.sal-kpi--warn .sal-kpi__value {
+  color: var(--warn);
+}
+
+.sal-kpi--brand .sal-kpi__value {
+  color: var(--brand-ink);
+}
+
+/* ---------------------------------------------------------------- 表单栅格 */
+.sal-section-title {
+  margin: var(--sp-4) 0 var(--sp-2);
+  color: var(--text-2);
+  font-size: var(--fs-13);
+  font-weight: 600;
+}
+
+.sal-section-title:first-child {
+  margin-top: 0;
+}
+
+.sal-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--sp-3);
+}
+
+.sal-form-grid--wide {
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+/* ---------------------------------------------------------------- 订单行 */
+.sal-lines {
+  border: 1px solid var(--line);
+  border-radius: var(--mob-r);
+  overflow: hidden;
+}
+
+.sal-lines__head,
+.sal-lines__row {
+  display: grid;
+  grid-template-columns: 32px minmax(150px, 2fr) 92px 128px 96px 104px 32px;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-3);
+}
+
+.sal-lines__head {
+  background: var(--surface-2);
+  color: var(--text-3);
+  font-size: var(--fs-12);
+}
+
+.sal-lines__row {
+  border-top: 1px solid var(--line);
+}
+
+.sal-lines__row input,
+.sal-lines__row select {
+  width: 100%;
+}
+
+.sal-lines__seq {
+  color: var(--text-3);
+  font-size: var(--fs-12);
+  font-variant-numeric: tabular-nums;
+}
+
+.sal-lines__foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--sp-3);
+  margin-top: var(--sp-2);
+}
+
+.sal-total {
+  display: flex;
+  gap: var(--sp-4);
+  color: var(--text-2);
+  font-size: var(--fs-13);
+}
+
+.sal-total strong {
+  color: var(--text-1);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------------- 风险 / 进度 */
+.sal-risk-bar {
+  display: flex;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--surface-2);
+}
+
+.sal-risk-bar__seg {
+  height: 100%;
+  transition: width 0.3s ease;
+}
+
+.sal-risk-bar__seg--normal {
+  background: var(--success, #F2681F);
+}
+
+.sal-risk-bar__seg--warn {
+  background: var(--warn, #f59e0b);
+}
+
+.sal-risk-bar__seg--overdue {
+  background: var(--danger, #dc2626);
+}
+
+.sal-risk-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  color: var(--text-3);
+  font-size: var(--fs-12);
+}
+
+.sal-risk-legend i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 4px;
+  border-radius: 999px;
+}
+
+.sal-progress {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.sal-progress__bar {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--brand);
+  transition: width 0.3s ease;
+}
+
+.sal-note {
+  padding: var(--sp-2) var(--sp-3);
+  border-left: 3px solid var(--brand);
+  border-radius: var(--radius-sm, 6px);
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-size: var(--fs-12);
+  line-height: 1.6;
+}
+
+.sal-cash {
+  color: var(--text-1);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.sal-mini-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sal-mini-list__item {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  font-size: var(--fs-12);
+}
+
+/* ---------------------------------------------------------------- 送货单打印 */
+.sal-print {
+  padding: var(--sp-4);
+  background: #fff;
+  color: #111;
+  font-size: 12px;
+}
+
+.sal-print__title {
+  margin: 0 0 var(--sp-2);
+  text-align: center;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+}
+
+.sal-print__meta {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px 24px;
+  margin-bottom: var(--sp-3);
+}
+
+.sal-print table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.sal-print th,
+.sal-print td {
+  padding: 4px 6px;
+  border: 1px solid #333;
+  text-align: left;
+}
+
+.sal-print th {
+  background: #f2f2f2;
+}
+
+.sal-print td.num,
+.sal-print th.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.sal-print__foot {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: var(--sp-4);
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  .sal-print,
+  .sal-print * {
+    visibility: visible;
+  }
+
+  .sal-print {
+    position: fixed;
+    inset: 0;
+    padding: 0;
+  }
+}

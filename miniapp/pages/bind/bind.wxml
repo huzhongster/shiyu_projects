@@ -1,0 +1,43 @@
+<view class="page">
+  <view wx:if="{{loading}}" class="card empty">加载中…</view>
+
+  <block wx:else>
+    <view wx:if="{{error}}" class="error-bar">{{error}}</view>
+
+    <!-- 已绑定 -->
+    <view wx:if="{{bound}}" class="card">
+      <view class="card__title">当前绑定</view>
+      <view class="row">
+        <view class="row__label">工号</view>
+        <view class="row__value">{{employee.employeeNo}}</view>
+      </view>
+      <view class="row">
+        <view class="row__label">姓名</view>
+        <view class="row__value">{{employee.name}}</view>
+      </view>
+      <view class="row">
+        <view class="row__label">计薪方式</view>
+        <view class="row__value">{{employee.payType || '—'}}</view>
+      </view>
+      <view class="btn btn--danger" bindtap="onUnbind">解绑（换人用）</view>
+      <view class="hint">共用一台设备换人时先解绑，再把设备交给下一位同事登录并绑定自己的工牌。</view>
+    </view>
+
+    <!-- 未绑定 -->
+    <view wx:else class="card">
+      <view class="card__title">绑定你的工牌</view>
+      <view class="hint">扫工牌上的二维码最快；也可以直接输入工号。绑定后才能看「我的任务」和报工。</view>
+
+      <view class="field">
+        <view class="field__label">工号</view>
+        <input class="input" value="{{employeeNo}}" placeholder="例如 E0001"
+               bindinput="onInput" bindconfirm="onSubmit" />
+      </view>
+
+      <view class="btn btn--ghost" bindtap="onScan">扫工牌二维码</view>
+      <view class="btn btn--primary {{submitting ? 'btn--disabled' : ''}}" bindtap="onSubmit">
+        {{submitting ? '绑定中…' : '确认绑定'}}
+      </view>
+    </view>
+  </block>
+</view>

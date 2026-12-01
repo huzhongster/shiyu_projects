@@ -1,0 +1,160 @@
+# 表间关联提示（JOIN_HINTS）
+#
+# 大模型最容易犯的错是「凭字段名猜关联」。这里把所有已确认的关联写死，
+# 渲染进提示词的 <tables> 段，Planner 只能用这些路径拼 JOIN。
+#
+# `on` 里用 `{left}` / `{right}` 占位，由卡片渲染时填入实际查询别名。
+
+version: 1
+
+# 关联方向：from 表 -> to 表。`many` 表示 from 侧是多的一方。
+joins:
+  - from: work_order_task
+    to: work_order
+    cond: "{left}.wo_id = {right}.id"
+    many: true
+    hint: 多个工序任务属于一张工单
+
+  - from: work_report
+    to: work_order
+    cond: "{left}.wo_id = {right}.id"
+    many: true
+    hint: 一条工单有多条报工
+
+  - from: work_report
+    to: work_order_task
+    cond: "{left}.task_id = {right}.id"
+    many: true
+    hint: 一次报工属于一道工序任务
+
+  - from: report_defect
+    to: work_report
+    cond: "{left}.report_id = {right}.id"
+    many: true
+    hint: 一次报工可有多条不良明细；与主表 JOIN 后不可再对报工表做 SUM，会重复计数
+
+  - from: report_defect
+    to: defect_item
+    cond: "{left}.defect_item_id = {right}.id"
+    many: true
+    hint: 不良明细引用不良项字典
+
+  - from: work_order
+    to: product
+    cond: "{left}.product_id = {right}.id"
+    many: true
+    hint: 工单对应一个产品
+
+  - from: work_order
+    to: customer
+    cond: "{left}.customer_id = {right}.id"
+    many: true
+    hint: 工单对应一个客户
+
+  - from: work_order
+    to: route
+    cond: "{left}.route_id = {right}.id"
+    many: true
+    hint: 工单使用一条工艺路线
+
+  - from: work_order
+    to: dept
+    cond: "{left}.dept_id = {right}.id"
+    many: true
+    hint: 工单归属一个部门
+
+  - from: work_report
+    to: process
+    cond: "{left}.process_id = {right}.id"
+    many: true
+    hint: 报工对应一道工序
+
+  - from: work_report
+    to: employee
+    cond: "{left}.reporter_id = {right}.id"
+    many: true
+    hint: 报工由一个员工提交
+
+  - from: work_report
+    to: product
+    cond: "{left}.product_id = {right}.id"
+    many: true
+    hint: 报工对应一个产品
+
+  - from: wage_detail
+    to: employee
+    cond: "{left}.employee_id = {right}.id"
+    many: true
+    hint: 工资明细归属一个员工
+
+  - from: employee
+    to: dept
+    cond: "{left}.dept_id = {right}.id"
+    many: true
+    hint: 员工归属一个部门
+
+  - from: employee
+    to: team
+    cond: "{left}.team_id = {right}.id"
+    many: true
+    hint: 员工归属一个班组
+
+  - from: stock_txn
+    to: product
+    cond: "{left}.product_id = {right}.id"
+    many: true
+    hint: 库存流水对应一个产品
+
+  - from: stock_txn
+    to: warehouse
+    cond: "{left}.warehouse_id = {right}.id"
+    many: true
+    hint: 库存流水对应一个仓库
+
+  - from: stock_balance
+    to: product
+    cond: "{left}.product_id = {right}.id"
+    many: true
+    hint: 库存余额对应一个产品
+
+  - from: stock_balance
+    to: warehouse
+    cond: "{left}.warehouse_id = {right}.id"
+    many: true
+    hint: 库存余额对应一个仓库
+
+  - from: purchase_order
+    to: supplier
+    cond: "{left}.supplier_id = {right}.id"
+    many: true
+    hint: 采购单对应一个供应商
+
+  - from: sales_order
+    to: customer
+    cond: "{left}.customer_id = {right}.id"
+    many: true
+    hint: 销售单对应一个客户
+
+  - from: defect_record
+    to: work_order
+    cond: "{left}.wo_id = {right}.id"
+    many: true
+    hint: 不良记录归属一张工单
+
+  - from: defect_record
+    to: defect_item
+    cond: "{left}.defect_item_id = {right}.id"
+    many: true
+    hint: 不良记录引用不良项字典
+
+  - from: rework_order
+    to: work_order
+    cond: "{left}.wo_id = {right}.id"
+    many: true
+    hint: 返工单归属一张工单
+
+  - from: rework_order
+    to: defect_record
+    cond: "{left}.defect_record_id = {right}.id"
+    many: true
+    hint: 返工单来源于一条不良记录

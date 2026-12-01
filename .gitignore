@@ -1,0 +1,50 @@
+# ---- 依赖与构建产物 ----
+node_modules/
+dist/
+build/
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+*.egg-info/
+
+# ---- 运行日志 ----
+logs/
+*.log
+*.out
+
+# ---- 本地数据与上传件 ----
+backend/var/
+backend/uploads/
+uploads/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+dev.db*
+tutorial.db*
+
+# ---- 环境与密钥 ----
+.env
+.env.local
+.env.*.local
+
+# ---- 编辑器 / 系统 ----
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---- 工具内部数据（非项目内容） ----
+.workbuddy/
+
+# ---- 派生资源（由 黑湖小工单案例.pdf 渲染生成，体积 200MB+）----
+pages/
