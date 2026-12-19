@@ -1,0 +1,80 @@
+{
+  "_meta": {
+    "table_name": "oee_production_records",
+    "table_comment": "OEE生产记录表 — 每班次、每设备一条记录，OEE计算的核心数据源",
+    "database": "testdb",
+    "engine": "InnoDB",
+    "charset": "utf8mb4",
+    "row_count_approx": 5777
+  },
+  "fields": [
+    {"name": "id", "type": "BIGINT", "nullable": false, "key": "PRI", "comment": "自增主键"},
+    {"name": "shift_date", "type": "DATE", "nullable": false, "key": "MUL", "comment": "班次日期"},
+    {"name": "shift_name", "type": "VARCHAR(10)", "nullable": false, "key": "", "comment": "班次名称: 早班/中班/晚班"},
+    {"name": "machine_id", "type": "VARCHAR(20)", "nullable": false, "key": "MUL", "comment": "设备/产线编号"},
+    {"name": "machine_name", "type": "VARCHAR(50)", "nullable": true, "key": "", "comment": "设备/产线名称"},
+    {"name": "planned_production_time_min", "type": "DOUBLE", "nullable": false, "key": "", "comment": "计划生产时间(分钟)"},
+    {"name": "actual_running_time_min", "type": "DOUBLE", "nullable": false, "key": "", "comment": "实际运行时间(分钟)"},
+    {"name": "total_downtime_min", "type": "DOUBLE", "nullable": false, "key": "", "comment": "总停机时间(分钟)"},
+    {"name": "breakdown_downtime_min", "type": "DOUBLE", "nullable": true, "key": "", "comment": "故障停机时间(分钟)"},
+    {"name": "setup_adjust_downtime_min", "type": "DOUBLE", "nullable": true, "key": "", "comment": "换模/调整停机时间(分钟)"},
+    {"name": "material_wait_downtime_min", "type": "DOUBLE", "nullable": true, "key": "", "comment": "待料停机时间(分钟)"},
+    {"name": "other_downtime_min", "type": "DOUBLE", "nullable": true, "key": "", "comment": "其他停机时间(分钟)"},
+    {"name": "ideal_cycle_time_sec", "type": "DOUBLE", "nullable": false, "key": "", "comment": "理想周期时间(秒/件)"},
+    {"name": "actual_cycle_time_sec", "type": "DOUBLE", "nullable": true, "key": "", "comment": "实际平均周期时间(秒/件)"},
+    {"name": "total_output_qty", "type": "INT", "nullable": false, "key": "", "comment": "总产出数量(件)"},
+    {"name": "target_output_qty", "type": "INT", "nullable": true, "key": "", "comment": "目标产出数量(件)"},
+    {"name": "minor_stop_count", "type": "INT", "nullable": true, "key": "", "comment": "小停顿次数"},
+    {"name": "speed_loss_min", "type": "DOUBLE", "nullable": true, "key": "", "comment": "速度损失时间(分钟)"},
+    {"name": "good_output_qty", "type": "INT", "nullable": false, "key": "", "comment": "合格品数量(件)"},
+    {"name": "defect_output_qty", "type": "INT", "nullable": false, "key": "", "comment": "不良品数量(件，含废品+返工)"},
+    {"name": "scrap_qty", "type": "INT", "nullable": true, "key": "", "comment": "废品数量(不可返修)"},
+    {"name": "rework_qty", "type": "INT", "nullable": true, "key": "", "comment": "返工品数量"},
+    {"name": "startup_defect_qty", "type": "INT", "nullable": true, "key": "", "comment": "启动调试废品数量"},
+    {"name": "process_defect_qty", "type": "INT", "nullable": true, "key": "", "comment": "生产过程中废品数量"},
+    {"name": "availability_pct", "type": "DOUBLE", "nullable": true, "key": "", "comment": "可用率(%)"},
+    {"name": "performance_pct", "type": "DOUBLE", "nullable": true, "key": "", "comment": "性能率(%)"},
+    {"name": "quality_pct", "type": "DOUBLE", "nullable": true, "key": "", "comment": "良品率(%)"},
+    {"name": "oee_pct", "type": "DOUBLE", "nullable": true, "key": "", "comment": "OEE综合效率(%)"},
+    {"name": "operator_name", "type": "VARCHAR(30)", "nullable": true, "key": "", "comment": "操作员姓名"},
+    {"name": "remarks", "type": "TEXT", "nullable": true, "key": "", "comment": "备注"},
+    {"name": "created_at", "type": "DATETIME", "nullable": false, "key": "", "comment": "记录创建时间"},
+    {"name": "updated_at", "type": "DATETIME", "nullable": true, "key": "", "comment": "记录更新时间"}
+  ],
+  "indexes": [
+    {"name": "idx_shift_date", "columns": ["shift_date"]},
+    {"name": "idx_machine_id", "columns": ["machine_id"]},
+    {"name": "idx_shift_date_machine", "columns": ["shift_date", "machine_id"]},
+    {"name": "uk_shift_machine", "columns": ["shift_date", "shift_name", "machine_id"], "unique": true}
+  ],
+  "sample_data": [
+    {
+      "id": 5774, "shift_date": "2028-03-30", "shift_name": "早班", "machine_id": "STP-01",
+      "machine_name": "冲压机1号", "planned_production_time_min": 480.0, "actual_running_time_min": 466.3,
+      "total_downtime_min": 13.7, "breakdown_downtime_min": 0.0, "setup_adjust_downtime_min": 6.8,
+      "material_wait_downtime_min": 0.0, "other_downtime_min": 6.9, "ideal_cycle_time_sec": 3.0,
+      "actual_cycle_time_sec": 3.0, "total_output_qty": 9465, "target_output_qty": 9326,
+      "minor_stop_count": 4, "speed_loss_min": 12.2, "good_output_qty": 9260,
+      "defect_output_qty": 205, "scrap_qty": 180, "rework_qty": 25, "startup_defect_qty": 38,
+      "process_defect_qty": 167, "availability_pct": 96.33, "performance_pct": 100.0,
+      "quality_pct": 97.98, "oee_pct": 94.68, "operator_name": "操作员_B", "remarks": null
+    },
+    {
+      "id": 5776, "shift_date": "2028-03-30", "shift_name": "早班", "machine_id": "ASM-01",
+      "machine_name": "装配线1号", "planned_production_time_min": 480.0, "actual_running_time_min": 234.9,
+      "total_downtime_min": 245.1, "breakdown_downtime_min": 187.1, "setup_adjust_downtime_min": 39.6,
+      "material_wait_downtime_min": 0.0, "other_downtime_min": 18.4, "ideal_cycle_time_sec": 120.0,
+      "actual_cycle_time_sec": 134.2, "total_output_qty": 105, "target_output_qty": 117,
+      "minor_stop_count": 14, "speed_loss_min": 32.3, "good_output_qty": 90,
+      "defect_output_qty": 15, "scrap_qty": 10, "rework_qty": 5, "startup_defect_qty": 4,
+      "process_defect_qty": 11, "availability_pct": 47.74, "performance_pct": 87.99,
+      "quality_pct": 84.51, "oee_pct": 37.72, "operator_name": "操作员_C", "remarks": null
+    }
+  ],
+  "common_queries": [
+    "SELECT * FROM oee_production_records WHERE shift_date BETWEEN '2026-01-01' AND '2026-06-30'",
+    "SELECT machine_id, shift_date, oee_pct FROM oee_production_records WHERE machine_id = 'CNC-01' ORDER BY shift_date",
+    "SELECT machine_id, AVG(oee_pct) avg_oee, AVG(availability_pct) avg_a, AVG(performance_pct) avg_p, AVG(quality_pct) avg_q FROM oee_production_records GROUP BY machine_id",
+    "SELECT shift_name, AVG(oee_pct) FROM oee_production_records GROUP BY shift_name"
+  ]
+}

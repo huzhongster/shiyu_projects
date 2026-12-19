@@ -1,0 +1,1 @@
+import{aq as t}from"./index-UbjcgAWS.js";const s="/dev/api/supply",n=e=>t.get(`${s}/inventory`,{params:e}),v=e=>t.get(`${s}/bom`,{params:e}),g=e=>t.get(`${s}/overview`,{params:e}),r=e=>t.get(`${s}/events`,{params:e});export{r as a,n as b,g as c,v as g};

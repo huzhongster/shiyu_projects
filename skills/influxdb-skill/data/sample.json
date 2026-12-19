@@ -1,0 +1,17 @@
+[
+  {
+    "measurement": "temperature",
+    "tags": { "location": "room1", "sensor": "T001" },
+    "fields": { "value": 23.5, "battery": 98 }
+  },
+  {
+    "measurement": "temperature",
+    "tags": { "location": "room2", "sensor": "T002" },
+    "fields": { "value": 24.1, "battery": 95 }
+  },
+  {
+    "measurement": "humidity",
+    "tags": { "location": "room1", "sensor": "H001" },
+    "fields": { "value": 55.2 }
+  }
+]

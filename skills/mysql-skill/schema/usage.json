@@ -1,0 +1,411 @@
+{
+  "domain": "usage",
+  "engine": "mysql",
+  "description": "LLM 用量计量与计费（按会话/日的 token 与费用流水）",
+  "tables": {
+    "llm_usage_log": {
+      "comment": "LLM 请求用量明细表",
+      "columns": [
+        {
+          "name": "id",
+          "type": "BIGINT",
+          "nullable": true,
+          "default": null,
+          "key": "PRI",
+          "auto_increment": true,
+          "extra": "",
+          "comment": ""
+        },
+        {
+          "name": "request_id",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": null,
+          "key": "UNI",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "请求唯一ID（uuid）"
+        },
+        {
+          "name": "user_id",
+          "type": "BIGINT",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "用户ID（NULL=匿名请求）"
+        },
+        {
+          "name": "username",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "用户名快照"
+        },
+        {
+          "name": "endpoint",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "入口: /chat /chat/stream /api/approve /recommended_questions"
+        },
+        {
+          "name": "model",
+          "type": "VARCHAR(128)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "产生用量的模型名"
+        },
+        {
+          "name": "thread_id",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "会话线程ID（关联原对话）"
+        },
+        {
+          "name": "intent",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "意图预判结果"
+        },
+        {
+          "name": "llm_call_count",
+          "type": "INT",
+          "nullable": true,
+          "default": "0",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "本次请求 LLM 调用次数（含子Agent）"
+        },
+        {
+          "name": "prompt_tokens",
+          "type": "BIGINT",
+          "nullable": true,
+          "default": "0",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "输入 token（含缓存命中）"
+        },
+        {
+          "name": "completion_tokens",
+          "type": "BIGINT",
+          "nullable": true,
+          "default": "0",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "输出 token"
+        },
+        {
+          "name": "total_tokens",
+          "type": "BIGINT",
+          "nullable": true,
+          "default": "0",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "总 token"
+        },
+        {
+          "name": "cache_hit_tokens",
+          "type": "BIGINT",
+          "nullable": true,
+          "default": "0",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "DeepSeek 缓存命中输入 token"
+        },
+        {
+          "name": "cache_miss_tokens",
+          "type": "BIGINT",
+          "nullable": true,
+          "default": "0",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "未命中输入 token"
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(16)",
+          "nullable": true,
+          "default": "'ok'",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "ok / error / partial"
+        },
+        {
+          "name": "error_msg",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "异常摘要"
+        },
+        {
+          "name": "elapsed_ms",
+          "type": "BIGINT",
+          "nullable": true,
+          "default": "0",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "请求耗时（毫秒）"
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME(3)",
+          "nullable": true,
+          "default": "CURRENT_TIMESTAMP",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "请求时间"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "uk_request_id",
+          "columns": [
+            "request_id"
+          ],
+          "unique": true,
+          "type": "unique"
+        },
+        {
+          "name": "idx_user_created",
+          "columns": [
+            "user_id",
+            "created_at"
+          ],
+          "unique": false,
+          "type": "normal"
+        },
+        {
+          "name": "idx_created_at",
+          "columns": [
+            "created_at"
+          ],
+          "unique": false,
+          "type": "normal"
+        },
+        {
+          "name": "idx_endpoint",
+          "columns": [
+            "endpoint"
+          ],
+          "unique": false,
+          "type": "normal"
+        },
+        {
+          "name": "idx_thread_id",
+          "columns": [
+            "thread_id"
+          ],
+          "unique": false,
+          "type": "normal"
+        }
+      ],
+      "managed": true,
+      "ddl": "CREATE TABLE IF NOT EXISTS llm_usage_log (\n    id                  BIGINT AUTO_INCREMENT PRIMARY KEY,\n    request_id          VARCHAR(64)  NOT NULL COMMENT '请求唯一ID（uuid）',\n    user_id             BIGINT       DEFAULT NULL COMMENT '用户ID（NULL=匿名请求）',\n    username            VARCHAR(64)  DEFAULT NULL COMMENT '用户名快照',\n    endpoint            VARCHAR(64)  NOT NULL COMMENT '入口: /chat /chat/stream /api/approve /recommended_questions',\n    model               VARCHAR(128) DEFAULT NULL COMMENT '产生用量的模型名',\n    thread_id           VARCHAR(64)  DEFAULT NULL COMMENT '会话线程ID（关联原对话）',\n    intent              VARCHAR(64)  DEFAULT NULL COMMENT '意图预判结果',\n    llm_call_count      INT          DEFAULT 0 COMMENT '本次请求 LLM 调用次数（含子Agent）',\n    prompt_tokens       BIGINT       DEFAULT 0 COMMENT '输入 token（含缓存命中）',\n    completion_tokens   BIGINT       DEFAULT 0 COMMENT '输出 token',\n    total_tokens        BIGINT       DEFAULT 0 COMMENT '总 token',\n    cache_hit_tokens    BIGINT       DEFAULT 0 COMMENT 'DeepSeek 缓存命中输入 token',\n    cache_miss_tokens   BIGINT       DEFAULT 0 COMMENT '未命中输入 token',\n    status              VARCHAR(16)  DEFAULT 'ok' COMMENT 'ok / error / partial',\n    error_msg           VARCHAR(512) DEFAULT NULL COMMENT '异常摘要',\n    elapsed_ms          BIGINT       DEFAULT 0 COMMENT '请求耗时（毫秒）',\n    created_at          DATETIME(3)  DEFAULT CURRENT_TIMESTAMP(3) COMMENT '请求时间',\n    UNIQUE KEY uk_request_id (request_id),\n    INDEX idx_user_created (user_id, created_at),\n    INDEX idx_created_at (created_at),\n    INDEX idx_endpoint (endpoint),\n    INDEX idx_thread_id (thread_id)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='LLM 请求用量明细表'",
+      "engine": "InnoDB"
+    },
+    "llm_usage_daily": {
+      "comment": "LLM 用量日聚合表（用户维度）",
+      "columns": [
+        {
+          "name": "id",
+          "type": "BIGINT",
+          "nullable": true,
+          "default": null,
+          "key": "PRI",
+          "auto_increment": true,
+          "extra": "",
+          "comment": ""
+        },
+        {
+          "name": "stat_date",
+          "type": "DATE",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "统计日期"
+        },
+        {
+          "name": "user_id",
+          "type": "BIGINT",
+          "nullable": false,
+          "default": "0",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "用户ID（0=匿名哨兵组）"
+        },
+        {
+          "name": "username",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "用户名快照（最近一次写入）"
+        },
+        {
+          "name": "request_count",
+          "type": "INT",
+          "nullable": true,
+          "default": "0",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "请求数"
+        },
+        {
+          "name": "success_count",
+          "type": "INT",
+          "nullable": true,
+          "default": "0",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "成功请求数"
+        },
+        {
+          "name": "error_count",
+          "type": "INT",
+          "nullable": true,
+          "default": "0",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "异常请求数"
+        },
+        {
+          "name": "llm_call_count",
+          "type": "INT",
+          "nullable": true,
+          "default": "0",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "LLM 调用次数合计"
+        },
+        {
+          "name": "prompt_tokens",
+          "type": "BIGINT",
+          "nullable": true,
+          "default": "0",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "输入 token 合计"
+        },
+        {
+          "name": "completion_tokens",
+          "type": "BIGINT",
+          "nullable": true,
+          "default": "0",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "输出 token 合计"
+        },
+        {
+          "name": "total_tokens",
+          "type": "BIGINT",
+          "nullable": true,
+          "default": "0",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "总 token 合计"
+        },
+        {
+          "name": "cache_hit_tokens",
+          "type": "BIGINT",
+          "nullable": true,
+          "default": "0",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "缓存命中 token 合计"
+        },
+        {
+          "name": "cache_miss_tokens",
+          "type": "BIGINT",
+          "nullable": true,
+          "default": "0",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "未命中 token 合计"
+        },
+        {
+          "name": "updated_at",
+          "type": "DATETIME",
+          "nullable": true,
+          "default": "CURRENT_TIMESTAMP",
+          "key": "",
+          "auto_increment": false,
+          "extra": "on update CURRENT_TIMESTAMP",
+          "comment": "最近更新时间"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "uk_date_user",
+          "columns": [
+            "stat_date",
+            "user_id"
+          ],
+          "unique": true,
+          "type": "unique"
+        },
+        {
+          "name": "idx_stat_date",
+          "columns": [
+            "stat_date"
+          ],
+          "unique": false,
+          "type": "normal"
+        }
+      ],
+      "managed": true,
+      "ddl": "CREATE TABLE IF NOT EXISTS llm_usage_daily (\n    id                  BIGINT AUTO_INCREMENT PRIMARY KEY,\n    stat_date           DATE         NOT NULL COMMENT '统计日期',\n    user_id             BIGINT       NOT NULL DEFAULT 0 COMMENT '用户ID（0=匿名哨兵组）',\n    username            VARCHAR(64)  DEFAULT NULL COMMENT '用户名快照（最近一次写入）',\n    request_count       INT          DEFAULT 0 COMMENT '请求数',\n    success_count       INT          DEFAULT 0 COMMENT '成功请求数',\n    error_count         INT          DEFAULT 0 COMMENT '异常请求数',\n    llm_call_count      INT          DEFAULT 0 COMMENT 'LLM 调用次数合计',\n    prompt_tokens       BIGINT       DEFAULT 0 COMMENT '输入 token 合计',\n    completion_tokens   BIGINT       DEFAULT 0 COMMENT '输出 token 合计',\n    total_tokens        BIGINT       DEFAULT 0 COMMENT '总 token 合计',\n    cache_hit_tokens    BIGINT       DEFAULT 0 COMMENT '缓存命中 token 合计',\n    cache_miss_tokens   BIGINT       DEFAULT 0 COMMENT '未命中 token 合计',\n    updated_at          DATETIME     DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '最近更新时间',\n    UNIQUE KEY uk_date_user (stat_date, user_id),\n    INDEX idx_stat_date (stat_date)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='LLM 用量日聚合表（用户维度）'",
+      "engine": "InnoDB"
+    }
+  },
+  "_meta": {
+    "description": "MySQL schema 真相源。ddl 字段与源码内联常量逐字节等价，重构 models 时通过 db_schema.get_table_ddl() 取用。",
+    "generated_from": [
+      "core/usage_store.py"
+    ]
+  }
+}

@@ -1,0 +1,1 @@
+import{_ as o}from"./DictionaryTable.vue_vue_type_script_setup_true_lang-BwK_l4fx.js";import"./index-UbjcgAWS.js";/* empty css                   */import"./DataTable-OqcECGzc.js";import"./api-DN1_ieaO.js";export{o as default};

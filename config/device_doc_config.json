@@ -1,0 +1,17 @@
+{
+  "doc_storage_dir": "data/documents",
+  "whoosh_index_dir": "data/documents/whoosh_index",
+  "vector_db_dir": "data/documents",
+  "ppocr_model_dir": "static/ppocr-v5",
+  "embedding_model": "default",
+  "embedding_dim": 4096,
+  "supported_formats": [
+    ".pdf", ".jpg", ".jpeg", ".png", ".bmp", ".gif", ".tiff",
+    ".txt", ".docx", ".pptx", ".xls", ".xlsx"
+  ],
+  "chunk_size": 3000,
+  "chunk_overlap": 300,
+  "summary_max_workers": 50,
+  "summary_prompt_template": "你是一个工业设备文档结构化摘要专家。请根据以下文档内容，提取关键信息并生成结构化JSON。\n\n要求输出的JSON格式：\n{\n  \"title\": \"文档标题\",\n  \"device_type\": \"设备类型\",\n  \"device_name\": \"设备名称\",\n  \"device_id\": \"设备编号\",\n  \"summary_list\": [\n    {\n      \"chapter\": \"章节名称\",\n      \"key_points\": [\"关键要点1\", \"关键要点2\"],\n      \"from_pages\": [1, 2]\n    }\n  ]\n}\n\n文档内容如下：\n${content}",
+  "description": "设备文档 RAG 知识库管理配置。PPOCR 模型复用 static/ppocr-v5/ 目录，文档和索引存储在 data/documents/ 下。"
+}

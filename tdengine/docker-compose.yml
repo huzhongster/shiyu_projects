@@ -1,0 +1,33 @@
+# TDengine 社区版（3.4+ 新版镜像 tdengine/tsdb）— 单机生产持久化部署
+# 用法：
+#   docker compose up -d      # 后台启动
+#   docker compose logs -f    # 查看日志
+#   docker compose down       # 停止（数据保留在 ./data ./log）
+# 默认账号密码：root / taosdata
+#
+# ⚠️ 项目根目录 docker-compose.yml 已内置同版本 tdengine 服务（deepagent-plc-tdengine），
+#    两套编排端口互斥（6030/6041/6060），同一台机器只能起一个：
+#    - 独立开发/演示：在本目录 docker compose up -d
+#    - 整栈一键部署：用根目录 docker compose up -d --build
+
+services:
+  tdengine:
+    image: tdengine/tsdb:latest
+    container_name: tdengine
+    restart: unless-stopped
+    environment:
+      - TZ=Asia/Shanghai
+    ports:
+      - "6030:6030"   # taos 客户端原生连接（TCP）
+      - "6041:6041"   # taosAdapter REST API（HTTP）
+      - "6060:6060"   # taosExplorer Web 可视化面板
+    volumes:
+      - ./data:/var/lib/taos   # 数据持久化（容器删除后数据保留）
+      - ./log:/var/log/taos    # 日志持久化
+    healthcheck:
+      # taosAdapter 探活端点（镜像内自带 curl，无需鉴权）
+      test: ["CMD-SHELL", "curl -sf http://127.0.0.1:6041/-/ping || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+      start_period: 30s

@@ -1,0 +1,41 @@
+{
+  "success": true,
+  "data": {
+    "titleKey": "ask.intro.title",
+    "descKey": "ask.intro.desc",
+    "cards": [
+      {
+        "id": "root-cause",
+        "titleKey": "ask.intro.card.root.title",
+        "descKey": "ask.intro.card.root.desc",
+        "icon": "Document",
+        "path": "/ask/root-cause",
+        "query": "强调工业数据底座的定位应涵盖企业经营全维度数据，而不仅限于PLC产线分析，包括所有和企业运营相关的数据，包含且不限于和工厂运营相关的人、机、料、法、环的业务数据。"
+      },
+      {
+        "id": "production",
+        "titleKey": "ask.intro.card.production.title",
+        "descKey": "ask.intro.card.production.desc",
+        "icon": "DataAnalysis",
+        "path": "/ask/production",
+        "query": "请对产线运行状态进行智能诊断，输出异常原因、影响范围和优化建议。"
+      },
+      {
+        "id": "capacity",
+        "titleKey": "ask.intro.card.capacity.title",
+        "descKey": "ask.intro.card.capacity.desc",
+        "icon": "TrendCharts",
+        "path": "/ask/capacity",
+        "query": "OEE计算 — 综合设备效率评估，分析过去七天整体的综合设备效率评估报告"
+      },
+      {
+        "id": "factory",
+        "titleKey": "ask.intro.card.factory.title",
+        "descKey": "ask.intro.card.factory.desc",
+        "icon": "OfficeBuilding",
+        "path": "/ask/factory",
+        "query": "请分析工厂实时数据，汇总关键运营指标、异常波动和处置建议。"
+      }
+    ]
+  }
+}

@@ -1,0 +1,1789 @@
+{
+  "domain": "production_scm",
+  "engine": "mysql",
+  "description": "生产排程与供应链：工单/班次/设备保养/ECN/采购/供应商/交付风险等",
+  "tables": {
+    "prod_order": {
+      "comment": "生产工单表（需求预测→MRP-lite→工单，与销售订单握手）",
+      "columns": [
+        {
+          "name": "id",
+          "type": "BIGINT",
+          "nullable": true,
+          "default": null,
+          "key": "PRI",
+          "auto_increment": true,
+          "extra": "",
+          "comment": "工单ID"
+        },
+        {
+          "name": "order_no",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": null,
+          "key": "UNI",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "工单号（唯一）"
+        },
+        {
+          "name": "source_order_id",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "来源销售订单号（aps_sales_orders.订单编号，MRP 握手点）"
+        },
+        {
+          "name": "product_category",
+          "type": "VARCHAR(128)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "产品品类（如 主驾驶座椅-真皮-带电动按摩）"
+        },
+        {
+          "name": "product_code",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "产品SKU"
+        },
+        {
+          "name": "qty",
+          "type": "INT",
+          "nullable": false,
+          "default": "0",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "计划数量"
+        },
+        {
+          "name": "actual_qty",
+          "type": "INT",
+          "nullable": false,
+          "default": "0",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "实际完成数量"
+        },
+        {
+          "name": "line_id",
+          "type": "VARCHAR(32)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "产线ID（seat_rail / seat_line）"
+        },
+        {
+          "name": "priority",
+          "type": "VARCHAR(16)",
+          "nullable": false,
+          "default": "'normal'",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "优先级：urgent/normal/low"
+        },
+        {
+          "name": "plan_start",
+          "type": "DATETIME",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "计划开始时间"
+        },
+        {
+          "name": "plan_end",
+          "type": "DATETIME",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "计划结束时间"
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(24)",
+          "nullable": false,
+          "default": "'planned'",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "状态：planned/released/in_progress/completed/cancelled"
+        },
+        {
+          "name": "remark",
+          "type": "VARCHAR(255)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "备注"
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "创建时间"
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "key": "",
+          "auto_increment": false,
+          "extra": "on update CURRENT_TIMESTAMP",
+          "comment": "更新时间"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "uk_order_no",
+          "columns": [
+            "order_no"
+          ],
+          "unique": true,
+          "type": "unique"
+        },
+        {
+          "name": "idx_status",
+          "columns": [
+            "status"
+          ],
+          "unique": false,
+          "type": "normal"
+        },
+        {
+          "name": "idx_line",
+          "columns": [
+            "line_id"
+          ],
+          "unique": false,
+          "type": "normal"
+        },
+        {
+          "name": "idx_plan",
+          "columns": [
+            "plan_start",
+            "plan_end"
+          ],
+          "unique": false,
+          "type": "normal"
+        }
+      ],
+      "managed": true,
+      "ddl": "CREATE TABLE IF NOT EXISTS prod_order (\n    id               BIGINT AUTO_INCREMENT PRIMARY KEY COMMENT '工单ID',\n    order_no         VARCHAR(64)  NOT NULL COMMENT '工单号（唯一）',\n    source_order_id  VARCHAR(64)  DEFAULT NULL COMMENT '来源销售订单号（aps_sales_orders.订单编号，MRP 握手点）',\n    product_category VARCHAR(128) DEFAULT NULL COMMENT '产品品类（如 主驾驶座椅-真皮-带电动按摩）',\n    product_code     VARCHAR(64)  DEFAULT NULL COMMENT '产品SKU',\n    qty              INT          NOT NULL DEFAULT 0 COMMENT '计划数量',\n    actual_qty       INT          NOT NULL DEFAULT 0 COMMENT '实际完成数量',\n    line_id          VARCHAR(32)  DEFAULT NULL COMMENT '产线ID（seat_rail / seat_line）',\n    priority         VARCHAR(16)  NOT NULL DEFAULT 'normal' COMMENT '优先级：urgent/normal/low',\n    plan_start       DATETIME     DEFAULT NULL COMMENT '计划开始时间',\n    plan_end         DATETIME     DEFAULT NULL COMMENT '计划结束时间',\n    status           VARCHAR(24)  NOT NULL DEFAULT 'planned'\n                          COMMENT '状态：planned/released/in_progress/completed/cancelled',\n    remark           VARCHAR(255) DEFAULT NULL COMMENT '备注',\n    created_at       TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',\n    updated_at       TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP\n                          ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',\n    UNIQUE KEY uk_order_no (order_no),\n    KEY idx_status (status),\n    KEY idx_line (line_id),\n    KEY idx_plan (plan_start, plan_end)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci\nCOMMENT='生产工单表（需求预测→MRP-lite→工单，与销售订单握手）'",
+      "engine": "InnoDB"
+    },
+    "prod_schedule": {
+      "comment": "工序排程表（工单×工位计划与实际进度）",
+      "columns": [
+        {
+          "name": "id",
+          "type": "BIGINT",
+          "nullable": true,
+          "default": null,
+          "key": "PRI",
+          "auto_increment": true,
+          "extra": "",
+          "comment": "排程ID"
+        },
+        {
+          "name": "order_no",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "工单号（关联 prod_order.order_no）"
+        },
+        {
+          "name": "station",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "工序/工位（ST00-ST90 / FS01-FS11）"
+        },
+        {
+          "name": "seq",
+          "type": "INT",
+          "nullable": false,
+          "default": "0",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "工序顺序"
+        },
+        {
+          "name": "plan_qty",
+          "type": "INT",
+          "nullable": false,
+          "default": "0",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "计划数量"
+        },
+        {
+          "name": "actual_qty",
+          "type": "INT",
+          "nullable": false,
+          "default": "0",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "实际完成数量"
+        },
+        {
+          "name": "plan_start",
+          "type": "DATETIME",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "计划开始"
+        },
+        {
+          "name": "plan_end",
+          "type": "DATETIME",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "计划结束"
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "创建时间"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_order",
+          "columns": [
+            "order_no",
+            "seq"
+          ],
+          "unique": false,
+          "type": "normal"
+        },
+        {
+          "name": "idx_station",
+          "columns": [
+            "station"
+          ],
+          "unique": false,
+          "type": "normal"
+        }
+      ],
+      "managed": true,
+      "ddl": "CREATE TABLE IF NOT EXISTS prod_schedule (\n    id           BIGINT AUTO_INCREMENT PRIMARY KEY COMMENT '排程ID',\n    order_no     VARCHAR(64)  NOT NULL COMMENT '工单号（关联 prod_order.order_no）',\n    station      VARCHAR(32)  NOT NULL COMMENT '工序/工位（ST00-ST90 / FS01-FS11）',\n    seq          INT          NOT NULL DEFAULT 0 COMMENT '工序顺序',\n    plan_qty     INT          NOT NULL DEFAULT 0 COMMENT '计划数量',\n    actual_qty   INT          NOT NULL DEFAULT 0 COMMENT '实际完成数量',\n    plan_start   DATETIME     DEFAULT NULL COMMENT '计划开始',\n    plan_end     DATETIME     DEFAULT NULL COMMENT '计划结束',\n    created_at   TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',\n    KEY idx_order (order_no, seq),\n    KEY idx_station (station)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci\nCOMMENT='工序排程表（工单×工位计划与实际进度）'",
+      "engine": "InnoDB"
+    },
+    "employee": {
+      "comment": "人员主数据表（工号/班组/技能证书）",
+      "columns": [
+        {
+          "name": "id",
+          "type": "BIGINT",
+          "nullable": true,
+          "default": null,
+          "key": "PRI",
+          "auto_increment": true,
+          "extra": "",
+          "comment": "人员ID"
+        },
+        {
+          "name": "emp_no",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": null,
+          "key": "UNI",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "工号（唯一）"
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "姓名"
+        },
+        {
+          "name": "team",
+          "type": "VARCHAR(32)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "班组（如 A班/B班）"
+        },
+        {
+          "name": "skill_cert",
+          "type": "VARCHAR(128)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "技能证书（焊工证/电工证/检验员等，逗号分隔）"
+        },
+        {
+          "name": "position",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "岗位（操作员/班组长/质检员/设备员）"
+        },
+        {
+          "name": "phone",
+          "type": "VARCHAR(32)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "联系电话"
+        },
+        {
+          "name": "is_active",
+          "type": "TINYINT(1)",
+          "nullable": false,
+          "default": "1",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "是否在职"
+        },
+        {
+          "name": "remark",
+          "type": "VARCHAR(255)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "备注"
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "创建时间"
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "key": "",
+          "auto_increment": false,
+          "extra": "on update CURRENT_TIMESTAMP",
+          "comment": "更新时间"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "uk_emp_no",
+          "columns": [
+            "emp_no"
+          ],
+          "unique": true,
+          "type": "unique"
+        },
+        {
+          "name": "idx_team",
+          "columns": [
+            "team"
+          ],
+          "unique": false,
+          "type": "normal"
+        },
+        {
+          "name": "idx_active",
+          "columns": [
+            "is_active"
+          ],
+          "unique": false,
+          "type": "normal"
+        }
+      ],
+      "managed": true,
+      "ddl": "CREATE TABLE IF NOT EXISTS employee (\n    id           BIGINT AUTO_INCREMENT PRIMARY KEY COMMENT '人员ID',\n    emp_no       VARCHAR(32)  NOT NULL COMMENT '工号（唯一）',\n    name         VARCHAR(64)  NOT NULL COMMENT '姓名',\n    team         VARCHAR(32)  DEFAULT NULL COMMENT '班组（如 A班/B班）',\n    skill_cert   VARCHAR(128) DEFAULT NULL COMMENT '技能证书（焊工证/电工证/检验员等，逗号分隔）',\n    position     VARCHAR(64)  DEFAULT NULL COMMENT '岗位（操作员/班组长/质检员/设备员）',\n    phone        VARCHAR(32)  DEFAULT NULL COMMENT '联系电话',\n    is_active    TINYINT(1)   NOT NULL DEFAULT 1 COMMENT '是否在职',\n    remark       VARCHAR(255) DEFAULT NULL COMMENT '备注',\n    created_at   TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',\n    updated_at   TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP\n                      ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',\n    UNIQUE KEY uk_emp_no (emp_no),\n    KEY idx_team (team),\n    KEY idx_active (is_active)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci\nCOMMENT='人员主数据表（工号/班组/技能证书）'",
+      "engine": "InnoDB"
+    },
+    "shift_roster": {
+      "comment": "班组排班表（日期×班次×产线×人员）",
+      "columns": [
+        {
+          "name": "id",
+          "type": "BIGINT",
+          "nullable": true,
+          "default": null,
+          "key": "PRI",
+          "auto_increment": true,
+          "extra": "",
+          "comment": "排班ID"
+        },
+        {
+          "name": "shift_date",
+          "type": "DATE",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "班次日期"
+        },
+        {
+          "name": "shift",
+          "type": "VARCHAR(8)",
+          "nullable": false,
+          "default": "'A'",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "班次：A=白班 B=夜班"
+        },
+        {
+          "name": "team",
+          "type": "VARCHAR(32)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "班组"
+        },
+        {
+          "name": "line_id",
+          "type": "VARCHAR(32)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "产线ID"
+        },
+        {
+          "name": "emp_no",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "工号（关联 employee.emp_no）"
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "创建时间"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_date_line",
+          "columns": [
+            "shift_date",
+            "line_id",
+            "shift"
+          ],
+          "unique": false,
+          "type": "normal"
+        },
+        {
+          "name": "idx_emp",
+          "columns": [
+            "emp_no"
+          ],
+          "unique": false,
+          "type": "normal"
+        }
+      ],
+      "managed": true,
+      "ddl": "CREATE TABLE IF NOT EXISTS shift_roster (\n    id           BIGINT AUTO_INCREMENT PRIMARY KEY COMMENT '排班ID',\n    shift_date   DATE         NOT NULL COMMENT '班次日期',\n    shift        VARCHAR(8)   NOT NULL DEFAULT 'A' COMMENT '班次：A=白班 B=夜班',\n    team         VARCHAR(32)  DEFAULT NULL COMMENT '班组',\n    line_id      VARCHAR(32)  DEFAULT NULL COMMENT '产线ID',\n    emp_no       VARCHAR(32)  NOT NULL COMMENT '工号（关联 employee.emp_no）',\n    created_at   TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',\n    KEY idx_date_line (shift_date, line_id, shift),\n    KEY idx_emp (emp_no)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci\nCOMMENT='班组排班表（日期×班次×产线×人员）'",
+      "engine": "InnoDB"
+    },
+    "equip_maintain": {
+      "comment": "设备保养/维修计划与执行记录表",
+      "columns": [
+        {
+          "name": "id",
+          "type": "BIGINT",
+          "nullable": true,
+          "default": null,
+          "key": "PRI",
+          "auto_increment": true,
+          "extra": "",
+          "comment": "保养记录ID"
+        },
+        {
+          "name": "equip_code",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "设备编号（EQ-R10 / EQ01 等）"
+        },
+        {
+          "name": "maintain_type",
+          "type": "VARCHAR(16)",
+          "nullable": false,
+          "default": "'保养'",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "类型：保养/维修/点检"
+        },
+        {
+          "name": "plan_date",
+          "type": "DATE",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "计划日期"
+        },
+        {
+          "name": "done_date",
+          "type": "DATE",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "完成日期"
+        },
+        {
+          "name": "parts_cost",
+          "type": "DECIMAL(12,2)",
+          "nullable": true,
+          "default": "0",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "备件费用（元）"
+        },
+        {
+          "name": "content",
+          "type": "VARCHAR(255)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "保养/维修内容"
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(16)",
+          "nullable": false,
+          "default": "'planned'",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "状态：planned/done/overdue/cancelled"
+        },
+        {
+          "name": "operator",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "执行人"
+        },
+        {
+          "name": "remark",
+          "type": "VARCHAR(255)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "备注"
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "创建时间"
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "key": "",
+          "auto_increment": false,
+          "extra": "on update CURRENT_TIMESTAMP",
+          "comment": "更新时间"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_equip",
+          "columns": [
+            "equip_code",
+            "plan_date"
+          ],
+          "unique": false,
+          "type": "normal"
+        },
+        {
+          "name": "idx_status",
+          "columns": [
+            "status"
+          ],
+          "unique": false,
+          "type": "normal"
+        }
+      ],
+      "managed": true,
+      "ddl": "CREATE TABLE IF NOT EXISTS equip_maintain (\n    id             BIGINT AUTO_INCREMENT PRIMARY KEY COMMENT '保养记录ID',\n    equip_code     VARCHAR(32)  NOT NULL COMMENT '设备编号（EQ-R10 / EQ01 等）',\n    maintain_type  VARCHAR(16)  NOT NULL DEFAULT '保养'\n                        COMMENT '类型：保养/维修/点检',\n    plan_date      DATE         NOT NULL COMMENT '计划日期',\n    done_date      DATE         DEFAULT NULL COMMENT '完成日期',\n    parts_cost     DECIMAL(12,2) DEFAULT 0 COMMENT '备件费用（元）',\n    content        VARCHAR(255) DEFAULT NULL COMMENT '保养/维修内容',\n    status         VARCHAR(16)  NOT NULL DEFAULT 'planned'\n                        COMMENT '状态：planned/done/overdue/cancelled',\n    operator       VARCHAR(64)  DEFAULT NULL COMMENT '执行人',\n    remark         VARCHAR(255) DEFAULT NULL COMMENT '备注',\n    created_at     TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',\n    updated_at     TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP\n                        ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',\n    KEY idx_equip (equip_code, plan_date),\n    KEY idx_status (status)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci\nCOMMENT='设备保养/维修计划与执行记录表'",
+      "engine": "InnoDB"
+    },
+    "ecn_change": {
+      "comment": "工程变更单表（ECN，生产与质量共享节点★）",
+      "columns": [
+        {
+          "name": "id",
+          "type": "BIGINT",
+          "nullable": true,
+          "default": null,
+          "key": "PRI",
+          "auto_increment": true,
+          "extra": "",
+          "comment": "变更单ID"
+        },
+        {
+          "name": "ecn_no",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": null,
+          "key": "UNI",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "变更单号（唯一）"
+        },
+        {
+          "name": "ecn_type",
+          "type": "VARCHAR(16)",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "变更类型：工艺/设计/物料"
+        },
+        {
+          "name": "affected_model",
+          "type": "VARCHAR(128)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "受影响产品型号/SKU"
+        },
+        {
+          "name": "title",
+          "type": "VARCHAR(255)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "变更标题"
+        },
+        {
+          "name": "reason",
+          "type": "VARCHAR(255)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "变更原因"
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(24)",
+          "nullable": false,
+          "default": "'draft'",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "状态：draft/review/approved/rejected/implemented"
+        },
+        {
+          "name": "approved_by",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "批准人"
+        },
+        {
+          "name": "effective_date",
+          "type": "DATE",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "生效日期"
+        },
+        {
+          "name": "created_by",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "发起人"
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "创建时间"
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "key": "",
+          "auto_increment": false,
+          "extra": "on update CURRENT_TIMESTAMP",
+          "comment": "更新时间"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "uk_ecn_no",
+          "columns": [
+            "ecn_no"
+          ],
+          "unique": true,
+          "type": "unique"
+        },
+        {
+          "name": "idx_status",
+          "columns": [
+            "status"
+          ],
+          "unique": false,
+          "type": "normal"
+        },
+        {
+          "name": "idx_type",
+          "columns": [
+            "ecn_type"
+          ],
+          "unique": false,
+          "type": "normal"
+        }
+      ],
+      "managed": true,
+      "ddl": "CREATE TABLE IF NOT EXISTS ecn_change (\n    id             BIGINT AUTO_INCREMENT PRIMARY KEY COMMENT '变更单ID',\n    ecn_no         VARCHAR(64)  NOT NULL COMMENT '变更单号（唯一）',\n    ecn_type       VARCHAR(16)  NOT NULL COMMENT '变更类型：工艺/设计/物料',\n    affected_model VARCHAR(128) DEFAULT NULL COMMENT '受影响产品型号/SKU',\n    title          VARCHAR(255) DEFAULT NULL COMMENT '变更标题',\n    reason         VARCHAR(255) DEFAULT NULL COMMENT '变更原因',\n    status         VARCHAR(24)  NOT NULL DEFAULT 'draft'\n                        COMMENT '状态：draft/review/approved/rejected/implemented',\n    approved_by    VARCHAR(64)  DEFAULT NULL COMMENT '批准人',\n    effective_date DATE         DEFAULT NULL COMMENT '生效日期',\n    created_by     VARCHAR(64)  DEFAULT NULL COMMENT '发起人',\n    created_at     TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',\n    updated_at     TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP\n                        ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',\n    UNIQUE KEY uk_ecn_no (ecn_no),\n    KEY idx_status (status),\n    KEY idx_type (ecn_type)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci\nCOMMENT='工程变更单表（ECN，生产与质量共享节点★）'",
+      "engine": "InnoDB"
+    },
+    "ecn_impact": {
+      "comment": "工程变更影响面表（三域通过 domain 共享引用★）",
+      "columns": [
+        {
+          "name": "id",
+          "type": "BIGINT",
+          "nullable": true,
+          "default": null,
+          "key": "PRI",
+          "auto_increment": true,
+          "extra": "",
+          "comment": "影响面ID"
+        },
+        {
+          "name": "ecn_no",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "变更单号（关联 ecn_change.ecn_no）"
+        },
+        {
+          "name": "domain",
+          "type": "VARCHAR(16)",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "影响域：生产/质量/供应链"
+        },
+        {
+          "name": "ref_table",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "受影响表（如 device_parameter_specifications / aps_bom）"
+        },
+        {
+          "name": "ref_id",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "受影响记录ID/编号"
+        },
+        {
+          "name": "impact_desc",
+          "type": "VARCHAR(255)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "影响描述"
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "创建时间"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_ecn",
+          "columns": [
+            "ecn_no"
+          ],
+          "unique": false,
+          "type": "normal"
+        },
+        {
+          "name": "idx_domain",
+          "columns": [
+            "domain"
+          ],
+          "unique": false,
+          "type": "normal"
+        }
+      ],
+      "managed": true,
+      "ddl": "CREATE TABLE IF NOT EXISTS ecn_impact (\n    id         BIGINT AUTO_INCREMENT PRIMARY KEY COMMENT '影响面ID',\n    ecn_no     VARCHAR(64)  NOT NULL COMMENT '变更单号（关联 ecn_change.ecn_no）',\n    domain     VARCHAR(16)  NOT NULL COMMENT '影响域：生产/质量/供应链',\n    ref_table  VARCHAR(64)  DEFAULT NULL COMMENT '受影响表（如 device_parameter_specifications / aps_bom）',\n    ref_id     VARCHAR(64)  DEFAULT NULL COMMENT '受影响记录ID/编号',\n    impact_desc VARCHAR(255) DEFAULT NULL COMMENT '影响描述',\n    created_at TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',\n    KEY idx_ecn (ecn_no),\n    KEY idx_domain (domain)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci\nCOMMENT='工程变更影响面表（三域通过 domain 共享引用★）'",
+      "engine": "InnoDB"
+    },
+    "purchase_order": {
+      "comment": "采购单表（采购管理子节点）",
+      "columns": [
+        {
+          "name": "id",
+          "type": "BIGINT",
+          "nullable": true,
+          "default": null,
+          "key": "PRI",
+          "auto_increment": true,
+          "extra": "",
+          "comment": "采购单ID"
+        },
+        {
+          "name": "po_number",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": null,
+          "key": "UNI",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "采购单号（唯一）"
+        },
+        {
+          "name": "material_code",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "物料编码"
+        },
+        {
+          "name": "material_name",
+          "type": "VARCHAR(128)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "物料名称"
+        },
+        {
+          "name": "supplier",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "供应商名称"
+        },
+        {
+          "name": "order_qty",
+          "type": "DECIMAL(14,2)",
+          "nullable": true,
+          "default": "0",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "采购数量"
+        },
+        {
+          "name": "received_qty",
+          "type": "DECIMAL(14,2)",
+          "nullable": true,
+          "default": "0",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "已到货数量"
+        },
+        {
+          "name": "unit_price",
+          "type": "DECIMAL(12,2)",
+          "nullable": true,
+          "default": "0",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "单价（元）"
+        },
+        {
+          "name": "order_date",
+          "type": "DATE",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "下单日期"
+        },
+        {
+          "name": "expected_arrival",
+          "type": "DATE",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "预计到货日期"
+        },
+        {
+          "name": "actual_arrival",
+          "type": "DATE",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "实际到货日期"
+        },
+        {
+          "name": "related_order_no",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "关联销售订单号（需求驱动）"
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(16)",
+          "nullable": false,
+          "default": "'draft'",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "状态：draft/issued/in_transit/received/cancelled"
+        },
+        {
+          "name": "remark",
+          "type": "VARCHAR(255)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "备注"
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "创建时间"
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "key": "",
+          "auto_increment": false,
+          "extra": "on update CURRENT_TIMESTAMP",
+          "comment": "更新时间"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "uk_po_no",
+          "columns": [
+            "po_number"
+          ],
+          "unique": true,
+          "type": "unique"
+        },
+        {
+          "name": "idx_status",
+          "columns": [
+            "status"
+          ],
+          "unique": false,
+          "type": "normal"
+        },
+        {
+          "name": "idx_arrival",
+          "columns": [
+            "expected_arrival"
+          ],
+          "unique": false,
+          "type": "normal"
+        },
+        {
+          "name": "idx_supplier",
+          "columns": [
+            "supplier"
+          ],
+          "unique": false,
+          "type": "normal"
+        }
+      ],
+      "managed": true,
+      "ddl": "CREATE TABLE IF NOT EXISTS purchase_order (\n    id               BIGINT AUTO_INCREMENT PRIMARY KEY COMMENT '采购单ID',\n    po_number        VARCHAR(64)  NOT NULL COMMENT '采购单号（唯一）',\n    material_code    VARCHAR(64)  DEFAULT NULL COMMENT '物料编码',\n    material_name    VARCHAR(128) DEFAULT NULL COMMENT '物料名称',\n    supplier         VARCHAR(64)  DEFAULT NULL COMMENT '供应商名称',\n    order_qty        DECIMAL(14,2) DEFAULT 0 COMMENT '采购数量',\n    received_qty     DECIMAL(14,2) DEFAULT 0 COMMENT '已到货数量',\n    unit_price       DECIMAL(12,2) DEFAULT 0 COMMENT '单价（元）',\n    order_date       DATE         DEFAULT NULL COMMENT '下单日期',\n    expected_arrival DATE         DEFAULT NULL COMMENT '预计到货日期',\n    actual_arrival   DATE         DEFAULT NULL COMMENT '实际到货日期',\n    related_order_no VARCHAR(64)  DEFAULT NULL COMMENT '关联销售订单号（需求驱动）',\n    status           VARCHAR(16)  NOT NULL DEFAULT 'draft'\n                          COMMENT '状态：draft/issued/in_transit/received/cancelled',\n    remark           VARCHAR(255) DEFAULT NULL COMMENT '备注',\n    created_at       TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',\n    updated_at       TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP\n                          ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',\n    UNIQUE KEY uk_po_no (po_number),\n    KEY idx_status (status),\n    KEY idx_arrival (expected_arrival),\n    KEY idx_supplier (supplier)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci\nCOMMENT='采购单表（采购管理子节点）'",
+      "engine": "InnoDB"
+    },
+    "supplier": {
+      "comment": "供应商主数据表（供应商管理子节点）",
+      "columns": [
+        {
+          "name": "id",
+          "type": "BIGINT",
+          "nullable": true,
+          "default": null,
+          "key": "PRI",
+          "auto_increment": true,
+          "extra": "",
+          "comment": "供应商ID"
+        },
+        {
+          "name": "supplier_code",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": null,
+          "key": "UNI",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "供应商编码（唯一）"
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(128)",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "供应商名称"
+        },
+        {
+          "name": "category",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "供货品类（钢卷/紧固件/线束/外协加工等）"
+        },
+        {
+          "name": "contact",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "联系人"
+        },
+        {
+          "name": "phone",
+          "type": "VARCHAR(32)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "联系电话"
+        },
+        {
+          "name": "address",
+          "type": "VARCHAR(255)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "地址"
+        },
+        {
+          "name": "is_active",
+          "type": "TINYINT(1)",
+          "nullable": false,
+          "default": "1",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "是否合作中"
+        },
+        {
+          "name": "remark",
+          "type": "VARCHAR(255)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "备注"
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "创建时间"
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "key": "",
+          "auto_increment": false,
+          "extra": "on update CURRENT_TIMESTAMP",
+          "comment": "更新时间"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "uk_supplier_code",
+          "columns": [
+            "supplier_code"
+          ],
+          "unique": true,
+          "type": "unique"
+        },
+        {
+          "name": "idx_active",
+          "columns": [
+            "is_active"
+          ],
+          "unique": false,
+          "type": "normal"
+        }
+      ],
+      "managed": true,
+      "ddl": "CREATE TABLE IF NOT EXISTS supplier (\n    id            BIGINT AUTO_INCREMENT PRIMARY KEY COMMENT '供应商ID',\n    supplier_code VARCHAR(32)  NOT NULL COMMENT '供应商编码（唯一）',\n    name          VARCHAR(128) NOT NULL COMMENT '供应商名称',\n    category      VARCHAR(64)  DEFAULT NULL COMMENT '供货品类（钢卷/紧固件/线束/外协加工等）',\n    contact       VARCHAR(64)  DEFAULT NULL COMMENT '联系人',\n    phone         VARCHAR(32)  DEFAULT NULL COMMENT '联系电话',\n    address       VARCHAR(255) DEFAULT NULL COMMENT '地址',\n    is_active     TINYINT(1)   NOT NULL DEFAULT 1 COMMENT '是否合作中',\n    remark        VARCHAR(255) DEFAULT NULL COMMENT '备注',\n    created_at    TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',\n    updated_at    TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP\n                       ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',\n    UNIQUE KEY uk_supplier_code (supplier_code),\n    KEY idx_active (is_active)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci\nCOMMENT='供应商主数据表（供应商管理子节点）'",
+      "engine": "InnoDB"
+    },
+    "supplier_score": {
+      "comment": "供应商评分表（IQC 合格率驱动供应商评分★）",
+      "columns": [
+        {
+          "name": "id",
+          "type": "BIGINT",
+          "nullable": true,
+          "default": null,
+          "key": "PRI",
+          "auto_increment": true,
+          "extra": "",
+          "comment": "评分ID"
+        },
+        {
+          "name": "supplier_code",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "供应商编码（关联 supplier.supplier_code）"
+        },
+        {
+          "name": "score_period",
+          "type": "VARCHAR(16)",
+          "nullable": false,
+          "default": "'monthly'",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "评分周期：monthly/quarterly"
+        },
+        {
+          "name": "period_label",
+          "type": "VARCHAR(16)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "周期标签（如 2026-08）"
+        },
+        {
+          "name": "quality_score",
+          "type": "DECIMAL(5,2)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "质量得分（IQC 合格率×100）"
+        },
+        {
+          "name": "delivery_score",
+          "type": "DECIMAL(5,2)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "交付得分（准时交付率×100）"
+        },
+        {
+          "name": "total_score",
+          "type": "DECIMAL(5,2)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "综合得分（加权）"
+        },
+        {
+          "name": "level",
+          "type": "VARCHAR(8)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "等级：A/B/C/D"
+        },
+        {
+          "name": "evaluated_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "评估时间"
+        },
+        {
+          "name": "remark",
+          "type": "VARCHAR(255)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "备注"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_supplier_period",
+          "columns": [
+            "supplier_code",
+            "period_label"
+          ],
+          "unique": false,
+          "type": "normal"
+        },
+        {
+          "name": "idx_level",
+          "columns": [
+            "level"
+          ],
+          "unique": false,
+          "type": "normal"
+        }
+      ],
+      "managed": true,
+      "ddl": "CREATE TABLE IF NOT EXISTS supplier_score (\n    id             BIGINT AUTO_INCREMENT PRIMARY KEY COMMENT '评分ID',\n    supplier_code  VARCHAR(32)  NOT NULL COMMENT '供应商编码（关联 supplier.supplier_code）',\n    score_period   VARCHAR(16)  NOT NULL DEFAULT 'monthly' COMMENT '评分周期：monthly/quarterly',\n    period_label   VARCHAR(16)  DEFAULT NULL COMMENT '周期标签（如 2026-08）',\n    quality_score  DECIMAL(5,2) DEFAULT NULL COMMENT '质量得分（IQC 合格率×100）',\n    delivery_score DECIMAL(5,2) DEFAULT NULL COMMENT '交付得分（准时交付率×100）',\n    total_score    DECIMAL(5,2) DEFAULT NULL COMMENT '综合得分（加权）',\n    level          VARCHAR(8)   DEFAULT NULL COMMENT '等级：A/B/C/D',\n    evaluated_at   DATETIME     NOT NULL COMMENT '评估时间',\n    remark         VARCHAR(255) DEFAULT NULL COMMENT '备注',\n    KEY idx_supplier_period (supplier_code, period_label),\n    KEY idx_level (level)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci\nCOMMENT='供应商评分表（IQC 合格率驱动供应商评分★）'",
+      "engine": "InnoDB"
+    },
+    "forecast_result": {
+      "comment": "需求预测结果表（每日跑批落库，需求预测子节点）",
+      "columns": [
+        {
+          "name": "id",
+          "type": "BIGINT",
+          "nullable": true,
+          "default": null,
+          "key": "PRI",
+          "auto_increment": true,
+          "extra": "",
+          "comment": "预测结果ID"
+        },
+        {
+          "name": "customer",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "客户标识（如 lixiang_l9）"
+        },
+        {
+          "name": "category",
+          "type": "VARCHAR(128)",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "产品品类"
+        },
+        {
+          "name": "horizon",
+          "type": "INT",
+          "nullable": false,
+          "default": "6",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "展望月数"
+        },
+        {
+          "name": "history_months",
+          "type": "JSON",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "历史月份序列"
+        },
+        {
+          "name": "history_values",
+          "type": "JSON",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "历史需求序列"
+        },
+        {
+          "name": "forecast_values",
+          "type": "JSON",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "预测需求序列"
+        },
+        {
+          "name": "forecast_total",
+          "type": "DECIMAL(14,2)",
+          "nullable": true,
+          "default": "0",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "展望期预测总量"
+        },
+        {
+          "name": "locked_floor",
+          "type": "DECIMAL(14,2)",
+          "nullable": true,
+          "default": "0",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "锁单需求下限"
+        },
+        {
+          "name": "method",
+          "type": "VARCHAR(32)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "预测方法（holt_winters/moving_average）"
+        },
+        {
+          "name": "calculated_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "计算时间"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_customer_cat",
+          "columns": [
+            "customer",
+            "category",
+            "calculated_at"
+          ],
+          "unique": false,
+          "type": "normal"
+        },
+        {
+          "name": "idx_calc_time",
+          "columns": [
+            "calculated_at"
+          ],
+          "unique": false,
+          "type": "normal"
+        }
+      ],
+      "managed": true,
+      "ddl": "CREATE TABLE IF NOT EXISTS forecast_result (\n    id              BIGINT AUTO_INCREMENT PRIMARY KEY COMMENT '预测结果ID',\n    customer        VARCHAR(64)  DEFAULT NULL COMMENT '客户标识（如 lixiang_l9）',\n    category        VARCHAR(128) NOT NULL COMMENT '产品品类',\n    horizon         INT          NOT NULL DEFAULT 6 COMMENT '展望月数',\n    history_months  JSON         DEFAULT NULL COMMENT '历史月份序列',\n    history_values  JSON         DEFAULT NULL COMMENT '历史需求序列',\n    forecast_values JSON         DEFAULT NULL COMMENT '预测需求序列',\n    forecast_total  DECIMAL(14,2) DEFAULT 0 COMMENT '展望期预测总量',\n    locked_floor    DECIMAL(14,2) DEFAULT 0 COMMENT '锁单需求下限',\n    method          VARCHAR(32)  DEFAULT NULL COMMENT '预测方法（holt_winters/moving_average）',\n    calculated_at   DATETIME     NOT NULL COMMENT '计算时间',\n    KEY idx_customer_cat (customer, category, calculated_at),\n    KEY idx_calc_time (calculated_at)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci\nCOMMENT='需求预测结果表（每日跑批落库，需求预测子节点）'",
+      "engine": "InnoDB"
+    },
+    "delivery_risk": {
+      "comment": "交付风险巡检结果表（交付风险子节点）",
+      "columns": [
+        {
+          "name": "id",
+          "type": "BIGINT",
+          "nullable": true,
+          "default": null,
+          "key": "PRI",
+          "auto_increment": true,
+          "extra": "",
+          "comment": "风险ID"
+        },
+        {
+          "name": "order_id",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "销售订单号（aps_sales_orders.订单编号）"
+        },
+        {
+          "name": "customer_id",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "客户名称"
+        },
+        {
+          "name": "product_code",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "产品SKU"
+        },
+        {
+          "name": "due_date",
+          "type": "DATE",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "交付日期"
+        },
+        {
+          "name": "days_left",
+          "type": "INT",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "剩余交付天数"
+        },
+        {
+          "name": "risk_level",
+          "type": "VARCHAR(8)",
+          "nullable": false,
+          "default": "'low'",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "风险等级：high/medium/low"
+        },
+        {
+          "name": "risk_score",
+          "type": "INT",
+          "nullable": false,
+          "default": "0",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "风险评分（0-100）"
+        },
+        {
+          "name": "reason",
+          "type": "VARCHAR(255)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "风险原因"
+        },
+        {
+          "name": "checked_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "巡检时间"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_order_time",
+          "columns": [
+            "order_id",
+            "checked_at"
+          ],
+          "unique": false,
+          "type": "normal"
+        },
+        {
+          "name": "idx_level",
+          "columns": [
+            "risk_level"
+          ],
+          "unique": false,
+          "type": "normal"
+        }
+      ],
+      "managed": true,
+      "ddl": "CREATE TABLE IF NOT EXISTS delivery_risk (\n    id            BIGINT AUTO_INCREMENT PRIMARY KEY COMMENT '风险ID',\n    order_id      VARCHAR(64)  NOT NULL COMMENT '销售订单号（aps_sales_orders.订单编号）',\n    customer_id   VARCHAR(64)  DEFAULT NULL COMMENT '客户名称',\n    product_code  VARCHAR(64)  DEFAULT NULL COMMENT '产品SKU',\n    due_date      DATE         DEFAULT NULL COMMENT '交付日期',\n    days_left     INT          DEFAULT NULL COMMENT '剩余交付天数',\n    risk_level    VARCHAR(8)   NOT NULL DEFAULT 'low' COMMENT '风险等级：high/medium/low',\n    risk_score    INT          NOT NULL DEFAULT 0 COMMENT '风险评分（0-100）',\n    reason        VARCHAR(255) DEFAULT NULL COMMENT '风险原因',\n    checked_at    DATETIME     NOT NULL COMMENT '巡检时间',\n    KEY idx_order_time (order_id, checked_at),\n    KEY idx_level (risk_level)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci\nCOMMENT='交付风险巡检结果表（交付风险子节点）'",
+      "engine": "InnoDB"
+    },
+    "scm_event_log": {
+      "comment": "供应链事件日志表（MQTT 模拟流落地，供大屏/审计查询）",
+      "columns": [
+        {
+          "name": "id",
+          "type": "BIGINT",
+          "nullable": true,
+          "default": null,
+          "key": "PRI",
+          "auto_increment": true,
+          "extra": "",
+          "comment": "事件ID"
+        },
+        {
+          "name": "domain",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "事件域：inventory/logistics/purchase/supplier/ecn"
+        },
+        {
+          "name": "event_type",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "事件类型：stock_level/arrival/order_status/score/issued"
+        },
+        {
+          "name": "event_key",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "业务主键（po_number/supplier_code/ecn_no 等）"
+        },
+        {
+          "name": "payload",
+          "type": "JSON",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "事件负载（JSON）"
+        },
+        {
+          "name": "ts",
+          "type": "DATETIME",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "事件时间"
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "落库时间"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_domain_ts",
+          "columns": [
+            "domain",
+            "ts"
+          ],
+          "unique": false,
+          "type": "normal"
+        },
+        {
+          "name": "idx_key",
+          "columns": [
+            "event_key"
+          ],
+          "unique": false,
+          "type": "normal"
+        }
+      ],
+      "managed": true,
+      "ddl": "CREATE TABLE IF NOT EXISTS scm_event_log (\n    id          BIGINT AUTO_INCREMENT PRIMARY KEY COMMENT '事件ID',\n    domain      VARCHAR(32)  NOT NULL COMMENT '事件域：inventory/logistics/purchase/supplier/ecn',\n    event_type  VARCHAR(32)  NOT NULL COMMENT '事件类型：stock_level/arrival/order_status/score/issued',\n    event_key   VARCHAR(64)  DEFAULT NULL COMMENT '业务主键（po_number/supplier_code/ecn_no 等）',\n    payload     JSON         DEFAULT NULL COMMENT '事件负载（JSON）',\n    ts          DATETIME     NOT NULL COMMENT '事件时间',\n    created_at  TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '落库时间',\n    KEY idx_domain_ts (domain, ts),\n    KEY idx_key (event_key)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci\nCOMMENT='供应链事件日志表（MQTT 模拟流落地，供大屏/审计查询）'",
+      "engine": "InnoDB"
+    }
+  },
+  "_meta": {
+    "description": "MySQL schema 真相源。ddl 字段与源码内联常量逐字节等价，重构 models 时通过 db_schema.get_table_ddl() 取用。",
+    "generated_from": [
+      "production_scm/models.py"
+    ]
+  }
+}

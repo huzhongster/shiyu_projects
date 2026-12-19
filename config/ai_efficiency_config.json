@@ -1,0 +1,103 @@
+{
+  "enabled": true,
+  "currency": "CNY",
+  "description": "AI 人效价值分析配置。人效口径：人工等效工时 = AI 实际耗时 × 折算系数；价值 = 等效工时 × 工时单价。改本文件即热生效（按 mtime 自动重载），历史记录不回溯。",
+  "_comment_multiplier": "折算系数表示「AI 花 1 分钟，相当于人工花多少分钟」。匹配优先级：by_skill（技能白名单命中）→ by_intent → by_endpoint → default。未命中任一配置时回退 default。",
+  "_comment_labor_rate": "工时单价（元/小时）。按意图/技能匹配，未命中回退 default_hourly_rate。",
+  "_comment_env": "环境变量覆盖：AI_EFFICIENCY_ENABLED / AI_EFFICIENCY_DEFAULT_MULTIPLIER / AI_EFFICIENCY_HOURLY_RATE / AI_EFFICIENCY_MIN_ELAPSED_MS / AI_EFFICIENCY_MAX_SAVED_HOURS / AI_EFFICIENCY_CURRENCY。",
+
+  "default_multiplier": 10,
+  "min_elapsed_ms": 3000,
+  "max_saved_hours": 40,
+
+  "multipliers": {
+    "default": 10,
+    "by_intent": {
+      "root_cause": 60,
+      "capacity": 40,
+      "oee": 40,
+      "compare": 40,
+      "complex": 50,
+      "health_inspection": 40,
+      "device_report": 35,
+      "data_query": 15,
+      "chat": 10
+    },
+    "by_endpoint": {
+      "/chat": 10,
+      "/chat/stream": 10,
+      "/api/approve": 20,
+      "/recommended_questions": 3
+    },
+    "by_skill": {
+      "root-cause-analysis": 60,
+      "company-fault-analysis": 50,
+      "capacity-analysis": 40,
+      "plan-optimization": 40,
+      "compare-analysis": 40,
+      "complex-analysis": 50,
+      "seat-rca": 50,
+      "device-report": 35,
+      "health-inspection": 40,
+      "caiwuzhushou": 30,
+      "finance-digitalization-product-manager": 35,
+      "fp-financial-analyst": 35,
+      "fin-report-analysis": 30,
+      "financial-statement-review": 30,
+      "excel-xlsx": 25,
+      "excel-chart": 25,
+      "html-anything": 20
+    }
+  },
+
+  "_comment_whitelist": "办公 Agent / 技能计数范围：仅交付型技能计入人效。whitelist 非空时仅其中的技能计入；blacklist 优先级最高，命中即排除（用于剔除只读查询类）。",
+  "skill_whitelist": [
+    "root-cause-analysis",
+    "company-fault-analysis",
+    "capacity-analysis",
+    "plan-optimization",
+    "compare-analysis",
+    "complex-analysis",
+    "seat-rca",
+    "device-report",
+    "health-inspection",
+    "caiwuzhushou",
+    "finance-digitalization-product-manager",
+    "fp-financial-analyst",
+    "fin-report-analysis",
+    "financial-statement-review",
+    "excel-xlsx",
+    "excel-chart",
+    "html-anything"
+  ],
+  "skill_blacklist": [
+    "mysql-skill",
+    "influxdb-skill",
+    "text2sql",
+    "db_fetch",
+    "query_rewriter",
+    "complex_query_extractor",
+    "query_complexity_classifier",
+    "seat_device_query",
+    "seat_topology"
+  ],
+
+  "labor_rate": {
+    "currency": "CNY",
+    "default_hourly_rate": 80.0,
+    "rates": {
+      "root_cause": 120.0,
+      "capacity": 120.0,
+      "oee": 120.0,
+      "compare": 110.0,
+      "complex": 120.0,
+      "data_query": 70.0,
+      "chat": 80.0
+    }
+  },
+
+  "_comment_aggregation": "dedupe_tool_under_conversation=true 时，同一次会话内已按 source_type=conversation 计过人效，其内部技能调用不再重复计入总量，仅作为 /by-skill 维度下钻数据（推荐，避免重复计工时）。",
+  "aggregation": {
+    "dedupe_tool_under_conversation": true
+  }
+}

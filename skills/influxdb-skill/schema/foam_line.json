@@ -1,0 +1,1196 @@
+{
+  "line": "foam_line",
+  "bucket": "foam_line_data",
+  "aliases": [
+    "foam",
+    "发泡线"
+  ],
+  "default": false,
+  "retention_days": 90,
+  "description": "延锋座椅发泡产线：HK1/HK2 高压发泡机 + LOOP 干部环形线",
+  "measurement_model": "measurement = 工位/设备 ID（拓扑节点 normalize 后直通）",
+  "measurement_prefix": "foam_line",
+  "takt_time_s": 22.5,
+  "common_tags": [],
+  "common_fields": [
+    {
+      "name": "timestamp",
+      "storage_class": "field",
+      "semantics": "instant",
+      "aggregation": "last",
+      "type": "float",
+      "meaning": "Unix 秒级时间戳（主时间索引）",
+      "example": "`1753935000.123`"
+    },
+    {
+      "name": "datetime",
+      "storage_class": "field",
+      "semantics": "instant",
+      "aggregation": "last",
+      "type": "string",
+      "meaning": "ISO 8601 UTC 时间字符串",
+      "example": "`2026-07-31T12:30:00+00:00`"
+    },
+    {
+      "name": "sequence",
+      "storage_class": "field",
+      "semantics": "cumulative",
+      "aggregation": "last",
+      "unit": "件",
+      "type": "float",
+      "meaning": "产线全局 slot 序号（三设备同步递增）",
+      "example": "`1, 2, 3, ...`"
+    },
+    {
+      "name": "power_on",
+      "storage_class": "field",
+      "semantics": "instant",
+      "aggregation": "last",
+      "unit": "bool",
+      "type": "float",
+      "meaning": "开机标志（Bool 信号，周期 5s）",
+      "example": "`0` / `1`"
+    },
+    {
+      "name": "shift_change_signal",
+      "storage_class": "field",
+      "semantics": "instant",
+      "aggregation": "last",
+      "unit": "bool",
+      "type": "float",
+      "meaning": "切班信号（HK1/HK2）",
+      "example": "`0` / `1`"
+    }
+  ],
+  "field_semantics": {
+    "pour_count": {
+      "semantics": "cumulative",
+      "storage_class": "field",
+      "unit": "件",
+      "aggregation": "last"
+    },
+    "parts_out": {
+      "semantics": "cumulative",
+      "storage_class": "field",
+      "unit": "件",
+      "aggregation": "last"
+    },
+    "total_output_today": {
+      "semantics": "per_day",
+      "storage_class": "field",
+      "unit": "件",
+      "aggregation": "last"
+    },
+    "sequence": {
+      "semantics": "cumulative",
+      "storage_class": "field",
+      "unit": "件",
+      "aggregation": "last"
+    },
+    "fill_complete": {
+      "semantics": "per_cycle",
+      "storage_class": "field",
+      "unit": "bool",
+      "aggregation": "last"
+    },
+    "unplanned_empty_pour": {
+      "semantics": "per_cycle",
+      "storage_class": "field",
+      "unit": "bool",
+      "aggregation": "last"
+    },
+    "power_on": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "bool",
+      "aggregation": "last"
+    },
+    "run_indicator": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "bool",
+      "aggregation": "last"
+    },
+    "shift_change_signal": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "bool",
+      "aggregation": "last"
+    },
+    "pour_combo_no": {
+      "semantics": "per_cycle",
+      "storage_class": "field",
+      "unit": "组合号",
+      "aggregation": "last"
+    },
+    "recipe_no": {
+      "semantics": "per_cycle",
+      "storage_class": "field",
+      "unit": "配方号",
+      "aggregation": "last"
+    },
+    "station_no": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "工位号",
+      "aggregation": "last"
+    },
+    "pour_set_time_s": {
+      "semantics": "per_cycle",
+      "storage_class": "field",
+      "unit": "s",
+      "aggregation": "mean"
+    },
+    "pour_set_weight_kg": {
+      "semantics": "per_cycle",
+      "storage_class": "field",
+      "unit": "kg",
+      "aggregation": "mean"
+    },
+    "pour_actual_time_s": {
+      "semantics": "per_cycle",
+      "storage_class": "field",
+      "unit": "s",
+      "aggregation": "mean"
+    },
+    "pour_actual_weight_kg": {
+      "semantics": "per_cycle",
+      "storage_class": "field",
+      "unit": "kg",
+      "aggregation": "mean"
+    },
+    "weight_deviation_g": {
+      "semantics": "per_cycle",
+      "storage_class": "field",
+      "unit": "g",
+      "aggregation": "mean"
+    },
+    "cycle_time_s": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "s",
+      "aggregation": "mean"
+    },
+    "iso1_mixhead_temp_c": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "°C",
+      "aggregation": "mean"
+    },
+    "iso2_mixhead_temp_c": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "°C",
+      "aggregation": "mean"
+    },
+    "poly1_mixhead_temp_c": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "°C",
+      "aggregation": "mean"
+    },
+    "poly2_mixhead_temp_c": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "°C",
+      "aggregation": "mean"
+    },
+    "poly3_mixhead_temp_c": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "°C",
+      "aggregation": "mean"
+    },
+    "poly4_mixhead_temp_c": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "°C",
+      "aggregation": "mean"
+    },
+    "iso1_set_flow_kg_min": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "kg/min",
+      "aggregation": "mean"
+    },
+    "iso2_set_flow_kg_min": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "kg/min",
+      "aggregation": "mean"
+    },
+    "iso1_actual_flow_kg_min": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "kg/min",
+      "aggregation": "mean"
+    },
+    "iso2_actual_flow_kg_min": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "kg/min",
+      "aggregation": "mean"
+    },
+    "poly1_set_flow_kg_min": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "kg/min",
+      "aggregation": "mean"
+    },
+    "poly2_set_flow_kg_min": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "kg/min",
+      "aggregation": "mean"
+    },
+    "poly3_set_flow_kg_min": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "kg/min",
+      "aggregation": "mean"
+    },
+    "poly4_set_flow_kg_min": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "kg/min",
+      "aggregation": "mean"
+    },
+    "poly1_actual_flow_kg_min": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "kg/min",
+      "aggregation": "mean"
+    },
+    "poly2_actual_flow_kg_min": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "kg/min",
+      "aggregation": "mean"
+    },
+    "poly3_actual_flow_kg_min": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "kg/min",
+      "aggregation": "mean"
+    },
+    "poly4_actual_flow_kg_min": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "kg/min",
+      "aggregation": "mean"
+    },
+    "pour_pressure_iso1_bar": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "bar",
+      "aggregation": "mean"
+    },
+    "pour_pressure_iso2_bar": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "bar",
+      "aggregation": "mean"
+    },
+    "pour_pressure_poly1_bar": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "bar",
+      "aggregation": "mean"
+    },
+    "pour_pressure_poly2_bar": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "bar",
+      "aggregation": "mean"
+    },
+    "pour_pressure_poly3_bar": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "bar",
+      "aggregation": "mean"
+    },
+    "pour_pressure_poly4_bar": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "bar",
+      "aggregation": "mean"
+    },
+    "line_speed_m_min": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "m/min",
+      "aggregation": "mean"
+    },
+    "mold_temp_exceed_count": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "个",
+      "aggregation": "sum"
+    },
+    "mold01_set_temp_c": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "°C",
+      "aggregation": "last"
+    },
+    "mold01_actual_temp_c": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "°C",
+      "aggregation": "mean"
+    },
+    "mold40_set_temp_c": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "°C",
+      "aggregation": "last"
+    },
+    "mold40_actual_temp_c": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "°C",
+      "aggregation": "mean"
+    },
+    "status": {
+      "semantics": "instant",
+      "storage_class": "tag",
+      "unit": "enum",
+      "aggregation": "last"
+    },
+    "alarm_code": {
+      "semantics": "instant",
+      "storage_class": "tag",
+      "unit": "code",
+      "aggregation": "last"
+    },
+    "device_id": {
+      "semantics": "instant",
+      "storage_class": "tag",
+      "unit": "string",
+      "aggregation": "last"
+    },
+    "device_name": {
+      "semantics": "instant",
+      "storage_class": "tag",
+      "unit": "string",
+      "aggregation": "last"
+    },
+    "shift_no": {
+      "semantics": "instant",
+      "storage_class": "tag",
+      "unit": "string",
+      "aggregation": "last"
+    },
+    "part_no": {
+      "semantics": "per_cycle",
+      "storage_class": "tag",
+      "unit": "string",
+      "aggregation": "last"
+    },
+    "ip_address": {
+      "semantics": "instant",
+      "storage_class": "tag",
+      "unit": "string",
+      "aggregation": "last"
+    },
+    "mqtt_topic": {
+      "semantics": "instant",
+      "storage_class": "tag",
+      "unit": "string",
+      "aggregation": "last"
+    }
+  },
+  "measurements": {
+    "LOOP": {
+      "name": "干部环形线",
+      "type": "loop_conveyor",
+      "mqtt_topic": "foam_line/LOOP/mold_temp",
+      "upstream": [
+        "POUR1",
+        "POUR2"
+      ],
+      "downstream": [],
+      "tags": [
+        {
+          "name": "device_id",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "设备编号",
+          "example": "`LOOP`"
+        },
+        {
+          "name": "device_name",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "设备名称",
+          "example": "`干部环形线`"
+        },
+        {
+          "name": "status",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "enum",
+          "type": "string",
+          "meaning": "运行状态",
+          "example": "`RUNNING` / `ALARM`"
+        },
+        {
+          "name": "alarm_code",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "code",
+          "type": "string",
+          "meaning": "报警代码",
+          "example": "`0`, `201`, `202`, `203`"
+        },
+        {
+          "name": "shift_no",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "班次号",
+          "example": "`A`, `B`"
+        },
+        {
+          "name": "part_no",
+          "storage_class": "tag",
+          "semantics": "per_cycle",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "零件号（当前浇筑配方对应零件）",
+          "example": "`F-01`, `F-02`"
+        },
+        {
+          "name": "ip_address",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "设备 IP",
+          "example": "`10.100.100.100`"
+        },
+        {
+          "name": "mqtt_topic",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "消息来源 MQTT 主题",
+          "example": "`foam_line/HK1/pouring`"
+        },
+        {
+          "name": "run_indicator",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "bool",
+          "type": "string",
+          "meaning": "开机运行指示（Q91.2）",
+          "example": "`0` / `1`"
+        }
+      ],
+      "fields": [
+        {
+          "name": "line_speed_m_min",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "mean",
+          "unit": "m/min",
+          "type": "float",
+          "meaning": "环形线线速",
+          "example": "~11.9 ±0.15 m/min（停机为 0）"
+        },
+        {
+          "name": "mold_temp_exceed_count",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "sum",
+          "unit": "个",
+          "type": "float",
+          "meaning": "模架车温度超差数量",
+          "example": "0~40（常态 ~1-2，超差率 ~2%/车）"
+        },
+        {
+          "name": "mold01_actual_temp_c",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "mean",
+          "unit": "°C",
+          "type": "float"
+        },
+        {
+          "name": "mold40_actual_temp_c",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "mean",
+          "unit": "°C",
+          "type": "float"
+        },
+        {
+          "name": "parts_out",
+          "storage_class": "field",
+          "semantics": "cumulative",
+          "aggregation": "last",
+          "unit": "件",
+          "type": "float",
+          "meaning": "累计下线成品数（产出代理字段，全局累计）",
+          "example": "递增整数"
+        },
+        {
+          "name": "total_output_today",
+          "storage_class": "field",
+          "semantics": "per_day",
+          "aggregation": "last",
+          "unit": "件",
+          "type": "float",
+          "meaning": "当日下线成品数（每日清零）",
+          "example": "0 ~ ~2,850"
+        },
+        {
+          "name": "mold01~40_set_temp_c",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "last",
+          "type": "float",
+          "meaning": "各模架车设置温度（每车固定）",
+          "example": "55 ~65°C",
+          "expands_to": "mold01…mold40_set_temp_c（共 40 个字段）"
+        },
+        {
+          "name": "mold01~40_actual_temp_c",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "last",
+          "type": "float",
+          "meaning": "各模架车实际温度",
+          "example": "设置 ±N(0,2.15)",
+          "expands_to": "mold01…mold40_actual_temp_c（共 40 个字段）"
+        }
+      ]
+    },
+    "HK1": {
+      "name": "高压发泡机1",
+      "type": "foam_machine",
+      "mqtt_topic": "foam_line/HK1/pouring",
+      "upstream": [],
+      "downstream": [],
+      "tags": [
+        {
+          "name": "device_id",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "设备编号",
+          "example": "`HK1`"
+        },
+        {
+          "name": "device_name",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "设备名称",
+          "example": "`高压发泡机1`"
+        },
+        {
+          "name": "status",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "enum",
+          "type": "string",
+          "meaning": "运行状态",
+          "example": "`RUNNING` / `ALARM`"
+        },
+        {
+          "name": "alarm_code",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "code",
+          "type": "string",
+          "meaning": "报警代码",
+          "example": "`0` ~ `105`"
+        },
+        {
+          "name": "shift_no",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "班次号",
+          "example": "`A`, `B`"
+        },
+        {
+          "name": "part_no",
+          "storage_class": "tag",
+          "semantics": "per_cycle",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "零件号",
+          "example": "`F-01`(70%) / `F-02`(30%)"
+        },
+        {
+          "name": "ip_address",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "设备 IP",
+          "example": "`10.100.100.71`"
+        },
+        {
+          "name": "mqtt_topic",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "消息来源 MQTT 主题",
+          "example": "`foam_line/HK1/pouring`"
+        }
+      ],
+      "fields": [
+        {
+          "name": "fill_complete",
+          "storage_class": "field",
+          "semantics": "per_cycle",
+          "aggregation": "last",
+          "unit": "bool",
+          "type": "float",
+          "meaning": "加注完成（Bool）",
+          "example": "`0` / `1`"
+        },
+        {
+          "name": "unplanned_empty_pour",
+          "storage_class": "field",
+          "semantics": "per_cycle",
+          "aggregation": "last",
+          "unit": "bool",
+          "type": "string",
+          "meaning": "是否非计划空浇（仅 HK1 有该点位）",
+          "example": "`0` / `1`"
+        },
+        {
+          "name": "pour_count",
+          "storage_class": "field",
+          "semantics": "cumulative",
+          "aggregation": "last",
+          "unit": "件",
+          "type": "float",
+          "meaning": "累计浇筑次数（产出代理字段，全局累计）",
+          "example": "递增整数"
+        },
+        {
+          "name": "pour_combo_no",
+          "storage_class": "field",
+          "semantics": "per_cycle",
+          "aggregation": "last",
+          "unit": "组合号",
+          "type": "float",
+          "meaning": "浇筑组合号",
+          "example": "`1`(F-01) / `2`(F-02)"
+        },
+        {
+          "name": "recipe_no",
+          "storage_class": "field",
+          "semantics": "per_cycle",
+          "aggregation": "last",
+          "unit": "配方号",
+          "type": "float",
+          "meaning": "配方号",
+          "example": "`101`(F-01) / `102`(F-02)"
+        },
+        {
+          "name": "pour_set_time_s",
+          "storage_class": "field",
+          "semantics": "per_cycle",
+          "aggregation": "mean",
+          "unit": "s",
+          "type": "float",
+          "meaning": "浇筑设定时间",
+          "example": "`4.5`(F-01) / `4.0`(F-02)"
+        },
+        {
+          "name": "pour_set_weight_kg",
+          "storage_class": "field",
+          "semantics": "per_cycle",
+          "aggregation": "mean",
+          "unit": "kg",
+          "type": "float",
+          "meaning": "浇筑设定重量",
+          "example": "`2.8`(F-01) / `2.2`(F-02)"
+        },
+        {
+          "name": "pour_actual_time_s",
+          "storage_class": "field",
+          "semantics": "per_cycle",
+          "aggregation": "mean",
+          "unit": "s",
+          "type": "float",
+          "meaning": "浇筑实际时间",
+          "example": "设定 ±0.5%"
+        },
+        {
+          "name": "pour_actual_weight_kg",
+          "storage_class": "field",
+          "semantics": "per_cycle",
+          "aggregation": "mean",
+          "unit": "kg",
+          "type": "float",
+          "meaning": "浇筑实际重量",
+          "example": "设定 ±0.8%"
+        },
+        {
+          "name": "weight_deviation_g",
+          "storage_class": "field",
+          "semantics": "per_cycle",
+          "aggregation": "mean",
+          "unit": "g",
+          "type": "float",
+          "meaning": "重量偏差（实际-设定，g）",
+          "example": "~N(0, ±22g)"
+        },
+        {
+          "name": "cycle_time_s",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "mean",
+          "unit": "s",
+          "type": "float",
+          "meaning": "浇筑周期（含开合模）",
+          "example": "~46.8s 均值"
+        },
+        {
+          "name": "iso1_mixhead_temp_c",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "mean",
+          "unit": "°C",
+          "type": "float",
+          "meaning": "ISO1 混合头温度",
+          "example": "~24 ±1.5°C"
+        },
+        {
+          "name": "iso2_mixhead_temp_c",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "mean",
+          "unit": "°C",
+          "type": "float",
+          "meaning": "ISO2 混合头温度",
+          "example": "~24 ±1.5°C"
+        },
+        {
+          "name": "poly1_mixhead_temp_c",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "mean",
+          "unit": "°C",
+          "type": "float"
+        },
+        {
+          "name": "poly2_mixhead_temp_c",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "mean",
+          "unit": "°C",
+          "type": "float"
+        },
+        {
+          "name": "poly3_mixhead_temp_c",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "mean",
+          "unit": "°C",
+          "type": "float"
+        },
+        {
+          "name": "poly4_mixhead_temp_c",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "mean",
+          "unit": "°C",
+          "type": "float"
+        },
+        {
+          "name": "pour_pressure_iso1_bar",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "mean",
+          "unit": "bar",
+          "type": "float",
+          "meaning": "ISO 浇筑压力",
+          "example": "~110 ±8 bar（回料时 ~25）"
+        },
+        {
+          "name": "pour_pressure_iso2_bar",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "mean",
+          "unit": "bar",
+          "type": "float",
+          "meaning": "ISO 浇筑压力",
+          "example": "~110 ±8 bar（回料时 ~25）"
+        },
+        {
+          "name": "station_no",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "工位号",
+          "type": "float",
+          "meaning": "工位号",
+          "example": "`1`"
+        },
+        {
+          "name": "poly1~4_mixhead_temp_c",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "last",
+          "type": "float",
+          "meaning": "POLY1-4 混合头温度",
+          "example": "~32 ±2°C",
+          "expands_to": "poly1…poly4_mixhead_temp_c（共 4 个字段）"
+        },
+        {
+          "name": "iso1_set_flow_kg_min",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "mean",
+          "unit": "kg/min",
+          "type": "float",
+          "meaning": "ISO 设定流量",
+          "example": "`5.0`（非浇筑 slot 为 0）"
+        },
+        {
+          "name": "iso2_set_flow_kg_min",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "mean",
+          "unit": "kg/min",
+          "type": "float",
+          "meaning": "ISO 设定流量",
+          "example": "`5.0`（非浇筑 slot 为 0）"
+        },
+        {
+          "name": "iso1_actual_flow_kg_min",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "mean",
+          "unit": "kg/min",
+          "type": "float",
+          "meaning": "ISO 实际流量",
+          "example": "设定 ±1%"
+        },
+        {
+          "name": "iso2_actual_flow_kg_min",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "mean",
+          "unit": "kg/min",
+          "type": "float",
+          "meaning": "ISO 实际流量",
+          "example": "设定 ±1%"
+        },
+        {
+          "name": "poly1~4_set_flow_kg_min",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "last",
+          "type": "float",
+          "meaning": "POLY 设定流量",
+          "example": "`6.75`（非浇筑 slot 为 0）",
+          "expands_to": "poly1…poly4_set_flow_kg_min（共 4 个字段）"
+        },
+        {
+          "name": "poly1~4_actual_flow_kg_min",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "last",
+          "type": "float",
+          "meaning": "POLY 实际流量",
+          "example": "设定 ±1%",
+          "expands_to": "poly1…poly4_actual_flow_kg_min（共 4 个字段）"
+        },
+        {
+          "name": "pour_pressure_poly1~4_bar",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "last",
+          "type": "float",
+          "meaning": "POLY 浇筑压力",
+          "example": "~130 ±10 bar（回料时 ~30）",
+          "expands_to": "pour_pressure_poly1…pour_pressure_poly4_bar（共 4 个字段）"
+        }
+      ]
+    },
+    "HK2": {
+      "name": "高压发泡机2",
+      "type": "foam_machine",
+      "mqtt_topic": "foam_line/HK2/pouring",
+      "upstream": [],
+      "downstream": [],
+      "tags": [
+        {
+          "name": "device_id",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "`HK2`"
+        },
+        {
+          "name": "device_name",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "`高压发泡机2`"
+        },
+        {
+          "name": "status",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "enum",
+          "type": "string",
+          "meaning": "运行状态",
+          "example": "`RUNNING`(~90.5%) / `ALARM`"
+        },
+        {
+          "name": "alarm_code",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "code",
+          "type": "string",
+          "meaning": "报警代码",
+          "example": "`0`(正常), 见各设备报警码表"
+        },
+        {
+          "name": "shift_no",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "班次号",
+          "example": "`A`, `B`"
+        },
+        {
+          "name": "part_no",
+          "storage_class": "tag",
+          "semantics": "per_cycle",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "零件号（当前浇筑配方对应零件）",
+          "example": "`F-01`, `F-02`"
+        },
+        {
+          "name": "ip_address",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "`10.100.100.72`"
+        },
+        {
+          "name": "mqtt_topic",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "消息来源 MQTT 主题",
+          "example": "`foam_line/HK1/pouring`"
+        }
+      ],
+      "fields": [
+        {
+          "name": "fill_complete",
+          "storage_class": "field",
+          "semantics": "per_cycle",
+          "aggregation": "last",
+          "unit": "bool",
+          "type": "bool"
+        },
+        {
+          "name": "pour_count",
+          "storage_class": "field",
+          "semantics": "cumulative",
+          "aggregation": "last",
+          "unit": "件",
+          "type": "float"
+        },
+        {
+          "name": "pour_combo_no",
+          "storage_class": "field",
+          "semantics": "per_cycle",
+          "aggregation": "last",
+          "unit": "组合号",
+          "type": "float"
+        },
+        {
+          "name": "recipe_no",
+          "storage_class": "field",
+          "semantics": "per_cycle",
+          "aggregation": "last",
+          "unit": "配方号",
+          "type": "float"
+        },
+        {
+          "name": "pour_set_time_s",
+          "storage_class": "field",
+          "semantics": "per_cycle",
+          "aggregation": "mean",
+          "unit": "s",
+          "type": "float"
+        },
+        {
+          "name": "pour_set_weight_kg",
+          "storage_class": "field",
+          "semantics": "per_cycle",
+          "aggregation": "mean",
+          "unit": "kg",
+          "type": "float"
+        },
+        {
+          "name": "pour_actual_time_s",
+          "storage_class": "field",
+          "semantics": "per_cycle",
+          "aggregation": "mean",
+          "unit": "s",
+          "type": "float"
+        },
+        {
+          "name": "pour_actual_weight_kg",
+          "storage_class": "field",
+          "semantics": "per_cycle",
+          "aggregation": "mean",
+          "unit": "kg",
+          "type": "float"
+        },
+        {
+          "name": "weight_deviation_g",
+          "storage_class": "field",
+          "semantics": "per_cycle",
+          "aggregation": "mean",
+          "unit": "g",
+          "type": "float"
+        },
+        {
+          "name": "cycle_time_s",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "mean",
+          "unit": "s",
+          "type": "float"
+        },
+        {
+          "name": "iso1_mixhead_temp_c",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "mean",
+          "unit": "°C",
+          "type": "float"
+        },
+        {
+          "name": "iso2_mixhead_temp_c",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "mean",
+          "unit": "°C",
+          "type": "float"
+        },
+        {
+          "name": "poly1_mixhead_temp_c",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "mean",
+          "unit": "°C",
+          "type": "float"
+        },
+        {
+          "name": "poly2_mixhead_temp_c",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "mean",
+          "unit": "°C",
+          "type": "float"
+        },
+        {
+          "name": "poly3_mixhead_temp_c",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "mean",
+          "unit": "°C",
+          "type": "float"
+        },
+        {
+          "name": "poly4_mixhead_temp_c",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "mean",
+          "unit": "°C",
+          "type": "float"
+        },
+        {
+          "name": "pour_pressure_iso1_bar",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "mean",
+          "unit": "bar",
+          "type": "float"
+        },
+        {
+          "name": "pour_pressure_iso2_bar",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "mean",
+          "unit": "bar",
+          "type": "float"
+        },
+        {
+          "name": "station_no",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "工位号",
+          "type": "string",
+          "meaning": "`2`"
+        }
+      ]
+    }
+  },
+  "_meta": {
+    "description": "InfluxDB schema 真相源：tags/fields 语义、单位、聚合方式。由 extract_influx_schema.py 生成基线，人工可增补 meaning。",
+    "generated_from": [
+      "skills/_shared/foam_line_topology.json",
+      "mqtt_project/consumer_foam/foam_line_influxdb_schema.md"
+    ]
+  }
+}

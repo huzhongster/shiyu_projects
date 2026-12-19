@@ -1,0 +1,261 @@
+{
+  "_meta": {
+    "description": "第二排座椅骨架装配线知识图谱拓扑结构（可程序化遍历）",
+    "version": "1.1",
+    "generated_from": "第二排座椅骨架装配线.md",
+    "date": "2026-08-11",
+    "takt_time_s": 218,
+    "bucket": "seat_rail_line_data",
+    "measurement_prefix": "seat_rail_line",
+    "target_daily_output": 280,
+    "target_annual_output": 70000,
+    "working_days_per_year": 250
+  },
+
+  "nodes": {
+    "stations": {
+      "ST00": {"name": "滑轨装配",             "type": "loading",    "measurement": "ST00", "mqtt_topic": "seat_rail_line/ST00/rail_assembly"},
+      "ST10": {"name": "滑轨座盆装配",         "type": "assembly",   "measurement": "ST10", "mqtt_topic": "seat_rail_line/ST10/seat_pan_assy"},
+      "ST20": {"name": "靠背骨架装配",         "type": "assembly",   "measurement": "ST20", "mqtt_topic": "seat_rail_line/ST20/frame_assy"},
+      "ST30": {"name": "拧紧线装配",           "type": "assembly",   "measurement": "ST30", "mqtt_topic": "seat_rail_line/ST30/tightening"},
+      "ST40": {"name": "线束装配",             "type": "assembly",   "measurement": "ST40", "mqtt_topic": "seat_rail_line/ST40/harness_assy"},
+      "ST50": {"name": "滑轨力检测",           "type": "inspection", "measurement": "ST50", "mqtt_topic": "seat_rail_line/ST50/rail_force_test"},
+      "ST60": {"name": "40%靠背骨架性能测试",  "type": "inspection", "measurement": "ST60", "mqtt_topic": "seat_rail_line/ST60/perf_test_40"},
+      "ST70": {"name": "60%靠背骨架性能测试",  "type": "inspection", "measurement": "ST70", "mqtt_topic": "seat_rail_line/ST70/perf_test_60"},
+      "ST80": {"name": "终检质量墙",           "type": "inspection", "measurement": "ST80", "mqtt_topic": "seat_rail_line/ST80/final_quality"},
+      "ST90": {"name": "卸装",                 "type": "offline",    "measurement": "ST90", "mqtt_topic": "seat_rail_line/ST90/unload"}
+    },
+    "auxiliary": {
+      "RA01": {"name": "返修隔离区", "category": "auxiliary", "measurement": "RA01", "mqtt_topic": "seat_rail_line/RA01/rework"}
+    },
+    "products": {
+      "P10": {"name": "座盆滑轨合装件",     "category": "product"},
+      "P20": {"name": "靠背骨架半成品",     "category": "product"},
+      "P30": {"name": "拧紧完成件",         "category": "product"},
+      "P40": {"name": "线束装配件",         "category": "product"},
+      "P50": {"name": "滑轨力检测件",       "category": "product"},
+      "P60": {"name": "40%性能测试件",      "category": "product"},
+      "P70": {"name": "60%性能测试件",      "category": "product"},
+      "P80": {"name": "终检合格件",         "category": "product"},
+      "P90": {"name": "座椅骨架总成成品",   "category": "product"}
+    },
+    "equipment": {
+      "EQ-R10": {"name": "座盆装配工作站",       "type": "assembly"},
+      "EQ-R20": {"name": "靠背骨架焊接工作站",   "type": "welding"},
+      "EQ-R30": {"name": "六轴拧紧机",           "type": "tightener"},
+      "EQ-R40": {"name": "线束装配台",           "type": "assembly"},
+      "EQ-R50": {"name": "滑轨力检测台",         "type": "tester"},
+      "EQ-R60": {"name": "40%性能测试台",        "type": "tester"},
+      "EQ-R70": {"name": "60%性能测试台",        "type": "tester"},
+      "EQ-R80": {"name": "终检质量墙检测台",     "type": "scanner"},
+      "EQ-R90": {"name": "卸装打码机",           "type": "marker"}
+    },
+    "errors": {
+      "ERR-R1": {"name": "滑轨力超差件",         "category": "defect"},
+      "ERR-R2": {"name": "性能测试不达标件",     "category": "defect"},
+      "ERR-R3": {"name": "终检不良件",           "category": "defect"}
+    }
+  },
+
+  "edges": {
+    "material_supply": [
+      {"from": "RA01", "to": "ST20", "material": "P20", "label": "返修件回流"}
+    ],
+    "material_input": [],
+    "process_flow": [
+      {"from": "ST00", "to": "ST10", "label": "输出半成品至下游工位", "product": "P10"},
+      {"from": "ST10", "to": "ST20", "label": "输出半成品至下游工位", "product": "P10"},
+      {"from": "ST20", "to": "ST30", "label": "输出半成品至下游工位", "product": "P20"},
+      {"from": "ST30", "to": "ST40", "label": "输出半成品至下游工位", "product": "P30"},
+      {"from": "ST40", "to": "ST50", "label": "输出半成品至下游工位", "product": "P40"},
+      {"from": "ST50", "to": "ST60", "label": "输出检测合格件至下游工位", "product": "P50(合格)"},
+      {"from": "ST60", "to": "ST70", "label": "输出检测合格件至下游工位", "product": "P60(合格)"},
+      {"from": "ST70", "to": "ST80", "label": "输出检测合格件至下游工位", "product": "P70(合格)"},
+      {"from": "ST80", "to": "ST90", "label": "输出终检合格件至下游工位", "product": "P80(合格)"}
+    ],
+    "production_output": [
+      {"from": "ST90", "to": "P90", "label": "产出成品"}
+    ],
+    "equipment_mount": [
+      {"station": "ST10", "equipment": "EQ-R10", "label": "搭载设备"},
+      {"station": "ST20", "equipment": "EQ-R20", "label": "搭载设备"},
+      {"station": "ST30", "equipment": "EQ-R30", "label": "搭载设备"},
+      {"station": "ST40", "equipment": "EQ-R40", "label": "搭载设备"},
+      {"station": "ST50", "equipment": "EQ-R50", "label": "搭载设备"},
+      {"station": "ST60", "equipment": "EQ-R60", "label": "搭载设备"},
+      {"station": "ST70", "equipment": "EQ-R70", "label": "搭载设备"},
+      {"station": "ST80", "equipment": "EQ-R80", "label": "搭载设备"},
+      {"station": "ST90", "equipment": "EQ-R90", "label": "搭载设备"}
+    ],
+    "defect_flow": [
+      {"from": "ST50", "to": "RA01", "label": "检出不良输送至"},
+      {"from": "ST60", "to": "RA01", "label": "检出不良输送至"},
+      {"from": "ST70", "to": "RA01", "label": "检出不良输送至"},
+      {"from": "ST80", "to": "RA01", "label": "检出不良输送至"}
+    ],
+    "defect_production": [
+      {"from": "ST50", "to": "ERR-R1", "label": "产生不良品类型"},
+      {"from": "ST60", "to": "ERR-R2", "label": "产生不良品类型"},
+      {"from": "ST70", "to": "ERR-R2", "label": "产生不良品类型"},
+      {"from": "ST80", "to": "ERR-R3", "label": "产生不良品类型"}
+    ],
+    "rework_return": [
+      {"from": "RA01", "to": "ST20", "label": "返修合格后回流至"}
+    ]
+  },
+
+  "eq_to_stations": {
+    "EQ-R10": {"stations": ["ST10"], "name": "座盆装配工作站"},
+    "EQ-R20": {"stations": ["ST20"], "name": "靠背骨架焊接工作站"},
+    "EQ-R30": {"stations": ["ST30"], "name": "六轴拧紧机"},
+    "EQ-R40": {"stations": ["ST40"], "name": "线束装配台"},
+    "EQ-R50": {"stations": ["ST50"], "name": "滑轨力检测台"},
+    "EQ-R60": {"stations": ["ST60"], "name": "40%性能测试台"},
+    "EQ-R70": {"stations": ["ST70"], "name": "60%性能测试台"},
+    "EQ-R80": {"stations": ["ST80"], "name": "终检质量墙检测台"},
+    "EQ-R90": {"stations": ["ST90"], "name": "卸装打码机"}
+  },
+
+  "station_to_eq": {
+    "ST10": "EQ-R10",
+    "ST20": "EQ-R20",
+    "ST30": "EQ-R30",
+    "ST40": "EQ-R40",
+    "ST50": "EQ-R50",
+    "ST60": "EQ-R60",
+    "ST70": "EQ-R70",
+    "ST80": "EQ-R80",
+    "ST90": "EQ-R90"
+  },
+
+  "station_fields": {
+    "ST00": {"key_fields": ["load_count", "cycle_time_s", "rail_length_mm", "rail_straightness_mm_m", "slider_position_ok", "left_rail_present", "right_rail_present", "fixture_clamped", "safety_door_closed"]},
+    "ST10": {"key_fields": ["bolt_torque_nm", "seat_pan_gap_mm", "press_force_kn", "bolt_count", "bolt_ok_count", "seat_pan_present", "rail_present", "locator_pin_engaged", "cycle_time_s", "output_count"]},
+    "ST20": {"key_fields": ["weld_current_a", "weld_voltage_v", "rivet_force_kn", "frame_alignment_mm", "spot_count", "backrest_frame_present", "hinge_left_present", "hinge_right_present", "cycle_time_s", "output_count"]},
+    "ST30": {"key_fields": ["spindle_count", "axis_torque_nm", "tighten_angle_deg", "retighten_count", "ok_tighten_count", "ng_tighten_count", "cycle_time_s", "output_count"]},
+    "ST40": {"key_fields": ["clip_count", "connector_count", "connector_insert_force_n", "routing_check_ok", "continuity_test_ok", "short_circuit_check_ok", "cycle_time_s", "output_count"]},
+    "ST50": {"key_fields": ["slide_resistance_n", "push_force_n", "return_force_n", "friction_coeff", "test_speed_mm_s", "travel_mm", "max_force_n", "tolerance_n", "cycle_time_s", "ok_count", "ng_count"]},
+    "ST60": {"key_fields": ["load_percent", "applied_load_n", "max_displacement_mm", "permanent_deformation_mm", "hinge_slip_ok", "load_hold_time_s", "displacement_limit_mm", "cycle_time_s", "ok_count", "ng_count"]},
+    "ST70": {"key_fields": ["load_percent", "applied_load_n", "max_displacement_mm", "permanent_deformation_mm", "recliner_lock_ok", "recliner_torque_nm", "load_hold_time_s", "displacement_limit_mm", "cycle_time_s", "ok_count", "ng_count"]},
+    "ST80": {"key_fields": ["appearance_ok", "dimension_ok", "function_ok", "torque_recheck_ok", "quality_score", "check_point_count", "fail_point_count", "pass_threshold", "cycle_time_s", "ok_count", "ng_count"]},
+    "ST90": {"key_fields": ["serial_number", "part_number", "production_date", "shift", "label_printed", "barcode_readable", "unload_time_s", "cycle_time_s", "output_count", "total_output_today"]},
+    "RA01": {"key_fields": ["pending_rework_count", "completed_rework_count", "scrap_count"]}
+  },
+
+  "valid_station_ids": ["ST00","ST10","ST20","ST30","ST40","ST50","ST60","ST70","ST80","ST90","RA01"],
+  "valid_equipment_ids": ["EQ-R10","EQ-R20","EQ-R30","EQ-R40","EQ-R50","EQ-R60","EQ-R70","EQ-R80","EQ-R90"],
+  "valid_material_ids": [],
+  "valid_product_ids": ["P10","P20","P30","P40","P50","P60","P70","P80","P90"],
+  "valid_error_ids": ["ERR-R1","ERR-R2","ERR-R3"],
+  "all_valid_ids": ["ST00","ST10","ST20","ST30","ST40","ST50","ST60","ST70","ST80","ST90","RA01","EQ-R10","EQ-R20","EQ-R30","EQ-R40","EQ-R50","EQ-R60","EQ-R70","EQ-R80","EQ-R90","P10","P20","P30","P40","P50","P60","P70","P80","P90","ERR-R1","ERR-R2","ERR-R3"],
+
+  "field_semantics": {
+    "_meta": {
+      "description": "字段语义字典：semantics(累计/瞬时/单周期) + storage_class(InfluxDB field/tag) + unit + aggregation",
+      "version": "1.0"
+    },
+    "output_fields": {
+      "ST00": "load_count",
+      "ST10": "output_count",
+      "ST20": "output_count",
+      "ST30": "output_count",
+      "ST40": "output_count",
+      "ST50": "ok_count",
+      "ST60": "ok_count",
+      "ST70": "ok_count",
+      "ST80": "ok_count",
+      "ST90": "output_count"
+    },
+    "fields": {
+      "output_count":           {"semantics": "cumulative", "storage_class": "field", "unit": "件", "aggregation": "last"},
+      "load_count":             {"semantics": "cumulative", "storage_class": "field", "unit": "件", "aggregation": "last"},
+      "ok_count":               {"semantics": "cumulative", "storage_class": "field", "unit": "件", "aggregation": "last"},
+      "ng_count":               {"semantics": "cumulative", "storage_class": "field", "unit": "件", "aggregation": "last"},
+      "total_output_today":     {"semantics": "per_day", "storage_class": "field", "unit": "件", "aggregation": "last"},
+      "sequence":               {"semantics": "cumulative", "storage_class": "field", "unit": "件", "aggregation": "last"},
+      "spot_count":             {"semantics": "per_cycle",  "storage_class": "field", "unit": "点/周期", "aggregation": "last"},
+      "spindle_count":          {"semantics": "per_cycle",  "storage_class": "field", "unit": "轴/周期", "aggregation": "last"},
+      "bolt_count":             {"semantics": "per_cycle",  "storage_class": "field", "unit": "件/周期", "aggregation": "last"},
+      "bolt_ok_count":          {"semantics": "per_cycle",  "storage_class": "field", "unit": "件/周期", "aggregation": "last"},
+      "ok_tighten_count":       {"semantics": "per_cycle",  "storage_class": "field", "unit": "点/周期", "aggregation": "last"},
+      "ng_tighten_count":       {"semantics": "per_cycle",  "storage_class": "field", "unit": "点/周期", "aggregation": "last"},
+      "retighten_count":        {"semantics": "per_cycle",  "storage_class": "field", "unit": "次/周期", "aggregation": "last"},
+      "clip_count":             {"semantics": "per_cycle",  "storage_class": "field", "unit": "件/周期", "aggregation": "last"},
+      "connector_count":        {"semantics": "per_cycle",  "storage_class": "field", "unit": "件/周期", "aggregation": "last"},
+      "check_point_count":      {"semantics": "per_cycle",  "storage_class": "field", "unit": "点/周期", "aggregation": "last"},
+      "fail_point_count":       {"semantics": "per_cycle",  "storage_class": "field", "unit": "点/周期", "aggregation": "last"},
+      "cycle_time_s":           {"semantics": "instant",    "storage_class": "field", "unit": "s", "aggregation": "mean"},
+      "rail_length_mm":         {"semantics": "instant",    "storage_class": "field", "unit": "mm", "aggregation": "mean"},
+      "rail_straightness_mm_m": {"semantics": "instant",    "storage_class": "field", "unit": "mm/m", "aggregation": "max"},
+      "bolt_torque_nm":         {"semantics": "instant",    "storage_class": "field", "unit": "N·m", "aggregation": "mean"},
+      "seat_pan_gap_mm":        {"semantics": "instant",    "storage_class": "field", "unit": "mm", "aggregation": "mean"},
+      "press_force_kn":         {"semantics": "instant",    "storage_class": "field", "unit": "kN", "aggregation": "mean"},
+      "weld_current_a":         {"semantics": "instant",    "storage_class": "field", "unit": "A", "aggregation": "mean"},
+      "weld_voltage_v":         {"semantics": "instant",    "storage_class": "field", "unit": "V", "aggregation": "mean"},
+      "rivet_force_kn":         {"semantics": "instant",    "storage_class": "field", "unit": "kN", "aggregation": "mean"},
+      "frame_alignment_mm":     {"semantics": "instant",    "storage_class": "field", "unit": "mm", "aggregation": "mean"},
+      "axis_torque_nm":         {"semantics": "instant",    "storage_class": "field", "unit": "N·m", "aggregation": "mean"},
+      "tighten_angle_deg":      {"semantics": "instant",    "storage_class": "field", "unit": "°", "aggregation": "mean"},
+      "connector_insert_force_n":{"semantics": "instant",   "storage_class": "field", "unit": "N", "aggregation": "mean"},
+      "slide_resistance_n":     {"semantics": "instant",    "storage_class": "field", "unit": "N", "aggregation": "mean"},
+      "push_force_n":           {"semantics": "instant",    "storage_class": "field", "unit": "N", "aggregation": "mean"},
+      "return_force_n":         {"semantics": "instant",    "storage_class": "field", "unit": "N", "aggregation": "mean"},
+      "friction_coeff":         {"semantics": "instant",    "storage_class": "field", "unit": "系数", "aggregation": "mean"},
+      "test_speed_mm_s":        {"semantics": "instant",    "storage_class": "field", "unit": "mm/s", "aggregation": "mean"},
+      "travel_mm":              {"semantics": "instant",    "storage_class": "field", "unit": "mm", "aggregation": "mean"},
+      "max_force_n":            {"semantics": "instant",    "storage_class": "field", "unit": "N", "aggregation": "max"},
+      "tolerance_n":            {"semantics": "instant",    "storage_class": "field", "unit": "N", "aggregation": "last"},
+      "load_percent":           {"semantics": "instant",    "storage_class": "field", "unit": "%", "aggregation": "last"},
+      "applied_load_n":         {"semantics": "instant",    "storage_class": "field", "unit": "N", "aggregation": "mean"},
+      "max_displacement_mm":    {"semantics": "instant",    "storage_class": "field", "unit": "mm", "aggregation": "max"},
+      "permanent_deformation_mm":{"semantics": "instant",   "storage_class": "field", "unit": "mm", "aggregation": "max"},
+      "load_hold_time_s":       {"semantics": "instant",    "storage_class": "field", "unit": "s", "aggregation": "mean"},
+      "displacement_limit_mm":  {"semantics": "instant",    "storage_class": "field", "unit": "mm", "aggregation": "last"},
+      "recliner_torque_nm":     {"semantics": "instant",    "storage_class": "field", "unit": "N·m", "aggregation": "mean"},
+      "quality_score":          {"semantics": "instant",    "storage_class": "field", "unit": "分", "aggregation": "mean"},
+      "pass_threshold":         {"semantics": "instant",    "storage_class": "field", "unit": "分", "aggregation": "last"},
+      "unload_time_s":          {"semantics": "instant",    "storage_class": "field", "unit": "s", "aggregation": "mean"},
+      "pending_rework_count":   {"semantics": "cumulative", "storage_class": "field", "unit": "件", "aggregation": "last"},
+      "completed_rework_count": {"semantics": "cumulative", "storage_class": "field", "unit": "件", "aggregation": "last"},
+      "scrap_count":            {"semantics": "cumulative", "storage_class": "field", "unit": "件", "aggregation": "last"},
+      "slider_position_ok":     {"semantics": "instant",    "storage_class": "field", "unit": "bool", "aggregation": "last"},
+      "left_rail_present":      {"semantics": "instant",    "storage_class": "field", "unit": "bool", "aggregation": "last"},
+      "right_rail_present":     {"semantics": "instant",    "storage_class": "field", "unit": "bool", "aggregation": "last"},
+      "fixture_clamped":        {"semantics": "instant",    "storage_class": "field", "unit": "bool", "aggregation": "last"},
+      "safety_door_closed":     {"semantics": "instant",    "storage_class": "field", "unit": "bool", "aggregation": "last"},
+      "seat_pan_present":       {"semantics": "instant",    "storage_class": "field", "unit": "bool", "aggregation": "last"},
+      "rail_present":           {"semantics": "instant",    "storage_class": "field", "unit": "bool", "aggregation": "last"},
+      "locator_pin_engaged":    {"semantics": "instant",    "storage_class": "field", "unit": "bool", "aggregation": "last"},
+      "backrest_frame_present": {"semantics": "instant",    "storage_class": "field", "unit": "bool", "aggregation": "last"},
+      "hinge_left_present":     {"semantics": "instant",    "storage_class": "field", "unit": "bool", "aggregation": "last"},
+      "hinge_right_present":    {"semantics": "instant",    "storage_class": "field", "unit": "bool", "aggregation": "last"},
+      "routing_check_ok":       {"semantics": "instant",    "storage_class": "field", "unit": "bool", "aggregation": "last"},
+      "continuity_test_ok":     {"semantics": "instant",    "storage_class": "field", "unit": "bool", "aggregation": "last"},
+      "short_circuit_check_ok": {"semantics": "instant",    "storage_class": "field", "unit": "bool", "aggregation": "last"},
+      "hinge_slip_ok":          {"semantics": "instant",    "storage_class": "field", "unit": "bool", "aggregation": "last"},
+      "recliner_lock_ok":       {"semantics": "instant",    "storage_class": "field", "unit": "bool", "aggregation": "last"},
+      "appearance_ok":          {"semantics": "instant",    "storage_class": "field", "unit": "bool", "aggregation": "last"},
+      "dimension_ok":           {"semantics": "instant",    "storage_class": "field", "unit": "bool", "aggregation": "last"},
+      "function_ok":            {"semantics": "instant",    "storage_class": "field", "unit": "bool", "aggregation": "last"},
+      "torque_recheck_ok":      {"semantics": "instant",    "storage_class": "field", "unit": "bool", "aggregation": "last"},
+      "label_printed":          {"semantics": "instant",    "storage_class": "field", "unit": "bool", "aggregation": "last"},
+      "barcode_readable":       {"semantics": "instant",    "storage_class": "field", "unit": "bool", "aggregation": "last"},
+      "serial_number":          {"semantics": "instant",    "storage_class": "tag", "unit": "string", "aggregation": "last"},
+      "part_number":            {"semantics": "instant",    "storage_class": "tag", "unit": "string", "aggregation": "last"},
+      "production_date":        {"semantics": "instant",    "storage_class": "tag", "unit": "string", "aggregation": "last"},
+      "status":                 {"semantics": "instant",    "storage_class": "tag", "unit": "enum", "aggregation": "last"},
+      "alarm_code":             {"semantics": "instant",    "storage_class": "tag", "unit": "code", "aggregation": "last"},
+      "station_id":             {"semantics": "instant",    "storage_class": "tag", "unit": "string", "aggregation": "last"},
+      "station_name":           {"semantics": "instant",    "storage_class": "tag", "unit": "string", "aggregation": "last"},
+      "equipment_id":           {"semantics": "instant",    "storage_class": "tag", "unit": "string", "aggregation": "last"},
+      "input_from":             {"semantics": "instant",    "storage_class": "tag", "unit": "string", "aggregation": "last"},
+      "output_to":              {"semantics": "instant",    "storage_class": "tag", "unit": "string", "aggregation": "last"},
+      "output_to_ok":           {"semantics": "instant",    "storage_class": "tag", "unit": "string", "aggregation": "last"},
+      "output_to_ng":           {"semantics": "instant",    "storage_class": "tag", "unit": "string", "aggregation": "last"},
+      "product":                {"semantics": "instant",    "storage_class": "tag", "unit": "string", "aggregation": "last"},
+      "inspection_result":      {"semantics": "instant",    "storage_class": "tag", "unit": "string", "aggregation": "last"},
+      "shift":                  {"semantics": "instant",    "storage_class": "tag", "unit": "string", "aggregation": "last"},
+      "mqtt_topic":             {"semantics": "instant",    "storage_class": "tag", "unit": "string", "aggregation": "last"}
+    }
+  }
+}

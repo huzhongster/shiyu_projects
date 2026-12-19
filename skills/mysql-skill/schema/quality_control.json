@@ -1,0 +1,1248 @@
+{
+  "domain": "quality_control",
+  "engine": "mysql",
+  "description": "SPC 控制限/过程能力/参数规格/报警事件/设备状态与计算日志",
+  "tables": {
+    "device_parameter_specifications": {
+      "comment": "设备参数规格限配置表（USL/LSL，供 CPK/CMK 计算）",
+      "columns": [
+        {
+          "name": "id",
+          "type": "BIGINT",
+          "nullable": true,
+          "default": null,
+          "key": "PRI",
+          "auto_increment": true,
+          "extra": "",
+          "comment": "规格配置ID"
+        },
+        {
+          "name": "tenant_id",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": "'default'",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "租户ID（预留隔离）"
+        },
+        {
+          "name": "device_id",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "设备/工位ID（标准化后，如 FS02 / ST50）"
+        },
+        {
+          "name": "metric_field",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "指标字段名（如 weld_current_a）"
+        },
+        {
+          "name": "metric_label",
+          "type": "VARCHAR(128)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "指标中文名（如 焊接电流）"
+        },
+        {
+          "name": "bucket",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": "'seat_line_data'",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "InfluxDB bucket（seat_line_data=焊装线, seat_rail_line_data=装配线）"
+        },
+        {
+          "name": "usl",
+          "type": "DOUBLE",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "规格上限 USL（大于等于 LSL）"
+        },
+        {
+          "name": "lsl",
+          "type": "DOUBLE",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "规格下限 LSL"
+        },
+        {
+          "name": "target_value",
+          "type": "DOUBLE",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "目标值（居中目标，用于 Cp 判定偏移）"
+        },
+        {
+          "name": "unit",
+          "type": "VARCHAR(32)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "计量单位（A/V/mm/kN/N）"
+        },
+        {
+          "name": "source_type",
+          "type": "ENUM('manual','spec_doc','historical_derived','industry_standard')",
+          "nullable": false,
+          "default": "'manual'",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "规格来源：manual=人工录入 spec_doc=工艺文档 historical_derived=历史3σ推导 industry_standard=行业标准"
+        },
+        {
+          "name": "requires_review",
+          "type": "TINYINT(1)",
+          "nullable": false,
+          "default": "0",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "是否需人工复核（历史推导/行业标准=1）"
+        },
+        {
+          "name": "derived_from_window",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "推导来源时间窗口（如 -30d，仅 historical_derived 有值）"
+        },
+        {
+          "name": "enabled",
+          "type": "TINYINT(1)",
+          "nullable": false,
+          "default": "1",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "是否启用（参与计算）"
+        },
+        {
+          "name": "remark",
+          "type": "VARCHAR(255)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "备注"
+        },
+        {
+          "name": "created_by",
+          "type": "INT",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "创建人用户ID（预留）"
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "创建时间"
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "key": "",
+          "auto_increment": false,
+          "extra": "on update CURRENT_TIMESTAMP",
+          "comment": "更新时间"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "uk_spec",
+          "columns": [
+            "tenant_id",
+            "device_id",
+            "metric_field",
+            "bucket"
+          ],
+          "unique": true,
+          "type": "unique"
+        },
+        {
+          "name": "idx_enabled",
+          "columns": [
+            "enabled"
+          ],
+          "unique": false,
+          "type": "normal"
+        },
+        {
+          "name": "idx_device",
+          "columns": [
+            "device_id",
+            "bucket"
+          ],
+          "unique": false,
+          "type": "normal"
+        }
+      ],
+      "managed": true,
+      "ddl": "CREATE TABLE IF NOT EXISTS device_parameter_specifications (\n    id               BIGINT AUTO_INCREMENT PRIMARY KEY COMMENT '规格配置ID',\n    tenant_id        VARCHAR(64)  NOT NULL DEFAULT 'default' COMMENT '租户ID（预留隔离）',\n    device_id        VARCHAR(32)  NOT NULL COMMENT '设备/工位ID（标准化后，如 FS02 / ST50）',\n    metric_field     VARCHAR(64)  NOT NULL COMMENT '指标字段名（如 weld_current_a）',\n    metric_label     VARCHAR(128) DEFAULT NULL COMMENT '指标中文名（如 焊接电流）',\n    bucket           VARCHAR(64)  NOT NULL DEFAULT 'seat_line_data'\n                          COMMENT 'InfluxDB bucket（seat_line_data=焊装线, seat_rail_line_data=装配线）',\n    usl              DOUBLE       DEFAULT NULL COMMENT '规格上限 USL（大于等于 LSL）',\n    lsl              DOUBLE       DEFAULT NULL COMMENT '规格下限 LSL',\n    target_value     DOUBLE       DEFAULT NULL COMMENT '目标值（居中目标，用于 Cp 判定偏移）',\n    unit             VARCHAR(32)  DEFAULT NULL COMMENT '计量单位（A/V/mm/kN/N）',\n    source_type      ENUM('manual','spec_doc','historical_derived','industry_standard')\n                           NOT NULL DEFAULT 'manual'\n                           COMMENT '规格来源：manual=人工录入 spec_doc=工艺文档 historical_derived=历史3σ推导 industry_standard=行业标准',\n    requires_review  TINYINT(1)   NOT NULL DEFAULT 0 COMMENT '是否需人工复核（历史推导/行业标准=1）',\n    derived_from_window VARCHAR(64) DEFAULT NULL COMMENT '推导来源时间窗口（如 -30d，仅 historical_derived 有值）',\n    enabled          TINYINT(1)   NOT NULL DEFAULT 1 COMMENT '是否启用（参与计算）',\n    remark           VARCHAR(255) DEFAULT NULL COMMENT '备注',\n    created_by       INT          DEFAULT NULL COMMENT '创建人用户ID（预留）',\n    created_at       TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',\n    updated_at       TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP\n                         ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',\n    UNIQUE KEY uk_spec (tenant_id, device_id, metric_field, bucket),\n    KEY idx_enabled (enabled),\n    KEY idx_device (device_id, bucket)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci\nCOMMENT='设备参数规格限配置表（USL/LSL，供 CPK/CMK 计算）'",
+      "engine": "InnoDB"
+    },
+    "spc_control_limits": {
+      "comment": "SPC 控制限计算结果表（CL/UCL/LCL，按时间窗口保留历史）",
+      "columns": [
+        {
+          "name": "id",
+          "type": "BIGINT",
+          "nullable": true,
+          "default": null,
+          "key": "PRI",
+          "auto_increment": true,
+          "extra": "",
+          "comment": "记录ID"
+        },
+        {
+          "name": "device_id",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "设备/工位ID"
+        },
+        {
+          "name": "metric_field",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "指标字段名"
+        },
+        {
+          "name": "bucket",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": "'seat_line_data'",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "InfluxDB bucket"
+        },
+        {
+          "name": "cl",
+          "type": "DOUBLE",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "中心线 CL（样本均值 μ）"
+        },
+        {
+          "name": "ucl",
+          "type": "DOUBLE",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "上控制限 UCL（μ + 3σ）"
+        },
+        {
+          "name": "lcl",
+          "type": "DOUBLE",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "下控制限 LCL（μ - 3σ）"
+        },
+        {
+          "name": "sigma",
+          "type": "DOUBLE",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "过程标准差 σ"
+        },
+        {
+          "name": "sample_size",
+          "type": "INT",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "样本量"
+        },
+        {
+          "name": "sample_window",
+          "type": "VARCHAR(32)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "计算窗口描述（如 -30d）"
+        },
+        {
+          "name": "window_start",
+          "type": "DATETIME",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "窗口起始时间"
+        },
+        {
+          "name": "window_end",
+          "type": "DATETIME",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "窗口结束时间"
+        },
+        {
+          "name": "calculated_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "计算时间"
+        },
+        {
+          "name": "source",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": "'scheduler'",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "来源：scheduler=定时任务 manual=手动触发"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_device_field",
+          "columns": [
+            "device_id",
+            "metric_field",
+            "bucket",
+            "calculated_at"
+          ],
+          "unique": false,
+          "type": "normal"
+        },
+        {
+          "name": "idx_calc_time",
+          "columns": [
+            "calculated_at"
+          ],
+          "unique": false,
+          "type": "normal"
+        }
+      ],
+      "managed": true,
+      "ddl": "CREATE TABLE IF NOT EXISTS spc_control_limits (\n    id             BIGINT AUTO_INCREMENT PRIMARY KEY COMMENT '记录ID',\n    device_id      VARCHAR(32)  NOT NULL COMMENT '设备/工位ID',\n    metric_field   VARCHAR(64)  NOT NULL COMMENT '指标字段名',\n    bucket         VARCHAR(64)  NOT NULL DEFAULT 'seat_line_data' COMMENT 'InfluxDB bucket',\n    cl             DOUBLE       NOT NULL COMMENT '中心线 CL（样本均值 μ）',\n    ucl            DOUBLE       NOT NULL COMMENT '上控制限 UCL（μ + 3σ）',\n    lcl            DOUBLE       NOT NULL COMMENT '下控制限 LCL（μ - 3σ）',\n    sigma          DOUBLE       DEFAULT NULL COMMENT '过程标准差 σ',\n    sample_size    INT          NOT NULL COMMENT '样本量',\n    sample_window  VARCHAR(32)  DEFAULT NULL COMMENT '计算窗口描述（如 -30d）',\n    window_start   DATETIME     DEFAULT NULL COMMENT '窗口起始时间',\n    window_end     DATETIME     DEFAULT NULL COMMENT '窗口结束时间',\n    calculated_at  DATETIME     NOT NULL COMMENT '计算时间',\n    source         VARCHAR(32)  NOT NULL DEFAULT 'scheduler' COMMENT '来源：scheduler=定时任务 manual=手动触发',\n    KEY idx_device_field (device_id, metric_field, bucket, calculated_at),\n    KEY idx_calc_time (calculated_at)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci\nCOMMENT='SPC 控制限计算结果表（CL/UCL/LCL，按时间窗口保留历史）'",
+      "engine": "InnoDB"
+    },
+    "spc_xbar_r_limits": {
+      "comment": "Xbar-R 子组控制限计算结果表（A2/D3/D4 系数，按时间窗口保留历史）",
+      "columns": [
+        {
+          "name": "id",
+          "type": "BIGINT",
+          "nullable": true,
+          "default": null,
+          "key": "PRI",
+          "auto_increment": true,
+          "extra": "",
+          "comment": "记录ID"
+        },
+        {
+          "name": "device_id",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "设备/工位ID"
+        },
+        {
+          "name": "metric_field",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "指标字段名"
+        },
+        {
+          "name": "bucket",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": "'seat_line_data'",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "InfluxDB bucket"
+        },
+        {
+          "name": "subgroup_size",
+          "type": "INT",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "子组大小 n（默认 5）"
+        },
+        {
+          "name": "subgroup_count",
+          "type": "INT",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "子组数量 k"
+        },
+        {
+          "name": "xbar_cl",
+          "type": "DOUBLE",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "Xbar 中心线（子组均值均值 x̄̄）"
+        },
+        {
+          "name": "xbar_ucl",
+          "type": "DOUBLE",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "Xbar 上控制限（x̄̄ + A2·R̄）"
+        },
+        {
+          "name": "xbar_lcl",
+          "type": "DOUBLE",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "Xbar 下控制限（x̄̄ - A2·R̄）"
+        },
+        {
+          "name": "r_cl",
+          "type": "DOUBLE",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "R 图中心线（平均极差 R̄）"
+        },
+        {
+          "name": "r_ucl",
+          "type": "DOUBLE",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "R 图控制上限（D4·R̄）"
+        },
+        {
+          "name": "r_lcl",
+          "type": "DOUBLE",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "R 图控制下限（D3·R̄）"
+        },
+        {
+          "name": "sigma_est",
+          "type": "DOUBLE",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "过程标准差估计 σ̂ = R̄/d2"
+        },
+        {
+          "name": "sample_window",
+          "type": "VARCHAR(32)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "计算窗口描述（如 -30d）"
+        },
+        {
+          "name": "window_start",
+          "type": "DATETIME",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "窗口起始时间"
+        },
+        {
+          "name": "window_end",
+          "type": "DATETIME",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "窗口结束时间"
+        },
+        {
+          "name": "calculated_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "计算时间"
+        },
+        {
+          "name": "source",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": "'scheduler'",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "来源：scheduler=定时任务 manual=手动触发"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_device_field",
+          "columns": [
+            "device_id",
+            "metric_field",
+            "bucket",
+            "calculated_at"
+          ],
+          "unique": false,
+          "type": "normal"
+        },
+        {
+          "name": "idx_calc_time",
+          "columns": [
+            "calculated_at"
+          ],
+          "unique": false,
+          "type": "normal"
+        }
+      ],
+      "managed": true,
+      "ddl": "CREATE TABLE IF NOT EXISTS spc_xbar_r_limits (\n    id               BIGINT AUTO_INCREMENT PRIMARY KEY COMMENT '记录ID',\n    device_id        VARCHAR(32)  NOT NULL COMMENT '设备/工位ID',\n    metric_field     VARCHAR(64)  NOT NULL COMMENT '指标字段名',\n    bucket           VARCHAR(64)  NOT NULL DEFAULT 'seat_line_data' COMMENT 'InfluxDB bucket',\n    subgroup_size    INT          NOT NULL COMMENT '子组大小 n（默认 5）',\n    subgroup_count   INT          NOT NULL COMMENT '子组数量 k',\n    xbar_cl          DOUBLE       NOT NULL COMMENT 'Xbar 中心线（子组均值均值 x̄̄）',\n    xbar_ucl         DOUBLE       NOT NULL COMMENT 'Xbar 上控制限（x̄̄ + A2·R̄）',\n    xbar_lcl         DOUBLE       NOT NULL COMMENT 'Xbar 下控制限（x̄̄ - A2·R̄）',\n    r_cl             DOUBLE       NOT NULL COMMENT 'R 图中心线（平均极差 R̄）',\n    r_ucl            DOUBLE       NOT NULL COMMENT 'R 图控制上限（D4·R̄）',\n    r_lcl            DOUBLE       NOT NULL COMMENT 'R 图控制下限（D3·R̄）',\n    sigma_est        DOUBLE       DEFAULT NULL COMMENT '过程标准差估计 σ̂ = R̄/d2',\n    sample_window    VARCHAR(32)  DEFAULT NULL COMMENT '计算窗口描述（如 -30d）',\n    window_start     DATETIME     DEFAULT NULL COMMENT '窗口起始时间',\n    window_end       DATETIME     DEFAULT NULL COMMENT '窗口结束时间',\n    calculated_at    DATETIME     NOT NULL COMMENT '计算时间',\n    source           VARCHAR(32)  NOT NULL DEFAULT 'scheduler' COMMENT '来源：scheduler=定时任务 manual=手动触发',\n    KEY idx_device_field (device_id, metric_field, bucket, calculated_at),\n    KEY idx_calc_time (calculated_at)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci\nCOMMENT='Xbar-R 子组控制限计算结果表（A2/D3/D4 系数，按时间窗口保留历史）'",
+      "engine": "InnoDB"
+    },
+    "process_capability_index": {
+      "comment": "过程能力指数结果表（CPK/CMK，index_type+phase 区分场景）",
+      "columns": [
+        {
+          "name": "id",
+          "type": "BIGINT",
+          "nullable": true,
+          "default": null,
+          "key": "PRI",
+          "auto_increment": true,
+          "extra": "",
+          "comment": "记录ID"
+        },
+        {
+          "name": "device_id",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "设备/工位ID"
+        },
+        {
+          "name": "metric_field",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "指标字段名"
+        },
+        {
+          "name": "bucket",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": "'seat_line_data'",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "InfluxDB bucket"
+        },
+        {
+          "name": "index_type",
+          "type": "ENUM('CPK','CMK')",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "指数类型：CPK=量产过程能力 CMK=设备能力"
+        },
+        {
+          "name": "phase",
+          "type": "ENUM('commissioning','production')",
+          "nullable": false,
+          "default": "'production'",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "阶段：commissioning=验收期 production=量产期"
+        },
+        {
+          "name": "cpk_value",
+          "type": "DOUBLE",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "Cpk 值"
+        },
+        {
+          "name": "cp_value",
+          "type": "DOUBLE",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "Cp 值"
+        },
+        {
+          "name": "mean",
+          "type": "DOUBLE",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "样本均值 μ"
+        },
+        {
+          "name": "sigma",
+          "type": "DOUBLE",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "样本标准差 σ"
+        },
+        {
+          "name": "usl",
+          "type": "DOUBLE",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "计算所用规格上限"
+        },
+        {
+          "name": "lsl",
+          "type": "DOUBLE",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "计算所用规格下限"
+        },
+        {
+          "name": "sample_size",
+          "type": "INT",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "样本量"
+        },
+        {
+          "name": "capability_level",
+          "type": "VARCHAR(16)",
+          "nullable": false,
+          "default": "'unknown'",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "能力等级：excellent(≥1.67) qualified(1.33-1.67) unqualified(<1.33) unknown(未计算)"
+        },
+        {
+          "name": "material_batch",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "物料批次号（CMK 验收记录用）"
+        },
+        {
+          "name": "operator_id",
+          "type": "VARCHAR(32)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "操作员ID（CMK 验收记录用）"
+        },
+        {
+          "name": "window_start",
+          "type": "DATETIME",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "样本窗口起始时间"
+        },
+        {
+          "name": "window_end",
+          "type": "DATETIME",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "样本窗口结束时间"
+        },
+        {
+          "name": "calculated_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "计算时间"
+        },
+        {
+          "name": "source",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": "'scheduler'",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "来源：scheduler=定时任务 manual=手动触发"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_device_type",
+          "columns": [
+            "device_id",
+            "metric_field",
+            "index_type",
+            "bucket",
+            "calculated_at"
+          ],
+          "unique": false,
+          "type": "normal"
+        },
+        {
+          "name": "idx_calc_time",
+          "columns": [
+            "calculated_at"
+          ],
+          "unique": false,
+          "type": "normal"
+        },
+        {
+          "name": "idx_level",
+          "columns": [
+            "capability_level"
+          ],
+          "unique": false,
+          "type": "normal"
+        }
+      ],
+      "managed": true,
+      "ddl": "CREATE TABLE IF NOT EXISTS process_capability_index (\n    id              BIGINT AUTO_INCREMENT PRIMARY KEY COMMENT '记录ID',\n    device_id       VARCHAR(32)  NOT NULL COMMENT '设备/工位ID',\n    metric_field    VARCHAR(64)  NOT NULL COMMENT '指标字段名',\n    bucket          VARCHAR(64)  NOT NULL DEFAULT 'seat_line_data' COMMENT 'InfluxDB bucket',\n    index_type      ENUM('CPK','CMK') NOT NULL COMMENT '指数类型：CPK=量产过程能力 CMK=设备能力',\n    phase           ENUM('commissioning','production') NOT NULL DEFAULT 'production'\n                          COMMENT '阶段：commissioning=验收期 production=量产期',\n    cpk_value       DOUBLE       DEFAULT NULL COMMENT 'Cpk 值',\n    cp_value        DOUBLE       DEFAULT NULL COMMENT 'Cp 值',\n    mean            DOUBLE       DEFAULT NULL COMMENT '样本均值 μ',\n    sigma           DOUBLE       DEFAULT NULL COMMENT '样本标准差 σ',\n    usl             DOUBLE       DEFAULT NULL COMMENT '计算所用规格上限',\n    lsl             DOUBLE       DEFAULT NULL COMMENT '计算所用规格下限',\n    sample_size     INT          NOT NULL COMMENT '样本量',\n    capability_level VARCHAR(16) NOT NULL DEFAULT 'unknown'\n                          COMMENT '能力等级：excellent(≥1.67) qualified(1.33-1.67) unqualified(<1.33) unknown(未计算)',\n    material_batch  VARCHAR(64)  DEFAULT NULL COMMENT '物料批次号（CMK 验收记录用）',\n    operator_id     VARCHAR(32)  DEFAULT NULL COMMENT '操作员ID（CMK 验收记录用）',\n    window_start    DATETIME     DEFAULT NULL COMMENT '样本窗口起始时间',\n    window_end      DATETIME     DEFAULT NULL COMMENT '样本窗口结束时间',\n    calculated_at   DATETIME     NOT NULL COMMENT '计算时间',\n    source          VARCHAR(32)  NOT NULL DEFAULT 'scheduler' COMMENT '来源：scheduler=定时任务 manual=手动触发',\n    KEY idx_device_type (device_id, metric_field, index_type, bucket, calculated_at),\n    KEY idx_calc_time (calculated_at),\n    KEY idx_level (capability_level)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci\nCOMMENT='过程能力指数结果表（CPK/CMK，index_type+phase 区分场景）'",
+      "engine": "InnoDB"
+    },
+    "spc_alarm_events": {
+      "comment": "SPC 判异告警事件表（西部电气 8 判异准则）",
+      "columns": [
+        {
+          "name": "id",
+          "type": "BIGINT",
+          "nullable": true,
+          "default": null,
+          "key": "PRI",
+          "auto_increment": true,
+          "extra": "",
+          "comment": "事件ID"
+        },
+        {
+          "name": "device_id",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "设备/工位ID"
+        },
+        {
+          "name": "metric_field",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "指标字段名"
+        },
+        {
+          "name": "bucket",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": "'seat_line_data'",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "InfluxDB bucket"
+        },
+        {
+          "name": "alarm_type",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "判异类型：beyond_ucl/beyond_lcl/run_9/trend_6/alternating_14/zone_a_2of3/zone_b_4of5/beyond_2sigma_3/beyond_1sigma_8"
+        },
+        {
+          "name": "rule_index",
+          "type": "INT",
+          "nullable": false,
+          "default": "0",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "西部电气规则编号 1-8"
+        },
+        {
+          "name": "actual_value",
+          "type": "DOUBLE",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "触发判异时的实际值"
+        },
+        {
+          "name": "limit_value",
+          "type": "DOUBLE",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "触发判异时的控制限/边界值"
+        },
+        {
+          "name": "severity",
+          "type": "VARCHAR(16)",
+          "nullable": false,
+          "default": "'warning'",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "严重度：warning/major/severe（越3σ=severe，规则2-8=warning/major）"
+        },
+        {
+          "name": "detail",
+          "type": "VARCHAR(255)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "判异描述（如 连续9点位于中心线同侧）"
+        },
+        {
+          "name": "event_time",
+          "type": "DATETIME",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "事件时间"
+        },
+        {
+          "name": "acknowledged",
+          "type": "TINYINT(1)",
+          "nullable": false,
+          "default": "0",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "是否已确认"
+        },
+        {
+          "name": "ack_by",
+          "type": "VARCHAR(32)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "确认人"
+        },
+        {
+          "name": "ack_at",
+          "type": "DATETIME",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "确认时间"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_device_time",
+          "columns": [
+            "device_id",
+            "event_time"
+          ],
+          "unique": false,
+          "type": "normal"
+        },
+        {
+          "name": "idx_type_time",
+          "columns": [
+            "alarm_type",
+            "event_time"
+          ],
+          "unique": false,
+          "type": "normal"
+        },
+        {
+          "name": "idx_severity",
+          "columns": [
+            "severity",
+            "event_time"
+          ],
+          "unique": false,
+          "type": "normal"
+        }
+      ],
+      "managed": true,
+      "ddl": "CREATE TABLE IF NOT EXISTS spc_alarm_events (\n    id            BIGINT AUTO_INCREMENT PRIMARY KEY COMMENT '事件ID',\n    device_id     VARCHAR(32)  NOT NULL COMMENT '设备/工位ID',\n    metric_field  VARCHAR(64)  NOT NULL COMMENT '指标字段名',\n    bucket        VARCHAR(64)  NOT NULL DEFAULT 'seat_line_data' COMMENT 'InfluxDB bucket',\n    alarm_type    VARCHAR(32)  NOT NULL\n                      COMMENT '判异类型：beyond_ucl/beyond_lcl/run_9/trend_6/alternating_14/zone_a_2of3/zone_b_4of5/beyond_2sigma_3/beyond_1sigma_8',\n    rule_index    INT          NOT NULL DEFAULT 0 COMMENT '西部电气规则编号 1-8',\n    actual_value  DOUBLE       DEFAULT NULL COMMENT '触发判异时的实际值',\n    limit_value   DOUBLE       DEFAULT NULL COMMENT '触发判异时的控制限/边界值',\n    severity      VARCHAR(16)  NOT NULL DEFAULT 'warning'\n                      COMMENT '严重度：warning/major/severe（越3σ=severe，规则2-8=warning/major）',\n    detail        VARCHAR(255) DEFAULT NULL COMMENT '判异描述（如 连续9点位于中心线同侧）',\n    event_time    DATETIME     NOT NULL COMMENT '事件时间',\n    acknowledged  TINYINT(1)   NOT NULL DEFAULT 0 COMMENT '是否已确认',\n    ack_by        VARCHAR(32)  DEFAULT NULL COMMENT '确认人',\n    ack_at        DATETIME     DEFAULT NULL COMMENT '确认时间',\n    KEY idx_device_time (device_id, event_time),\n    KEY idx_type_time (alarm_type, event_time),\n    KEY idx_severity (severity, event_time)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci\nCOMMENT='SPC 判异告警事件表（西部电气 8 判异准则）'",
+      "engine": "InnoDB"
+    },
+    "device_status_log": {
+      "comment": "设备状态变更日志表（验收/大修/新设备标记，自动触发 CMK）",
+      "columns": [
+        {
+          "name": "id",
+          "type": "BIGINT",
+          "nullable": true,
+          "default": null,
+          "key": "PRI",
+          "auto_increment": true,
+          "extra": "",
+          "comment": "记录ID"
+        },
+        {
+          "name": "device_id",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "设备/工位ID"
+        },
+        {
+          "name": "bucket",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": "'seat_line_data'",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "InfluxDB bucket"
+        },
+        {
+          "name": "status_from",
+          "type": "VARCHAR(32)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "变更前状态"
+        },
+        {
+          "name": "status_to",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "变更后状态（commissioning=验收/调试）"
+        },
+        {
+          "name": "change_reason",
+          "type": "VARCHAR(255)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "变更原因（含 验收/大修/新设备 关键词触发 CMK）"
+        },
+        {
+          "name": "operator_id",
+          "type": "VARCHAR(32)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "操作员ID"
+        },
+        {
+          "name": "changed_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "变更时间"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_device_time",
+          "columns": [
+            "device_id",
+            "changed_at"
+          ],
+          "unique": false,
+          "type": "normal"
+        },
+        {
+          "name": "idx_status_to",
+          "columns": [
+            "status_to"
+          ],
+          "unique": false,
+          "type": "normal"
+        }
+      ],
+      "managed": true,
+      "ddl": "CREATE TABLE IF NOT EXISTS device_status_log (\n    id             BIGINT AUTO_INCREMENT PRIMARY KEY COMMENT '记录ID',\n    device_id      VARCHAR(32)  NOT NULL COMMENT '设备/工位ID',\n    bucket         VARCHAR(64)  NOT NULL DEFAULT 'seat_line_data' COMMENT 'InfluxDB bucket',\n    status_from    VARCHAR(32)  DEFAULT NULL COMMENT '变更前状态',\n    status_to      VARCHAR(32)  NOT NULL COMMENT '变更后状态（commissioning=验收/调试）',\n    change_reason  VARCHAR(255) DEFAULT NULL COMMENT '变更原因（含 验收/大修/新设备 关键词触发 CMK）',\n    operator_id    VARCHAR(32)  DEFAULT NULL COMMENT '操作员ID',\n    changed_at     DATETIME     NOT NULL COMMENT '变更时间',\n    KEY idx_device_time (device_id, changed_at),\n    KEY idx_status_to (status_to)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci\nCOMMENT='设备状态变更日志表（验收/大修/新设备标记，自动触发 CMK）'",
+      "engine": "InnoDB"
+    },
+    "quality_calculation_log": {
+      "comment": "质量指标计算任务执行日志表",
+      "columns": [
+        {
+          "name": "id",
+          "type": "BIGINT",
+          "nullable": true,
+          "default": null,
+          "key": "PRI",
+          "auto_increment": true,
+          "extra": "",
+          "comment": "日志ID"
+        },
+        {
+          "name": "task_type",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "任务类型：spc_control_limit/cpk/cmk"
+        },
+        {
+          "name": "device_id",
+          "type": "VARCHAR(32)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "设备/工位ID（批量任务可为空）"
+        },
+        {
+          "name": "metric_field",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "指标字段名"
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(16)",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "执行状态：success/partial/failed"
+        },
+        {
+          "name": "duration_ms",
+          "type": "INT",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "执行耗时（毫秒）"
+        },
+        {
+          "name": "item_count",
+          "type": "INT",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "处理条目数"
+        },
+        {
+          "name": "error_msg",
+          "type": "VARCHAR(1000)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "错误信息"
+        },
+        {
+          "name": "executed_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "执行时间"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_task_time",
+          "columns": [
+            "task_type",
+            "executed_at"
+          ],
+          "unique": false,
+          "type": "normal"
+        },
+        {
+          "name": "idx_status",
+          "columns": [
+            "status"
+          ],
+          "unique": false,
+          "type": "normal"
+        }
+      ],
+      "managed": true,
+      "ddl": "CREATE TABLE IF NOT EXISTS quality_calculation_log (\n    id           BIGINT AUTO_INCREMENT PRIMARY KEY COMMENT '日志ID',\n    task_type    VARCHAR(32)  NOT NULL COMMENT '任务类型：spc_control_limit/cpk/cmk',\n    device_id    VARCHAR(32)  DEFAULT NULL COMMENT '设备/工位ID（批量任务可为空）',\n    metric_field VARCHAR(64)  DEFAULT NULL COMMENT '指标字段名',\n    status       VARCHAR(16)  NOT NULL COMMENT '执行状态：success/partial/failed',\n    duration_ms  INT          DEFAULT NULL COMMENT '执行耗时（毫秒）',\n    item_count   INT          DEFAULT NULL COMMENT '处理条目数',\n    error_msg    VARCHAR(1000) DEFAULT NULL COMMENT '错误信息',\n    executed_at  DATETIME     NOT NULL COMMENT '执行时间',\n    KEY idx_task_time (task_type, executed_at),\n    KEY idx_status (status)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci\nCOMMENT='质量指标计算任务执行日志表'",
+      "engine": "InnoDB"
+    }
+  },
+  "_meta": {
+    "description": "MySQL schema 真相源。ddl 字段与源码内联常量逐字节等价，重构 models 时通过 db_schema.get_table_ddl() 取用。",
+    "generated_from": [
+      "quality_control/quality_models.py"
+    ]
+  }
+}

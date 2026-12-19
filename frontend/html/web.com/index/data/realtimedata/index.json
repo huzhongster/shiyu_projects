@@ -1,0 +1,51 @@
+{
+  "categories": [
+    {
+      "id": "manufacturing",
+      "title": "生产制造管理",
+      "titleKey": "realtimedata.category.manufacturing",
+      "color": "#3b82f6",
+      "items": [
+        { "id": "m1", "name": "生产计划", "nameKey": "realtimedata.item.m1", "status": "normal", "img": "m1.svg" },
+        { "id": "m3", "name": "工艺参数", "nameKey": "realtimedata.item.m3", "status": "normal", "img": "m3.svg" },
+        { "id": "m2", "name": "设备管理", "nameKey": "realtimedata.item.m2", "status": "active", "img": "m2.svg" },
+        { "id": "m6", "name": "人员管理", "nameKey": "realtimedata.item.m6", "status": "normal", "img": "m6.svg" },
+        { "id": "m5", "name": "物料流转", "nameKey": "realtimedata.item.m5", "status": "normal", "img": "m5.svg" },
+        { "id": "m4", "name": "产线监控", "nameKey": "realtimedata.item.m4", "status": "warning", "img": "m4.svg" },
+        { "id": "m9", "name": "过程控制", "nameKey": "realtimedata.item.q3", "status": "normal", "img": "q3.svg" },
+        { "id": "m7", "name": "系统数据", "nameKey": "realtimedata.item.m7", "status": "normal", "img": "m7.svg" }
+      ]
+    },
+    {
+      "id": "quality",
+      "title": "质量管理",
+      "titleKey": "realtimedata.category.quality",
+      "color": "#10b981",
+      "items": [
+        { "id": "q1", "name": "质量检测", "nameKey": "realtimedata.item.q1", "status": "normal", "img": "q1.svg" },
+        { "id": "q2", "name": "不良品分析", "nameKey": "realtimedata.item.q2", "status": "active", "img": "q2.svg" },
+        { "id": "q3", "name": "过程控制", "nameKey": "realtimedata.item.q3", "status": "normal", "img": "q3.svg" },
+        { "id": "q4", "name": "标准管理", "nameKey": "realtimedata.item.q4", "status": "normal", "img": "q4.svg" },
+        { "id": "q5", "name": "追溯管理", "nameKey": "realtimedata.item.q5", "status": "warning", "img": "q5.svg" },
+        { "id": "q6", "name": "变更管理", "nameKey": "realtimedata.item.q6", "status": "normal", "img": "q6.svg" },
+        { "id": "q8", "name": "产线总览", "nameKey": "realtimedata.item.q8", "status": "normal", "img": "m4.svg" },
+        { "id": "foam", "name": "发泡线", "nameKey": "", "status": "normal", "img": "m4.svg" }
+      ]
+    },
+    {
+      "id": "supply",
+      "title": "供应链管理",
+      "titleKey": "realtimedata.category.supply",
+      "color": "#f59e0b",
+      "items": [
+        { "id": "s5", "name": "需求预测", "nameKey": "realtimedata.item.s5", "status": "normal", "img": "s5.svg" },
+        { "id": "s1", "name": "采购管理", "nameKey": "realtimedata.item.s1", "status": "normal", "img": "s1.svg" },
+        { "id": "s4", "name": "供应商管理", "nameKey": "realtimedata.item.s4", "status": "normal", "img": "s4.svg" },
+        { "id": "s2", "name": "库存管理", "nameKey": "realtimedata.item.s2", "status": "active", "img": "s2.svg" },
+        { "id": "s3", "name": "物流追踪", "nameKey": "realtimedata.item.s3", "status": "normal", "img": "s3.svg" },
+        { "id": "s7", "name": "交付风险", "nameKey": "realtimedata.item.s7", "status": "warning", "img": "s7.svg" },
+        { "id": "s6", "name": "外协", "nameKey": "realtimedata.item.s6", "status": "normal", "img": "s6.svg" }
+      ]
+    }
+  ]
+}

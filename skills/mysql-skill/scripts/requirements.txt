@@ -1,0 +1,2 @@
+# MySQL skill 依赖
+pymysql>=1.0.0

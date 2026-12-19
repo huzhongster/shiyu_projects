@@ -1,0 +1,6 @@
+measurement,tag_location,tag_sensor,field_value,field_battery
+temperature,room1,T001,23.5,98
+temperature,room2,T002,24.1,95
+temperature,room3,T003,22.8,90
+humidity,room1,H001,55.2,88
+humidity,room2,H002,60.7,84

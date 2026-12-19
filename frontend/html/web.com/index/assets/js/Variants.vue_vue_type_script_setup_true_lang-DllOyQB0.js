@@ -1,0 +1,1 @@
+import{G as o,aH as r,ab as s,t as i,aC as m}from"./index-UbjcgAWS.js";import p from"./EntityTablePage-Bi9d_EFJ.js";const d=o({__name:"Variants",emits:["changed"],setup(c,{emit:e}){const{t:n}=r(),a=e;return(l,t)=>(s(),i(p,{"entity-type":"variant",title:m(n)("pfmeaOntology.product_variant"),onChanged:t[0]||(t[0]=_=>a("changed"))},null,8,["title"]))}});export{d as _};

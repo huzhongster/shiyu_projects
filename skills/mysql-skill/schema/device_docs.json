@@ -1,0 +1,470 @@
+{
+  "domain": "device_docs",
+  "engine": "sqlite",
+  "description": "设备文档解析库（SQLite 本地文件库，不走 MySQL 连接；DDL 仅供阅读）",
+  "tables": {
+    "device_documents": {
+      "comment": "",
+      "columns": [
+        {
+          "name": "task_id",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "key": "PRI",
+          "auto_increment": false,
+          "extra": "",
+          "comment": ""
+        },
+        {
+          "name": "original_filename",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": ""
+        },
+        {
+          "name": "original_file_path",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": ""
+        },
+        {
+          "name": "image_paths",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": ""
+        },
+        {
+          "name": "parsed_text_path",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": ""
+        },
+        {
+          "name": "summary_json",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": ""
+        },
+        {
+          "name": "status",
+          "type": "TEXT",
+          "nullable": true,
+          "default": "'queued'",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": ""
+        },
+        {
+          "name": "total_pages",
+          "type": "INTEGER",
+          "nullable": true,
+          "default": "0",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": ""
+        },
+        {
+          "name": "total_chunks",
+          "type": "INTEGER",
+          "nullable": true,
+          "default": "0",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": ""
+        },
+        {
+          "name": "error_message",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": ""
+        },
+        {
+          "name": "created_at",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": ""
+        },
+        {
+          "name": "updated_at",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": ""
+        }
+      ],
+      "indexes": [],
+      "managed": true,
+      "ddl": "CREATE TABLE IF NOT EXISTS device_documents (\n                task_id TEXT PRIMARY KEY,\n                original_filename TEXT NOT NULL,\n                original_file_path TEXT NOT NULL,\n                image_paths TEXT,\n                parsed_text_path TEXT,\n                summary_json TEXT,\n                status TEXT DEFAULT 'queued',\n                total_pages INTEGER DEFAULT 0,\n                total_chunks INTEGER DEFAULT 0,\n                error_message TEXT,\n                created_at TEXT,\n                updated_at TEXT\n            )",
+      "note": "SQLite 表（data/ 下本地 .db 文件），不走 MySQL 连接池"
+    },
+    "device_doc_analysis": {
+      "comment": "",
+      "columns": [
+        {
+          "name": "模版ID",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": ""
+        },
+        {
+          "name": "模板名字",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": ""
+        },
+        {
+          "name": "指标名称",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": ""
+        },
+        {
+          "name": "单位",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": ""
+        },
+        {
+          "name": "报警内容",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": ""
+        },
+        {
+          "name": "报警具体描述",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": ""
+        },
+        {
+          "name": "触发形式",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": ""
+        },
+        {
+          "name": "一级预警阈值",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": ""
+        },
+        {
+          "name": "二级预警阈值",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": ""
+        },
+        {
+          "name": "三级预警阈值",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": ""
+        },
+        {
+          "name": "元素ID",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": ""
+        },
+        {
+          "name": "文档名字",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": ""
+        },
+        {
+          "name": "created_at",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": ""
+        }
+      ],
+      "indexes": [],
+      "managed": true,
+      "ddl": "CREATE TABLE IF NOT EXISTS device_doc_analysis (\n                模版ID TEXT,\n                模板名字 TEXT,\n                指标名称 TEXT,\n                单位 TEXT,\n                报警内容 TEXT,\n                报警具体描述 TEXT,\n                触发形式 TEXT,\n                一级预警阈值 TEXT,\n                二级预警阈值 TEXT,\n                三级预警阈值 TEXT,\n                元素ID TEXT,\n                文档名字 TEXT,\n                created_at TEXT\n            )",
+      "note": "SQLite 表（data/ 下本地 .db 文件），不走 MySQL 连接池"
+    },
+    "device_doc_panel": {
+      "comment": "",
+      "columns": [
+        {
+          "name": "模版ID",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": ""
+        },
+        {
+          "name": "模板名字",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": ""
+        },
+        {
+          "name": "指标名称",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": ""
+        },
+        {
+          "name": "指标描述",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": ""
+        },
+        {
+          "name": "时间滑动窗口大小",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": ""
+        },
+        {
+          "name": "指标计算公式",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": ""
+        },
+        {
+          "name": "图表类型",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": ""
+        },
+        {
+          "name": "元素ID",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": ""
+        },
+        {
+          "name": "文档名字",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": ""
+        },
+        {
+          "name": "created_at",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": ""
+        }
+      ],
+      "indexes": [],
+      "managed": true,
+      "ddl": "CREATE TABLE IF NOT EXISTS device_doc_panel (\n                模版ID TEXT,\n                模板名字 TEXT,\n                指标名称 TEXT,\n                指标描述 TEXT,\n                时间滑动窗口大小 TEXT,\n                指标计算公式 TEXT,\n                图表类型 TEXT,\n                元素ID TEXT,\n                文档名字 TEXT,\n                created_at TEXT\n            )",
+      "note": "SQLite 表（data/ 下本地 .db 文件），不走 MySQL 连接池"
+    },
+    "document_chunks": {
+      "comment": "",
+      "columns": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "nullable": true,
+          "default": null,
+          "key": "PRI",
+          "auto_increment": false,
+          "extra": "",
+          "comment": ""
+        },
+        {
+          "name": "file_path",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": ""
+        },
+        {
+          "name": "file_handle_id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": ""
+        },
+        {
+          "name": "content",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": ""
+        },
+        {
+          "name": "embedding",
+          "type": "BLOB",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": ""
+        },
+        {
+          "name": "metadata",
+          "type": "BLOB",
+          "nullable": true,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": ""
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "nullable": true,
+          "default": "CURRENT_TIMESTAMP",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": ""
+        }
+      ],
+      "indexes": [],
+      "managed": true,
+      "ddl": "CREATE TABLE IF NOT EXISTS document_chunks (\n          id INTEGER PRIMARY KEY AUTOINCREMENT,\n          file_path TEXT NOT NULL,\n          file_handle_id TEXT NOT NULL,  -- 即 task_id\n          chunk_index INTEGER NOT NULL,\n          content TEXT NOT NULL,\n          embedding BLOB NOT NULL,\n          metadata BLOB,\n          created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP\n        )",
+      "note": "SQLite 表（data/ 下本地 .db 文件），不走 MySQL 连接池"
+    }
+  },
+  "_meta": {
+    "description": "MySQL schema 真相源。ddl 字段与源码内联常量逐字节等价，重构 models 时通过 db_schema.get_table_ddl() 取用。",
+    "generated_from": [
+      "device_management/document_parser.py",
+      "device_management/document_chunk_manager.py"
+    ]
+  }
+}

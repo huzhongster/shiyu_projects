@@ -1,0 +1,76 @@
+lxy注：
+1、服务器上查找 Nginx 安装目录  sudo nginx -t；若有，就不用看Nginx 部署第二步了；若无，就看nginx安装
+2、找到nginx目录后，直接复制粘贴两个文件夹进去
+      （把121.196.159.135服务器上的 /etc/nginx/ 目录下的 conf.d 和 html 粘贴到新服务器的 nginx目录下）
+3、修改nginx配置文件 /etc/nginx/conf.d/web.com.conf
+       （查看此配置文件中含 /etc/nginx/  的地方，换成新服务器的nginx目录 ）
+4、启动nginx：sudo nginx，应该就能运行了
+
+--------------------------------------------------
+Nginx 部署三步：查找 / 安装 / 启动
+参考文献：
+https://blog.csdn.net/zengliguang/article/details/149723055
+https://developer.baidu.com/article/details/3210866
+https://blog.csdn.net/weixin_71928712/article/details/156650549
+https://cloud.tencent.com/developer/article/2584664
+=====================================
+以下是AI生成关于nginx内容
+--------------------------------------------------
+一、查找 Nginx 安装目录  sudo nginx -t
+--------------------------------------------------
+
+# 最常用：测试配置并显示配置文件路径
+sudo nginx -t
+
+# 其他查询方式
+which nginx                    # 可执行文件位置
+rpm -ql nginx                  # CentOS/RHEL 查看包安装的所有路径
+dpkg -L nginx                  # Ubuntu/Debian 查看包安装的所有路径
+find / -name "nginx.conf" 2>/dev/null   # 全局查找配置文件
+
+# Ubuntu/Debian apt 安装后的默认目录结构
+主配置目录：   /etc/nginx/
+主配置文件：   /etc/nginx/nginx.conf
+自定义配置：   /etc/nginx/conf.d/          （放 *.conf 自动加载）
+站点配置：     /etc/nginx/sites-enabled/   （符号链接到 sites-available）
+静态资源根目录：/usr/share/nginx/html/
+日志目录：     /var/log/nginx/
+可执行文件：   /usr/sbin/nginx
+
+# 自定义目录（按需求创建）
+mkdir -p /etc/nginx/conf.d
+mkdir -p /usr/share/nginx/html
+
+
+--------------------------------------------------
+二、安装 Nginx
+--------------------------------------------------
+
+【Ubuntu / Debian】
+sudo apt update
+sudo apt install nginx -y
+
+【CentOS / RHEL】
+sudo yum install epel-release -y
+sudo yum install nginx -y
+
+
+--------------------------------------------------
+三、启动 Nginx
+--------------------------------------------------
+
+# 启动 + 开机自启
+sudo systemctl start nginx
+sudo systemctl enable nginx
+
+# 验证
+sudo systemctl status nginx     # 查看运行状态
+curl http://localhost           # 本机访问测试，看到 Welcome 页即成功
+ss -tlnp | grep :80             # 确认 80 端口已监听
+
+# 常用管理命令
+sudo systemctl restart nginx    # 重启
+sudo systemctl stop nginx       # 停止
+sudo nginx -t                   # 测试配置是否正确
+sudo nginx -s reload            # 重新加载配置（推荐，不中断服务）
+sudo nginx -s stop              # 快速停止

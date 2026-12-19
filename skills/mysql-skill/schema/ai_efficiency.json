@@ -1,0 +1,447 @@
+{
+  "domain": "ai_efficiency",
+  "engine": "mysql",
+  "description": "AI 人效价值分析（AI 协作的等效节省工时与价值流水）",
+  "tables": {
+    "ai_efficiency_record": {
+      "comment": "AI 人效价值明细表（每次 AI 协作一行）",
+      "columns": [
+        {
+          "name": "id",
+          "type": "BIGINT",
+          "nullable": false,
+          "default": null,
+          "key": "PRI",
+          "auto_increment": true,
+          "extra": "",
+          "comment": "自增主键"
+        },
+        {
+          "name": "event_id",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": null,
+          "key": "UNI",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "事件唯一ID（uuid）"
+        },
+        {
+          "name": "source_type",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": "'conversation'",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "来源: conversation/tool/skill/report"
+        },
+        {
+          "name": "user_id",
+          "type": "BIGINT",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "用户ID（NULL=匿名请求）"
+        },
+        {
+          "name": "username",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "用户名快照"
+        },
+        {
+          "name": "endpoint",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "入口: /chat /chat/stream /api/approve /recommended_questions"
+        },
+        {
+          "name": "intent",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "意图（root_cause/capacity/...）"
+        },
+        {
+          "name": "skill_name",
+          "type": "VARCHAR(128)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "技能名（source_type=tool/skill 时有值）"
+        },
+        {
+          "name": "thread_id",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "会话线程ID（关联原对话）"
+        },
+        {
+          "name": "request_id",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "关联 llm_usage_log.request_id"
+        },
+        {
+          "name": "ai_elapsed_ms",
+          "type": "DECIMAL(14,2)",
+          "nullable": false,
+          "default": "0.00",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "AI 实际耗时(ms)，人效计算基数"
+        },
+        {
+          "name": "multiplier",
+          "type": "DECIMAL(10,4)",
+          "nullable": false,
+          "default": "0.0000",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "折算系数（AI 1 分钟 ≈ 人工 N 分钟）"
+        },
+        {
+          "name": "multiplier_key",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "系数命中键: skill:x / intent:x / endpoint:x / default"
+        },
+        {
+          "name": "hourly_rate",
+          "type": "DECIMAL(10,4)",
+          "nullable": false,
+          "default": "0.0000",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "工时单价(元/小时)"
+        },
+        {
+          "name": "saved_hours",
+          "type": "DECIMAL(12,4)",
+          "nullable": false,
+          "default": "0.0000",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "等效节省工时(小时)"
+        },
+        {
+          "name": "saved_value",
+          "type": "DECIMAL(14,4)",
+          "nullable": false,
+          "default": "0.0000",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "节省价值(元)"
+        },
+        {
+          "name": "currency",
+          "type": "VARCHAR(8)",
+          "nullable": false,
+          "default": "'CNY'",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "币种"
+        },
+        {
+          "name": "capped",
+          "type": "TINYINT(1)",
+          "nullable": false,
+          "default": "0",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "是否触发 max_saved_hours 封顶"
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(16)",
+          "nullable": false,
+          "default": "'ok'",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "ok/error"
+        },
+        {
+          "name": "metadata_json",
+          "type": "JSON",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "扩展元数据（技能列表/工具调用数等）"
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "创建时间"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "PRIMARY",
+          "columns": [
+            "id"
+          ],
+          "unique": true,
+          "type": "primary"
+        },
+        {
+          "name": "uk_event_id",
+          "columns": [
+            "event_id"
+          ],
+          "unique": true,
+          "type": "unique"
+        },
+        {
+          "name": "idx_created_at",
+          "columns": [
+            "created_at"
+          ],
+          "unique": false,
+          "type": "normal"
+        },
+        {
+          "name": "idx_user_date",
+          "columns": [
+            "user_id",
+            "created_at"
+          ],
+          "unique": false,
+          "type": "normal"
+        },
+        {
+          "name": "idx_thread",
+          "columns": [
+            "thread_id"
+          ],
+          "unique": false,
+          "type": "normal"
+        },
+        {
+          "name": "idx_source_skill",
+          "columns": [
+            "source_type",
+            "skill_name"
+          ],
+          "unique": false,
+          "type": "normal"
+        },
+        {
+          "name": "idx_intent",
+          "columns": [
+            "intent"
+          ],
+          "unique": false,
+          "type": "normal"
+        }
+      ],
+      "managed": true,
+      "ddl": "CREATE TABLE IF NOT EXISTS `ai_efficiency_record` (\n  `id` BIGINT NOT NULL AUTO_INCREMENT COMMENT '自增主键',\n  `event_id` VARCHAR(64) NOT NULL COMMENT '事件唯一ID（uuid）',\n  `source_type` VARCHAR(32) NOT NULL DEFAULT 'conversation' COMMENT '来源: conversation/tool/skill/report',\n  `user_id` BIGINT NULL DEFAULT NULL COMMENT '用户ID（NULL=匿名请求）',\n  `username` VARCHAR(64) NULL DEFAULT NULL COMMENT '用户名快照',\n  `endpoint` VARCHAR(64) NULL DEFAULT NULL COMMENT '入口: /chat /chat/stream /api/approve /recommended_questions',\n  `intent` VARCHAR(64) NULL DEFAULT NULL COMMENT '意图（root_cause/capacity/...）',\n  `skill_name` VARCHAR(128) NULL DEFAULT NULL COMMENT '技能名（source_type=tool/skill 时有值）',\n  `thread_id` VARCHAR(64) NULL DEFAULT NULL COMMENT '会话线程ID（关联原对话）',\n  `request_id` VARCHAR(64) NULL DEFAULT NULL COMMENT '关联 llm_usage_log.request_id',\n  `ai_elapsed_ms` DECIMAL(14,2) NOT NULL DEFAULT 0.00 COMMENT 'AI 实际耗时(ms)，人效计算基数',\n  `multiplier` DECIMAL(10,4) NOT NULL DEFAULT 0.0000 COMMENT '折算系数（AI 1 分钟 ≈ 人工 N 分钟）',\n  `multiplier_key` VARCHAR(64) NULL DEFAULT NULL COMMENT '系数命中键: skill:x / intent:x / endpoint:x / default',\n  `hourly_rate` DECIMAL(10,4) NOT NULL DEFAULT 0.0000 COMMENT '工时单价(元/小时)',\n  `saved_hours` DECIMAL(12,4) NOT NULL DEFAULT 0.0000 COMMENT '等效节省工时(小时)',\n  `saved_value` DECIMAL(14,4) NOT NULL DEFAULT 0.0000 COMMENT '节省价值(元)',\n  `currency` VARCHAR(8) NOT NULL DEFAULT 'CNY' COMMENT '币种',\n  `capped` TINYINT(1) NOT NULL DEFAULT 0 COMMENT '是否触发 max_saved_hours 封顶',\n  `status` VARCHAR(16) NOT NULL DEFAULT 'ok' COMMENT 'ok/error',\n  `metadata_json` JSON NULL DEFAULT NULL COMMENT '扩展元数据（技能列表/工具调用数等）',\n  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `uk_event_id` (`event_id`),\n  KEY `idx_created_at` (`created_at`),\n  KEY `idx_user_date` (`user_id`, `created_at`),\n  KEY `idx_thread` (`thread_id`),\n  KEY `idx_source_skill` (`source_type`, `skill_name`),\n  KEY `idx_intent` (`intent`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='AI 人效价值明细表（每次 AI 协作一行）'",
+      "engine": "InnoDB"
+    },
+    "ai_efficiency_daily": {
+      "comment": "AI 人效价值日聚合表（按 日+用户+维度）",
+      "columns": [
+        {
+          "name": "id",
+          "type": "BIGINT",
+          "nullable": false,
+          "default": null,
+          "key": "PRI",
+          "auto_increment": true,
+          "extra": "",
+          "comment": "自增主键"
+        },
+        {
+          "name": "stat_date",
+          "type": "DATE",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "统计日期"
+        },
+        {
+          "name": "user_id",
+          "type": "BIGINT",
+          "nullable": false,
+          "default": "0",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "用户ID（0=匿名哨兵）"
+        },
+        {
+          "name": "dimension",
+          "type": "VARCHAR(16)",
+          "nullable": false,
+          "default": "'all'",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "聚合维度: all/intent/skill/source"
+        },
+        {
+          "name": "dimension_value",
+          "type": "VARCHAR(128)",
+          "nullable": false,
+          "default": "''",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "维度取值（all 维度为空串）"
+        },
+        {
+          "name": "event_count",
+          "type": "INT",
+          "nullable": false,
+          "default": "0",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "AI 协作次数"
+        },
+        {
+          "name": "total_elapsed_ms",
+          "type": "DECIMAL(18,2)",
+          "nullable": false,
+          "default": "0.00",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "AI 总耗时(ms)"
+        },
+        {
+          "name": "total_saved_hours",
+          "type": "DECIMAL(14,4)",
+          "nullable": false,
+          "default": "0.0000",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "等效节省工时合计(小时)"
+        },
+        {
+          "name": "total_saved_value",
+          "type": "DECIMAL(16,4)",
+          "nullable": false,
+          "default": "0.0000",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "节省价值合计(元)"
+        },
+        {
+          "name": "currency",
+          "type": "VARCHAR(8)",
+          "nullable": false,
+          "default": "'CNY'",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "币种"
+        },
+        {
+          "name": "updated_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "key": "",
+          "auto_increment": false,
+          "extra": "on update CURRENT_TIMESTAMP",
+          "comment": "更新时间"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "PRIMARY",
+          "columns": [
+            "id"
+          ],
+          "unique": true,
+          "type": "primary"
+        },
+        {
+          "name": "uk_date_user_dim",
+          "columns": [
+            "stat_date",
+            "user_id",
+            "dimension",
+            "dimension_value"
+          ],
+          "unique": true,
+          "type": "unique"
+        },
+        {
+          "name": "idx_stat_date",
+          "columns": [
+            "stat_date"
+          ],
+          "unique": false,
+          "type": "normal"
+        },
+        {
+          "name": "idx_dimension",
+          "columns": [
+            "dimension",
+            "dimension_value"
+          ],
+          "unique": false,
+          "type": "normal"
+        }
+      ],
+      "managed": true,
+      "ddl": "CREATE TABLE IF NOT EXISTS `ai_efficiency_daily` (\n  `id` BIGINT NOT NULL AUTO_INCREMENT COMMENT '自增主键',\n  `stat_date` DATE NOT NULL COMMENT '统计日期',\n  `user_id` BIGINT NOT NULL DEFAULT 0 COMMENT '用户ID（0=匿名哨兵）',\n  `dimension` VARCHAR(16) NOT NULL DEFAULT 'all' COMMENT '聚合维度: all/intent/skill/source',\n  `dimension_value` VARCHAR(128) NOT NULL DEFAULT '' COMMENT '维度取值（all 维度为空串）',\n  `event_count` INT NOT NULL DEFAULT 0 COMMENT 'AI 协作次数',\n  `total_elapsed_ms` DECIMAL(18,2) NOT NULL DEFAULT 0.00 COMMENT 'AI 总耗时(ms)',\n  `total_saved_hours` DECIMAL(14,4) NOT NULL DEFAULT 0.0000 COMMENT '等效节省工时合计(小时)',\n  `total_saved_value` DECIMAL(16,4) NOT NULL DEFAULT 0.0000 COMMENT '节省价值合计(元)',\n  `currency` VARCHAR(8) NOT NULL DEFAULT 'CNY' COMMENT '币种',\n  `updated_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `uk_date_user_dim` (`stat_date`, `user_id`, `dimension`, `dimension_value`),\n  KEY `idx_stat_date` (`stat_date`),\n  KEY `idx_dimension` (`dimension`, `dimension_value`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='AI 人效价值日聚合表（按 日+用户+维度）'",
+      "engine": "InnoDB"
+    }
+  },
+  "_meta": {
+    "description": "MySQL schema 真相源。ddl 字段与源码内联常量逐字节等价，重构 models 时通过 db_schema.get_table_ddl() 取用。",
+    "generated_from": [
+      "ai_efficiency/models.py"
+    ]
+  }
+}

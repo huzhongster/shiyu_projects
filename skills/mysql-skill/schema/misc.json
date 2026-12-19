@@ -1,0 +1,381 @@
+{
+  "domain": "misc",
+  "engine": "mysql",
+  "description": "杂项：座椅设备台账（seat_device_master）、每日报警统计",
+  "tables": {
+    "seat_device_master": {
+      "comment": "座椅产线设备主数据表-所有工位/设备/辅助区/产品/物料/异常节点",
+      "columns": [
+        {
+          "name": "id",
+          "type": "BIGINT",
+          "nullable": true,
+          "default": null,
+          "key": "PRI",
+          "auto_increment": true,
+          "extra": "",
+          "comment": "自增主键"
+        },
+        {
+          "name": "device_id",
+          "type": "VARCHAR(20)",
+          "nullable": false,
+          "default": null,
+          "key": "UNI",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "设备/工位ID（如FS02、EQ01、A01、P03）"
+        },
+        {
+          "name": "device_name",
+          "type": "VARCHAR(200)",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "设备/工位名称"
+        },
+        {
+          "name": "category",
+          "type": "ENUM('station','equipment','auxiliary','product','material','error')",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "节点类型"
+        },
+        {
+          "name": "sub_type",
+          "type": "VARCHAR(50)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "子类型（如welding/inspection/robot/press等）"
+        },
+        {
+          "name": "parent_device_id",
+          "type": "VARCHAR(20)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "关联父设备ID（工位关联设备时填写）"
+        },
+        {
+          "name": "influx_measurement",
+          "type": "VARCHAR(50)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "InfluxDB measurement名称"
+        },
+        {
+          "name": "mqtt_topic",
+          "type": "VARCHAR(200)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "MQTT topic"
+        },
+        {
+          "name": "is_active",
+          "type": "TINYINT(1)",
+          "nullable": false,
+          "default": "1",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "是否启用（1=启用, 0=停用）"
+        },
+        {
+          "name": "sort_order",
+          "type": "INT",
+          "nullable": false,
+          "default": "0",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "排序序号（工艺流顺序）"
+        },
+        {
+          "name": "tags_json",
+          "type": "JSON",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "额外标签信息（JSON格式）"
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "创建时间"
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "key": "",
+          "auto_increment": false,
+          "extra": "on update CURRENT_TIMESTAMP",
+          "comment": "更新时间"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "uk_device_id",
+          "columns": [
+            "device_id"
+          ],
+          "unique": true,
+          "type": "unique"
+        },
+        {
+          "name": "idx_category",
+          "columns": [
+            "category"
+          ],
+          "unique": false,
+          "type": "normal"
+        },
+        {
+          "name": "idx_parent_device",
+          "columns": [
+            "parent_device_id"
+          ],
+          "unique": false,
+          "type": "normal"
+        },
+        {
+          "name": "idx_active_order",
+          "columns": [
+            "is_active",
+            "sort_order"
+          ],
+          "unique": false,
+          "type": "normal"
+        }
+      ],
+      "managed": true,
+      "ddl": "CREATE TABLE IF NOT EXISTS `seat_device_master` (\n    `id` BIGINT AUTO_INCREMENT PRIMARY KEY COMMENT '自增主键',\n    `device_id` VARCHAR(20) NOT NULL COMMENT '设备/工位ID（如FS02、EQ01、A01、P03）',\n    `device_name` VARCHAR(200) NOT NULL COMMENT '设备/工位名称',\n    `category` ENUM('station','equipment','auxiliary','product','material','error')\n        NOT NULL COMMENT '节点类型',\n    `sub_type` VARCHAR(50) DEFAULT NULL COMMENT '子类型（如welding/inspection/robot/press等）',\n    `parent_device_id` VARCHAR(20) DEFAULT NULL COMMENT '关联父设备ID（工位关联设备时填写）',\n    `influx_measurement` VARCHAR(50) DEFAULT NULL COMMENT 'InfluxDB measurement名称',\n    `mqtt_topic` VARCHAR(200) DEFAULT NULL COMMENT 'MQTT topic',\n    `is_active` TINYINT(1) NOT NULL DEFAULT 1 COMMENT '是否启用（1=启用, 0=停用）',\n    `sort_order` INT NOT NULL DEFAULT 0 COMMENT '排序序号（工艺流顺序）',\n    `tags_json` JSON DEFAULT NULL COMMENT '额外标签信息（JSON格式）',\n    `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',\n    `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',\n\n    UNIQUE KEY `uk_device_id` (`device_id`),\n    KEY `idx_category` (`category`),\n    KEY `idx_parent_device` (`parent_device_id`),\n    KEY `idx_active_order` (`is_active`, `sort_order`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci\nCOMMENT='座椅产线设备主数据表-所有工位/设备/辅助区/产品/物料/异常节点'",
+      "engine": "InnoDB"
+    },
+    "daily_alarm_stats": {
+      "comment": "每日PLC产线报警统计表",
+      "columns": [
+        {
+          "name": "id",
+          "type": "BIGINT",
+          "nullable": false,
+          "default": null,
+          "key": "PRI",
+          "auto_increment": true,
+          "extra": "",
+          "comment": "自增主键"
+        },
+        {
+          "name": "report_date",
+          "type": "DATE",
+          "nullable": false,
+          "default": null,
+          "key": "UNI",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "统计日期"
+        },
+        {
+          "name": "total_events",
+          "type": "INT",
+          "nullable": false,
+          "default": "0",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "异常事件总数"
+        },
+        {
+          "name": "error_events",
+          "type": "INT",
+          "nullable": false,
+          "default": "0",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "ERROR 级别事件数"
+        },
+        {
+          "name": "alarm_signals",
+          "type": "INT",
+          "nullable": false,
+          "default": "0",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "独立报警信号数"
+        },
+        {
+          "name": "error_pct",
+          "type": "DECIMAL(5,2)",
+          "nullable": false,
+          "default": "0.00",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "ERROR 占比 (%)"
+        },
+        {
+          "name": "alarm_pct",
+          "type": "DECIMAL(5,2)",
+          "nullable": false,
+          "default": "0.00",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "独立报警占比 (%)"
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "记录创建时间"
+        },
+        {
+          "name": "updated_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "key": "",
+          "auto_increment": false,
+          "extra": "on update CURRENT_TIMESTAMP",
+          "comment": "记录更新时间"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "PRIMARY",
+          "columns": [
+            "id"
+          ],
+          "unique": true,
+          "type": "primary"
+        },
+        {
+          "name": "uk_date",
+          "columns": [
+            "report_date"
+          ],
+          "unique": true,
+          "type": "unique"
+        },
+        {
+          "name": "idx_report_date",
+          "columns": [
+            "report_date"
+          ],
+          "unique": false,
+          "type": "normal"
+        }
+      ],
+      "managed": true,
+      "ddl": "CREATE TABLE IF NOT EXISTS `daily_alarm_stats` (\n        `id`          BIGINT       NOT NULL AUTO_INCREMENT COMMENT '自增主键',\n        `report_date` DATE         NOT NULL COMMENT '统计日期',\n        `total_events`    INT      NOT NULL DEFAULT 0 COMMENT '异常事件总数',\n        `error_events`    INT      NOT NULL DEFAULT 0 COMMENT 'ERROR 级别事件数',\n        `alarm_signals`   INT      NOT NULL DEFAULT 0 COMMENT '独立报警信号数',\n        `error_pct`       DECIMAL(5,2) NOT NULL DEFAULT 0.00 COMMENT 'ERROR 占比 (%)',\n        `alarm_pct`       DECIMAL(5,2) NOT NULL DEFAULT 0.00 COMMENT '独立报警占比 (%)',\n        `created_at`      DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '记录创建时间',\n        `updated_at`      DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '记录更新时间',\n        PRIMARY KEY (`id`),\n        UNIQUE KEY `uk_date` (`report_date`),\n        KEY `idx_report_date` (`report_date`)\n    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci\n    COMMENT='每日PLC产线报警统计表'",
+      "engine": "InnoDB"
+    },
+    "aps_sales_orders": {
+      "comment": "Excel 导入（sheet: 客户订单半年），中文列名，结构随导入文件重建",
+      "columns": [],
+      "indexes": [],
+      "managed": false,
+      "note": "由 import_excel_to_mysql.py 全量 drop+create，勿手工维护"
+    },
+    "aps_order_changes": {
+      "comment": "Excel 导入（sheet: 订单变更记录），中文列名，结构随导入文件重建",
+      "columns": [],
+      "indexes": [],
+      "managed": false,
+      "note": "由 import_excel_to_mysql.py 全量 drop+create，勿手工维护"
+    },
+    "aps_bom": {
+      "comment": "Excel 导入（sheet: BOM），中文列名，结构随导入文件重建",
+      "columns": [],
+      "indexes": [],
+      "managed": false,
+      "note": "由 import_excel_to_mysql.py 全量 drop+create，勿手工维护"
+    },
+    "aps_inventory": {
+      "comment": "Excel 导入（sheet: 库存），中文列名，结构随导入文件重建",
+      "columns": [],
+      "indexes": [],
+      "managed": false,
+      "note": "由 import_excel_to_mysql.py 全量 drop+create，勿手工维护"
+    },
+    "aps_material_intransit": {
+      "comment": "Excel 导入（sheet: 在途物料表），中文列名，结构随导入文件重建",
+      "columns": [],
+      "indexes": [],
+      "managed": false,
+      "note": "由 import_excel_to_mysql.py 全量 drop+create，勿手工维护"
+    },
+    "aps_labor_hours": {
+      "comment": "Excel 导入（sheet: 人力工时表），中文列名，结构随导入文件重建",
+      "columns": [],
+      "indexes": [],
+      "managed": false,
+      "note": "由 import_excel_to_mysql.py 全量 drop+create，勿手工维护"
+    },
+    "aps_line_resources": {
+      "comment": "Excel 导入（sheet: 产线资源表1），中文列名，结构随导入文件重建",
+      "columns": [],
+      "indexes": [],
+      "managed": false,
+      "note": "由 import_excel_to_mysql.py 全量 drop+create，勿手工维护"
+    },
+    "aps_motor_noise_test": {
+      "comment": "Excel 导入（sheet: 电机噪音检测表），中文列名，结构随导入文件重建",
+      "columns": [],
+      "indexes": [],
+      "managed": false,
+      "note": "由 import_excel_to_mysql.py 全量 drop+create，勿手工维护"
+    },
+    "aps_outsourcing": {
+      "comment": "Excel 导入（sheet: 外协产能表），中文列名，结构随导入文件重建",
+      "columns": [],
+      "indexes": [],
+      "managed": false,
+      "note": "由 import_excel_to_mysql.py 全量 drop+create，勿手工维护"
+    },
+    "aps_anomaly_history": {
+      "comment": "Excel 导入（sheet: 异常情况），中文列名，结构随导入文件重建",
+      "columns": [],
+      "indexes": [],
+      "managed": false,
+      "note": "由 import_excel_to_mysql.py 全量 drop+create，勿手工维护"
+    }
+  },
+  "_meta": {
+    "description": "MySQL schema 真相源。ddl 字段与源码内联常量逐字节等价，重构 models 时通过 db_schema.get_table_ddl() 取用。",
+    "generated_from": [
+      "skills/_shared/import_seat_devices.py",
+      "tools/daily_alarm_stats.py"
+    ]
+  }
+}

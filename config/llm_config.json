@@ -1,0 +1,24 @@
+{
+  "model": "deepseek-v4-flash",
+  "api_key": "sk-your-llm-api-key",
+  "base_url": "https://api.deepseek.com/v1",
+  "temperature": 0.1,
+  "max_tokens": 4096,
+  "description": "LLM 配置。model 支持 provider:model 格式，如 openai:gpt-4o 或直接使用 anthropic 模型名。",
+  "pricing": {
+    "currency": "CNY",
+    "_comment": "单位：每百万 token 的人民币价格。models 按最长前缀匹配模型名；未命中时用 default。cache_hit 为上下文缓存命中部分的单价（远低于正常输入价），费用公式：cache_miss*prompt价 + cache_hit*cache_hit价 + completion*completion价。以下为占位单价，请按 DeepSeek 官方最新价格校准。",
+    "default": {
+      "prompt_per_million": 2.0,
+      "completion_per_million": 8.0,
+      "cache_hit_per_million": 0.2
+    },
+    "models": {
+      "deepseek-v4-flash": {
+        "prompt_per_million": 2.0,
+        "completion_per_million": 8.0,
+        "cache_hit_per_million": 0.2
+      }
+    }
+  }
+}

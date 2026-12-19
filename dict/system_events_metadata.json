@@ -1,0 +1,429 @@
+{
+  "database_name": "testdb",
+  "generated_at": "2026-05-26 00:00:00",
+  "description": "PLC系统事件表的MySQL字段元信息、样例数据与类别映射, 记录PLC连接/断开/配方切换/线程异常等非生产周期的系统级事件",
+  "tables": [
+    {
+      "table_name": "system_events",
+      "table_comment": "PLC系统级事件记录表, 记录PLC连接/断开/配方切换/线程异常等非周期事件, 与production_cycles互补, 用于分析设备运行状态和系统健康度",
+      "row_count_estimate": "约6500条(截至2026-05-20, 来自多个CSV日志源文件)",
+      "ddl": "CREATE TABLE IF NOT EXISTS system_events (\n    id BIGINT AUTO_INCREMENT PRIMARY KEY COMMENT '自增主键',\n    log_date DATE NOT NULL COMMENT '日志日期, 格式YYYY-MM-DD',\n    timestamp VARCHAR(15) DEFAULT NULL COMMENT '时间戳, 格式HH:MM:SS.mmm',\n    full_datetime DATETIME(3) DEFAULT NULL COMMENT '完整日期时间, 格式YYYY-MM-DD HH:MM:SS.mmm',\n    event_type VARCHAR(30) DEFAULT NULL COMMENT '系统事件类型编码, 详见event_type_categories映射表',\n    event_detail VARCHAR(200) DEFAULT NULL COMMENT '系统事件详情描述(人类可读)',\n    extra_info JSON DEFAULT NULL COMMENT '附加信息(JSON格式), 包含事件相关的结构化补充数据',\n    source_file VARCHAR(100) DEFAULT NULL COMMENT '来源日志文件名',\n    INDEX idx_log_date (log_date),\n    INDEX idx_event_type (event_type)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='PLC系统级事件记录表, 记录PLC连接/断开/配方切换/线程异常等非周期事件';",
+      "columns": [
+        {
+          "name": "id",
+          "type": "BIGINT",
+          "nullable": false,
+          "key": "PRI",
+          "default": "AUTO_INCREMENT",
+          "comment": "自增主键"
+        },
+        {
+          "name": "log_date",
+          "type": "DATE",
+          "nullable": false,
+          "key": "MUL",
+          "default": null,
+          "comment": "日志日期, 格式YYYY-MM-DD; 有索引, 用于按日期过滤查询"
+        },
+        {
+          "name": "timestamp",
+          "type": "VARCHAR(15)",
+          "nullable": true,
+          "key": "",
+          "default": null,
+          "comment": "时间戳(HH:MM:SS.mmm), 仅含时间不含日期; 需与log_date组合得到完整时间"
+        },
+        {
+          "name": "full_datetime",
+          "type": "DATETIME(3)",
+          "nullable": true,
+          "key": "",
+          "default": null,
+          "comment": "完整日期时间(YYYY-MM-DD HH:MM:SS.mmm), 由log_date+timestamp合成, 毫秒精度; 是事件排序的主要依据"
+        },
+        {
+          "name": "event_type",
+          "type": "VARCHAR(30)",
+          "nullable": true,
+          "key": "MUL",
+          "default": null,
+          "comment": "系统事件类型编码(英文标识), 有索引, 支持按类型聚合统计。取值包括: system_init(系统初始化), system_online(系统在线), system_offline(系统离线), offline_warning(离线警告), plc_connect(PLC连接成功), plc_disconnect(PLC断开), plc_read_fail(PLC读取失败), thread_crash(线程崩溃), recipe_start(配方切换开始), recipe_name(配方名称), recipe_success(配方切换成功), recipe_response(配方响应), no_changeover(无需换型), plc_cmd_end(PLC命令结束), wait_plc(等待PLC)"
+        },
+        {
+          "name": "event_detail",
+          "type": "VARCHAR(200)",
+          "nullable": true,
+          "key": "",
+          "default": null,
+          "comment": "事件详情的人类可读描述。不同event_type有不同内容: system_init='开始初始化系统', system_online='系统进入在线模式', system_offline='系统进入离线模式', plc_connect='连接PLC成功', plc_disconnect='断开PLC成功', plc_read_fail='读取PLC数据失败', thread_crash='PLC接收线程崩溃,需重启软件', recipe_success='切换配方成功', no_changeover='型号=SG2'(当前产品型号), recipe_name='E371'(目标配方名), recipe_response='nResult=0', plc_cmd_end='RetCmd=0', wait_plc='等待PLC nCmd归零', offline_warning='项目执行中离线警告'"
+        },
+        {
+          "name": "extra_info",
+          "type": "JSON",
+          "nullable": true,
+          "key": "",
+          "default": null,
+          "comment": "附加结构化信息(JSON格式)。不同event_type携带不同字段: wait_plc携带{\"step\":402}, plc_read_fail携带{\"step\":0}, recipe_name携带{\"step\":250}, recipe_response携带{\"nCmd\":1,\"nFuncNo\":2000,\"nResult\":0,\"step\":400}, plc_cmd_end携带{\"ret_cmd\":0,\"step\":402}。多数事件类型此字段为NULL"
+        },
+        {
+          "name": "source_file",
+          "type": "VARCHAR(100)",
+          "nullable": true,
+          "key": "",
+          "default": null,
+          "comment": "来源日志文件名, 格式为YYYY-MM-DD.csv, 用于追溯事件的数据来源"
+        }
+      ],
+      "sample_data": [
+        {
+          "log_date": "2025-05-04",
+          "timestamp": "09:47:24.558",
+          "full_datetime": "2025-05-04 09:47:24.558",
+          "event_type": "system_init",
+          "event_detail": "开始初始化系统",
+          "extra_info": null,
+          "source_file": "2025-05-04.csv"
+        },
+        {
+          "log_date": "2025-05-04",
+          "timestamp": "09:47:56.461",
+          "full_datetime": "2025-05-04 09:47:56.461",
+          "event_type": "system_online",
+          "event_detail": "系统进入在线模式",
+          "extra_info": null,
+          "source_file": "2025-05-04.csv"
+        },
+        {
+          "log_date": "2025-05-04",
+          "timestamp": "09:47:56.596",
+          "full_datetime": "2025-05-04 09:47:56.596",
+          "event_type": "plc_connect",
+          "event_detail": "连接PLC成功",
+          "extra_info": null,
+          "source_file": "2025-05-04.csv"
+        },
+        {
+          "log_date": "2025-05-04",
+          "timestamp": "10:43:38.555",
+          "full_datetime": "2025-05-04 10:43:38.555",
+          "event_type": "system_offline",
+          "event_detail": "系统进入离线模式",
+          "extra_info": null,
+          "source_file": "2025-05-04.csv"
+        },
+        {
+          "log_date": "2025-05-04",
+          "timestamp": "15:50:11.445",
+          "full_datetime": "2025-05-04 15:50:11.445",
+          "event_type": "plc_disconnect",
+          "event_detail": "断开PLC成功",
+          "extra_info": null,
+          "source_file": "2025-05-04.csv"
+        },
+        {
+          "log_date": "2025-05-05",
+          "timestamp": "13:54:00.309",
+          "full_datetime": "2025-05-05 13:54:00.309",
+          "event_type": "recipe_success",
+          "event_detail": "切换配方成功",
+          "extra_info": null,
+          "source_file": "2025-05-05.csv"
+        },
+        {
+          "log_date": "2025-05-05",
+          "timestamp": "13:54:00.345",
+          "full_datetime": "2025-05-05 13:54:00.345",
+          "event_type": "wait_plc",
+          "event_detail": "等待PLC nCmd归零",
+          "extra_info": "{\"step\": 402}",
+          "source_file": "2025-05-05.csv"
+        },
+        {
+          "log_date": "2025-05-05",
+          "timestamp": "17:58:13.364",
+          "full_datetime": "2025-05-05 17:58:13.364",
+          "event_type": "no_changeover",
+          "event_detail": "型号=SG2",
+          "extra_info": null,
+          "source_file": "2025-05-05.csv"
+        },
+        {
+          "log_date": "2025-05-12",
+          "timestamp": "09:49:01.249",
+          "full_datetime": "2025-05-12 09:49:01.249",
+          "event_type": "thread_crash",
+          "event_detail": "PLC接收线程崩溃,需重启软件",
+          "extra_info": null,
+          "source_file": "2025-05-12.csv"
+        },
+        {
+          "log_date": "2025-05-13",
+          "timestamp": "16:29:26.445",
+          "full_datetime": "2025-05-13 16:29:26.445",
+          "event_type": "offline_warning",
+          "event_detail": "项目执行中离线警告",
+          "extra_info": null,
+          "source_file": "2025-05-13.csv"
+        },
+        {
+          "log_date": "2025-05-13",
+          "timestamp": "19:00:05.252",
+          "full_datetime": "2025-05-13 19:00:05.252",
+          "event_type": "plc_read_fail",
+          "event_detail": "读取PLC数据失败",
+          "extra_info": "{\"step\": 0}",
+          "source_file": "2025-05-13.csv"
+        },
+        {
+          "log_date": "2025-05-13",
+          "timestamp": "19:25:56.410",
+          "full_datetime": "2025-05-13 19:25:56.410",
+          "event_type": "recipe_name",
+          "event_detail": "E371",
+          "extra_info": "{\"step\": 250}",
+          "source_file": "2025-05-13.csv"
+        },
+        {
+          "log_date": "2025-05-13",
+          "timestamp": "19:25:56.446",
+          "full_datetime": "2025-05-13 19:25:56.446",
+          "event_type": "recipe_response",
+          "event_detail": "nResult=0",
+          "extra_info": "{\"nCmd\": 1, \"nFuncNo\": 2000, \"nResult\": 0, \"step\": 400}",
+          "source_file": "2025-05-13.csv"
+        },
+        {
+          "log_date": "2025-05-13",
+          "timestamp": "19:25:56.463",
+          "full_datetime": "2025-05-13 19:25:56.463",
+          "event_type": "plc_cmd_end",
+          "event_detail": "RetCmd=0",
+          "extra_info": "{\"ret_cmd\": 0, \"step\": 402}",
+          "source_file": "2025-05-13.csv"
+        }
+      ],
+      "event_type_lifecycle_diagram": {
+        "description": "系统事件的典型生命周期, 展示了从系统启动到关闭过程中各事件的先后顺序和层级关系",
+        "phases": [
+          {
+            "phase": "1. 系统启动",
+            "sequence": ["system_init → system_online → plc_connect"],
+            "description": "软件启动→进入在线模式→建立PLC连接, 三者几乎连续发生, 间隔通常在30秒内"
+          },
+          {
+            "phase": "2. 配方/型号配置",
+            "sequence": ["no_changeover(N/A) 或 recipe_start → recipe_name → recipe_success → recipe_response → wait_plc → plc_cmd_end"],
+            "description": "如果型号未变则跳过(no_changeover), 否则执行完整配方切换流程: 发起切换→下发配方名→切换成功→PC回复→等待PLC归零→命令结束。配方切换涉及nFuncNo=2000的特殊生产周期"
+          },
+          {
+            "phase": "3. 正常运行",
+            "sequence": ["[production_cycles持续执行...]"],
+            "description": "在线模式下, production_cycles表持续记录每个视觉检测/扫码周期。此阶段system_events通常无新记录, 除非发生异常"
+          },
+          {
+            "phase": "4. 异常事件",
+            "sequence": ["thread_crash | plc_read_fail | offline_warning"],
+            "description": "运行中可能发生的异常: 接收线程崩溃(需重启软件)、PLC读取失败(会尝试重连)、离线警告(项目执行中但系统离线)"
+          },
+          {
+            "phase": "5. 系统关闭",
+            "sequence": ["system_offline → plc_disconnect"],
+            "description": "系统进入离线模式→断开PLC连接。可以多次启停(一天内可能有多个init→online→offline→disconnect循环)"
+          }
+        ]
+      },
+      "category_mappings": [
+        {
+          "field": "event_type",
+          "description": "系统事件类型编码(英文标识), 每个值对应一种系统级操作或异常。事件分为5大类: 系统状态类、PLC连接类、异常告警类、配方切换类、流程控制类",
+          "categories": {
+            "系统状态事件": {
+              "events": ["system_init", "system_online", "system_offline"],
+              "desc": "标识软件运行状态的变化, 三者有严格先后顺序, 且online/offline可交替出现"
+            },
+            "PLC连接事件": {
+              "events": ["plc_connect", "plc_disconnect", "plc_read_fail"],
+              "desc": "标识与PLC硬件设备的通信状态, connect/disconnect成对出现, read_fail表示通信异常"
+            },
+            "异常告警事件": {
+              "events": ["thread_crash", "offline_warning"],
+              "desc": "需要人工关注的异常情况, thread_crash需重启软件, offline_warning提示模式不一致"
+            },
+            "配方切换事件": {
+              "events": ["recipe_start", "recipe_name", "recipe_success", "recipe_response", "no_changeover"],
+              "desc": "产品型号/配方切换的完整流程, no_changeover表示型号未变跳过切换"
+            },
+            "流程控制事件": {
+              "events": ["wait_plc", "plc_cmd_end"],
+              "desc": "PLC通信协议的握手与控制信号, wait_plc等待PLC侧就绪, plc_cmd_end表示指令周期结束"
+            }
+          },
+          "values": {
+            "system_init": {
+              "name": "系统初始化",
+              "category": "系统状态事件",
+              "desc": "PLC通信软件启动, 开始初始化各系统模块(配置加载、日志初始化、线程启动等)",
+              "typical_next": "system_online",
+              "extra_info_pattern": "通常为NULL"
+            },
+            "system_online": {
+              "name": "系统在线",
+              "category": "系统状态事件",
+              "desc": "系统由离线切换为在线模式, 开始正常接收和处理PLC生产周期消息。此时production_cycles开始有新记录写入",
+              "typical_next": "plc_connect",
+              "extra_info_pattern": "通常为NULL"
+            },
+            "system_offline": {
+              "name": "系统离线",
+              "category": "系统状态事件",
+              "desc": "系统由在线切换为离线模式, 暂停处理生产周期。可能由用户手动触发、定时关闭或异常导致",
+              "typical_next": "plc_disconnect 或 system_online",
+              "extra_info_pattern": "通常为NULL"
+            },
+            "offline_warning": {
+              "name": "离线警告",
+              "category": "异常告警事件",
+              "desc": "系统处于离线模式但检测到仍有生产项目在执行中, 提示操作员需将系统切换为在线模式以免影响生产",
+              "typical_next": "system_online",
+              "extra_info_pattern": "通常为NULL"
+            },
+            "plc_connect": {
+              "name": "PLC连接成功",
+              "category": "PLC连接事件",
+              "desc": "与PLC控制器建立TCP连接成功(日志原文: Connect PLC Successfully), 此后可以收发生产周期数据",
+              "typical_next": "no_changeover 或 recipe_start",
+              "extra_info_pattern": "通常为NULL"
+            },
+            "plc_disconnect": {
+              "name": "PLC断开",
+              "category": "PLC连接事件",
+              "desc": "主动断开与PLC控制器的TCP连接(日志原文: Disconnect PLC OK), 通常发生在系统离线前或软件关闭时",
+              "typical_next": "system_init(如需重启)",
+              "extra_info_pattern": "通常为NULL"
+            },
+            "plc_read_fail": {
+              "name": "PLC读取失败",
+              "category": "PLC连接事件",
+              "desc": "从PLC读取数据失败, 系统会自动尝试重新连接PLC。可能短时间内连续出现多条, 是网络或PLC硬件问题的信号",
+              "typical_next": "plc_connect(重连)",
+              "extra_info_pattern": "{\"step\": 0} — step=0表示读取发生在正常周期之外"
+            },
+            "thread_crash": {
+              "name": "线程崩溃",
+              "category": "异常告警事件",
+              "desc": "负责接收PLC数据的后台线程异常退出(日志原文: PLC接收线程崩溃,需重启软件)。是最严重的异常事件, 必须重启软件才能恢复生产",
+              "typical_next": "system_init(重启)",
+              "extra_info_pattern": "通常为NULL"
+            },
+            "recipe_start": {
+              "name": "配方切换开始",
+              "category": "配方切换事件",
+              "desc": "PLC发起配方/型号切换请求, nFuncNo=2000。触发条件: 当前生产型号与目标型号不一致",
+              "typical_next": "recipe_name",
+              "extra_info_pattern": "通常为NULL"
+            },
+            "recipe_name": {
+              "name": "配方名称",
+              "category": "配方切换事件",
+              "desc": "PLC下发目标配方/型号名称(如E371、SG2)。event_detail字段为配方名称字符串, 如'E371'",
+              "typical_next": "recipe_success",
+              "extra_info_pattern": "{\"step\": 250} — step=250表示配方名称下发步骤"
+            },
+            "recipe_success": {
+              "name": "配方切换成功",
+              "category": "配方切换事件",
+              "desc": "配方/型号切换流程执行成功, 此后生产周期将按新配方参数执行",
+              "typical_next": "recipe_response",
+              "extra_info_pattern": "通常为NULL"
+            },
+            "recipe_response": {
+              "name": "配方响应",
+              "category": "配方切换事件",
+              "desc": "PC端向PLC回复配方切换的执行结果(nResult=0表示成功)",
+              "typical_next": "wait_plc 或 plc_cmd_end",
+              "extra_info_pattern": "{\"nCmd\": 1, \"nFuncNo\": 2000, \"nResult\": 0, \"step\": 400}"
+            },
+            "no_changeover": {
+              "name": "无需换型",
+              "category": "配方切换事件",
+              "desc": "当前生产型号与目标型号一致(如型号=SG2), 跳过完整的配方切换流程, 直接继续生产",
+              "typical_next": "recipe_success",
+              "extra_info_pattern": "通常为NULL"
+            },
+            "plc_cmd_end": {
+              "name": "PLC命令结束",
+              "category": "流程控制事件",
+              "desc": "PLC指令周期结束, PC回复RetCmd握手信号(RetCmd=0表示正常)。标志着一次PLC交互的完成",
+              "typical_next": "下一个生产周期 或 system_offline",
+              "extra_info_pattern": "{\"ret_cmd\": 0, \"step\": 402}"
+            },
+            "wait_plc": {
+              "name": "等待PLC",
+              "category": "流程控制事件",
+              "desc": "PC端等待PLC侧nCmd_offset信号归零, 是PLC通信协议中的同步等待步骤",
+              "typical_next": "plc_cmd_end",
+              "extra_info_pattern": "{\"step\": 402} — step=402表示等待发生在握手步骤"
+            }
+          },
+          "note": "event_type为VARCHAR(30), 以上罗列了所有已出现的15种事件类型。event_detail字段的内容随event_type不同而变化, 详见各事件的desc和event_detail_pattern"
+        },
+        {
+          "field": "extra_info",
+          "description": "附加结构化信息(JSON格式), 不同event_type携带不同的键值对。多数事件此字段为NULL",
+          "values": {
+            "NULL": {
+              "适用事件": "system_init, system_online, system_offline, plc_connect, plc_disconnect, thread_crash, recipe_success, no_changeover, offline_warning",
+              "desc": "这些事件不携带额外结构化信息, 所有关键信息已在event_type和event_detail中"
+            },
+            "{\"step\": 0}": {
+              "适用事件": "plc_read_fail",
+              "desc": "step=0表示读取PLC数据失败发生在正常生产周期之外, 非特定步骤"
+            },
+            "{\"step\": 250}": {
+              "适用事件": "recipe_name",
+              "desc": "step=250表示配方名称下发步骤"
+            },
+            "{\"step\": 402}": {
+              "适用事件": "wait_plc, plc_cmd_end",
+              "desc": "step=402表示等待PLC归零/命令结束的握手步骤"
+            },
+            "{\"nCmd\": 1, \"nFuncNo\": 2000, \"nResult\": 0, \"step\": 400}": {
+              "适用事件": "recipe_response",
+              "desc": "nCmd=1视觉检测指令, nFuncNo=2000配方切换, nResult=0成功, step=400配方响应步骤"
+            }
+          }
+        }
+      ],
+      "sql_usage_patterns": {
+        "description": "针对system_events表的常用SQL查询模式及业务含义",
+        "patterns": [
+          {
+            "name": "按日期统计各事件数量",
+            "sql": "SELECT log_date, event_type, COUNT(*) AS cnt FROM system_events WHERE log_date >= '2025-05-01' AND log_date < '2025-06-01' GROUP BY log_date, event_type ORDER BY log_date, event_type;",
+            "use_case": "监控每日系统事件分布, 发现异常事件频率突增"
+          },
+          {
+            "name": "查询所有异常事件",
+            "sql": "SELECT * FROM system_events WHERE event_type IN ('thread_crash', 'plc_read_fail', 'offline_warning') ORDER BY full_datetime;",
+            "use_case": "快速定位所有需要关注的异常事件"
+          },
+          {
+            "name": "统计在线/离线周期",
+            "sql": "SELECT log_date, MIN(full_datetime) AS first_online, MAX(full_datetime) AS last_event FROM system_events WHERE event_type IN ('system_online', 'system_offline') GROUP BY log_date;",
+            "use_case": "了解每天系统的运行时间范围"
+          },
+          {
+            "name": "查询配方切换记录",
+            "sql": "SELECT full_datetime, event_type, event_detail FROM system_events WHERE event_type IN ('recipe_start', 'recipe_name', 'recipe_success', 'recipe_response', 'no_changeover') AND log_date >= '2025-05-01' ORDER BY full_datetime;",
+            "use_case": "追踪产品型号变更历史, 结合production_cycles分析换型对生产效率的影响"
+          },
+          {
+            "name": "线程崩溃频率趋势",
+            "sql": "SELECT log_date, COUNT(*) AS crash_count FROM system_events WHERE event_type = 'thread_crash' GROUP BY log_date ORDER BY log_date;",
+            "use_case": "监控软件稳定性, 发现线程崩溃频率上升趋势"
+          }
+        ]
+      }
+    }
+  ]
+}

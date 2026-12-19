@@ -1,0 +1,2808 @@
+{
+  "line": "seat_rail",
+  "bucket": "seat_rail_line_data",
+  "aliases": [
+    "seatrail",
+    "滑轨线",
+    "骨架线"
+  ],
+  "default": false,
+  "retention_days": 90,
+  "description": "座椅滑轨/骨架装配产线：ST00~ST90 装配检测工位 + RA01 返修区",
+  "measurement_model": "measurement = 工位/设备 ID（拓扑节点 normalize 后直通）",
+  "measurement_prefix": "seat_rail_line",
+  "takt_time_s": 218,
+  "common_tags": [],
+  "common_fields": [
+    {
+      "name": "timestamp",
+      "storage_class": "field",
+      "semantics": "instant",
+      "aggregation": "last",
+      "type": "float",
+      "meaning": "Unix 秒级时间戳（主时间索引）",
+      "example": "`1753935000.123`"
+    },
+    {
+      "name": "datetime",
+      "storage_class": "field",
+      "semantics": "instant",
+      "aggregation": "last",
+      "type": "string",
+      "meaning": "ISO 8601 UTC 时间字符串",
+      "example": "`2026-08-06T12:30:00.123456+00:00`"
+    },
+    {
+      "name": "sequence",
+      "storage_class": "field",
+      "semantics": "cumulative",
+      "aggregation": "last",
+      "unit": "件",
+      "type": "int",
+      "meaning": "全局生产序列号（ST00~ST80 同步递增；ST90 为合格下线序号，仅合格品）",
+      "example": "`1, 2, 3, ...`"
+    },
+    {
+      "name": "cycle_time_s",
+      "storage_class": "field",
+      "semantics": "instant",
+      "aggregation": "mean",
+      "unit": "s",
+      "type": "float",
+      "meaning": "工位实际节拍（围绕名义节拍 ×1.04 均值正态分布）",
+      "example": "`226.7`"
+    }
+  ],
+  "field_semantics": {
+    "output_count": {
+      "semantics": "cumulative",
+      "storage_class": "field",
+      "unit": "件",
+      "aggregation": "last"
+    },
+    "load_count": {
+      "semantics": "cumulative",
+      "storage_class": "field",
+      "unit": "件",
+      "aggregation": "last"
+    },
+    "ok_count": {
+      "semantics": "cumulative",
+      "storage_class": "field",
+      "unit": "件",
+      "aggregation": "last"
+    },
+    "ng_count": {
+      "semantics": "cumulative",
+      "storage_class": "field",
+      "unit": "件",
+      "aggregation": "last"
+    },
+    "total_output_today": {
+      "semantics": "per_day",
+      "storage_class": "field",
+      "unit": "件",
+      "aggregation": "last"
+    },
+    "sequence": {
+      "semantics": "cumulative",
+      "storage_class": "field",
+      "unit": "件",
+      "aggregation": "last"
+    },
+    "spot_count": {
+      "semantics": "per_cycle",
+      "storage_class": "field",
+      "unit": "点/周期",
+      "aggregation": "last"
+    },
+    "spindle_count": {
+      "semantics": "per_cycle",
+      "storage_class": "field",
+      "unit": "轴/周期",
+      "aggregation": "last"
+    },
+    "bolt_count": {
+      "semantics": "per_cycle",
+      "storage_class": "field",
+      "unit": "件/周期",
+      "aggregation": "last"
+    },
+    "bolt_ok_count": {
+      "semantics": "per_cycle",
+      "storage_class": "field",
+      "unit": "件/周期",
+      "aggregation": "last"
+    },
+    "ok_tighten_count": {
+      "semantics": "per_cycle",
+      "storage_class": "field",
+      "unit": "点/周期",
+      "aggregation": "last"
+    },
+    "ng_tighten_count": {
+      "semantics": "per_cycle",
+      "storage_class": "field",
+      "unit": "点/周期",
+      "aggregation": "last"
+    },
+    "retighten_count": {
+      "semantics": "per_cycle",
+      "storage_class": "field",
+      "unit": "次/周期",
+      "aggregation": "last"
+    },
+    "clip_count": {
+      "semantics": "per_cycle",
+      "storage_class": "field",
+      "unit": "件/周期",
+      "aggregation": "last"
+    },
+    "connector_count": {
+      "semantics": "per_cycle",
+      "storage_class": "field",
+      "unit": "件/周期",
+      "aggregation": "last"
+    },
+    "check_point_count": {
+      "semantics": "per_cycle",
+      "storage_class": "field",
+      "unit": "点/周期",
+      "aggregation": "last"
+    },
+    "fail_point_count": {
+      "semantics": "per_cycle",
+      "storage_class": "field",
+      "unit": "点/周期",
+      "aggregation": "last"
+    },
+    "cycle_time_s": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "s",
+      "aggregation": "mean"
+    },
+    "rail_length_mm": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "mm",
+      "aggregation": "mean"
+    },
+    "rail_straightness_mm_m": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "mm/m",
+      "aggregation": "max"
+    },
+    "bolt_torque_nm": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "N·m",
+      "aggregation": "mean"
+    },
+    "seat_pan_gap_mm": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "mm",
+      "aggregation": "mean"
+    },
+    "press_force_kn": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "kN",
+      "aggregation": "mean"
+    },
+    "weld_current_a": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "A",
+      "aggregation": "mean"
+    },
+    "weld_voltage_v": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "V",
+      "aggregation": "mean"
+    },
+    "rivet_force_kn": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "kN",
+      "aggregation": "mean"
+    },
+    "frame_alignment_mm": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "mm",
+      "aggregation": "mean"
+    },
+    "axis_torque_nm": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "N·m",
+      "aggregation": "mean"
+    },
+    "tighten_angle_deg": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "°",
+      "aggregation": "mean"
+    },
+    "connector_insert_force_n": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "N",
+      "aggregation": "mean"
+    },
+    "slide_resistance_n": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "N",
+      "aggregation": "mean"
+    },
+    "push_force_n": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "N",
+      "aggregation": "mean"
+    },
+    "return_force_n": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "N",
+      "aggregation": "mean"
+    },
+    "friction_coeff": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "系数",
+      "aggregation": "mean"
+    },
+    "test_speed_mm_s": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "mm/s",
+      "aggregation": "mean"
+    },
+    "travel_mm": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "mm",
+      "aggregation": "mean"
+    },
+    "max_force_n": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "N",
+      "aggregation": "max"
+    },
+    "tolerance_n": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "N",
+      "aggregation": "last"
+    },
+    "load_percent": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "%",
+      "aggregation": "last"
+    },
+    "applied_load_n": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "N",
+      "aggregation": "mean"
+    },
+    "max_displacement_mm": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "mm",
+      "aggregation": "max"
+    },
+    "permanent_deformation_mm": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "mm",
+      "aggregation": "max"
+    },
+    "load_hold_time_s": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "s",
+      "aggregation": "mean"
+    },
+    "displacement_limit_mm": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "mm",
+      "aggregation": "last"
+    },
+    "recliner_torque_nm": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "N·m",
+      "aggregation": "mean"
+    },
+    "quality_score": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "分",
+      "aggregation": "mean"
+    },
+    "pass_threshold": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "分",
+      "aggregation": "last"
+    },
+    "unload_time_s": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "s",
+      "aggregation": "mean"
+    },
+    "pending_rework_count": {
+      "semantics": "cumulative",
+      "storage_class": "field",
+      "unit": "件",
+      "aggregation": "last"
+    },
+    "completed_rework_count": {
+      "semantics": "cumulative",
+      "storage_class": "field",
+      "unit": "件",
+      "aggregation": "last"
+    },
+    "scrap_count": {
+      "semantics": "cumulative",
+      "storage_class": "field",
+      "unit": "件",
+      "aggregation": "last"
+    },
+    "slider_position_ok": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "bool",
+      "aggregation": "last"
+    },
+    "left_rail_present": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "bool",
+      "aggregation": "last"
+    },
+    "right_rail_present": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "bool",
+      "aggregation": "last"
+    },
+    "fixture_clamped": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "bool",
+      "aggregation": "last"
+    },
+    "safety_door_closed": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "bool",
+      "aggregation": "last"
+    },
+    "seat_pan_present": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "bool",
+      "aggregation": "last"
+    },
+    "rail_present": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "bool",
+      "aggregation": "last"
+    },
+    "locator_pin_engaged": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "bool",
+      "aggregation": "last"
+    },
+    "backrest_frame_present": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "bool",
+      "aggregation": "last"
+    },
+    "hinge_left_present": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "bool",
+      "aggregation": "last"
+    },
+    "hinge_right_present": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "bool",
+      "aggregation": "last"
+    },
+    "routing_check_ok": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "bool",
+      "aggregation": "last"
+    },
+    "continuity_test_ok": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "bool",
+      "aggregation": "last"
+    },
+    "short_circuit_check_ok": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "bool",
+      "aggregation": "last"
+    },
+    "hinge_slip_ok": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "bool",
+      "aggregation": "last"
+    },
+    "recliner_lock_ok": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "bool",
+      "aggregation": "last"
+    },
+    "appearance_ok": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "bool",
+      "aggregation": "last"
+    },
+    "dimension_ok": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "bool",
+      "aggregation": "last"
+    },
+    "function_ok": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "bool",
+      "aggregation": "last"
+    },
+    "torque_recheck_ok": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "bool",
+      "aggregation": "last"
+    },
+    "label_printed": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "bool",
+      "aggregation": "last"
+    },
+    "barcode_readable": {
+      "semantics": "instant",
+      "storage_class": "field",
+      "unit": "bool",
+      "aggregation": "last"
+    },
+    "serial_number": {
+      "semantics": "instant",
+      "storage_class": "tag",
+      "unit": "string",
+      "aggregation": "last"
+    },
+    "part_number": {
+      "semantics": "instant",
+      "storage_class": "tag",
+      "unit": "string",
+      "aggregation": "last"
+    },
+    "production_date": {
+      "semantics": "instant",
+      "storage_class": "tag",
+      "unit": "string",
+      "aggregation": "last"
+    },
+    "status": {
+      "semantics": "instant",
+      "storage_class": "tag",
+      "unit": "enum",
+      "aggregation": "last"
+    },
+    "alarm_code": {
+      "semantics": "instant",
+      "storage_class": "tag",
+      "unit": "code",
+      "aggregation": "last"
+    },
+    "station_id": {
+      "semantics": "instant",
+      "storage_class": "tag",
+      "unit": "string",
+      "aggregation": "last"
+    },
+    "station_name": {
+      "semantics": "instant",
+      "storage_class": "tag",
+      "unit": "string",
+      "aggregation": "last"
+    },
+    "equipment_id": {
+      "semantics": "instant",
+      "storage_class": "tag",
+      "unit": "string",
+      "aggregation": "last"
+    },
+    "input_from": {
+      "semantics": "instant",
+      "storage_class": "tag",
+      "unit": "string",
+      "aggregation": "last"
+    },
+    "output_to": {
+      "semantics": "instant",
+      "storage_class": "tag",
+      "unit": "string",
+      "aggregation": "last"
+    },
+    "output_to_ok": {
+      "semantics": "instant",
+      "storage_class": "tag",
+      "unit": "string",
+      "aggregation": "last"
+    },
+    "output_to_ng": {
+      "semantics": "instant",
+      "storage_class": "tag",
+      "unit": "string",
+      "aggregation": "last"
+    },
+    "product": {
+      "semantics": "instant",
+      "storage_class": "tag",
+      "unit": "string",
+      "aggregation": "last"
+    },
+    "inspection_result": {
+      "semantics": "instant",
+      "storage_class": "tag",
+      "unit": "string",
+      "aggregation": "last"
+    },
+    "shift": {
+      "semantics": "instant",
+      "storage_class": "tag",
+      "unit": "string",
+      "aggregation": "last"
+    },
+    "mqtt_topic": {
+      "semantics": "instant",
+      "storage_class": "tag",
+      "unit": "string",
+      "aggregation": "last"
+    }
+  },
+  "measurements": {
+    "ST00": {
+      "name": "滑轨装配",
+      "type": "loading",
+      "mqtt_topic": "seat_rail_line/ST00/rail_assembly",
+      "upstream": [],
+      "downstream": [
+        "ST10"
+      ],
+      "tags": [
+        {
+          "name": "station_id",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "工位编号",
+          "example": "`ST00`"
+        },
+        {
+          "name": "station_name",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "工位名称",
+          "example": "`滑轨装配`"
+        },
+        {
+          "name": "status",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "enum",
+          "type": "string",
+          "meaning": "运行状态",
+          "example": "`RUNNING`(~90.5%) / `WAITING`(~9.5%)"
+        },
+        {
+          "name": "equipment_id",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "设备编号",
+          "example": "`EQ-R10` ~ `EQ-R90`"
+        },
+        {
+          "name": "alarm_code",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "code",
+          "type": "string",
+          "meaning": "报警代码",
+          "example": "`0`, `1001`(缺料), `1002`(直线度超差)"
+        },
+        {
+          "name": "operator_id",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "type": "string",
+          "meaning": "操作员编号",
+          "example": "`OP01` ~ `OP04`"
+        },
+        {
+          "name": "product",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "产出物料",
+          "example": "`M_滑轨组件`"
+        },
+        {
+          "name": "shift",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string"
+        },
+        {
+          "name": "mqtt_topic",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "消息来源 MQTT 主题",
+          "example": "`seat_rail_line/ST50/rail_force_test`"
+        },
+        {
+          "name": "input_from",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "上游来源",
+          "example": "`WAREHOUSE`"
+        },
+        {
+          "name": "output_to",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "下游工位",
+          "example": "`ST10`"
+        }
+      ],
+      "fields": [
+        {
+          "name": "load_count",
+          "storage_class": "field",
+          "semantics": "cumulative",
+          "aggregation": "last",
+          "unit": "件",
+          "type": "int",
+          "meaning": "累计上料计数",
+          "example": "= sequence"
+        },
+        {
+          "name": "rail_length_mm",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "mean",
+          "unit": "mm",
+          "type": "float",
+          "meaning": "滑轨长度",
+          "example": "~520.0mm"
+        },
+        {
+          "name": "rail_straightness_mm_m",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "max",
+          "unit": "mm/m",
+          "type": "float",
+          "meaning": "滑轨直线度",
+          "example": "~0.3 mm/m"
+        },
+        {
+          "name": "slider_position_ok",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "bool",
+          "type": "int",
+          "meaning": "滑块位置状态",
+          "example": "0/1"
+        },
+        {
+          "name": "left_rail_present",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "bool",
+          "type": "int",
+          "meaning": "左滑轨在位",
+          "example": "0/1"
+        },
+        {
+          "name": "right_rail_present",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "bool",
+          "type": "int",
+          "meaning": "右滑轨在位",
+          "example": "0/1"
+        },
+        {
+          "name": "fixture_clamped",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "bool",
+          "type": "int",
+          "meaning": "夹具夹紧",
+          "example": "0/1"
+        },
+        {
+          "name": "safety_door_closed",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "bool",
+          "type": "int",
+          "meaning": "安全门闭合",
+          "example": "0/1"
+        }
+      ]
+    },
+    "ST10": {
+      "name": "滑轨座盆装配",
+      "type": "assembly",
+      "mqtt_topic": "seat_rail_line/ST10/seat_pan_assy",
+      "upstream": [
+        "ST00"
+      ],
+      "downstream": [
+        "ST20"
+      ],
+      "tags": [
+        {
+          "name": "station_id",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "工位编号",
+          "example": "`ST10`"
+        },
+        {
+          "name": "station_name",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "工位名称",
+          "example": "`滑轨座盆装配`"
+        },
+        {
+          "name": "status",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "enum",
+          "type": "string",
+          "meaning": "运行状态",
+          "example": "`RUNNING`(~90.5%) / `ALARM`(~9.5%)"
+        },
+        {
+          "name": "equipment_id",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "设备编号",
+          "example": "`EQ-R10`"
+        },
+        {
+          "name": "alarm_code",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "code",
+          "type": "string",
+          "meaning": "报警代码",
+          "example": "`0`, `1010`(扭矩不足), `1011`(定位销未到位)"
+        },
+        {
+          "name": "operator_id",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "type": "string"
+        },
+        {
+          "name": "product",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "产出件",
+          "example": "`P10_座盆滑轨合装件`"
+        },
+        {
+          "name": "shift",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string"
+        },
+        {
+          "name": "mqtt_topic",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "消息来源 MQTT 主题",
+          "example": "`seat_rail_line/ST50/rail_force_test`"
+        },
+        {
+          "name": "input_from",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string"
+        },
+        {
+          "name": "output_to",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string"
+        }
+      ],
+      "fields": [
+        {
+          "name": "bolt_torque_nm",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "mean",
+          "unit": "N·m",
+          "type": "float",
+          "meaning": "座盆螺栓扭矩",
+          "example": "~28 Nm"
+        },
+        {
+          "name": "seat_pan_gap_mm",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "mean",
+          "unit": "mm",
+          "type": "float",
+          "meaning": "座盆与滑轨间隙",
+          "example": "~0.5mm"
+        },
+        {
+          "name": "press_force_kn",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "mean",
+          "unit": "kN",
+          "type": "float",
+          "meaning": "压装力",
+          "example": "~18 kN"
+        },
+        {
+          "name": "bolt_count",
+          "storage_class": "field",
+          "semantics": "per_cycle",
+          "aggregation": "last",
+          "unit": "件/周期",
+          "type": "float"
+        },
+        {
+          "name": "bolt_ok_count",
+          "storage_class": "field",
+          "semantics": "per_cycle",
+          "aggregation": "last",
+          "unit": "件/周期",
+          "type": "float"
+        },
+        {
+          "name": "seat_pan_present",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "bool",
+          "type": "int",
+          "meaning": "座盆在位",
+          "example": "0/1"
+        },
+        {
+          "name": "rail_present",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "bool",
+          "type": "int",
+          "meaning": "滑轨在位",
+          "example": "0/1"
+        },
+        {
+          "name": "locator_pin_engaged",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "bool",
+          "type": "int",
+          "meaning": "定位销到位",
+          "example": "0/1"
+        },
+        {
+          "name": "output_count",
+          "storage_class": "field",
+          "semantics": "cumulative",
+          "aggregation": "last",
+          "unit": "件",
+          "type": "int",
+          "meaning": "累计产出",
+          "example": "= sequence"
+        }
+      ]
+    },
+    "ST20": {
+      "name": "靠背骨架装配",
+      "type": "assembly",
+      "mqtt_topic": "seat_rail_line/ST20/frame_assy",
+      "upstream": [
+        "ST10"
+      ],
+      "downstream": [
+        "ST30"
+      ],
+      "tags": [
+        {
+          "name": "station_id",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "工位编号",
+          "example": "`ST10`, `ST50`"
+        },
+        {
+          "name": "station_name",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "工位中文名称",
+          "example": "`滑轨座盆装配`"
+        },
+        {
+          "name": "status",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "enum",
+          "type": "string",
+          "meaning": "运行状态",
+          "example": "`RUNNING`(~90.5%) / `ALARM`(~9.5%)"
+        },
+        {
+          "name": "equipment_id",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "设备编号",
+          "example": "`EQ-R20`"
+        },
+        {
+          "name": "alarm_code",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "code",
+          "type": "string",
+          "meaning": "报警代码",
+          "example": "`0`, `1020`(焊接异常), `1021`(铆接不良), `1022`(骨架歪斜)"
+        },
+        {
+          "name": "operator_id",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "type": "string"
+        },
+        {
+          "name": "product",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "产出件",
+          "example": "`P20_靠背骨架半成品`"
+        },
+        {
+          "name": "shift",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string"
+        },
+        {
+          "name": "mqtt_topic",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "消息来源 MQTT 主题",
+          "example": "`seat_rail_line/ST50/rail_force_test`"
+        },
+        {
+          "name": "input_from",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string"
+        },
+        {
+          "name": "output_to",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string"
+        }
+      ],
+      "fields": [
+        {
+          "name": "weld_current_a",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "mean",
+          "unit": "A",
+          "type": "float",
+          "meaning": "焊接电流",
+          "example": "~285A"
+        },
+        {
+          "name": "weld_voltage_v",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "mean",
+          "unit": "V",
+          "type": "float",
+          "meaning": "焊接电压",
+          "example": "~24.5V"
+        },
+        {
+          "name": "rivet_force_kn",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "mean",
+          "unit": "kN",
+          "type": "float",
+          "meaning": "铆接力",
+          "example": "~32 kN"
+        },
+        {
+          "name": "frame_alignment_mm",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "mean",
+          "unit": "mm",
+          "type": "float",
+          "meaning": "骨架对齐度",
+          "example": "~0.4mm"
+        },
+        {
+          "name": "spot_count",
+          "storage_class": "field",
+          "semantics": "per_cycle",
+          "aggregation": "last",
+          "unit": "点/周期",
+          "type": "int",
+          "meaning": "焊点数量",
+          "example": "30~40"
+        },
+        {
+          "name": "backrest_frame_present",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "bool",
+          "type": "int",
+          "meaning": "骨架在位",
+          "example": "0/1"
+        },
+        {
+          "name": "hinge_left_present",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "bool",
+          "type": "bool"
+        },
+        {
+          "name": "hinge_right_present",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "bool",
+          "type": "bool"
+        },
+        {
+          "name": "output_count",
+          "storage_class": "field",
+          "semantics": "cumulative",
+          "aggregation": "last",
+          "unit": "件",
+          "type": "int",
+          "meaning": "累计产出",
+          "example": "= sequence"
+        },
+        {
+          "name": "hinge_left/right_present",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "last",
+          "type": "int",
+          "meaning": "左右铰链在位",
+          "example": "0/1"
+        }
+      ]
+    },
+    "ST30": {
+      "name": "拧紧线装配",
+      "type": "assembly",
+      "mqtt_topic": "seat_rail_line/ST30/tightening",
+      "upstream": [
+        "ST20"
+      ],
+      "downstream": [
+        "ST40"
+      ],
+      "tags": [
+        {
+          "name": "station_id",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "工位编号",
+          "example": "`ST10`, `ST50`"
+        },
+        {
+          "name": "station_name",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "工位中文名称",
+          "example": "`滑轨座盆装配`"
+        },
+        {
+          "name": "status",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "enum",
+          "type": "string",
+          "meaning": "运行状态",
+          "example": "`RUNNING`(~90.5%) / `ALARM`(~9.5%)"
+        },
+        {
+          "name": "equipment_id",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "设备编号",
+          "example": "`EQ-R30`"
+        },
+        {
+          "name": "alarm_code",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "code",
+          "type": "string",
+          "meaning": "报警代码",
+          "example": "`0`, `1030`(扭矩超差), `1031`(轴卡死)"
+        },
+        {
+          "name": "operator_id",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "type": "string"
+        },
+        {
+          "name": "product",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "产出件",
+          "example": "`P30_拧紧完成件`"
+        },
+        {
+          "name": "shift",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string"
+        },
+        {
+          "name": "mqtt_topic",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "消息来源 MQTT 主题",
+          "example": "`seat_rail_line/ST50/rail_force_test`"
+        },
+        {
+          "name": "input_from",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string"
+        },
+        {
+          "name": "output_to",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string"
+        }
+      ],
+      "fields": [
+        {
+          "name": "spindle_count",
+          "storage_class": "field",
+          "semantics": "per_cycle",
+          "aggregation": "last",
+          "unit": "轴/周期",
+          "type": "int",
+          "meaning": "拧紧轴数",
+          "example": "6"
+        },
+        {
+          "name": "axis_torque_nm",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "mean",
+          "unit": "N·m",
+          "type": "string",
+          "meaning": "各轴扭矩（JSON 数组）",
+          "example": "`[35.1, 34.8, ...]`"
+        },
+        {
+          "name": "tighten_angle_deg",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "mean",
+          "unit": "°",
+          "type": "float",
+          "meaning": "拧紧角度",
+          "example": "~90°"
+        },
+        {
+          "name": "retighten_count",
+          "storage_class": "field",
+          "semantics": "per_cycle",
+          "aggregation": "last",
+          "unit": "次/周期",
+          "type": "int",
+          "meaning": "复拧次数",
+          "example": "0~2"
+        },
+        {
+          "name": "ok_tighten_count",
+          "storage_class": "field",
+          "semantics": "per_cycle",
+          "aggregation": "last",
+          "unit": "点/周期",
+          "type": "int",
+          "meaning": "合格拧紧数",
+          "example": "6（正常）"
+        },
+        {
+          "name": "ng_tighten_count",
+          "storage_class": "field",
+          "semantics": "per_cycle",
+          "aggregation": "last",
+          "unit": "点/周期",
+          "type": "int",
+          "meaning": "不合格数",
+          "example": "0（正常）"
+        },
+        {
+          "name": "output_count",
+          "storage_class": "field",
+          "semantics": "cumulative",
+          "aggregation": "last",
+          "unit": "件",
+          "type": "int",
+          "meaning": "累计产出",
+          "example": "= sequence"
+        }
+      ]
+    },
+    "ST40": {
+      "name": "线束装配",
+      "type": "assembly",
+      "mqtt_topic": "seat_rail_line/ST40/harness_assy",
+      "upstream": [
+        "ST30"
+      ],
+      "downstream": [
+        "ST50"
+      ],
+      "tags": [
+        {
+          "name": "station_id",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "工位编号",
+          "example": "`ST10`, `ST50`"
+        },
+        {
+          "name": "station_name",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "工位中文名称",
+          "example": "`滑轨座盆装配`"
+        },
+        {
+          "name": "status",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "enum",
+          "type": "string",
+          "meaning": "运行状态",
+          "example": "`RUNNING`(~90.5%) / `ALARM`(~9.5%)"
+        },
+        {
+          "name": "equipment_id",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "设备编号",
+          "example": "`EQ-R40`"
+        },
+        {
+          "name": "alarm_code",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "code",
+          "type": "string",
+          "meaning": "报警代码",
+          "example": "`0`, `1040`(连接器未插到位), `1041`(导通异常)"
+        },
+        {
+          "name": "operator_id",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "type": "string"
+        },
+        {
+          "name": "product",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "产出件",
+          "example": "`P40_线束装配件`"
+        },
+        {
+          "name": "shift",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string"
+        },
+        {
+          "name": "mqtt_topic",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "消息来源 MQTT 主题",
+          "example": "`seat_rail_line/ST50/rail_force_test`"
+        },
+        {
+          "name": "input_from",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string"
+        },
+        {
+          "name": "output_to",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string"
+        }
+      ],
+      "fields": [
+        {
+          "name": "clip_count",
+          "storage_class": "field",
+          "semantics": "per_cycle",
+          "aggregation": "last",
+          "unit": "件/周期",
+          "type": "int",
+          "meaning": "线束卡扣数量",
+          "example": "10~14"
+        },
+        {
+          "name": "connector_count",
+          "storage_class": "field",
+          "semantics": "per_cycle",
+          "aggregation": "last",
+          "unit": "件/周期",
+          "type": "int",
+          "meaning": "连接器数量",
+          "example": "6"
+        },
+        {
+          "name": "connector_insert_force_n",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "mean",
+          "unit": "N",
+          "type": "float",
+          "meaning": "连接器插拔力",
+          "example": "~25N"
+        },
+        {
+          "name": "routing_check_ok",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "bool",
+          "type": "int",
+          "meaning": "布线路径检测",
+          "example": "0/1"
+        },
+        {
+          "name": "continuity_test_ok",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "bool",
+          "type": "int",
+          "meaning": "导通测试",
+          "example": "0/1"
+        },
+        {
+          "name": "short_circuit_check_ok",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "bool",
+          "type": "int",
+          "meaning": "短路检测",
+          "example": "0/1"
+        },
+        {
+          "name": "output_count",
+          "storage_class": "field",
+          "semantics": "cumulative",
+          "aggregation": "last",
+          "unit": "件",
+          "type": "int",
+          "meaning": "累计产出",
+          "example": "= sequence"
+        }
+      ]
+    },
+    "ST50": {
+      "name": "滑轨力检测",
+      "type": "inspection",
+      "mqtt_topic": "seat_rail_line/ST50/rail_force_test",
+      "upstream": [
+        "ST40"
+      ],
+      "downstream": [
+        "ST60"
+      ],
+      "tags": [
+        {
+          "name": "station_id",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "工位编号",
+          "example": "`ST10`, `ST50`"
+        },
+        {
+          "name": "station_name",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "工位中文名称",
+          "example": "`滑轨座盆装配`"
+        },
+        {
+          "name": "status",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "enum",
+          "type": "string",
+          "meaning": "运行状态",
+          "example": "`RUNNING`(~90.5%) / `WAITING`(判NG) / `ALARM`(停机)"
+        },
+        {
+          "name": "equipment_id",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "设备编号",
+          "example": "`EQ-R50`"
+        },
+        {
+          "name": "alarm_code",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "code",
+          "type": "string",
+          "meaning": "报警代码",
+          "example": "`0`, `1050`(滑轨阻力超差), `1051`(推入力不足)"
+        },
+        {
+          "name": "operator_id",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "type": "string"
+        },
+        {
+          "name": "product",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "检测件",
+          "example": "`P50_滑轨力检测件`"
+        },
+        {
+          "name": "shift",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string"
+        },
+        {
+          "name": "mqtt_topic",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "消息来源 MQTT 主题",
+          "example": "`seat_rail_line/ST50/rail_force_test`"
+        },
+        {
+          "name": "input_from",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "上游",
+          "example": "`ST40`"
+        },
+        {
+          "name": "output_to_ok",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string"
+        },
+        {
+          "name": "output_to_ng",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string"
+        },
+        {
+          "name": "inspection_result",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "判定结果",
+          "example": "`OK`(~89.4%) / `NG`(~1.2%) / `N/A`(~9.5% 停机)"
+        }
+      ],
+      "fields": [
+        {
+          "name": "slide_resistance_n",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "mean",
+          "unit": "N",
+          "type": "float",
+          "meaning": "滑动阻力",
+          "example": "~22N（NG ~45N）"
+        },
+        {
+          "name": "push_force_n",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "mean",
+          "unit": "N",
+          "type": "float",
+          "meaning": "推入力",
+          "example": "~60N（NG ~110N）"
+        },
+        {
+          "name": "return_force_n",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "mean",
+          "unit": "N",
+          "type": "float",
+          "meaning": "回程力",
+          "example": "~55N"
+        },
+        {
+          "name": "friction_coeff",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "mean",
+          "unit": "系数",
+          "type": "float",
+          "meaning": "摩擦系数",
+          "example": "~0.28（NG ~0.55）"
+        },
+        {
+          "name": "test_speed_mm_s",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "mean",
+          "unit": "mm/s",
+          "type": "float",
+          "meaning": "测试速度",
+          "example": "100"
+        },
+        {
+          "name": "travel_mm",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "mean",
+          "unit": "mm",
+          "type": "float",
+          "meaning": "行程",
+          "example": "~480mm"
+        },
+        {
+          "name": "max_force_n",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "max",
+          "unit": "N",
+          "type": "float",
+          "meaning": "最大力",
+          "example": "~75N"
+        },
+        {
+          "name": "tolerance_n",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "N",
+          "type": "float",
+          "meaning": "允许上限",
+          "example": "80N"
+        },
+        {
+          "name": "ok_count",
+          "storage_class": "field",
+          "semantics": "cumulative",
+          "aggregation": "last",
+          "unit": "件",
+          "type": "float"
+        },
+        {
+          "name": "ng_count",
+          "storage_class": "field",
+          "semantics": "cumulative",
+          "aggregation": "last",
+          "unit": "件",
+          "type": "float"
+        }
+      ]
+    },
+    "ST60": {
+      "name": "40%靠背骨架性能测试",
+      "type": "inspection",
+      "mqtt_topic": "seat_rail_line/ST60/perf_test_40",
+      "upstream": [
+        "ST50"
+      ],
+      "downstream": [
+        "ST70"
+      ],
+      "tags": [
+        {
+          "name": "station_id",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "工位编号",
+          "example": "`ST10`, `ST50`"
+        },
+        {
+          "name": "station_name",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "工位中文名称",
+          "example": "`滑轨座盆装配`"
+        },
+        {
+          "name": "status",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "enum",
+          "type": "string",
+          "meaning": "运行状态",
+          "example": "`RUNNING`(~90.5%) / `WAITING`(判NG) / `ALARM`(停机)"
+        },
+        {
+          "name": "equipment_id",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "设备编号",
+          "example": "`EQ-R60`"
+        },
+        {
+          "name": "alarm_code",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "code",
+          "type": "string",
+          "meaning": "报警代码",
+          "example": "`0`, `1060`(位移超限), `1061`(铰链滑移)"
+        },
+        {
+          "name": "operator_id",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "type": "string"
+        },
+        {
+          "name": "product",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "测试件",
+          "example": "`P60_40%性能测试件`"
+        },
+        {
+          "name": "shift",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string"
+        },
+        {
+          "name": "mqtt_topic",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "消息来源 MQTT 主题",
+          "example": "`seat_rail_line/ST50/rail_force_test`"
+        },
+        {
+          "name": "input_from",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string"
+        },
+        {
+          "name": "output_to_ok",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string"
+        },
+        {
+          "name": "output_to_ng",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string"
+        },
+        {
+          "name": "inspection_result",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "判定结果",
+          "example": "`OK`(~89.5%) / `NG`(~1.0%) / `N/A`(~9.5% 停机)"
+        }
+      ],
+      "fields": [
+        {
+          "name": "load_percent",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "%",
+          "type": "int",
+          "meaning": "载荷比例",
+          "example": "40"
+        },
+        {
+          "name": "applied_load_n",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "mean",
+          "unit": "N",
+          "type": "float",
+          "meaning": "施加载荷",
+          "example": "400N"
+        },
+        {
+          "name": "max_displacement_mm",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "max",
+          "unit": "mm",
+          "type": "float",
+          "meaning": "最大位移",
+          "example": "~18mm（NG ~30mm）"
+        },
+        {
+          "name": "permanent_deformation_mm",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "max",
+          "unit": "mm",
+          "type": "float",
+          "meaning": "残余变形",
+          "example": "~2.0mm"
+        },
+        {
+          "name": "hinge_slip_ok",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "bool",
+          "type": "int",
+          "meaning": "铰链滑移检测",
+          "example": "0/1"
+        },
+        {
+          "name": "load_hold_time_s",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "mean",
+          "unit": "s",
+          "type": "float",
+          "meaning": "保载时间",
+          "example": "10s"
+        },
+        {
+          "name": "displacement_limit_mm",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "mm",
+          "type": "float",
+          "meaning": "位移限值",
+          "example": "25mm"
+        },
+        {
+          "name": "ok_count",
+          "storage_class": "field",
+          "semantics": "cumulative",
+          "aggregation": "last",
+          "unit": "件",
+          "type": "float"
+        },
+        {
+          "name": "ng_count",
+          "storage_class": "field",
+          "semantics": "cumulative",
+          "aggregation": "last",
+          "unit": "件",
+          "type": "float"
+        }
+      ]
+    },
+    "ST70": {
+      "name": "60%靠背骨架性能测试",
+      "type": "inspection",
+      "mqtt_topic": "seat_rail_line/ST70/perf_test_60",
+      "upstream": [
+        "ST60"
+      ],
+      "downstream": [
+        "ST80"
+      ],
+      "tags": [
+        {
+          "name": "station_id",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "工位编号",
+          "example": "`ST10`, `ST50`"
+        },
+        {
+          "name": "station_name",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "工位中文名称",
+          "example": "`滑轨座盆装配`"
+        },
+        {
+          "name": "status",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "enum",
+          "type": "string",
+          "meaning": "运行状态",
+          "example": "`RUNNING`(~90.5%) / `WAITING`(判NG) / `ALARM`(停机)"
+        },
+        {
+          "name": "equipment_id",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "设备编号",
+          "example": "`EQ-R70`"
+        },
+        {
+          "name": "alarm_code",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "code",
+          "type": "string",
+          "meaning": "报警代码",
+          "example": "`0`, `1070`(位移超限), `1071`(调角器锁止失败)"
+        },
+        {
+          "name": "operator_id",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "type": "string"
+        },
+        {
+          "name": "product",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "测试件",
+          "example": "`P70_60%性能测试件`"
+        },
+        {
+          "name": "shift",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string"
+        },
+        {
+          "name": "mqtt_topic",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "消息来源 MQTT 主题",
+          "example": "`seat_rail_line/ST50/rail_force_test`"
+        },
+        {
+          "name": "input_from",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string"
+        },
+        {
+          "name": "output_to_ok",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string"
+        },
+        {
+          "name": "output_to_ng",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string"
+        },
+        {
+          "name": "inspection_result",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "判定结果",
+          "example": "`OK`(~89.3%) / `NG`(~1.2%) / `N/A`(~9.5% 停机)"
+        }
+      ],
+      "fields": [
+        {
+          "name": "load_percent",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "%",
+          "type": "int",
+          "meaning": "载荷比例",
+          "example": "60"
+        },
+        {
+          "name": "applied_load_n",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "mean",
+          "unit": "N",
+          "type": "float",
+          "meaning": "施加载荷",
+          "example": "600N"
+        },
+        {
+          "name": "max_displacement_mm",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "max",
+          "unit": "mm",
+          "type": "float",
+          "meaning": "最大位移",
+          "example": "~22mm（NG ~36mm）"
+        },
+        {
+          "name": "permanent_deformation_mm",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "max",
+          "unit": "mm",
+          "type": "float",
+          "meaning": "残余变形",
+          "example": "~2.5mm"
+        },
+        {
+          "name": "recliner_lock_ok",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "bool",
+          "type": "int",
+          "meaning": "调角器锁止检测",
+          "example": "0/1"
+        },
+        {
+          "name": "recliner_torque_nm",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "mean",
+          "unit": "N·m",
+          "type": "float",
+          "meaning": "调角器扭矩",
+          "example": "~50 Nm"
+        },
+        {
+          "name": "load_hold_time_s",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "mean",
+          "unit": "s",
+          "type": "float",
+          "meaning": "保载时间",
+          "example": "10s"
+        },
+        {
+          "name": "displacement_limit_mm",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "mm",
+          "type": "float",
+          "meaning": "位移限值",
+          "example": "30mm"
+        },
+        {
+          "name": "ok_count",
+          "storage_class": "field",
+          "semantics": "cumulative",
+          "aggregation": "last",
+          "unit": "件",
+          "type": "float"
+        },
+        {
+          "name": "ng_count",
+          "storage_class": "field",
+          "semantics": "cumulative",
+          "aggregation": "last",
+          "unit": "件",
+          "type": "float"
+        }
+      ]
+    },
+    "ST80": {
+      "name": "终检质量墙",
+      "type": "inspection",
+      "mqtt_topic": "seat_rail_line/ST80/final_quality",
+      "upstream": [
+        "ST70"
+      ],
+      "downstream": [
+        "ST90"
+      ],
+      "tags": [
+        {
+          "name": "station_id",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "工位编号",
+          "example": "`ST10`, `ST50`"
+        },
+        {
+          "name": "station_name",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "工位中文名称",
+          "example": "`滑轨座盆装配`"
+        },
+        {
+          "name": "status",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "enum",
+          "type": "string",
+          "meaning": "运行状态",
+          "example": "`RUNNING`(~90.5%) / `WAITING`(判NG) / `ALARM`(停机)"
+        },
+        {
+          "name": "equipment_id",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "设备编号",
+          "example": "`EQ-R80`"
+        },
+        {
+          "name": "alarm_code",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "code",
+          "type": "string",
+          "meaning": "报警代码",
+          "example": "`0`, `1080`(外观/尺寸超差), `1081`(扭矩复测超差)"
+        },
+        {
+          "name": "operator_id",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "type": "string"
+        },
+        {
+          "name": "product",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "检测件",
+          "example": "`P80_终检合格件`"
+        },
+        {
+          "name": "shift",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string"
+        },
+        {
+          "name": "mqtt_topic",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "消息来源 MQTT 主题",
+          "example": "`seat_rail_line/ST50/rail_force_test`"
+        },
+        {
+          "name": "input_from",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string"
+        },
+        {
+          "name": "output_to_ok",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string"
+        },
+        {
+          "name": "output_to_ng",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string"
+        },
+        {
+          "name": "inspection_result",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "判定结果",
+          "example": "`OK`(~89.0%) / `NG`(~1.5%) / `N/A`(~9.5% 停机)"
+        }
+      ],
+      "fields": [
+        {
+          "name": "appearance_ok",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "bool",
+          "type": "int",
+          "meaning": "外观检查",
+          "example": "0/1"
+        },
+        {
+          "name": "dimension_ok",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "bool",
+          "type": "int",
+          "meaning": "尺寸检查",
+          "example": "0/1"
+        },
+        {
+          "name": "function_ok",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "bool",
+          "type": "int",
+          "meaning": "功能检查",
+          "example": "0/1"
+        },
+        {
+          "name": "torque_recheck_ok",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "bool",
+          "type": "int",
+          "meaning": "扭矩复测",
+          "example": "0/1"
+        },
+        {
+          "name": "quality_score",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "mean",
+          "unit": "分",
+          "type": "float",
+          "meaning": "综合得分",
+          "example": "~95（NG ~68）"
+        },
+        {
+          "name": "check_point_count",
+          "storage_class": "field",
+          "semantics": "per_cycle",
+          "aggregation": "last",
+          "unit": "点/周期",
+          "type": "int",
+          "meaning": "检查点数",
+          "example": "48"
+        },
+        {
+          "name": "fail_point_count",
+          "storage_class": "field",
+          "semantics": "per_cycle",
+          "aggregation": "last",
+          "unit": "点/周期",
+          "type": "int",
+          "meaning": "不合格点数",
+          "example": "0~1"
+        },
+        {
+          "name": "pass_threshold",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "分",
+          "type": "float",
+          "meaning": "合格阈值",
+          "example": "85"
+        },
+        {
+          "name": "ok_count",
+          "storage_class": "field",
+          "semantics": "cumulative",
+          "aggregation": "last",
+          "unit": "件",
+          "type": "float"
+        },
+        {
+          "name": "ng_count",
+          "storage_class": "field",
+          "semantics": "cumulative",
+          "aggregation": "last",
+          "unit": "件",
+          "type": "float"
+        }
+      ]
+    },
+    "ST90": {
+      "name": "卸装",
+      "type": "offline",
+      "mqtt_topic": "seat_rail_line/ST90/unload",
+      "upstream": [
+        "ST80"
+      ],
+      "downstream": [],
+      "tags": [
+        {
+          "name": "station_id",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "工位编号",
+          "example": "`ST10`, `ST50`"
+        },
+        {
+          "name": "station_name",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "工位中文名称",
+          "example": "`滑轨座盆装配`"
+        },
+        {
+          "name": "status",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "enum",
+          "type": "string",
+          "meaning": "运行状态",
+          "example": "`RUNNING`(仅合格品下线)"
+        },
+        {
+          "name": "equipment_id",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "设备编号",
+          "example": "`EQ-R90`"
+        },
+        {
+          "name": "alarm_code",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "code",
+          "type": "string"
+        },
+        {
+          "name": "operator_id",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "type": "string"
+        },
+        {
+          "name": "product",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "成品",
+          "example": "`P90_座椅骨架总成成品`"
+        },
+        {
+          "name": "shift",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "班次（12h）",
+          "example": "`A`(08:00-20:00) / `B`(20:00-次日08:00)"
+        },
+        {
+          "name": "mqtt_topic",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "消息来源 MQTT 主题",
+          "example": "`seat_rail_line/ST50/rail_force_test`"
+        },
+        {
+          "name": "input_from",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string"
+        },
+        {
+          "name": "output_to",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string"
+        },
+        {
+          "name": "serial_number",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "产品序列号（当日第 N 台合格品，每日从 000001 起）",
+          "example": "`RAIL-20260806-000001`"
+        },
+        {
+          "name": "part_number",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "零件号",
+          "example": "`RAIL-ASSY-2ND-ROW`"
+        }
+      ],
+      "fields": [
+        {
+          "name": "production_date",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "生产日期（A 班开班日；00:00-06:15 的 B 班记录归属前一个生产日）",
+          "example": "`20260806`"
+        },
+        {
+          "name": "label_printed",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "bool",
+          "type": "bool",
+          "meaning": "标签打印",
+          "example": "true"
+        },
+        {
+          "name": "barcode_readable",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "bool",
+          "type": "bool",
+          "meaning": "条码可读",
+          "example": "true"
+        },
+        {
+          "name": "unload_time_s",
+          "storage_class": "field",
+          "semantics": "instant",
+          "aggregation": "mean",
+          "unit": "s",
+          "type": "float",
+          "meaning": "卸装耗时",
+          "example": "~20s"
+        },
+        {
+          "name": "output_count",
+          "storage_class": "field",
+          "semantics": "cumulative",
+          "aggregation": "last",
+          "unit": "件",
+          "type": "int",
+          "meaning": "全局累计合格下线（跨日不重置，= ST90 sequence）",
+          "example": "单调递增"
+        },
+        {
+          "name": "total_output_today",
+          "storage_class": "field",
+          "semantics": "per_day",
+          "aggregation": "last",
+          "unit": "件",
+          "type": "int",
+          "meaning": "当日下线数（每个生产日重置，非全局累计）",
+          "example": "≤ 324"
+        }
+      ]
+    },
+    "RA01": {
+      "name": "返修隔离区",
+      "type": "auxiliary",
+      "mqtt_topic": "seat_rail_line/RA01/rework",
+      "upstream": [],
+      "downstream": [],
+      "tags": [
+        {
+          "name": "station_id",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "工位编号",
+          "example": "`ST10`, `ST50`"
+        },
+        {
+          "name": "station_name",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "工位中文名称",
+          "example": "`滑轨座盆装配`"
+        },
+        {
+          "name": "status",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "enum",
+          "type": "string",
+          "meaning": "当前运行状态",
+          "example": "`RUNNING`, `WAITING`, `ALARM`"
+        },
+        {
+          "name": "equipment_id",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "设备编号",
+          "example": "`EQ-R10` ~ `EQ-R90`"
+        },
+        {
+          "name": "alarm_code",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "code",
+          "type": "string"
+        },
+        {
+          "name": "operator_id",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "type": "string"
+        },
+        {
+          "name": "product",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string"
+        },
+        {
+          "name": "shift",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string"
+        },
+        {
+          "name": "mqtt_topic",
+          "storage_class": "tag",
+          "semantics": "instant",
+          "aggregation": "last",
+          "unit": "string",
+          "type": "string",
+          "meaning": "消息来源 MQTT 主题",
+          "example": "`seat_rail_line/ST50/rail_force_test`"
+        }
+      ],
+      "fields": [
+        {
+          "name": "pending_rework_count",
+          "storage_class": "field",
+          "semantics": "cumulative",
+          "aggregation": "last",
+          "unit": "件",
+          "type": "float"
+        },
+        {
+          "name": "completed_rework_count",
+          "storage_class": "field",
+          "semantics": "cumulative",
+          "aggregation": "last",
+          "unit": "件",
+          "type": "float"
+        },
+        {
+          "name": "scrap_count",
+          "storage_class": "field",
+          "semantics": "cumulative",
+          "aggregation": "last",
+          "unit": "件",
+          "type": "float"
+        }
+      ]
+    }
+  },
+  "_meta": {
+    "description": "InfluxDB schema 真相源：tags/fields 语义、单位、聚合方式。由 extract_influx_schema.py 生成基线，人工可增补 meaning。",
+    "generated_from": [
+      "skills/_shared/seat_rail_topology.json",
+      "mqtt_project/consumer_seatrail/seat_rail_influxdb_schema.md"
+    ]
+  }
+}

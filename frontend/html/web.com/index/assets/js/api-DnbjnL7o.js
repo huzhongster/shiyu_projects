@@ -1,0 +1,1 @@
+import{aq as e}from"./index-UbjcgAWS.js";const a="/dev/api/quality",s="/dev/api/supply",i=t=>e.get(`${a}/summary`,{params:t}),r=t=>e.get(`${s}/motor-noise-test`,{params:t}),m=t=>e.get(`${s}/anomalies`,{params:t});export{r as a,i as b,m as g};

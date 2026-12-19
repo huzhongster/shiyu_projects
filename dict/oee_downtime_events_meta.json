@@ -1,0 +1,81 @@
+{
+  "_meta": {
+    "table_name": "oee_downtime_events",
+    "table_comment": "OEE停机事件明细表 — 记录每一次停机的原因、时长、分类，对应六大损失中的故障+换模",
+    "database": "testdb",
+    "engine": "InnoDB",
+    "charset": "utf8mb4",
+    "row_count_approx": 10899
+  },
+  "fields": [
+    {"name": "id", "type": "BIGINT", "nullable": false, "key": "PRI", "comment": "自增主键"},
+    {"name": "machine_id", "type": "VARCHAR(20)", "nullable": false, "key": "MUL", "comment": "设备/产线编号"},
+    {"name": "shift_date", "type": "DATE", "nullable": false, "key": "", "comment": "所属班次日期"},
+    {"name": "shift_name", "type": "VARCHAR(10)", "nullable": true, "key": "", "comment": "所属班次名称"},
+    {"name": "start_time", "type": "DATETIME", "nullable": false, "key": "MUL", "comment": "停机开始时间"},
+    {"name": "end_time", "type": "DATETIME", "nullable": true, "key": "", "comment": "停机结束时间(NULL=仍在停机中)"},
+    {"name": "duration_min", "type": "DOUBLE", "nullable": false, "key": "", "comment": "停机时长(分钟)"},
+    {"name": "downtime_category", "type": "VARCHAR(30)", "nullable": false, "key": "MUL", "comment": "停机分类: breakdown/setup_adjust/material_wait/planned_maintenance/other"},
+    {"name": "reason_code", "type": "VARCHAR(20)", "nullable": true, "key": "", "comment": "停机原因编码(标准化)"},
+    {"name": "reason_detail", "type": "VARCHAR(200)", "nullable": true, "key": "", "comment": "停机原因详细描述"},
+    {"name": "affected_component", "type": "VARCHAR(50)", "nullable": true, "key": "", "comment": "受影响部件/子系统"},
+    {"name": "is_planned", "type": "BOOLEAN", "nullable": true, "key": "", "comment": "是否计划内停机"},
+    {"name": "resolved_by", "type": "VARCHAR(30)", "nullable": true, "key": "", "comment": "处理人"},
+    {"name": "resolution_note", "type": "TEXT", "nullable": true, "key": "", "comment": "处理备注"},
+    {"name": "created_at", "type": "DATETIME", "nullable": false, "key": "", "comment": "记录创建时间"}
+  ],
+  "indexes": [
+    {"name": "idx_machine_date", "columns": ["machine_id", "shift_date"]},
+    {"name": "idx_category", "columns": ["downtime_category"]},
+    {"name": "idx_start_time", "columns": ["start_time"]}
+  ],
+  "downtime_categories": {
+    "breakdown": "故障停机 — 设备突发故障、部件损坏",
+    "setup_adjust": "换模/调整停机 — 产品切换、工装更换、参数调试",
+    "material_wait": "待料停机 — 原材料短缺、上道工序产出不足",
+    "planned_maintenance": "计划维护 — 预定的设备保养、检修",
+    "other": "其他停机 — 停电、人员离岗、质量问题排查等"
+  },
+  "reason_codes_sample": {
+    "BRK-001": "主轴故障",
+    "BRK-002": "伺服驱动器报警",
+    "BRK-003": "传感器信号丢失",
+    "BRK-004": "机械臂急停",
+    "BRK-005": "液压系统泄漏",
+    "BRK-006": "PLC通信中断",
+    "BRK-007": "电机过热保护",
+    "BRK-008": "传送带卡滞",
+    "SET-001": "产品换型-模具更换",
+    "SET-002": "产品换型-程序切换",
+    "SET-003": "工装夹具调整",
+    "SET-004": "参数调试",
+    "SET-005": "首件检验等待",
+    "MAT-001": "原材料未到位",
+    "MAT-002": "上工序产出不足",
+    "MAT-003": "仓库发料延迟",
+    "OTH-001": "停电",
+    "OTH-002": "操作员离岗",
+    "OTH-003": "质量异常排查"
+  },
+  "sample_data": [
+    {
+      "id": 10880, "machine_id": "CNC-02", "shift_date": "2028-03-30", "shift_name": "晚班",
+      "start_time": "2028-03-30 18:43:08", "end_time": "2028-03-30 19:37:43",
+      "duration_min": 54.6, "downtime_category": "breakdown", "reason_code": "BRK-001",
+      "reason_detail": "主轴故障", "affected_component": "主轴", "is_planned": 0,
+      "resolved_by": "技师_Y", "resolution_note": "已完成主轴故障修复"
+    },
+    {
+      "id": 10899, "machine_id": "ASM-01", "shift_date": "2028-03-30", "shift_name": "晚班",
+      "start_time": "2028-03-30 18:13:07", "end_time": "2028-03-30 18:32:09",
+      "duration_min": 19.0, "downtime_category": "setup_adjust", "reason_code": "SET-002",
+      "reason_detail": "产品换型-程序切换", "affected_component": "控制系统", "is_planned": 0,
+      "resolved_by": "技师_Z", "resolution_note": "已完成产品换型-程序切换修复"
+    }
+  ],
+  "common_queries": [
+    "SELECT machine_id, downtime_category, SUM(duration_min) as total_min FROM oee_downtime_events WHERE shift_date BETWEEN '2026-01-01' AND '2026-06-30' GROUP BY machine_id, downtime_category",
+    "SELECT reason_code, reason_detail, COUNT(*) as cnt, SUM(duration_min) as total_min FROM oee_downtime_events GROUP BY reason_code, reason_detail ORDER BY total_min DESC LIMIT 10",
+    "SELECT machine_id, COUNT(*) as event_count, SUM(duration_min) as total_downtime FROM oee_downtime_events WHERE downtime_category = 'breakdown' GROUP BY machine_id"
+  ]
+}

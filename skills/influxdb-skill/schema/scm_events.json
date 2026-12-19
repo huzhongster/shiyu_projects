@@ -1,0 +1,105 @@
+{
+  "line": "scm_events",
+  "bucket": "scm_events",
+  "retention_days": 90,
+  "default": false,
+  "aliases": [
+    "scm",
+    "供应链"
+  ],
+  "description": "供应链事件流：measurement=事件域（purchase/inventory/logistics/quality…）",
+  "measurement_model": "measurement = domain（供应链事件域），时间戳取 payload ts",
+  "measurement_prefix": null,
+  "takt_time_s": null,
+  "common_tags": [
+    {
+      "name": "domain",
+      "type": "string",
+      "meaning": "供应链事件域（measurement 同名）"
+    },
+    {
+      "name": "event_type",
+      "type": "string",
+      "meaning": "事件类型"
+    },
+    {
+      "name": "event_key",
+      "type": "string",
+      "meaning": "事件主键（单号/物料号等）"
+    },
+    {
+      "name": "mqtt_topic",
+      "type": "string",
+      "meaning": "消息来源 MQTT 主题"
+    }
+  ],
+  "common_fields": [
+    {
+      "name": "ts",
+      "type": "float",
+      "unit": "s",
+      "semantics": "instant",
+      "aggregation": "last",
+      "meaning": "事件时间戳（Unix 秒，同时作为点时间）"
+    }
+  ],
+  "field_semantics": {},
+  "measurements": {
+    "purchase": {
+      "name": "采购事件域",
+      "mqtt_topic": "scm/purchase/#",
+      "tags": [],
+      "fields": [
+        {
+          "name": "payload",
+          "type": "string",
+          "semantics": "instant",
+          "aggregation": "last",
+          "meaning": "事件原始 JSON（扁平化后逐键写入）"
+        }
+      ]
+    },
+    "inventory": {
+      "name": "库存事件域",
+      "mqtt_topic": "scm/inventory/#",
+      "tags": [],
+      "fields": [
+        {
+          "name": "payload",
+          "type": "string",
+          "semantics": "instant",
+          "aggregation": "last",
+          "meaning": "事件原始 JSON（扁平化后逐键写入）"
+        }
+      ]
+    },
+    "logistics": {
+      "name": "物流事件域",
+      "mqtt_topic": "scm/logistics/#",
+      "tags": [],
+      "fields": [
+        {
+          "name": "payload",
+          "type": "string",
+          "semantics": "instant",
+          "aggregation": "last",
+          "meaning": "事件原始 JSON（扁平化后逐键写入）"
+        }
+      ]
+    },
+    "quality": {
+      "name": "质量事件域",
+      "mqtt_topic": "scm/quality/#",
+      "tags": [],
+      "fields": [
+        {
+          "name": "payload",
+          "type": "string",
+          "semantics": "instant",
+          "aggregation": "last",
+          "meaning": "事件原始 JSON（扁平化后逐键写入）"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,2 @@
+# InfluxDB 2.x skill 依赖
+influxdb-client>=1.40.0

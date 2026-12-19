@@ -1,0 +1,1 @@
+import{aq as e}from"./index-UbjcgAWS.js";const t="/dev/api",c=(s={})=>e.get(`${t}/assets`,{params:s}),p=s=>e.post(`${t}/assets`,s),r=(s,a)=>e.put(`${t}/assets/${s}`,a),$=s=>e.delete(`${t}/assets/${s}`);export{p as c,$ as d,c as g,r as u};

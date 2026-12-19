@@ -1,0 +1,2 @@
+# TDengine 3.x skill 依赖（WebSocket 连接，无需本地 TDengine 客户端）
+taos-ws-py>=0.7.0

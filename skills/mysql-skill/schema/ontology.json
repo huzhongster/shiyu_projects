@@ -1,0 +1,846 @@
+{
+  "domain": "ontology",
+  "engine": "mysql",
+  "description": "本体知识库：实体/规则/关系/文档/导入任务",
+  "tables": {
+    "ontology_entities": {
+      "comment": "本体实体表（过程步骤/产品变体/失效模式/失效原因/失效后果/设备/缺陷/参数）",
+      "columns": [
+        {
+          "name": "id",
+          "type": "BIGINT",
+          "nullable": true,
+          "default": null,
+          "key": "PRI",
+          "auto_increment": true,
+          "extra": "",
+          "comment": "自增ID"
+        },
+        {
+          "name": "entity_id",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": null,
+          "key": "UNI",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "业务实体ID（如 STP-OP010 / FM-OP130-01 / CAU-OP130-01-02）"
+        },
+        {
+          "name": "entity_type",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "实体类型：step/variant/failure_mode/cause/effect/device/defect/parameter"
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(512)",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "实体名称（中文展示名）"
+        },
+        {
+          "name": "name_en",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "英文名"
+        },
+        {
+          "name": "description",
+          "type": "TEXT",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "描述"
+        },
+        {
+          "name": "properties",
+          "type": "JSON",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "扩展属性（sev/occ/detect/rpn/function/variants/effect 等）"
+        },
+        {
+          "name": "meta",
+          "type": "JSON",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "语义元数据（causeLayer/mappedStation/mappedDefect/specialClass 等）"
+        },
+        {
+          "name": "source",
+          "type": "VARCHAR(16)",
+          "nullable": false,
+          "default": "'manual'",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "来源：pfmea=解析产物 manual=人工录入 import=导入确认"
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(16)",
+          "nullable": false,
+          "default": "'pending'",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "状态：pending=待确认 confirmed=已确认"
+        },
+        {
+          "name": "doc_id",
+          "type": "BIGINT",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "来源导入文档ID（ontology_documents.id）"
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "创建时间"
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "key": "",
+          "auto_increment": false,
+          "extra": "on update CURRENT_TIMESTAMP",
+          "comment": "更新时间"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "uk_entity_id",
+          "columns": [
+            "entity_id"
+          ],
+          "unique": true,
+          "type": "unique"
+        },
+        {
+          "name": "idx_type_status",
+          "columns": [
+            "entity_type",
+            "status"
+          ],
+          "unique": false,
+          "type": "normal"
+        },
+        {
+          "name": "idx_source",
+          "columns": [
+            "source"
+          ],
+          "unique": false,
+          "type": "normal"
+        },
+        {
+          "name": "idx_doc",
+          "columns": [
+            "doc_id"
+          ],
+          "unique": false,
+          "type": "normal"
+        }
+      ],
+      "managed": true,
+      "ddl": "CREATE TABLE IF NOT EXISTS ontology_entities (\n    id           BIGINT AUTO_INCREMENT PRIMARY KEY COMMENT '自增ID',\n    entity_id    VARCHAR(64)  NOT NULL COMMENT '业务实体ID（如 STP-OP010 / FM-OP130-01 / CAU-OP130-01-02）',\n    entity_type  VARCHAR(32)  NOT NULL COMMENT '实体类型：step/variant/failure_mode/cause/effect/device/defect/parameter',\n    name         VARCHAR(512) NOT NULL COMMENT '实体名称（中文展示名）',\n    name_en      VARCHAR(512) DEFAULT NULL COMMENT '英文名',\n    description  TEXT         DEFAULT NULL COMMENT '描述',\n    properties   JSON         DEFAULT NULL COMMENT '扩展属性（sev/occ/detect/rpn/function/variants/effect 等）',\n    meta         JSON         DEFAULT NULL COMMENT '语义元数据（causeLayer/mappedStation/mappedDefect/specialClass 等）',\n    source       VARCHAR(16)  NOT NULL DEFAULT 'manual' COMMENT '来源：pfmea=解析产物 manual=人工录入 import=导入确认',\n    status       VARCHAR(16)  NOT NULL DEFAULT 'pending' COMMENT '状态：pending=待确认 confirmed=已确认',\n    doc_id       BIGINT       DEFAULT NULL COMMENT '来源导入文档ID（ontology_documents.id）',\n    created_at   TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',\n    updated_at   TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',\n    UNIQUE KEY uk_entity_id (entity_id),\n    KEY idx_type_status (entity_type, status),\n    KEY idx_source (source),\n    KEY idx_doc (doc_id)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci\nCOMMENT='本体实体表（过程步骤/产品变体/失效模式/失效原因/失效后果/设备/缺陷/参数）'",
+      "engine": "InnoDB"
+    },
+    "ontology_rules": {
+      "comment": "PFMEA 因果规则表（cause→failureMode→effect，S/O/D/RPN）",
+      "columns": [
+        {
+          "name": "id",
+          "type": "BIGINT",
+          "nullable": true,
+          "default": null,
+          "key": "PRI",
+          "auto_increment": true,
+          "extra": "",
+          "comment": "自增ID"
+        },
+        {
+          "name": "rule_id",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": null,
+          "key": "UNI",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "规则ID（如 RULE-OP130-01-02）"
+        },
+        {
+          "name": "step",
+          "type": "VARCHAR(32)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "过程步骤码（如 OP130）"
+        },
+        {
+          "name": "step_id",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "步骤实体ID（STP-OP130）"
+        },
+        {
+          "name": "cause_id",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "原因实体ID（CAU-...）"
+        },
+        {
+          "name": "cause",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "失效原因文本"
+        },
+        {
+          "name": "failure_mode_id",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "失效模式实体ID（FM-...）"
+        },
+        {
+          "name": "failure_mode",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "失效模式文本"
+        },
+        {
+          "name": "effect_id",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "失效后果实体ID（EFF-...）"
+        },
+        {
+          "name": "effect",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "失效后果文本"
+        },
+        {
+          "name": "sev",
+          "type": "INT",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "严重度 S（1-10）"
+        },
+        {
+          "name": "occ",
+          "type": "INT",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "频度 O（1-10）"
+        },
+        {
+          "name": "detect",
+          "type": "INT",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "探测度 D（1-10）"
+        },
+        {
+          "name": "rpn",
+          "type": "INT",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "风险优先数 RPN = S×O×D（自动计算）"
+        },
+        {
+          "name": "class",
+          "type": "VARCHAR(32)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "特殊特性等级（CC/KCC/SC/KPC）"
+        },
+        {
+          "name": "variants",
+          "type": "JSON",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "适用变体列表（如 [\"2nd_40IB\"]）"
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(16)",
+          "nullable": false,
+          "default": "'pending'",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "状态：pending/confirmed"
+        },
+        {
+          "name": "doc_id",
+          "type": "BIGINT",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "来源导入文档ID"
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "创建时间"
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "key": "",
+          "auto_increment": false,
+          "extra": "on update CURRENT_TIMESTAMP",
+          "comment": "更新时间"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "uk_rule_id",
+          "columns": [
+            "rule_id"
+          ],
+          "unique": true,
+          "type": "unique"
+        },
+        {
+          "name": "idx_step",
+          "columns": [
+            "step"
+          ],
+          "unique": false,
+          "type": "normal"
+        },
+        {
+          "name": "idx_status",
+          "columns": [
+            "status"
+          ],
+          "unique": false,
+          "type": "normal"
+        },
+        {
+          "name": "idx_rpn",
+          "columns": [
+            "rpn"
+          ],
+          "unique": false,
+          "type": "normal"
+        },
+        {
+          "name": "idx_doc",
+          "columns": [
+            "doc_id"
+          ],
+          "unique": false,
+          "type": "normal"
+        }
+      ],
+      "managed": true,
+      "ddl": "CREATE TABLE IF NOT EXISTS ontology_rules (\n    id              BIGINT AUTO_INCREMENT PRIMARY KEY COMMENT '自增ID',\n    rule_id         VARCHAR(64)  NOT NULL COMMENT '规则ID（如 RULE-OP130-01-02）',\n    step            VARCHAR(32)  DEFAULT NULL COMMENT '过程步骤码（如 OP130）',\n    step_id         VARCHAR(64)  DEFAULT NULL COMMENT '步骤实体ID（STP-OP130）',\n    cause_id        VARCHAR(64)  DEFAULT NULL COMMENT '原因实体ID（CAU-...）',\n    cause           VARCHAR(512) DEFAULT NULL COMMENT '失效原因文本',\n    failure_mode_id VARCHAR(64)  DEFAULT NULL COMMENT '失效模式实体ID（FM-...）',\n    failure_mode    VARCHAR(512) DEFAULT NULL COMMENT '失效模式文本',\n    effect_id       VARCHAR(64)  DEFAULT NULL COMMENT '失效后果实体ID（EFF-...）',\n    effect          VARCHAR(512) DEFAULT NULL COMMENT '失效后果文本',\n    sev             INT          DEFAULT NULL COMMENT '严重度 S（1-10）',\n    occ             INT          DEFAULT NULL COMMENT '频度 O（1-10）',\n    detect          INT          DEFAULT NULL COMMENT '探测度 D（1-10）',\n    rpn             INT          DEFAULT NULL COMMENT '风险优先数 RPN = S×O×D（自动计算）',\n    class           VARCHAR(32)  DEFAULT NULL COMMENT '特殊特性等级（CC/KCC/SC/KPC）',\n    variants        JSON         DEFAULT NULL COMMENT '适用变体列表（如 [\"2nd_40IB\"]）',\n    status          VARCHAR(16)  NOT NULL DEFAULT 'pending' COMMENT '状态：pending/confirmed',\n    doc_id          BIGINT       DEFAULT NULL COMMENT '来源导入文档ID',\n    created_at      TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',\n    updated_at      TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',\n    UNIQUE KEY uk_rule_id (rule_id),\n    KEY idx_step (step),\n    KEY idx_status (status),\n    KEY idx_rpn (rpn),\n    KEY idx_doc (doc_id)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci\nCOMMENT='PFMEA 因果规则表（cause→failureMode→effect，S/O/D/RPN）'",
+      "engine": "InnoDB"
+    },
+    "ontology_relationships": {
+      "comment": "本体实体关系表（源实体-谓词-目标实体）",
+      "columns": [
+        {
+          "name": "id",
+          "type": "BIGINT",
+          "nullable": true,
+          "default": null,
+          "key": "PRI",
+          "auto_increment": true,
+          "extra": "",
+          "comment": "自增ID"
+        },
+        {
+          "name": "rel_id",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": null,
+          "key": "UNI",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "关系ID（如 REL-STP-OP130-01）"
+        },
+        {
+          "name": "source_id",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "源实体ID"
+        },
+        {
+          "name": "target_id",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "目标实体ID"
+        },
+        {
+          "name": "predicate",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "关系谓词（causes/resultsIn/occursAt/controlledBy/preventedBy/detectedBy/appliesTo/mappedToStation/mappedToDefect）"
+        },
+        {
+          "name": "properties",
+          "type": "JSON",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "扩展属性"
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(16)",
+          "nullable": false,
+          "default": "'pending'",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "状态：pending/confirmed"
+        },
+        {
+          "name": "doc_id",
+          "type": "BIGINT",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "来源导入文档ID"
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "创建时间"
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "key": "",
+          "auto_increment": false,
+          "extra": "on update CURRENT_TIMESTAMP",
+          "comment": "更新时间"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "uk_rel_id",
+          "columns": [
+            "rel_id"
+          ],
+          "unique": true,
+          "type": "unique"
+        },
+        {
+          "name": "uk_src_tgt_pred",
+          "columns": [
+            "source_id",
+            "target_id",
+            "predicate"
+          ],
+          "unique": true,
+          "type": "unique"
+        },
+        {
+          "name": "idx_source",
+          "columns": [
+            "source_id"
+          ],
+          "unique": false,
+          "type": "normal"
+        },
+        {
+          "name": "idx_target",
+          "columns": [
+            "target_id"
+          ],
+          "unique": false,
+          "type": "normal"
+        },
+        {
+          "name": "idx_predicate",
+          "columns": [
+            "predicate"
+          ],
+          "unique": false,
+          "type": "normal"
+        },
+        {
+          "name": "idx_doc",
+          "columns": [
+            "doc_id"
+          ],
+          "unique": false,
+          "type": "normal"
+        }
+      ],
+      "managed": true,
+      "ddl": "CREATE TABLE IF NOT EXISTS ontology_relationships (\n    id          BIGINT AUTO_INCREMENT PRIMARY KEY COMMENT '自增ID',\n    rel_id      VARCHAR(64) NOT NULL COMMENT '关系ID（如 REL-STP-OP130-01）',\n    source_id   VARCHAR(64) NOT NULL COMMENT '源实体ID',\n    target_id   VARCHAR(64) NOT NULL COMMENT '目标实体ID',\n    predicate   VARCHAR(32) NOT NULL COMMENT '关系谓词（causes/resultsIn/occursAt/controlledBy/preventedBy/detectedBy/appliesTo/mappedToStation/mappedToDefect）',\n    properties  JSON        DEFAULT NULL COMMENT '扩展属性',\n    status      VARCHAR(16) NOT NULL DEFAULT 'pending' COMMENT '状态：pending/confirmed',\n    doc_id      BIGINT      DEFAULT NULL COMMENT '来源导入文档ID',\n    created_at  TIMESTAMP   NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',\n    updated_at  TIMESTAMP   NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',\n    UNIQUE KEY uk_rel_id (rel_id),\n    UNIQUE KEY uk_src_tgt_pred (source_id, target_id, predicate),\n    KEY idx_source (source_id),\n    KEY idx_target (target_id),\n    KEY idx_predicate (predicate),\n    KEY idx_doc (doc_id)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci\nCOMMENT='本体实体关系表（源实体-谓词-目标实体）'",
+      "engine": "InnoDB"
+    },
+    "ontology_documents": {
+      "comment": "本体导入原始文档表（.xls/.xlsx 及解析/建模结果）",
+      "columns": [
+        {
+          "name": "id",
+          "type": "BIGINT",
+          "nullable": true,
+          "default": null,
+          "key": "PRI",
+          "auto_increment": true,
+          "extra": "",
+          "comment": "自增ID"
+        },
+        {
+          "name": "doc_id",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": null,
+          "key": "UNI",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "文档ID（uuid）"
+        },
+        {
+          "name": "file_name",
+          "type": "VARCHAR(255)",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "原始文件名"
+        },
+        {
+          "name": "file_path",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "存储路径（相对项目根）"
+        },
+        {
+          "name": "file_type",
+          "type": "VARCHAR(16)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "文件类型：xls/xlsx/其他"
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(16)",
+          "nullable": false,
+          "default": "'uploaded'",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "状态流转：uploaded→drafted→ai_drafted→confirmed / failed"
+        },
+        {
+          "name": "draft",
+          "type": "JSON",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "本地解析出的结构化知识库（kb）"
+        },
+        {
+          "name": "ai_modeling",
+          "type": "JSON",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "LLM 建模建议（实体映射/关系补全/分类修正）"
+        },
+        {
+          "name": "error",
+          "type": "VARCHAR(1000)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "失败原因"
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "创建时间"
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "key": "",
+          "auto_increment": false,
+          "extra": "on update CURRENT_TIMESTAMP",
+          "comment": "更新时间"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "uk_doc_id",
+          "columns": [
+            "doc_id"
+          ],
+          "unique": true,
+          "type": "unique"
+        },
+        {
+          "name": "idx_status",
+          "columns": [
+            "status"
+          ],
+          "unique": false,
+          "type": "normal"
+        }
+      ],
+      "managed": true,
+      "ddl": "CREATE TABLE IF NOT EXISTS ontology_documents (\n    id           BIGINT AUTO_INCREMENT PRIMARY KEY COMMENT '自增ID',\n    doc_id       VARCHAR(64)  NOT NULL COMMENT '文档ID（uuid）',\n    file_name    VARCHAR(255) NOT NULL COMMENT '原始文件名',\n    file_path    VARCHAR(512) DEFAULT NULL COMMENT '存储路径（相对项目根）',\n    file_type    VARCHAR(16)  DEFAULT NULL COMMENT '文件类型：xls/xlsx/其他',\n    status       VARCHAR(16)  NOT NULL DEFAULT 'uploaded'\n                       COMMENT '状态流转：uploaded→drafted→ai_drafted→confirmed / failed',\n    draft        JSON         DEFAULT NULL COMMENT '本地解析出的结构化知识库（kb）',\n    ai_modeling  JSON         DEFAULT NULL COMMENT 'LLM 建模建议（实体映射/关系补全/分类修正）',\n    error        VARCHAR(1000) DEFAULT NULL COMMENT '失败原因',\n    created_at   TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',\n    updated_at   TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',\n    UNIQUE KEY uk_doc_id (doc_id),\n    KEY idx_status (status)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci\nCOMMENT='本体导入原始文档表（.xls/.xlsx 及解析/建模结果）'",
+      "engine": "InnoDB"
+    },
+    "ontology_import_jobs": {
+      "comment": "本体导入流水线任务表（parse/llm_model/confirm）",
+      "columns": [
+        {
+          "name": "id",
+          "type": "BIGINT",
+          "nullable": true,
+          "default": null,
+          "key": "PRI",
+          "auto_increment": true,
+          "extra": "",
+          "comment": "自增ID"
+        },
+        {
+          "name": "job_id",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": null,
+          "key": "UNI",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "任务ID（uuid）"
+        },
+        {
+          "name": "doc_id",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "关联文档ID"
+        },
+        {
+          "name": "job_type",
+          "type": "VARCHAR(16)",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "任务类型：parse/llm_model/confirm"
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(16)",
+          "nullable": false,
+          "default": "'running'",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "状态：running/success/failed"
+        },
+        {
+          "name": "detail",
+          "type": "JSON",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "结果摘要（条数/耗时等）"
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "创建时间"
+        },
+        {
+          "name": "finished_at",
+          "type": "DATETIME",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "完成时间"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "uk_job_id",
+          "columns": [
+            "job_id"
+          ],
+          "unique": true,
+          "type": "unique"
+        },
+        {
+          "name": "idx_doc",
+          "columns": [
+            "doc_id"
+          ],
+          "unique": false,
+          "type": "normal"
+        },
+        {
+          "name": "idx_status",
+          "columns": [
+            "status"
+          ],
+          "unique": false,
+          "type": "normal"
+        }
+      ],
+      "managed": true,
+      "ddl": "CREATE TABLE IF NOT EXISTS ontology_import_jobs (\n    id          BIGINT AUTO_INCREMENT PRIMARY KEY COMMENT '自增ID',\n    job_id      VARCHAR(64) NOT NULL COMMENT '任务ID（uuid）',\n    doc_id      VARCHAR(64) DEFAULT NULL COMMENT '关联文档ID',\n    job_type    VARCHAR(16) NOT NULL COMMENT '任务类型：parse/llm_model/confirm',\n    status      VARCHAR(16) NOT NULL DEFAULT 'running' COMMENT '状态：running/success/failed',\n    detail      JSON        DEFAULT NULL COMMENT '结果摘要（条数/耗时等）',\n    created_at  TIMESTAMP   NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',\n    finished_at DATETIME    DEFAULT NULL COMMENT '完成时间',\n    UNIQUE KEY uk_job_id (job_id),\n    KEY idx_doc (doc_id),\n    KEY idx_status (status)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci\nCOMMENT='本体导入流水线任务表（parse/llm_model/confirm）'",
+      "engine": "InnoDB"
+    }
+  },
+  "_meta": {
+    "description": "MySQL schema 真相源。ddl 字段与源码内联常量逐字节等价，重构 models 时通过 db_schema.get_table_ddl() 取用。",
+    "generated_from": [
+      "ontology_control/ontology_models.py"
+    ]
+  }
+}

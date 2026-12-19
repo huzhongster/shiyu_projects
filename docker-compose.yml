@@ -1,0 +1,247 @@
+# DeepAgent PLC — Docker Compose 一键启动
+# 用法（Windows / Linux / macOS 通用）：
+#   1) cp .env.example .env    # 按需修改数据库 / InfluxDB / LLM 等连接信息
+#   2) docker compose up -d --build
+# 访问：
+#   前端入口  http://localhost:8001/        （nginx 反代，/dev/ 前缀转发到后端）
+#   健康检查  http://localhost:8000/health   （后端应用服务，直连）
+#   API 文档  http://localhost:8000/docs
+#   TDengine  http://localhost:6060/        （taosExplorer 可视化；应用/技能连接走 6041 WebSocket）
+
+services:
+  # ── MySQL 8.0（应用依赖的关系型数据库）──
+  mysql:
+    image: mysql:8.0
+    pull_policy: never
+    container_name: deepagent-plc-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-123456}
+      MYSQL_DATABASE: ${PLC_DB_NAME:-testdb}
+    ports:
+      - "${MYSQL_PORT:-3306}:3306"
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --default-authentication-plugin=mysql_native_password
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h127.0.0.1 -uroot -p$${MYSQL_ROOT_PASSWORD} --silent || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+      start_period: 30s
+    logging:
+      driver: json-file
+      options:
+        max-size: "50m"
+        max-file: "3"
+
+  # ── InfluxDB 2.7（应用依赖的时序数据库）──
+  influxdb:
+    image: influxdb:2.7
+    pull_policy: never
+    container_name: deepagent-plc-influxdb
+    restart: unless-stopped
+    environment:
+      DOCKER_INFLUXDB_INIT_MODE: setup
+      DOCKER_INFLUXDB_INIT_USERNAME: ${INFLUXDB_ADMIN_USER:-admin}
+      DOCKER_INFLUXDB_INIT_PASSWORD: ${INFLUXDB_ADMIN_PASSWORD:-Admin123!}
+      DOCKER_INFLUXDB_INIT_ORG: ${INFLUXDB_ORG:-shiyu}
+      DOCKER_INFLUXDB_INIT_BUCKET: ${INFLUXDB_BUCKET:-shiyu}
+      DOCKER_INFLUXDB_INIT_ADMIN_TOKEN: ${INFLUXDB_TOKEN:-}
+    ports:
+      - "${INFLUXDB_PORT:-8086}:8086"
+    volumes:
+      # 数据目录：默认用命名卷 influxdb_data；如需挂载到宿主机，在 .env 里设置：
+      #   Windows Server(WSL2)：INFLUXDB_DATA_PATH=/mnt/d/influxdb/influxdb_data
+      #   Linux：               INFLUXDB_DATA_PATH=/data/influxdb
+      # 注意：Windows Server 用 WSL2 跑 Docker 时 D 盘自动挂载为 /mnt/d，无需 File Sharing；
+      #       若用 Docker Desktop 且写 D:/ 路径，才需在 Settings → File Sharing 共享对应盘符
+      - ${INFLUXDB_DATA_PATH:-influxdb_data}:/var/lib/influxdb2
+      # 配置目录：默认用命名卷 influxdb_config；如需挂载到宿主机，在 .env 里设置：
+      #   Windows Server(WSL2)：INFLUXDB_CONFIG_PATH=/mnt/d/influxdb/influxdb_config
+      #   Linux：               INFLUXDB_CONFIG_PATH=/data/influxdb/config
+      - ${INFLUXDB_CONFIG_PATH:-influxdb_config}:/etc/influxdb2
+    healthcheck:
+      test: ["CMD-SHELL", "influx ping || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+      start_period: 30s
+    logging:
+      driver: json-file
+      options:
+        max-size: "50m"
+        max-file: "3"
+
+  # ── TDengine 3.4（高性能时序库，tdengine-skill 使用；WebSocket 6041 连接，无需本地客户端）──
+  tdengine:
+    image: tdengine/tsdb:latest
+    pull_policy: never
+    container_name: deepagent-plc-tdengine
+    restart: unless-stopped
+    environment:
+      - TZ=Asia/Shanghai
+    ports:
+      - "${TDENGINE_PORT:-6041}:6041"          # taosAdapter：WebSocket/REST（应用与技能走这里）
+      - "${TDENGINE_NATIVE_PORT:-6030}:6030"   # 原生连接（可选，需本地客户端）
+      - "${TDENGINE_EXPLORER_PORT:-6060}:6060" # taosExplorer Web 面板（可选）
+    volumes:
+      # 数据/日志目录：默认命名卷；需落宿主机时在 .env 设置（跨平台规则同 InfluxDB）：
+      #   Windows Server(WSL2)：TDENGINE_DATA_PATH=/mnt/d/tdengine/data
+      #   Linux：               TDENGINE_DATA_PATH=/data/tdengine/data
+      - ${TDENGINE_DATA_PATH:-tdengine_data}:/var/lib/taos
+      - ${TDENGINE_LOG_PATH:-tdengine_log}:/var/log/taos
+    healthcheck:
+      # taosAdapter 探活端点（镜像内自带 curl，无需鉴权）
+      test: ["CMD-SHELL", "curl -sf http://127.0.0.1:6041/-/ping || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+      start_period: 30s
+    logging:
+      driver: json-file
+      options:
+        max-size: "50m"
+        max-file: "3"
+
+  # ── 应用服务 ──
+  deepagent-plc:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: deepagent-plc:latest
+    pull_policy: never
+    container_name: deepagent-plc
+    restart: unless-stopped
+    ports:
+      # 应用服务默认只监听回环地址，公网入口走 nginx（8001）。
+      # 需直连时在 .env 里设 APP_BIND_HOST=0.0.0.0
+      - "${APP_BIND_HOST:-127.0.0.1}:${APP_PORT:-8000}:8000"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      influxdb:
+        condition: service_healthy
+      tdengine:
+        condition: service_healthy
+    # Linux 下让容器可通过 host.docker.internal 访问宿主机
+    # （默认已内置 MySQL/InfluxDB/Redis，此处仅在需要直连宿主机外部服务时使用）
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      - RUN_IN_FOREGROUND=1
+      # 对外基础 URL：本地 localhost；对外部署改成公网地址
+      - PUBLIC_BASE_URL=${PUBLIC_BASE_URL:-http://localhost:8000}
+
+      # ── 安全密钥（JWT 签名 / 密码盐值，生产务必改成随机长字符串）──
+      - JWT_SECRET=${JWT_SECRET:-}
+      - JWT_EXPIRE_HOURS=${JWT_EXPIRE_HOURS:-24}
+      - PASSWORD_SALT=${PASSWORD_SALT:-}
+
+      # ── MySQL 连接（对应 MYSQL_HOST/PORT/USER/PASSWORD/DB）──
+      - PLC_DB_HOST=${PLC_DB_HOST:-mysql}
+      - PLC_DB_PORT=${PLC_DB_PORT:-3306}
+      - PLC_DB_USER=${PLC_DB_USER:-root}
+      - PLC_DB_PASSWORD=${PLC_DB_PASSWORD:-123456}
+      - PLC_DB_NAME=${PLC_DB_NAME:-testdb}
+
+      # ── InfluxDB 2.x 连接（token + org 鉴权，默认连内置 influxdb 服务）──
+      - INFLUXDB_URL=${INFLUXDB_URL:-http://influxdb:8086}
+      - INFLUXDB_TOKEN=${INFLUXDB_TOKEN:-}
+      - INFLUXDB_ORG=${INFLUXDB_ORG:-shiyu}
+      - INFLUXDB_BUCKET=${INFLUXDB_BUCKET:-shiyu}
+      - INFLUXDB_TIMEOUT=${INFLUXDB_TIMEOUT:-20000}
+
+      # ── TDengine 3.4 连接（tdengine-skill 技能；WebSocket 连接无需本地客户端）──
+      - TD_HOST=${TD_HOST:-tdengine}
+      - TD_PORT=${TD_PORT:-6041}
+      - TD_USER=${TD_USER:-root}
+      - TD_PASSWORD=${TD_PASSWORD:-taosdata}
+      - TD_TIMEZONE=${TD_TIMEZONE:-Asia/Shanghai}
+
+      # ── 大模型 / LLM（覆盖 config/llm_config.json）──
+      - LLM_MODEL=${LLM_MODEL:-}
+      - LLM_BASE_URL=${LLM_BASE_URL:-}
+      - LLM_API_KEY=${LLM_API_KEY:-}
+      - LLM_TEMPERATURE=${LLM_TEMPERATURE:-}
+      - LLM_MAX_TOKENS=${LLM_MAX_TOKENS:-}
+
+      # ── SMTP 邮件（密码走环境变量，不落盘）──
+      - SMTP_HOST=${SMTP_HOST:-}
+      - SMTP_PORT=${SMTP_PORT:-465}
+      - SMTP_USE_SSL=${SMTP_USE_SSL:-true}
+      - SMTP_SENDER=${SMTP_SENDER:-}
+      - SMTP_SENDER_NAME=${SMTP_SENDER_NAME:-}
+      - SMTP_USERNAME=${SMTP_USERNAME:-}
+      - SMTP_PASSWORD=${SMTP_PASSWORD:-}
+
+      # ── Redis（短信验证码缓存，随容器内置启动）──
+      - REDIS_HOST=${REDIS_HOST:-127.0.0.1}
+      - REDIS_PORT=${REDIS_PORT:-6379}
+      - REDIS_DB=${REDIS_DB:-0}
+      - REDIS_PASSWORD=${REDIS_PASSWORD:-}
+      # 短信验证码有效期（秒）
+      - SMS_CODE_TTL=${SMS_CODE_TTL:-300}
+
+      # ── 阿里云短信 ──
+      - ALIBABA_ACCESS_KEY_ID=${ALIBABA_ACCESS_KEY_ID:-}
+      - ALIBABA_ACCESS_KEY_SECRET=${ALIBABA_ACCESS_KEY_SECRET:-}
+      - ALIBABA_SIGN_NAME=${ALIBABA_SIGN_NAME:-}
+      - ALIBABA_TEMPLATE_CODE=${ALIBABA_TEMPLATE_CODE:-}
+      - ALIBABA_TEMPLATE_PARAM_KEY=${ALIBABA_TEMPLATE_PARAM_KEY:-code}
+      - ALIBABA_USE_CREDENTIAL_CLIENT=${ALIBABA_USE_CREDENTIAL_CLIENT:-false}
+
+      # 以下监控开关按需覆盖（默认值已由 start_monitor.sh 提供）
+      # - SCM_MONITOR_ENABLED=1
+      # - QUALITY_MONITOR_ENABLED=1
+      # - METRIC_THRESHOLD_MONITOR_ENABLED=1
+      # - DOWNTIME_MONITOR_ENABLED=1
+    # 数据与日志持久化：默认命名卷（重启/重建容器不丢数据）；
+    # 需落宿主机目录时在 .env 设 APP_DATA_PATH / APP_LOG_PATH（如 /data/plc/data）
+    volumes:
+      - ${APP_DATA_PATH:-app_data}:/app/data
+      - ${APP_LOG_PATH:-app_log}:/app/log
+    healthcheck:
+      # 镜像基于 python:3.12-slim，未装 curl，用标准库探活
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=5).status == 200 else 1)"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 90s
+    logging:
+      driver: json-file
+      options:
+        max-size: "50m"
+        max-file: "3"
+
+  # ── 前端 + Nginx 反向代理（对外唯一入口 8001）──
+  nginx:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.nginx
+    image: deepagent-plc-nginx:latest
+    pull_policy: never
+    container_name: deepagent-plc-nginx
+    restart: unless-stopped
+    ports:
+      - "${NGINX_PORT:-8001}:8001"
+    depends_on:
+      deepagent-plc:
+        condition: service_healthy
+    logging:
+      driver: json-file
+      options:
+        max-size: "50m"
+        max-file: "3"
+
+volumes:
+  mysql_data:
+  influxdb_data:
+  influxdb_config:
+  tdengine_data:
+  tdengine_log:
+  app_data:
+  app_log:

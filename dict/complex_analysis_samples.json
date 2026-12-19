@@ -1,0 +1,302 @@
+[
+  {
+    "id": 1,
+    "domain": "生产节拍",
+    "difficulty": "复杂",
+    "input": "分析2025年5月中V12-偏移拍照工站的节拍时间是否存在突然变慢的变点，找出变点发生的时间",
+    "analysis_type": "变点检测(Change Point Detection)",
+    "required_tables": ["production_cycles"],
+    "reason_sql_insufficient": "SQL的聚合函数只能得到整体统计量，无法识别时间序列中的结构性突变点。需要通过PELT或Binary Segmentation等变点检测算法，对duration_ms时间序列进行分段，找到均值或方差发生显著变化的时间点。",
+    "output_description": "返回变点时间列表、每个变点前后的平均节拍时间对比、变点置信度"
+  },
+  {
+    "id": 2,
+    "domain": "生产节拍",
+    "difficulty": "复杂",
+    "input": "对比2025年5月中工作日和周末各工站的节拍时间是否有显著差异",
+    "analysis_type": "假设检验(t-test / Mann-Whitney U)",
+    "required_tables": ["production_cycles"],
+    "reason_sql_insufficient": "SQL可以按天分组计算均值，但无法判断两组数据的差异是否具有统计显著性。需要先根据日期判断工作日/周末，然后对两组duration_ms进行正态性检验，选择t检验或Mann-Whitney U检验，返回p值和效应量。",
+    "output_description": "每个工站的工作日vs周末节拍均值、p值、是否显著差异的结论"
+  },
+  {
+    "id": 3,
+    "domain": "生产节拍",
+    "difficulty": "复杂",
+    "input": "找出2025年5月中导致整条产线节拍变慢的瓶颈工站，并分析瓶颈是否随时间转移",
+    "analysis_type": "瓶颈识别与动态分析",
+    "required_tables": ["production_cycles"],
+    "reason_sql_insufficient": "瓶颈工站不是简单的'平均耗时最长'，需要按天计算每个工站耗时占整体节拍的贡献率，结合波动率识别真正的瓶颈。还需要分析瓶颈是否在不同工站之间切换，SQL无法做这种多步骤的动态排名和转移分析。",
+    "output_description": "每天的瓶颈工站排名、瓶颈转移矩阵、各工站瓶颈天数统计"
+  },
+  {
+    "id": 4,
+    "domain": "视觉质量",
+    "difficulty": "复杂",
+    "input": "分析2025年5月V12-偏移拍照的偏移量(vp_offset_x, vp_offset_y)是否存在持续漂移趋势，并预测何时会超出允许范围",
+    "analysis_type": "趋势分析与线性回归预测",
+    "required_tables": ["production_cycles"],
+    "reason_sql_insufficient": "SQL可以对偏移量求均值和标准差，但无法做线性回归拟合漂移趋势、计算漂移速率、预测未来值。需要按时间序列对偏移量做OLS线性回归，拟合趋势线，根据斜率和当前值推算超出阈值的时间点。",
+    "output_description": "X/Y方向的漂移速率(mm/天)、趋势线方程、预测超出阈值日期、趋势可视化数据"
+  },
+  {
+    "id": 5,
+    "domain": "视觉质量",
+    "difficulty": "复杂",
+    "input": "分析V11-基准拍照和V12-偏移拍照两个工站的偏移量是否存在相关性，即基准拍照的偏差是否会传导到偏移拍照",
+    "analysis_type": "相关性分析与传导效应",
+    "required_tables": ["production_cycles"],
+    "reason_sql_insufficient": "SQL无法计算皮尔逊或斯皮尔曼相关系数。需要按SN匹配同一产品在V11和V12的偏移量，形成配对数据，然后计算相关系数矩阵（包括X、Y、A三个方向），并做显著性检验判断传导效应是否存在。",
+    "output_description": "V11→V12各方向相关系数矩阵、p值、散点图数据、传导效应评估结论"
+  },
+  {
+    "id": 6,
+    "domain": "视觉质量",
+    "difficulty": "复杂",
+    "input": "分析2025年5月NG率异常升高的根本原因：是因为偏移量偏大、还是有特定相机频繁出错、还是某些产品型号更容易NG",
+    "analysis_type": "根因分析(Root Cause Analysis)",
+    "required_tables": ["production_cycles"],
+    "reason_sql_insufficient": "根因分析需要多维度交叉分析：按工站×偏移类型×相机(error_step)×产品型号×时间维度分别计算NG贡献率，然后通过贡献度分解找出最主要的驱动因素。这是一个多步骤钻取分析过程，SQL需要多次手动查询组合，无法自动化。",
+    "output_description": "各维度NG贡献率排名、主要根因排序、根因解释组合"
+  },
+  {
+    "id": 7,
+    "domain": "视觉质量",
+    "difficulty": "复杂",
+    "input": "对比不同偏移类型(vp_offset_type=1正常 vs vp_offset_type=2异常)下，各工站的节拍时间、NG率、机器人坐标精度是否有系统性差异",
+    "analysis_type": "多维度对比分析与效应量评估",
+    "required_tables": ["production_cycles"],
+    "reason_sql_insufficient": "SQL可以分组统计均值，但无法判断差异是否统计显著，也无法计算效应量(Cohen's d)。需要按offset_type分组，对duration_ms、robot坐标标准差等多个指标分别做假设检验，计算效应量，综合评估偏移异常的系统性影响。",
+    "output_description": "各指标在正常/异常偏移下的对比表、效应量、统计显著性标记"
+  },
+  {
+    "id": 8,
+    "domain": "视觉质量",
+    "difficulty": "复杂",
+    "input": "按小时分析2025年5月中视觉检测NG率的时间分布规律，判断是否存在特定的高风险时段",
+    "analysis_type": "时间模式挖掘(Time-of-Day Pattern)",
+    "required_tables": ["production_cycles"],
+    "reason_sql_insufficient": "SQL可以按小时分组统计NG率，但无法判断某个时段的NG率是否显著偏离整体均值。需要计算每小时的NG率置信区间，通过统计检验找出异常时段，并分析该时段的生产特征（如是否在换班后、是否在设备刚启动时）。",
+    "output_description": "24小时NG率分布、异常时段标记、时段特征分析"
+  },
+  {
+    "id": 9,
+    "domain": "扫码追溯",
+    "difficulty": "复杂",
+    "input": "分析扫码失败(nResult=1)是否存在时间上的聚集效应(clustering)，即扫码失败是否倾向于在连续短时间内集中爆发",
+    "analysis_type": "事件聚集性分析(Clustering / Ripley's K)",
+    "required_tables": ["production_cycles"],
+    "reason_sql_insufficient": "判断事件聚集性不能简单统计数量，需要分析事件间的时间间隔分布。如果扫码失败是随机独立的，间隔应服从指数分布。需要计算相邻失败事件的时间间隔，拟合指数分布做KS检验，或使用Ripley's K函数判断聚集性。",
+    "output_description": "失败间隔分布图数据、聚集性检验结果、聚集时段识别"
+  },
+  {
+    "id": 10,
+    "domain": "扫码追溯",
+    "difficulty": "复杂",
+    "input": "分析哪些产品SN的扫码失败率异常高，并判断是否存在特定SN格式（如特定前缀）更容易扫码失败",
+    "analysis_type": "异常SN识别与模式挖掘",
+    "required_tables": ["production_cycles"],
+    "reason_sql_insufficient": "SQL可以统计每个SN的失败次数，但无法自动识别'异常高'的阈值（需要统计建模如3-sigma或IQR），也无法对SN字符串做模式提取（如前缀、长度、字符类型分析）。需要用正则提取SN特征，然后分析哪些SN特征组合与高失败率相关。",
+    "output_description": "异常高失败率SN列表、SN特征模式分析、模式与失败率关联度"
+  },
+  {
+    "id": 11,
+    "domain": "设备健康",
+    "difficulty": "复杂",
+    "input": "分析各工站机器人的重复定位精度是否存在退化趋势，判断是否需要提前维护",
+    "analysis_type": "精度退化趋势检测",
+    "required_tables": ["production_cycles"],
+    "reason_sql_insufficient": "SQL可以计算整体标准差，但无法按天计算精度的滑动窗口变化趋势。需要按天计算robot_x/y/z的3D综合标准差(总3D sigma)，然后对每日sigma做Mann-Kendall趋势检验，判断是否存在单调上升（精度退化）趋势，并结合趋势斜率预估超越警戒线的时间。",
+    "output_description": "各工站3D sigma日趋势、Mann-Kendall检验结果、退化速率、预估维护时间窗口"
+  },
+  {
+    "id": 12,
+    "domain": "设备健康",
+    "difficulty": "复杂",
+    "input": "分析PLC断开连接事件的发生频率是否有上升趋势，以及断开事件与哪些生产特征相关（如特定工站、特定时段、连续运行时长）",
+    "analysis_type": "事件频率趋势分析与关联挖掘",
+    "required_tables": ["system_events", "production_cycles"],
+    "reason_sql_insufficient": "SQL可以统计plc_disconnect事件的每日数量，但无法做趋势检验判断频率是否在上升。也无法自动关联断开前后的生产数据特征。需要提取每次断开前N分钟的生产数据快照，多维分析断开前的共性特征，判断触发条件。",
+    "output_description": "PLC断开频率趋势图数据、断开前生产特征画像、潜在触发条件排序"
+  },
+  {
+    "id": 13,
+    "domain": "设备健康",
+    "difficulty": "复杂",
+    "input": "统计系统在线/离线的完整周期，计算每次在线运行的持续时长和离线时长，分析是否存在运行时长越来越短的趋势",
+    "analysis_type": "运行周期提取与趋势分析",
+    "required_tables": ["system_events"],
+    "reason_sql_insufficient": "虽然SQL可以用自连接配对online/offline事件（如样本#25），但当online/offline事件数量不对称或出现连续的online/offline时，配对逻辑会出错。需要状态机算法正确识别每个运行周期，然后分析运行时长的时间序列趋势。",
+    "output_description": "每次在线运行起止时间和持续时长、运行时长趋势图数据、异常短运行周期标记"
+  },
+  {
+    "id": 14,
+    "domain": "设备健康",
+    "difficulty": "复杂",
+    "input": "综合评估2025年5月整条产线的设备健康度评分，考虑机器人精度、PLC稳定性、视觉检测一致性三个维度的加权打分",
+    "analysis_type": "多维度健康度综合评分",
+    "required_tables": ["production_cycles", "system_events"],
+    "reason_sql_insufficient": "健康度评分需要：1)对每个维度计算标准化得分（如机器人精度用近期sigma与历史基线sigma的比值）；2)根据业务重要性设定权重；3)加权合成总分。这是一个多步骤的归一化+加权计算过程，SQL写成一个查询会极其复杂且不可维护。",
+    "output_description": "三维度分项得分、综合健康度评分、扣分项明细、健康度变化趋势"
+  },
+  {
+    "id": 15,
+    "domain": "产能效率",
+    "difficulty": "复杂",
+    "input": "分析2025年5月每日产能的波动规律，拆解产能波动的构成因素：哪些来自节拍变化、哪些来自设备停机、哪些来自NG返工",
+    "analysis_type": "产能波动分解(Decomposition)",
+    "required_tables": ["production_cycles", "system_events"],
+    "reason_sql_insufficient": "产能波动因素分解需要：1)建立日产能的基准模型；2)计算每日实际与基准的偏差；3)将偏差归因到节拍变慢、有效运行时间减少、良率下降三个因素。这需要多步计算和乘法分解模型，SQL无法表达这种结构化的归因逻辑。",
+    "output_description": "日产能波动分解表（总量+三因素贡献）、各因素影响占比、主要波动来源"
+  },
+  {
+    "id": 16,
+    "domain": "产能效率",
+    "difficulty": "复杂",
+    "input": "计算2025年5月产线的综合OEE（设备综合效率），并分析OEE的三个构成指标（可用性、性能、质量）中哪个是短板",
+    "analysis_type": "OEE计算与短板分析",
+    "required_tables": ["production_cycles", "system_events"],
+    "reason_sql_insufficient": "OEE计算需要：可用性=（计划运行时间-停机时间）/计划运行时间；性能=（实际产量×理想节拍）/运行时间；质量=合格品/总产量。计划运行时间和理想节拍需要从数据中推断或外部配置，停机时间需要从system_events中提取，这是一个多源数据融合的计算过程。",
+    "output_description": "每日OEE及三个子指标、OEE趋势图数据、短板指标分析、改进建议"
+  },
+  {
+    "id": 17,
+    "domain": "产能效率",
+    "difficulty": "复杂",
+    "input": "分析人工复检(manual_reinspect=1)对整体生产效率的影响程度：复检耗时占总生产时间的比例、复检后判定NG的比例、复检是否集中在某些工站或产品",
+    "analysis_type": "复检影响量化分析",
+    "required_tables": ["production_cycles"],
+    "reason_sql_insufficient": "SQL可以统计复检次数和平均耗时，但无法计算复检的机会成本（如果不复检，这些时间可以多生产多少产品），也无法做复检的多维度交叉画像。需要计算复检时间占比、机会成本换算、按工站/产品/时段的多维复检特征分析。",
+    "output_description": "复检时间占比、机会成本估算（损失的产能）、复检多维特征分析"
+  },
+  {
+    "id": 18,
+    "domain": "产能效率",
+    "difficulty": "复杂",
+    "input": "分析2025年5月中产品型号切换(nFuncNo变化或recipe切换)对生产效率的影响：切换后多长时间产能恢复到正常水平",
+    "analysis_type": "切换影响分析与恢复时间估计",
+    "required_tables": ["production_cycles", "system_events"],
+    "reason_sql_insufficient": "需要：1)从system_events中识别recipe切换事件；2)以切换时刻为分界，分析切换前后各时段的产能变化；3)使用分段回归或CUSUM方法估计产能恢复到稳态的时间点。这涉及事件时间对齐、分段建模等复杂操作。",
+    "output_description": "每次切换的时间点、切换前后产能对比、恢复时间估计、切换影响量化"
+  },
+  {
+    "id": 19,
+    "domain": "异常检测",
+    "difficulty": "复杂",
+    "input": "使用统计方法自动检测2025年5月中所有工站节拍时间的异常值，区分真正的异常和正常的生产波动",
+    "analysis_type": "统计异常检测(3-sigma / IQR / MAD)",
+    "required_tables": ["production_cycles"],
+    "reason_sql_insufficient": "SQL可以找出大于某个固定阈值的记录，但阈值应该是数据驱动的。需要按工站分别建模：先剔除已知异常，计算正常分布，再用3σ/IQR/MAD等方法标记异常点。不同工站的正常节拍范围不同，需要自适应阈值。",
+    "output_description": "各工站异常点列表、异常判定依据、异常严重程度分级"
+  },
+  {
+    "id": 20,
+    "domain": "异常检测",
+    "difficulty": "复杂",
+    "input": "检测2025年5月是否存在连续NG事件的异常模式：连续多少次NG算异常、哪些工站更容易出现连续NG、连续NG后是否伴随设备事件",
+    "analysis_type": "连续事件模式检测与关联分析",
+    "required_tables": ["production_cycles", "system_events"],
+    "reason_sql_insufficient": "SQL查询连续事件非常困难（需要窗口函数和递归CTE，且跨天边界处理复杂）。需要按工站按时间排序，用游标扫描算法检测连续NG段，统计连续长度分布，设定异常阈值（如超过99分位数的连续长度），并关联附近的系统事件。",
+    "output_description": "连续NG事件段列表、连续长度分布、异常连续NG标记、关联系统事件"
+  },
+  {
+    "id": 21,
+    "domain": "异常检测",
+    "difficulty": "复杂",
+    "input": "分析V12-偏移拍照的偏移量是否存在多维异常：同时考虑vp_offset_x、vp_offset_y、vp_offset_a三个维度的联合分布异常",
+    "analysis_type": "多维异常检测(Multi-dimensional Outlier Detection)",
+    "required_tables": ["production_cycles"],
+    "reason_sql_insufficient": "SQL只能单维度判断（如x>某阈值 OR y>某阈值），无法识别多维联合分布中的异常。一个点在X和Y方向分别都在正常范围，但(X,Y)组合可能非常罕见。需要Mahalanobis距离、孤立森林或LOF等多元异常检测算法。",
+    "output_description": "多维异常点列表、马氏距离排序、异常点三维可视化数据"
+  },
+  {
+    "id": 22,
+    "domain": "异常检测",
+    "difficulty": "复杂",
+    "input": "从system_events中提取所有异常事件序列，分析不同事件类型之间的时序因果关系：哪些事件倾向于在另一些事件之后发生",
+    "analysis_type": "事件序列因果分析(Granger Causality / Association Rule)",
+    "required_tables": ["system_events"],
+    "reason_sql_insufficient": "事件因果关系分析需要：1)构建事件时间序列；2)计算事件间的条件概率P(B|A)；3)做Granger因果检验或关联规则挖掘。SQL可以统计事件对的出现频率，但无法计算条件概率、提升度和统计显著性。",
+    "output_description": "事件因果关系对、条件概率、提升度(Lift)、Granger检验p值"
+  },
+  {
+    "id": 23,
+    "domain": "综合分析",
+    "difficulty": "复杂",
+    "input": "分析2025年5月每天的生产综合健康度，将节拍、质量、设备、产能四个维度整合成每日综合评分，并标注异常日期",
+    "analysis_type": "多维综合评分与异常日期标注",
+    "required_tables": ["production_cycles", "system_events"],
+    "reason_sql_insufficient": "需要：1)每日四个维度分别计算标准化得分（相对于各自基线）；2)加权或等权合成综合评分；3)用SPC控制图方法(如Western Electric规则)标记异常日期。这是典型的Python数据Pipeline，SQL无法在一个查询中完成标准化、加权、控制图判定。",
+    "output_description": "每日四维度得分与综合评分、异常日期标记与异常原因、综合评分趋势"
+  },
+  {
+    "id": 24,
+    "domain": "综合分析",
+    "difficulty": "复杂",
+    "input": "对比2025年5月上半月和下半月的生产表现，判断是否有显著改善或恶化，并找出变化最大的指标",
+    "analysis_type": "前后对比分析与变化显著性检验",
+    "required_tables": ["production_cycles"],
+    "reason_sql_insufficient": "SQL可以分组统计两段时间的均值，但无法判断差异是否统计显著，也无法自动遍历所有指标找出变化最大的。需要自动计算多个KPI（节拍、NG率、偏移量、产能）在上下半月的变化幅度和统计显著性，排序找出变化最大的TOP指标。",
+    "output_description": "各指标上下半月对比、变化幅度排序、统计显著性标记、综合趋势结论"
+  },
+  {
+    "id": 25,
+    "domain": "综合分析",
+    "difficulty": "复杂",
+    "input": "分析同一产品SN在不同工站之间的耗时分布，找出哪些工站是影响该产品总耗时的关键路径",
+    "analysis_type": "产品级关键路径分析",
+    "required_tables": ["production_cycles"],
+    "reason_sql_insufficient": "SQL可以按SN统计总耗时和各工站耗时，但无法识别'关键路径'。需要按SN分组，对每个SN的工站链做耗时占比分析，找出每个SN耗时最长的工站，然后汇总统计哪些工站最频繁成为关键路径。还需要分析工站耗时占比的分布特征。",
+    "output_description": "工站成为关键路径的频率、平均耗时占比、关键路径工站排名"
+  },
+  {
+    "id": 26,
+    "domain": "综合分析",
+    "difficulty": "复杂",
+    "input": "对2025年5月的生产数据进行探索性数据分析(EDA)，自动生成数据概况报告，包括数据分布、缺失值、异常值、相关性矩阵等",
+    "analysis_type": "自动化EDA与报告生成",
+    "required_tables": ["production_cycles", "system_events"],
+    "reason_sql_insufficient": "EDA需要：1)计算所有数值列的分布特征（偏度、峰度、分位数）；2)计算缺失值比例和模式；3)计算数值列间的相关性矩阵；4)检测异常值。这需要遍历所有列，针对每列做不同处理，自动生成可视化图表数据。SQL无法对列做循环处理。",
+    "output_description": "数据概况摘要、各列分布统计、缺失值分析、相关性热力图数据、异常值汇总"
+  },
+  {
+    "id": 27,
+    "domain": "综合分析",
+    "difficulty": "复杂",
+    "input": "分析2025年5月每日的'首件通过率'(FPY)变化趋势，并与'最终良率'对比，计算返工对良率的提升效果",
+    "analysis_type": "FPY(First Pass Yield)与返工效果分析",
+    "required_tables": ["production_cycles"],
+    "reason_sql_insufficient": "FPY计算需要：1)区分每个产品的首次检测和后续返工检测（通过sn+func_name+时间窗口判断）；2)计算首次检测通过率；3)对比最终良率计算返工提升效果。判断'首次'需要复杂的窗口逻辑，SQL的窗口函数可以部分实现但非常繁琐且易出错。",
+    "output_description": "每日FPY趋势、最终良率趋势、返工提升效果、FPY与最终良率差距分析"
+  },
+  {
+    "id": 28,
+    "domain": "预测分析",
+    "difficulty": "复杂",
+    "input": "基于2025年5月的历史数据，预测未来7天每天的NG率、产能和主要工站节拍时间",
+    "analysis_type": "多指标时序预测(Prophet / ARIMA / LightGBM)",
+    "required_tables": ["production_cycles"],
+    "reason_sql_insufficient": "时序预测需要：1)构建日级别的多指标时间序列；2)处理周末效应和趋势；3)训练预测模型；4)生成预测值和置信区间。这是典型的机器学习Pipeline，涉及特征工程、模型训练、预测输出，远超出SQL的能力范围。",
+    "output_description": "未来7天每日预测值（NG率/产能/节拍）、置信区间、预测可视化数据"
+  },
+  {
+    "id": 29,
+    "domain": "预测分析",
+    "difficulty": "复杂",
+    "input": "分析各工站偏移量的历史波动规律，预测V12-偏移拍照工站未来什么时候需要标定(calibration)",
+    "analysis_type": "标定需求预测(Calibration Forecast)",
+    "required_tables": ["production_cycles"],
+    "reason_sql_insufficient": "标定预测需要：1)分析偏移量的漂移趋势（不仅仅是均值漂移，还包括方差增大）；2)建立偏移量随时间变化的模型；3)设定标定触发条件（如偏移量均值±3σ超出某范围）；4)根据趋势外推预测触发时间。需要建模+模拟+外推。",
+    "output_description": "偏移量趋势模型参数、标定触发条件、预测标定日期、风险等级"
+  },
+  {
+    "id": 30,
+    "domain": "预测分析",
+    "difficulty": "复杂",
+    "input": "评估2025年5月生产线的'质量风险等级'，综合考虑NG率趋势、偏移漂移速度、设备事件频率，给出未来一周的风险预警",
+    "analysis_type": "质量风险综合预警",
+    "required_tables": ["production_cycles", "system_events"],
+    "reason_sql_insufficient": "质量风险预警需要：1)NG率趋势（是否上升）；2)偏移漂移速率（是否加速）；3)设备事件频率（PLC断开、线程崩溃等）；4)三个信号融合成综合风险指数；5)设定预警阈值。SQl无法做多信号融合和动态阈值判定。",
+    "output_description": "三维度风险分项得分、综合风险指数、风险等级（红/黄/绿）、风险驱动因素"
+  }
+]

@@ -1,0 +1,8450 @@
+[
+ {
+  "@id": "http://shiyu.local/pfmea/id/CP-30R-01",
+  "@type": [
+   "http://shiyu.local/pfmea/ControlCharacteristic"
+  ],
+  "http://shiyu.local/pfmea/characteristicProcess": [
+   {
+    "@language": "zh",
+    "@value": "外观appearance"
+   }
+  ],
+  "http://shiyu.local/pfmea/controlMethod": [
+   {
+    "@language": "zh",
+    "@value": "盘点记录 ?"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasCPName": [
+   {
+    "@language": "zh",
+    "@value": "Component storage 散件存储"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasMeasurementMethod": [
+   {
+    "@language": "zh",
+    "@value": "目视 visual"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasReactionPlan": [
+   {
+    "@language": "zh",
+    "@value": "隔离并通知主管 contain and inform supervisor"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSpecification": [
+   {
+    "@language": "zh",
+    "@value": "无生锈， 无油污， 无灰尘 no rust, no greasy dirt, no dust"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleFrequency": [
+   {
+    "@language": "zh",
+    "@value": "月/次 monthly"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleSize": [
+   {
+    "@language": "zh",
+    "@value": "1"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/EFF-OP130-38",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureEffect"
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "顾客不满意Customer dissatisfaction"
+   }
+  ],
+  "http://shiyu.local/pfmea/resultsIn": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-OP130-38"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40OB_7P_5P",
+  "@type": [
+   "http://shiyu.local/pfmea/ProductVariant"
+  ],
+  "http://shiyu.local/pfmea/hasCustomerPart": [
+   {
+    "@value": "FC00AAS95224"
+   },
+   {
+    "@value": "FC00AAS94075"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "二代 40OB(7/5档)"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasPartNumber": [
+   {
+    "@value": "40 OB Recliner Assembly - 7Pass"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CP-60R-05",
+  "@type": [
+   "http://shiyu.local/pfmea/ControlCharacteristic"
+  ],
+  "http://shiyu.local/pfmea/controlMethod": [
+   {
+    "@language": "zh",
+    "@value": "连续 continous"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasMeasurementMethod": [
+   {
+    "@language": "zh",
+    "@value": "包装无混料 No Mixed material"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasReactionPlan": [
+   {
+    "@language": "zh",
+    "@value": "围堵记录 QA-F0044"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleFrequency": [
+   {
+    "@language": "zh",
+    "@value": "1"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleSize": [
+   {
+    "@language": "zh",
+    "@value": "目视 visual"
+   }
+  ],
+  "http://shiyu.local/pfmea/specialClass": [
+   {
+    "@language": "zh",
+    "@value": "包装packaging"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CAU-OP100110-12-01",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureCause"
+  ],
+  "http://shiyu.local/pfmea/causeLayer": [
+   {
+    "@value": "operation"
+   }
+  ],
+  "http://shiyu.local/pfmea/causeLayerZh": [
+   {
+    "@language": "zh",
+    "@value": "运维层"
+   }
+  ],
+  "http://shiyu.local/pfmea/causes": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-OP100110-12"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "员工装配错误operator assemble worng"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CP-50R-03",
+  "@type": [
+   "http://shiyu.local/pfmea/ControlCharacteristic"
+  ],
+  "http://shiyu.local/pfmea/characteristicProcess": [
+   {
+    "@language": "zh",
+    "@value": "焊点数welding spot quantity"
+   }
+  ],
+  "http://shiyu.local/pfmea/controlMethod": [
+   {
+    "@language": "zh",
+    "@value": "围堵记录 QA-F0044"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasCPName": [
+   {
+    "@language": "zh",
+    "@value": "围堵"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasMeasurementMethod": [
+   {
+    "@language": "zh",
+    "@value": "目视 visual"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasReactionPlan": [
+   {
+    "@language": "zh",
+    "@value": "隔离并通知主管调整contain and inform supervisor to adjust"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSpecification": [
+   {
+    "@language": "zh",
+    "@value": "焊点无漏焊 No Missing welding"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleFrequency": [
+   {
+    "@language": "zh",
+    "@value": "连续 continuous"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleSize": [
+   {
+    "@language": "zh",
+    "@value": "1"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/EFF-OP100110-15",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureEffect"
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "Convexity and poor quality in the lap weld. This defect decrease the integrity of the weld. 焊接时有凸起和不良缺陷 这种缺陷降低焊接的完整性"
+   }
+  ],
+  "http://shiyu.local/pfmea/resultsIn": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-OP100110-15"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CAU-OP130-37-02",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureCause"
+  ],
+  "http://shiyu.local/pfmea/causeLayer": [
+   {
+    "@value": "operation"
+   }
+  ],
+  "http://shiyu.local/pfmea/causeLayerZh": [
+   {
+    "@language": "zh",
+    "@value": "运维层"
+   }
+  ],
+  "http://shiyu.local/pfmea/causes": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-OP130-37"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "导向盘和齿盘之间太紧guide and tooth plate too tight"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/STP-OP100110",
+  "@type": [
+   "http://shiyu.local/pfmea/ProcessStep"
+  ],
+  "http://shiyu.local/pfmea/controlledBy": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/CP-OP100110-01"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/CP-OP100110-02"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/CP-OP100110-03"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/CP-OP100110-04"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/CP-OP100110-05"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/CP-OP100110-06"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "OP100/110"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasStepCode": [
+   {
+    "@value": "OP100/110"
+   }
+  ],
+  "http://shiyu.local/pfmea/mappedToStation": [
+   {
+    "@id": "http://shiyu.local/seat-line/id/FS07"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/EFF-OP130-33",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureEffect"
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "顾客不满意Customer dissatisfaction"
+   }
+  ],
+  "http://shiyu.local/pfmea/resultsIn": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-OP130-33"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60OB_7P_5P",
+  "@type": [
+   "http://shiyu.local/pfmea/ProductVariant"
+  ],
+  "http://shiyu.local/pfmea/hasCustomerPart": [
+   {
+    "@value": "FC00AAS95309"
+   },
+   {
+    "@value": "FC00AAS94044"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "二代 60OB(7/5档)"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasPartNumber": [
+   {
+    "@value": "K8 OB LH/RH Recliner assy"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/EFF-60R-44",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureEffect"
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "顾客不满意Customer dissatisfaction"
+   }
+  ],
+  "http://shiyu.local/pfmea/resultsIn": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-60R-44"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CP-10R-01",
+  "@type": [
+   "http://shiyu.local/pfmea/ControlCharacteristic"
+  ],
+  "http://shiyu.local/pfmea/characteristicProcess": [
+   {
+    "@language": "zh",
+    "@value": "包装packaging"
+   }
+  ],
+  "http://shiyu.local/pfmea/controlMethod": [
+   {
+    "@language": "zh",
+    "@value": "成品入库单 MP-F003 进料检验报告 QA-F0034"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasCPName": [
+   {
+    "@language": "zh",
+    "@value": "接收原材料 receive raw material"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasMeasurementMethod": [
+   {
+    "@language": "zh",
+    "@value": "目视 visual"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasReactionPlan": [
+   {
+    "@language": "zh",
+    "@value": "拒收并通知主管 reject and inform supervisor"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSpecification": [
+   {
+    "@language": "zh",
+    "@value": "包装无破损， 零件无损坏 no damage on package and parts"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleFrequency": [
+   {
+    "@language": "zh",
+    "@value": "每批 each batch"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleSize": [
+   {
+    "@language": "zh",
+    "@value": "1"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CAU-OP130-34-02",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureCause"
+  ],
+  "http://shiyu.local/pfmea/causeLayer": [
+   {
+    "@value": "operation"
+   }
+  ],
+  "http://shiyu.local/pfmea/causeLayerZh": [
+   {
+    "@language": "zh",
+    "@value": "运维层"
+   }
+  ],
+  "http://shiyu.local/pfmea/causes": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-OP130-34"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "disc问题disc issue"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CP-10R-03",
+  "@type": [
+   "http://shiyu.local/pfmea/ControlCharacteristic"
+  ],
+  "http://shiyu.local/pfmea/characteristicProcess": [
+   {
+    "@language": "zh",
+    "@value": "包装packaging"
+   }
+  ],
+  "http://shiyu.local/pfmea/controlMethod": [
+   {
+    "@language": "zh",
+    "@value": "成品入库单 MP-F003 进料检验报告 QA-F0034"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasCPName": [
+   {
+    "@language": "zh",
+    "@value": "接收原材料 receive raw material"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasMeasurementMethod": [
+   {
+    "@language": "zh",
+    "@value": "目视 visual"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasReactionPlan": [
+   {
+    "@language": "zh",
+    "@value": "拒收并通知主管 reject and inform supervisor"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSpecification": [
+   {
+    "@language": "zh",
+    "@value": "包装无破损， 零件无损坏 no damage on package and parts"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleFrequency": [
+   {
+    "@language": "zh",
+    "@value": "每批 each batch"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleSize": [
+   {
+    "@language": "zh",
+    "@value": "1"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CAU-OP130-35-01",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureCause"
+  ],
+  "http://shiyu.local/pfmea/causeLayer": [
+   {
+    "@value": "parameter"
+   }
+  ],
+  "http://shiyu.local/pfmea/causeLayerZh": [
+   {
+    "@language": "zh",
+    "@value": "参数层"
+   }
+  ],
+  "http://shiyu.local/pfmea/causes": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-OP130-35"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "程序设置错误programme set up wrong"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CP-30R-02",
+  "@type": [
+   "http://shiyu.local/pfmea/ControlCharacteristic"
+  ],
+  "http://shiyu.local/pfmea/characteristicProcess": [
+   {
+    "@language": "zh",
+    "@value": "外观appearance"
+   }
+  ],
+  "http://shiyu.local/pfmea/controlMethod": [
+   {
+    "@language": "zh",
+    "@value": "盘点记录 ?"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasCPName": [
+   {
+    "@language": "zh",
+    "@value": "Component storage 散件存储"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasMeasurementMethod": [
+   {
+    "@language": "zh",
+    "@value": "目视 visual"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasReactionPlan": [
+   {
+    "@language": "zh",
+    "@value": "隔离并通知主管 contain and inform supervisor"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSpecification": [
+   {
+    "@language": "zh",
+    "@value": "无生锈， 无油污， 无灰尘 no rust, no greasy dirt, no dust"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleFrequency": [
+   {
+    "@language": "zh",
+    "@value": "月/次 monthly"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleSize": [
+   {
+    "@language": "zh",
+    "@value": "1"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CAU-OP100110-11-01",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureCause"
+  ],
+  "http://shiyu.local/pfmea/causeLayer": [
+   {
+    "@value": "hardware"
+   }
+  ],
+  "http://shiyu.local/pfmea/causeLayerZh": [
+   {
+    "@language": "zh",
+    "@value": "硬件层"
+   }
+  ],
+  "http://shiyu.local/pfmea/causes": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-OP100110-11"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "压衬套时， disc轴底部悬空"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/causes",
+  "@type": [
+   "http://www.w3.org/2002/07/owl#ObjectProperty"
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/FM-OP100110-11",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureMode"
+  ],
+  "http://shiyu.local/pfmea/appliesTo": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_IB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_OB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60OB_7P_5P"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40OB_7P_5P"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasDetection": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 8
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "disc shaft fall off disc轴脱落"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasOccurrence": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 2
+   }
+  ],
+  "http://shiyu.local/pfmea/hasRPN": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 112
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSeverity": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 7
+   }
+  ],
+  "http://shiyu.local/pfmea/mappedToDefect": [
+   {
+    "@id": "http://shiyu.local/seat-line/id/ERR01"
+   }
+  ],
+  "http://shiyu.local/pfmea/occursAt": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/STP-OP100110"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CAU-OP100110-18-01",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureCause"
+  ],
+  "http://shiyu.local/pfmea/causeLayer": [
+   {
+    "@value": "parameter"
+   }
+  ],
+  "http://shiyu.local/pfmea/causeLayerZh": [
+   {
+    "@language": "zh",
+    "@value": "参数层"
+   }
+  ],
+  "http://shiyu.local/pfmea/causes": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-OP100110-18"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "焊接参数不正确welding parameter not correct"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CP-60R-04",
+  "@type": [
+   "http://shiyu.local/pfmea/ControlCharacteristic"
+  ],
+  "http://shiyu.local/pfmea/controlMethod": [
+   {
+    "@language": "zh",
+    "@value": "连续 continous"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasMeasurementMethod": [
+   {
+    "@language": "zh",
+    "@value": "包装无混料 No Mixed material"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasReactionPlan": [
+   {
+    "@language": "zh",
+    "@value": "围堵记录 QA-F0044"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleFrequency": [
+   {
+    "@language": "zh",
+    "@value": "1"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleSize": [
+   {
+    "@language": "zh",
+    "@value": "目视 visual"
+   }
+  ],
+  "http://shiyu.local/pfmea/specialClass": [
+   {
+    "@language": "zh",
+    "@value": "包装packaging"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CP-50R-02",
+  "@type": [
+   "http://shiyu.local/pfmea/ControlCharacteristic"
+  ],
+  "http://shiyu.local/pfmea/characteristicProcess": [
+   {
+    "@language": "zh",
+    "@value": "焊点数welding spot quantity"
+   }
+  ],
+  "http://shiyu.local/pfmea/controlMethod": [
+   {
+    "@language": "zh",
+    "@value": "围堵记录 QA-F0044"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasCPName": [
+   {
+    "@language": "zh",
+    "@value": "围堵"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasMeasurementMethod": [
+   {
+    "@language": "zh",
+    "@value": "目视 visual"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasReactionPlan": [
+   {
+    "@language": "zh",
+    "@value": "隔离并通知主管调整contain and inform supervisor to adjust"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSpecification": [
+   {
+    "@language": "zh",
+    "@value": "焊点无漏焊 No Missing welding"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleFrequency": [
+   {
+    "@language": "zh",
+    "@value": "连续 continuous"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleSize": [
+   {
+    "@language": "zh",
+    "@value": "1"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CAU-OP130-36-01",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureCause"
+  ],
+  "http://shiyu.local/pfmea/causeLayer": [
+   {
+    "@value": "parameter"
+   }
+  ],
+  "http://shiyu.local/pfmea/causeLayerZh": [
+   {
+    "@language": "zh",
+    "@value": "参数层"
+   }
+  ],
+  "http://shiyu.local/pfmea/causes": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-OP130-36"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "程序设置错误programme set up wrong"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CP-40R-03",
+  "@type": [
+   "http://shiyu.local/pfmea/ControlCharacteristic"
+  ],
+  "http://shiyu.local/pfmea/controlMethod": [
+   {
+    "@language": "zh",
+    "@value": "批次跟踪表 PD-F0002"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasCPName": [
+   {
+    "@language": "zh",
+    "@value": "Porductiom Preparing"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasMeasurementMethod": [
+   {
+    "@language": "zh",
+    "@value": "目视 visual"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasReactionPlan": [
+   {
+    "@language": "zh",
+    "@value": "隔离并通知主管contain and inform supervisor"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSpecification": [
+   {
+    "@language": "zh",
+    "@value": "所有物料批号清晰正确 all batch number clear and correct"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleFrequency": [
+   {
+    "@language": "zh",
+    "@value": "每批 each batch"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleSize": [
+   {
+    "@language": "zh",
+    "@value": "1人 1 person"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CAU-OP130-39-01",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureCause"
+  ],
+  "http://shiyu.local/pfmea/causeLayer": [
+   {
+    "@value": "parameter"
+   }
+  ],
+  "http://shiyu.local/pfmea/causeLayerZh": [
+   {
+    "@language": "zh",
+    "@value": "参数层"
+   }
+  ],
+  "http://shiyu.local/pfmea/causes": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-OP130-39"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "程序设置错误programme set up wrong"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CP-50R-04",
+  "@type": [
+   "http://shiyu.local/pfmea/ControlCharacteristic"
+  ],
+  "http://shiyu.local/pfmea/characteristicProcess": [
+   {
+    "@language": "zh",
+    "@value": "焊点数welding spot quantity"
+   }
+  ],
+  "http://shiyu.local/pfmea/controlMethod": [
+   {
+    "@language": "zh",
+    "@value": "围堵记录 QA-F0044"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasCPName": [
+   {
+    "@language": "zh",
+    "@value": "围堵"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasMeasurementMethod": [
+   {
+    "@language": "zh",
+    "@value": "目视 visual"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasReactionPlan": [
+   {
+    "@language": "zh",
+    "@value": "隔离并通知主管调整contain and inform supervisor to adjust"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSpecification": [
+   {
+    "@language": "zh",
+    "@value": "焊点无漏焊 No Missing welding"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleFrequency": [
+   {
+    "@language": "zh",
+    "@value": "连续 continuous"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleSize": [
+   {
+    "@language": "zh",
+    "@value": "1"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CP-40R-02",
+  "@type": [
+   "http://shiyu.local/pfmea/ControlCharacteristic"
+  ],
+  "http://shiyu.local/pfmea/controlMethod": [
+   {
+    "@language": "zh",
+    "@value": "批次跟踪表 PD-F0002"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasCPName": [
+   {
+    "@language": "zh",
+    "@value": "Porductiom Preparing"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasMeasurementMethod": [
+   {
+    "@language": "zh",
+    "@value": "目视 visual"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasReactionPlan": [
+   {
+    "@language": "zh",
+    "@value": "隔离并通知主管contain and inform supervisor"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSpecification": [
+   {
+    "@language": "zh",
+    "@value": "所有物料批号清晰正确 all batch number clear and correct"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleFrequency": [
+   {
+    "@language": "zh",
+    "@value": "每批 each batch"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleSize": [
+   {
+    "@language": "zh",
+    "@value": "1人 1 person"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CP-50R-06",
+  "@type": [
+   "http://shiyu.local/pfmea/ControlCharacteristic"
+  ],
+  "http://shiyu.local/pfmea/characteristicProcess": [
+   {
+    "@language": "zh",
+    "@value": "焊点数welding spot quantity"
+   }
+  ],
+  "http://shiyu.local/pfmea/controlMethod": [
+   {
+    "@language": "zh",
+    "@value": "围堵记录 QA-F0044"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasCPName": [
+   {
+    "@language": "zh",
+    "@value": "围堵"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasMeasurementMethod": [
+   {
+    "@language": "zh",
+    "@value": "目视 visual"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasReactionPlan": [
+   {
+    "@language": "zh",
+    "@value": "隔离并通知主管调整contain and inform supervisor to adjust"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSpecification": [
+   {
+    "@language": "zh",
+    "@value": "焊点无漏焊 No Missing welding"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleFrequency": [
+   {
+    "@language": "zh",
+    "@value": "连续 continuous"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleSize": [
+   {
+    "@language": "zh",
+    "@value": "1"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CAU-OP120-26-01",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureCause"
+  ],
+  "http://shiyu.local/pfmea/causeLayer": [
+   {
+    "@value": "operation"
+   }
+  ],
+  "http://shiyu.local/pfmea/causeLayerZh": [
+   {
+    "@language": "zh",
+    "@value": "运维层"
+   }
+  ],
+  "http://shiyu.local/pfmea/causes": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-OP120-26"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "焊接熔深不够， 焊道短 The penetration not enough and the weling line too short"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CAU-OP100110-15-01",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureCause"
+  ],
+  "http://shiyu.local/pfmea/causeLayer": [
+   {
+    "@value": "condition"
+   }
+  ],
+  "http://shiyu.local/pfmea/causeLayerZh": [
+   {
+    "@language": "zh",
+    "@value": "工况层"
+   }
+  ],
+  "http://shiyu.local/pfmea/causes": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-OP100110-15"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "Divergence in the tolerance of the parts. Out of spec. 零件超差"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/STP-60R",
+  "@type": [
+   "http://shiyu.local/pfmea/ProcessStep"
+  ],
+  "http://shiyu.local/pfmea/controlledBy": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/CP-60R-01"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/CP-60R-02"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/CP-60R-03"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/CP-60R-04"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/CP-60R-05"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/CP-60R-06"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "60R"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasStepCode": [
+   {
+    "@value": "60R"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CAU-OP100110-17-02",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureCause"
+  ],
+  "http://shiyu.local/pfmea/causeLayer": [
+   {
+    "@value": "hardware"
+   }
+  ],
+  "http://shiyu.local/pfmea/causeLayerZh": [
+   {
+    "@language": "zh",
+    "@value": "硬件层"
+   }
+  ],
+  "http://shiyu.local/pfmea/causes": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-OP100110-17"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "保护镜污染cover lens contaminate"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CAU-OP100110-21-01",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureCause"
+  ],
+  "http://shiyu.local/pfmea/causeLayer": [
+   {
+    "@value": "parameter"
+   }
+  ],
+  "http://shiyu.local/pfmea/causeLayerZh": [
+   {
+    "@language": "zh",
+    "@value": "参数层"
+   }
+  ],
+  "http://shiyu.local/pfmea/causes": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-OP100110-21"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "焊接参数不正确welding parameter not correct"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/FM-OP100110-21",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureMode"
+  ],
+  "http://shiyu.local/pfmea/appliesTo": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_IB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_OB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60OB_7P_5P"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40OB_7P_5P"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasDetection": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 2
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "cracks or fissures焊缝有裂纹"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasOccurrence": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 4
+   }
+  ],
+  "http://shiyu.local/pfmea/hasRPN": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 64
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSeverity": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 8
+   }
+  ],
+  "http://shiyu.local/pfmea/mappedToDefect": [
+   {
+    "@id": "http://shiyu.local/seat-line/id/ERR01"
+   }
+  ],
+  "http://shiyu.local/pfmea/occursAt": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/STP-OP100110"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/EFF-OP100110-12",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureEffect"
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "无法进行焊接 影响客户安装May impact customer installation"
+   }
+  ],
+  "http://shiyu.local/pfmea/resultsIn": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-OP100110-12"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/FM-OP100110-16",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureMode"
+  ],
+  "http://shiyu.local/pfmea/appliesTo": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_IB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_OB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60OB_7P_5P"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40OB_7P_5P"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasDetection": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 3
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "porosity （in a section, internal porosity exceed 25% of the area of the weld being examined.） 焊接有气孔/凹陷 大于25%"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasOccurrence": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 3
+   }
+  ],
+  "http://shiyu.local/pfmea/hasRPN": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 63
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSeverity": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 7
+   }
+  ],
+  "http://shiyu.local/pfmea/mappedToDefect": [
+   {
+    "@id": "http://shiyu.local/seat-line/id/ERR01"
+   }
+  ],
+  "http://shiyu.local/pfmea/occursAt": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/STP-OP100110"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/FM-OP130-37",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureMode"
+  ],
+  "http://shiyu.local/pfmea/appliesTo": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_IB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_OB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60OB_7P_5P"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40OB_7P_5P"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasDetection": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 4
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "转动扭矩大high static friction"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasOccurrence": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 2
+   }
+  ],
+  "http://shiyu.local/pfmea/hasRPN": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 56
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSeverity": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 7
+   }
+  ],
+  "http://shiyu.local/pfmea/mappedToDefect": [
+   {
+    "@id": "http://shiyu.local/seat-line/id/ERR03"
+   }
+  ],
+  "http://shiyu.local/pfmea/occursAt": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/STP-OP130"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CAU-OP100110-13-01",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureCause"
+  ],
+  "http://shiyu.local/pfmea/causeLayer": [
+   {
+    "@value": "hardware"
+   }
+  ],
+  "http://shiyu.local/pfmea/causeLayerZh": [
+   {
+    "@language": "zh",
+    "@value": "硬件层"
+   }
+  ],
+  "http://shiyu.local/pfmea/causes": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-OP100110-13"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "Fault of PFO welding head"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/FM-OP120-31",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureMode"
+  ],
+  "http://shiyu.local/pfmea/appliesTo": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_IB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_OB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60OB_7P_5P"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40OB_7P_5P"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasDetection": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 5
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "porosity or fissures焊缝有气孔"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasOccurrence": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 2
+   }
+  ],
+  "http://shiyu.local/pfmea/hasRPN": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 80
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSeverity": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 8
+   }
+  ],
+  "http://shiyu.local/pfmea/mappedToDefect": [
+   {
+    "@id": "http://shiyu.local/seat-line/id/ERR01"
+   }
+  ],
+  "http://shiyu.local/pfmea/occursAt": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/STP-OP120"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CAU-OP120-32-01",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureCause"
+  ],
+  "http://shiyu.local/pfmea/causeLayer": [
+   {
+    "@value": "operation"
+   }
+  ],
+  "http://shiyu.local/pfmea/causeLayerZh": [
+   {
+    "@language": "zh",
+    "@value": "运维层"
+   }
+  ],
+  "http://shiyu.local/pfmea/causes": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-OP120-32"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "Forget cleaning up the product"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/EFF-OP120-22",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureEffect"
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "影响功能Influence recliner function"
+   }
+  ],
+  "http://shiyu.local/pfmea/resultsIn": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-OP120-22"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/FM-OP100110-19",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureMode"
+  ],
+  "http://shiyu.local/pfmea/appliesTo": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_IB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_OB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60OB_7P_5P"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40OB_7P_5P"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasDetection": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 2
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "b板和disc焊缝熔深太浅b bracket and disc welding penetration too small"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasOccurrence": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 4
+   }
+  ],
+  "http://shiyu.local/pfmea/hasRPN": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 64
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSeverity": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 8
+   }
+  ],
+  "http://shiyu.local/pfmea/mappedToDefect": [
+   {
+    "@id": "http://shiyu.local/seat-line/id/ERR01"
+   }
+  ],
+  "http://shiyu.local/pfmea/occursAt": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/STP-OP100110"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CP-60R-01",
+  "@type": [
+   "http://shiyu.local/pfmea/ControlCharacteristic"
+  ],
+  "http://shiyu.local/pfmea/controlMethod": [
+   {
+    "@language": "zh",
+    "@value": "连续 continous"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasMeasurementMethod": [
+   {
+    "@language": "zh",
+    "@value": "包装无混料 No Mixed material"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasReactionPlan": [
+   {
+    "@language": "zh",
+    "@value": "围堵记录 QA-F0044"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleFrequency": [
+   {
+    "@language": "zh",
+    "@value": "1"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleSize": [
+   {
+    "@language": "zh",
+    "@value": "目视 visual"
+   }
+  ],
+  "http://shiyu.local/pfmea/specialClass": [
+   {
+    "@language": "zh",
+    "@value": "包装packaging"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/EFF-10R-03",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureEffect"
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "生产需求时， 没有材料可用 desired parts maybe not in the stock when required by production"
+   }
+  ],
+  "http://shiyu.local/pfmea/resultsIn": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-10R-03"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60IB",
+  "@type": [
+   "http://shiyu.local/pfmea/ProductVariant"
+  ],
+  "http://shiyu.local/pfmea/hasCustomerPart": [
+   {
+    "@value": "FC00AAS95303"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "二代 60IB"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasPartNumber": [
+   {
+    "@value": "K8 2nd 60IB"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/FM-OP100110-13",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureMode"
+  ],
+  "http://shiyu.local/pfmea/appliesTo": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_IB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_OB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60OB_7P_5P"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40OB_7P_5P"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasDetection": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 3
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "incomplete 360 digress weld profile不完整的360度焊接"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasOccurrence": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 2
+   }
+  ],
+  "http://shiyu.local/pfmea/hasRPN": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 54
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSeverity": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 9
+   }
+  ],
+  "http://shiyu.local/pfmea/mappedToDefect": [
+   {
+    "@id": "http://shiyu.local/seat-line/id/ERR01"
+   }
+  ],
+  "http://shiyu.local/pfmea/occursAt": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/STP-OP100110"
+   }
+  ],
+  "http://shiyu.local/pfmea/specialClass": [
+   {
+    "@value": "CC"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/EFF-10R-04",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureEffect"
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "生产需求时， 没有材料可用 desired parts maybe not in the stock when required by production"
+   }
+  ],
+  "http://shiyu.local/pfmea/resultsIn": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-10R-04"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CAU-OP130-35-02",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureCause"
+  ],
+  "http://shiyu.local/pfmea/causeLayer": [
+   {
+    "@value": "operation"
+   }
+  ],
+  "http://shiyu.local/pfmea/causeLayerZh": [
+   {
+    "@language": "zh",
+    "@value": "运维层"
+   }
+  ],
+  "http://shiyu.local/pfmea/causes": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-OP130-35"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "disc问题disc issue"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/EFF-OP120-24",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureEffect"
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "调角器不够安全 The recliner not enough security"
+   }
+  ],
+  "http://shiyu.local/pfmea/resultsIn": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-OP120-24"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CAU-OP100110-17-03",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureCause"
+  ],
+  "http://shiyu.local/pfmea/causeLayer": [
+   {
+    "@value": "hardware"
+   }
+  ],
+  "http://shiyu.local/pfmea/causeLayerZh": [
+   {
+    "@language": "zh",
+    "@value": "硬件层"
+   }
+  ],
+  "http://shiyu.local/pfmea/causes": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-OP100110-17"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "除尘系统不工作extraction system not work"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/FM-OP100110-14",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureMode"
+  ],
+  "http://shiyu.local/pfmea/appliesTo": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_IB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_OB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60OB_7P_5P"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40OB_7P_5P"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasDetection": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 3
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "gap between b bracket and disc in a lap welding configuration (max 0.35mm)在b板与disc焊接时有间隙"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasOccurrence": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 2
+   }
+  ],
+  "http://shiyu.local/pfmea/hasRPN": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 54
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSeverity": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 9
+   }
+  ],
+  "http://shiyu.local/pfmea/mappedToDefect": [
+   {
+    "@id": "http://shiyu.local/seat-line/id/ERR01"
+   }
+  ],
+  "http://shiyu.local/pfmea/occursAt": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/STP-OP100110"
+   }
+  ],
+  "http://shiyu.local/pfmea/specialClass": [
+   {
+    "@value": "KCC"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/ControlCharacteristic",
+  "@type": [
+   "http://www.w3.org/2002/07/owl#Class"
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CP-40R-06",
+  "@type": [
+   "http://shiyu.local/pfmea/ControlCharacteristic"
+  ],
+  "http://shiyu.local/pfmea/controlMethod": [
+   {
+    "@language": "zh",
+    "@value": "批次跟踪表 PD-F0002"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasCPName": [
+   {
+    "@language": "zh",
+    "@value": "Porductiom Preparing"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasMeasurementMethod": [
+   {
+    "@language": "zh",
+    "@value": "目视 visual"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasReactionPlan": [
+   {
+    "@language": "zh",
+    "@value": "隔离并通知主管contain and inform supervisor"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSpecification": [
+   {
+    "@language": "zh",
+    "@value": "所有物料批号清晰正确 all batch number clear and correct"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleFrequency": [
+   {
+    "@language": "zh",
+    "@value": "每批 each batch"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleSize": [
+   {
+    "@language": "zh",
+    "@value": "1人 1 person"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/EFF-OP100110-13",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureEffect"
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "The recliner can be break 调角器损坏（零件分离）"
+   }
+  ],
+  "http://shiyu.local/pfmea/resultsIn": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-OP100110-13"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/FM-50R-41",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureMode"
+  ],
+  "http://shiyu.local/pfmea/appliesTo": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_IB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_OB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60OB_7P_5P"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40OB_7P_5P"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasDetection": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 3
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "焊缝表面有气孔凹坑welding have hole and concavity"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasOccurrence": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 3
+   }
+  ],
+  "http://shiyu.local/pfmea/hasRPN": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 72
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSeverity": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 8
+   }
+  ],
+  "http://shiyu.local/pfmea/mappedToDefect": [
+   {
+    "@id": "http://shiyu.local/seat-line/id/ERR01"
+   }
+  ],
+  "http://shiyu.local/pfmea/occursAt": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/STP-50R"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CP-OP100110-04",
+  "@type": [
+   "http://shiyu.local/pfmea/ControlCharacteristic"
+  ],
+  "http://shiyu.local/pfmea/characteristicProcess": [
+   {
+    "@language": "zh",
+    "@value": "Disc"
+   }
+  ],
+  "http://shiyu.local/pfmea/controlMethod": [
+   {
+    "@language": "zh",
+    "@value": "生产日报表 PD-F0001"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasCPName": [
+   {
+    "@language": "zh",
+    "@value": "Laser welding 激光焊接"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasMeasurementMethod": [
+   {
+    "@language": "zh",
+    "@value": "目视 visual"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasReactionPlan": [
+   {
+    "@language": "zh",
+    "@value": "调整并通知主管adjust and inform supervisor"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSpecification": [
+   {
+    "@language": "zh",
+    "@value": "Disc零件正确 correct Disc Part"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleFrequency": [
+   {
+    "@language": "zh",
+    "@value": "连续 continuous"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleSize": [
+   {
+    "@language": "zh",
+    "@value": "1"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/FM-OP120-25",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureMode"
+  ],
+  "http://shiyu.local/pfmea/appliesTo": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_IB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_OB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60OB_7P_5P"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40OB_7P_5P"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasDetection": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 2
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "漏装上线束支架missing upper conduit brkt rh"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasOccurrence": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 2
+   }
+  ],
+  "http://shiyu.local/pfmea/hasRPN": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 32
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSeverity": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 8
+   }
+  ],
+  "http://shiyu.local/pfmea/mappedToDefect": [
+   {
+    "@id": "http://shiyu.local/seat-line/id/ERR03"
+   }
+  ],
+  "http://shiyu.local/pfmea/occursAt": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/STP-OP120"
+   }
+  ],
+  "http://shiyu.local/pfmea/specialClass": [
+   {
+    "@value": "SC"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CP-60R-06",
+  "@type": [
+   "http://shiyu.local/pfmea/ControlCharacteristic"
+  ],
+  "http://shiyu.local/pfmea/controlMethod": [
+   {
+    "@language": "zh",
+    "@value": "连续 continous"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasMeasurementMethod": [
+   {
+    "@language": "zh",
+    "@value": "包装无混料 No Mixed material"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasReactionPlan": [
+   {
+    "@language": "zh",
+    "@value": "围堵记录 QA-F0044"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleFrequency": [
+   {
+    "@language": "zh",
+    "@value": "1"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleSize": [
+   {
+    "@language": "zh",
+    "@value": "目视 visual"
+   }
+  ],
+  "http://shiyu.local/pfmea/specialClass": [
+   {
+    "@language": "zh",
+    "@value": "包装packaging"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/VAR-3rd_OB_LH_RH",
+  "@type": [
+   "http://shiyu.local/pfmea/ProductVariant"
+  ],
+  "http://shiyu.local/pfmea/hasCustomerPart": [
+   {
+    "@value": "FC00AAS93944"
+   },
+   {
+    "@value": "FC00AAS93923"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "三代 OB 外板 LH/RH"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasPartNumber": [
+   {
+    "@value": "K8 OB LH/RH Recliner assy"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/FM-OP120-26",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureMode"
+  ],
+  "http://shiyu.local/pfmea/appliesTo": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_IB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_OB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60OB_7P_5P"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40OB_7P_5P"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasDetection": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 2
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "上线束支架焊接强度不够upper conduit brkt rh was welded not enough strong"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasOccurrence": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 3
+   }
+  ],
+  "http://shiyu.local/pfmea/hasRPN": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 48
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSeverity": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 0
+   }
+  ],
+  "http://shiyu.local/pfmea/mappedToDefect": [
+   {
+    "@id": "http://shiyu.local/seat-line/id/ERR01"
+   }
+  ],
+  "http://shiyu.local/pfmea/occursAt": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/STP-OP120"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/FM-20R-05",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureMode"
+  ],
+  "http://shiyu.local/pfmea/appliesTo": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_IB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_OB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60OB_7P_5P"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40OB_7P_5P"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasDetection": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 6
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "零件不符合规格要求parts out of specification"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasOccurrence": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 2
+   }
+  ],
+  "http://shiyu.local/pfmea/hasRPN": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 72
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSeverity": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 6
+   }
+  ],
+  "http://shiyu.local/pfmea/mappedToDefect": [
+   {
+    "@id": "http://shiyu.local/seat-line/id/ERR02"
+   }
+  ],
+  "http://shiyu.local/pfmea/occursAt": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/STP-20R"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CP-30R-06",
+  "@type": [
+   "http://shiyu.local/pfmea/ControlCharacteristic"
+  ],
+  "http://shiyu.local/pfmea/characteristicProcess": [
+   {
+    "@language": "zh",
+    "@value": "外观appearance"
+   }
+  ],
+  "http://shiyu.local/pfmea/controlMethod": [
+   {
+    "@language": "zh",
+    "@value": "盘点记录 ?"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasCPName": [
+   {
+    "@language": "zh",
+    "@value": "Component storage 散件存储"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasMeasurementMethod": [
+   {
+    "@language": "zh",
+    "@value": "目视 visual"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasReactionPlan": [
+   {
+    "@language": "zh",
+    "@value": "隔离并通知主管 contain and inform supervisor"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSpecification": [
+   {
+    "@language": "zh",
+    "@value": "无生锈， 无油污， 无灰尘 no rust, no greasy dirt, no dust"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleFrequency": [
+   {
+    "@language": "zh",
+    "@value": "月/次 monthly"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleSize": [
+   {
+    "@language": "zh",
+    "@value": "1"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/STP-OP010",
+  "@type": [
+   "http://shiyu.local/pfmea/ProcessStep"
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "OP010"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasStepCode": [
+   {
+    "@value": "OP010"
+   }
+  ],
+  "http://shiyu.local/pfmea/mappedToStation": [
+   {
+    "@id": "http://shiyu.local/seat-line/id/FS11"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/STP-30R",
+  "@type": [
+   "http://shiyu.local/pfmea/ProcessStep"
+  ],
+  "http://shiyu.local/pfmea/controlledBy": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/CP-30R-01"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/CP-30R-02"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/CP-30R-03"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/CP-30R-04"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/CP-30R-05"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/CP-30R-06"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "30R"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasStepCode": [
+   {
+    "@value": "30R"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CAU-OP130-36-02",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureCause"
+  ],
+  "http://shiyu.local/pfmea/causeLayer": [
+   {
+    "@value": "operation"
+   }
+  ],
+  "http://shiyu.local/pfmea/causeLayerZh": [
+   {
+    "@language": "zh",
+    "@value": "运维层"
+   }
+  ],
+  "http://shiyu.local/pfmea/causes": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-OP130-36"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "disc问题disc issue"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/EFF-OP120-30",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureEffect"
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "Welding of low intensity"
+   }
+  ],
+  "http://shiyu.local/pfmea/resultsIn": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-OP120-30"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/EFF-50R-41",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureEffect"
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "不能满足强度要求not meet welding strength requirement"
+   }
+  ],
+  "http://shiyu.local/pfmea/resultsIn": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-50R-41"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/FM-OP120-24",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureMode"
+  ],
+  "http://shiyu.local/pfmea/appliesTo": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_IB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_OB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60OB_7P_5P"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40OB_7P_5P"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasDetection": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 2
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "解锁片焊接强度不够upper release lever was welded not enough strong"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasOccurrence": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 3
+   }
+  ],
+  "http://shiyu.local/pfmea/hasRPN": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 48
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSeverity": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 8
+   }
+  ],
+  "http://shiyu.local/pfmea/mappedToDefect": [
+   {
+    "@id": "http://shiyu.local/seat-line/id/ERR01"
+   }
+  ],
+  "http://shiyu.local/pfmea/occursAt": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/STP-OP120"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/FM-OP100110-15",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureMode"
+  ],
+  "http://shiyu.local/pfmea/appliesTo": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_IB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_OB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60OB_7P_5P"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40OB_7P_5P"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasDetection": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 3
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "gap between a bracket and disc in a lap welding configuration (max 0.35mm)在a板与disc搭接焊时有间隙"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasOccurrence": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 2
+   }
+  ],
+  "http://shiyu.local/pfmea/hasRPN": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 54
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSeverity": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 9
+   }
+  ],
+  "http://shiyu.local/pfmea/mappedToDefect": [
+   {
+    "@id": "http://shiyu.local/seat-line/id/ERR01"
+   }
+  ],
+  "http://shiyu.local/pfmea/occursAt": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/STP-OP100110"
+   }
+  ],
+  "http://shiyu.local/pfmea/specialClass": [
+   {
+    "@value": "KCC"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CAU-30R-06-01",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureCause"
+  ],
+  "http://shiyu.local/pfmea/causeLayer": [
+   {
+    "@value": "hardware"
+   }
+  ],
+  "http://shiyu.local/pfmea/causeLayerZh": [
+   {
+    "@language": "zh",
+    "@value": "硬件层"
+   }
+  ],
+  "http://shiyu.local/pfmea/causes": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-30R-06"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "零件染上灰尘， 油污或铁锈components are contaminated with dust, oil or rust"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/EFF-OP120-27",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureEffect"
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "影响功能Influence recliner function"
+   }
+  ],
+  "http://shiyu.local/pfmea/resultsIn": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-OP120-27"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CP-60R-03",
+  "@type": [
+   "http://shiyu.local/pfmea/ControlCharacteristic"
+  ],
+  "http://shiyu.local/pfmea/controlMethod": [
+   {
+    "@language": "zh",
+    "@value": "连续 continous"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasMeasurementMethod": [
+   {
+    "@language": "zh",
+    "@value": "包装无混料 No Mixed material"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasReactionPlan": [
+   {
+    "@language": "zh",
+    "@value": "围堵记录 QA-F0044"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleFrequency": [
+   {
+    "@language": "zh",
+    "@value": "1"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleSize": [
+   {
+    "@language": "zh",
+    "@value": "目视 visual"
+   }
+  ],
+  "http://shiyu.local/pfmea/specialClass": [
+   {
+    "@language": "zh",
+    "@value": "包装packaging"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CAU-OP120-30-01",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureCause"
+  ],
+  "http://shiyu.local/pfmea/causeLayer": [
+   {
+    "@value": "parameter"
+   }
+  ],
+  "http://shiyu.local/pfmea/causeLayerZh": [
+   {
+    "@language": "zh",
+    "@value": "参数层"
+   }
+  ],
+  "http://shiyu.local/pfmea/causes": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-OP120-30"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "welding electrical current and voltage setting lowly"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CP-20R-06",
+  "@type": [
+   "http://shiyu.local/pfmea/ControlCharacteristic"
+  ],
+  "http://shiyu.local/pfmea/characteristicProcess": [
+   {
+    "@language": "zh",
+    "@value": "外观 尺寸appearance measurement"
+   }
+  ],
+  "http://shiyu.local/pfmea/controlMethod": [
+   {
+    "@language": "zh",
+    "@value": "进料检验报告 QA-F0034"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasCPName": [
+   {
+    "@language": "zh",
+    "@value": "Receiving inspection 来料检测"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasMeasurementMethod": [
+   {
+    "@language": "zh",
+    "@value": "目视 visual"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasReactionPlan": [
+   {
+    "@language": "zh",
+    "@value": "拒收并通知主管 reject and inform supervisor"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSpecification": [
+   {
+    "@language": "zh",
+    "@value": "来料符合图纸要求 见《进料检验程序》 MAPS-P078 incoming material meet the requirements of drwaings, see \"incoming inspection procedure\"MAPS-P078"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleFrequency": [
+   {
+    "@language": "zh",
+    "@value": "每批 each batch"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleSize": [
+   {
+    "@language": "zh",
+    "@value": "C=0 AQL=0.4"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/EFF-OP100110-10",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureEffect"
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "产生噪音"
+   }
+  ],
+  "http://shiyu.local/pfmea/resultsIn": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-OP100110-10"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/FM-OP120-28",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureMode"
+  ],
+  "http://shiyu.local/pfmea/appliesTo": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_IB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_OB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60OB_7P_5P"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40OB_7P_5P"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasDetection": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 2
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "止挡片焊接强度不够the stopper was welded not enough strong"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasOccurrence": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 3
+   }
+  ],
+  "http://shiyu.local/pfmea/hasRPN": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 54
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSeverity": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 0
+   }
+  ],
+  "http://shiyu.local/pfmea/mappedToDefect": [
+   {
+    "@id": "http://shiyu.local/seat-line/id/ERR01"
+   }
+  ],
+  "http://shiyu.local/pfmea/occursAt": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/STP-OP120"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CAU-60R-44-01",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureCause"
+  ],
+  "http://shiyu.local/pfmea/causeLayer": [
+   {
+    "@value": "operation"
+   }
+  ],
+  "http://shiyu.local/pfmea/causeLayerZh": [
+   {
+    "@language": "zh",
+    "@value": "运维层"
+   }
+  ],
+  "http://shiyu.local/pfmea/causes": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-60R-44"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "操作失误Missed operation"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CAU-OP120-25-01",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureCause"
+  ],
+  "http://shiyu.local/pfmea/causeLayer": [
+   {
+    "@value": "operation"
+   }
+  ],
+  "http://shiyu.local/pfmea/causeLayerZh": [
+   {
+    "@language": "zh",
+    "@value": "运维层"
+   }
+  ],
+  "http://shiyu.local/pfmea/causes": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-OP120-25"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "作业员忘记操作Operator forgets to operating"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/EFF-20R-05",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureEffect"
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "当组装到一起时不能满足工程意图part maybe not meet enginneered intend when assembled together"
+   }
+  ],
+  "http://shiyu.local/pfmea/resultsIn": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-20R-05"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/FM-OP100110-20",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureMode"
+  ],
+  "http://shiyu.local/pfmea/appliesTo": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_IB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_OB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60OB_7P_5P"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40OB_7P_5P"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasDetection": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 2
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "b板和disc焊缝熔深太深b bracket and disc welding penetration too big"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasOccurrence": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 4
+   }
+  ],
+  "http://shiyu.local/pfmea/hasRPN": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 64
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSeverity": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 8
+   }
+  ],
+  "http://shiyu.local/pfmea/mappedToDefect": [
+   {
+    "@id": "http://shiyu.local/seat-line/id/ERR01"
+   }
+  ],
+  "http://shiyu.local/pfmea/occursAt": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/STP-OP100110"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CAU-OP100110-19-01",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureCause"
+  ],
+  "http://shiyu.local/pfmea/causeLayer": [
+   {
+    "@value": "parameter"
+   }
+  ],
+  "http://shiyu.local/pfmea/causeLayerZh": [
+   {
+    "@language": "zh",
+    "@value": "参数层"
+   }
+  ],
+  "http://shiyu.local/pfmea/causes": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-OP100110-19"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "焊接参数不正确welding parameter not correct"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/EFF-OP100110-18",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureEffect"
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "disc卡死 disc binding"
+   }
+  ],
+  "http://shiyu.local/pfmea/resultsIn": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-OP100110-18"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/FM-OP120-29",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureMode"
+  ],
+  "http://shiyu.local/pfmea/appliesTo": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_IB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_OB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60OB_7P_5P"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40OB_7P_5P"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasDetection": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 3
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "止挡片与b板之间有间隙gap between b brkt and stopper"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasOccurrence": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 3
+   }
+  ],
+  "http://shiyu.local/pfmea/hasRPN": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 81
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSeverity": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 0
+   }
+  ],
+  "http://shiyu.local/pfmea/mappedToDefect": [
+   {
+    "@id": "http://shiyu.local/seat-line/id/ERR02"
+   }
+  ],
+  "http://shiyu.local/pfmea/occursAt": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/STP-OP120"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CAU-50R-41-03",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureCause"
+  ],
+  "http://shiyu.local/pfmea/causeLayer": [
+   {
+    "@value": "condition"
+   }
+  ],
+  "http://shiyu.local/pfmea/causeLayerZh": [
+   {
+    "@language": "zh",
+    "@value": "工况层"
+   }
+  ],
+  "http://shiyu.local/pfmea/causes": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-50R-41"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "2mm gap between A bracket and torsion rod above"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/EFF-OP010-08",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureEffect"
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "Lose of traceability of the part 产品追溯失效 Impact next step laser welding 影响下一步焊接"
+   }
+  ],
+  "http://shiyu.local/pfmea/resultsIn": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-OP010-08"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/EFF-OP130-34",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureEffect"
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "顾客不满意Customer dissatisfaction"
+   }
+  ],
+  "http://shiyu.local/pfmea/resultsIn": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-OP130-34"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/EFF-OP100110-09",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureEffect"
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "影响客户安装May impact customer installation"
+   }
+  ],
+  "http://shiyu.local/pfmea/resultsIn": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-OP100110-09"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CAU-60R-43-01",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureCause"
+  ],
+  "http://shiyu.local/pfmea/causeLayer": [
+   {
+    "@value": "operation"
+   }
+  ],
+  "http://shiyu.local/pfmea/causeLayerZh": [
+   {
+    "@language": "zh",
+    "@value": "运维层"
+   }
+  ],
+  "http://shiyu.local/pfmea/causes": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-60R-43"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "操作失误Missed operation"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/EFF-OP120-26",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureEffect"
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "调角器不够安全 The recliner not enough security"
+   }
+  ],
+  "http://shiyu.local/pfmea/resultsIn": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-OP120-26"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CAU-OP130-33-01",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureCause"
+  ],
+  "http://shiyu.local/pfmea/causeLayer": [
+   {
+    "@value": "parameter"
+   }
+  ],
+  "http://shiyu.local/pfmea/causeLayerZh": [
+   {
+    "@language": "zh",
+    "@value": "参数层"
+   }
+  ],
+  "http://shiyu.local/pfmea/causes": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-OP130-33"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "程序设置错误programme set up wrong"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CP-40R-05",
+  "@type": [
+   "http://shiyu.local/pfmea/ControlCharacteristic"
+  ],
+  "http://shiyu.local/pfmea/controlMethod": [
+   {
+    "@language": "zh",
+    "@value": "批次跟踪表 PD-F0002"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasCPName": [
+   {
+    "@language": "zh",
+    "@value": "Porductiom Preparing"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasMeasurementMethod": [
+   {
+    "@language": "zh",
+    "@value": "目视 visual"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasReactionPlan": [
+   {
+    "@language": "zh",
+    "@value": "隔离并通知主管contain and inform supervisor"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSpecification": [
+   {
+    "@language": "zh",
+    "@value": "所有物料批号清晰正确 all batch number clear and correct"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleFrequency": [
+   {
+    "@language": "zh",
+    "@value": "每批 each batch"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleSize": [
+   {
+    "@language": "zh",
+    "@value": "1人 1 person"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CP-50R-01",
+  "@type": [
+   "http://shiyu.local/pfmea/ControlCharacteristic"
+  ],
+  "http://shiyu.local/pfmea/characteristicProcess": [
+   {
+    "@language": "zh",
+    "@value": "焊点数welding spot quantity"
+   }
+  ],
+  "http://shiyu.local/pfmea/controlMethod": [
+   {
+    "@language": "zh",
+    "@value": "围堵记录 QA-F0044"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasCPName": [
+   {
+    "@language": "zh",
+    "@value": "围堵"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasMeasurementMethod": [
+   {
+    "@language": "zh",
+    "@value": "目视 visual"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasReactionPlan": [
+   {
+    "@language": "zh",
+    "@value": "隔离并通知主管调整contain and inform supervisor to adjust"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSpecification": [
+   {
+    "@language": "zh",
+    "@value": "焊点无漏焊 No Missing welding"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleFrequency": [
+   {
+    "@language": "zh",
+    "@value": "连续 continuous"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleSize": [
+   {
+    "@language": "zh",
+    "@value": "1"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/FM-OP100110-12",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureMode"
+  ],
+  "http://shiyu.local/pfmea/appliesTo": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_IB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_OB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60OB_7P_5P"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40OB_7P_5P"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasDetection": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 2
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "disc装配在定位夹具上位置错误disc wrong direction"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasOccurrence": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 2
+   }
+  ],
+  "http://shiyu.local/pfmea/hasRPN": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 28
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSeverity": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 7
+   }
+  ],
+  "http://shiyu.local/pfmea/mappedToDefect": [
+   {
+    "@id": "http://shiyu.local/seat-line/id/ERR01"
+   }
+  ],
+  "http://shiyu.local/pfmea/occursAt": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/STP-OP100110"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CP-10R-04",
+  "@type": [
+   "http://shiyu.local/pfmea/ControlCharacteristic"
+  ],
+  "http://shiyu.local/pfmea/characteristicProcess": [
+   {
+    "@language": "zh",
+    "@value": "包装packaging"
+   }
+  ],
+  "http://shiyu.local/pfmea/controlMethod": [
+   {
+    "@language": "zh",
+    "@value": "成品入库单 MP-F003 进料检验报告 QA-F0034"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasCPName": [
+   {
+    "@language": "zh",
+    "@value": "接收原材料 receive raw material"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasMeasurementMethod": [
+   {
+    "@language": "zh",
+    "@value": "目视 visual"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasReactionPlan": [
+   {
+    "@language": "zh",
+    "@value": "拒收并通知主管 reject and inform supervisor"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSpecification": [
+   {
+    "@language": "zh",
+    "@value": "包装无破损， 零件无损坏 no damage on package and parts"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleFrequency": [
+   {
+    "@language": "zh",
+    "@value": "每批 each batch"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleSize": [
+   {
+    "@language": "zh",
+    "@value": "1"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/FM-OP130-34",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureMode"
+  ],
+  "http://shiyu.local/pfmea/appliesTo": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_IB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_OB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60OB_7P_5P"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40OB_7P_5P"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasDetection": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 5
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "最大解锁角度大max shift rotation out fo spec"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasOccurrence": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 2
+   }
+  ],
+  "http://shiyu.local/pfmea/hasRPN": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 70
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSeverity": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 7
+   }
+  ],
+  "http://shiyu.local/pfmea/mappedToDefect": [
+   {
+    "@id": "http://shiyu.local/seat-line/id/ERR02"
+   }
+  ],
+  "http://shiyu.local/pfmea/occursAt": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/STP-OP130"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/EFF-10R-01",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureEffect"
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "生产需求时， 没有材料可用 Desired parts maybe not in the stock when required by production"
+   }
+  ],
+  "http://shiyu.local/pfmea/resultsIn": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-10R-01"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CP-OP100110-05",
+  "@type": [
+   "http://shiyu.local/pfmea/ControlCharacteristic"
+  ],
+  "http://shiyu.local/pfmea/characteristicProcess": [
+   {
+    "@language": "zh",
+    "@value": "Disc"
+   }
+  ],
+  "http://shiyu.local/pfmea/controlMethod": [
+   {
+    "@language": "zh",
+    "@value": "生产日报表 PD-F0001"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasCPName": [
+   {
+    "@language": "zh",
+    "@value": "Laser welding 激光焊接"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasMeasurementMethod": [
+   {
+    "@language": "zh",
+    "@value": "目视 visual"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasReactionPlan": [
+   {
+    "@language": "zh",
+    "@value": "调整并通知主管adjust and inform supervisor"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSpecification": [
+   {
+    "@language": "zh",
+    "@value": "Disc零件正确 correct Disc Part"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleFrequency": [
+   {
+    "@language": "zh",
+    "@value": "连续 continuous"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleSize": [
+   {
+    "@language": "zh",
+    "@value": "1"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/EFF-60R-43",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureEffect"
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "顾客不满意Customer dissatisfaction"
+   }
+  ],
+  "http://shiyu.local/pfmea/resultsIn": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-60R-43"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/FM-10R-03",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureMode"
+  ],
+  "http://shiyu.local/pfmea/appliesTo": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_IB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_OB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60OB_7P_5P"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40OB_7P_5P"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasDetection": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 8
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "来件错误 /标签和实物不符合incorrect parts"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasOccurrence": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 1
+   }
+  ],
+  "http://shiyu.local/pfmea/hasRPN": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 40
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSeverity": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 5
+   }
+  ],
+  "http://shiyu.local/pfmea/occursAt": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/STP-10R"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CAU-50R-41-02",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureCause"
+  ],
+  "http://shiyu.local/pfmea/causeLayer": [
+   {
+    "@value": "condition"
+   }
+  ],
+  "http://shiyu.local/pfmea/causeLayerZh": [
+   {
+    "@language": "zh",
+    "@value": "工况层"
+   }
+  ],
+  "http://shiyu.local/pfmea/causes": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-50R-41"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "A板和小件之间间隙超过"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/ProcessStep",
+  "@type": [
+   "http://www.w3.org/2002/07/owl#Class"
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/FM-OP120-22",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureMode"
+  ],
+  "http://shiyu.local/pfmea/appliesTo": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_IB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_OB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60OB_7P_5P"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40OB_7P_5P"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasDetection": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 2
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "漏装解锁片missing upper release lever"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasOccurrence": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 2
+   }
+  ],
+  "http://shiyu.local/pfmea/hasRPN": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 32
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSeverity": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 8
+   }
+  ],
+  "http://shiyu.local/pfmea/mappedToDefect": [
+   {
+    "@id": "http://shiyu.local/seat-line/id/ERR03"
+   }
+  ],
+  "http://shiyu.local/pfmea/occursAt": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/STP-OP120"
+   }
+  ],
+  "http://shiyu.local/pfmea/specialClass": [
+   {
+    "@value": "SC"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CAU-OP130-37-03",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureCause"
+  ],
+  "http://shiyu.local/pfmea/causeLayer": [
+   {
+    "@value": "condition"
+   }
+  ],
+  "http://shiyu.local/pfmea/causeLayerZh": [
+   {
+    "@language": "zh",
+    "@value": "工况层"
+   }
+  ],
+  "http://shiyu.local/pfmea/causes": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-OP130-37"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "disc受热量多too much heat in disc"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CP-OP100110-02",
+  "@type": [
+   "http://shiyu.local/pfmea/ControlCharacteristic"
+  ],
+  "http://shiyu.local/pfmea/characteristicProcess": [
+   {
+    "@language": "zh",
+    "@value": "Disc"
+   }
+  ],
+  "http://shiyu.local/pfmea/controlMethod": [
+   {
+    "@language": "zh",
+    "@value": "生产日报表 PD-F0001"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasCPName": [
+   {
+    "@language": "zh",
+    "@value": "Laser welding 激光焊接"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasMeasurementMethod": [
+   {
+    "@language": "zh",
+    "@value": "目视 visual"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasReactionPlan": [
+   {
+    "@language": "zh",
+    "@value": "调整并通知主管adjust and inform supervisor"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSpecification": [
+   {
+    "@language": "zh",
+    "@value": "Disc零件正确 correct Disc Part"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleFrequency": [
+   {
+    "@language": "zh",
+    "@value": "连续 continuous"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleSize": [
+   {
+    "@language": "zh",
+    "@value": "1"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CAU-OP100110-14-01",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureCause"
+  ],
+  "http://shiyu.local/pfmea/causeLayer": [
+   {
+    "@value": "condition"
+   }
+  ],
+  "http://shiyu.local/pfmea/causeLayerZh": [
+   {
+    "@language": "zh",
+    "@value": "工况层"
+   }
+  ],
+  "http://shiyu.local/pfmea/causes": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-OP100110-14"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "Divergence in the tolerance of the parts. Out of spec. 零件超差"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CAU-OP100110-16-01",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureCause"
+  ],
+  "http://shiyu.local/pfmea/causeLayer": [
+   {
+    "@value": "condition"
+   }
+  ],
+  "http://shiyu.local/pfmea/causeLayerZh": [
+   {
+    "@language": "zh",
+    "@value": "工况层"
+   }
+  ],
+  "http://shiyu.local/pfmea/causes": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-OP100110-16"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "Grease or powder in the surface of the parts. 在零件表面有油脂或其他杂质"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/STP-10R",
+  "@type": [
+   "http://shiyu.local/pfmea/ProcessStep"
+  ],
+  "http://shiyu.local/pfmea/controlledBy": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/CP-10R-01"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/CP-10R-02"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/CP-10R-03"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/CP-10R-04"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/CP-10R-05"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/CP-10R-06"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "10R"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasStepCode": [
+   {
+    "@value": "10R"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CAU-OP120-22-01",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureCause"
+  ],
+  "http://shiyu.local/pfmea/causeLayer": [
+   {
+    "@value": "operation"
+   }
+  ],
+  "http://shiyu.local/pfmea/causeLayerZh": [
+   {
+    "@language": "zh",
+    "@value": "运维层"
+   }
+  ],
+  "http://shiyu.local/pfmea/causes": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-OP120-22"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "作业员忘记操作Operator forgets to operating"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CAU-OP010-08-01",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureCause"
+  ],
+  "http://shiyu.local/pfmea/causeLayer": [
+   {
+    "@value": "operation"
+   }
+  ],
+  "http://shiyu.local/pfmea/causeLayerZh": [
+   {
+    "@language": "zh",
+    "@value": "运维层"
+   }
+  ],
+  "http://shiyu.local/pfmea/causes": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-OP010-08"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "Lose of the welding sequence 跳工序"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CAU-OP100110-19-03",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureCause"
+  ],
+  "http://shiyu.local/pfmea/causeLayer": [
+   {
+    "@value": "hardware"
+   }
+  ],
+  "http://shiyu.local/pfmea/causeLayerZh": [
+   {
+    "@language": "zh",
+    "@value": "硬件层"
+   }
+  ],
+  "http://shiyu.local/pfmea/causes": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-OP100110-19"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "除尘系统不工作extraction system not work"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CP-OP120-04",
+  "@type": [
+   "http://shiyu.local/pfmea/ControlCharacteristic"
+  ],
+  "http://shiyu.local/pfmea/characteristicProcess": [
+   {
+    "@language": "zh",
+    "@value": "8"
+   }
+  ],
+  "http://shiyu.local/pfmea/characteristicProduct": [
+   {
+    "@language": "zh",
+    "@value": "recliner can not release"
+   }
+  ],
+  "http://shiyu.local/pfmea/controlMethod": [
+   {
+    "@language": "zh",
+    "@value": "96"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasCPName": [
+   {
+    "@language": "zh",
+    "@value": "Welding release lever on recliner"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasMeasurementMethod": [
+   {
+    "@language": "zh",
+    "@value": "working instructions"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasReactionPlan": [
+   {
+    "@language": "zh",
+    "@value": "None"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSpecification": [
+   {
+    "@language": "zh",
+    "@value": "3"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleFrequency": [
+   {
+    "@language": "zh",
+    "@value": "4"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleSize": [
+   {
+    "@language": "zh",
+    "@value": "100% visual inspection"
+   }
+  ],
+  "http://shiyu.local/pfmea/specialClass": [
+   {
+    "@language": "zh",
+    "@value": "employee forget to locate lever or rivet"
+   }
+  ],
+  "http://shiyu.local/pfmea/usesTooling": [
+   {
+    "@language": "zh",
+    "@value": "Missing release lever"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CAU-OP120-31-01",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureCause"
+  ],
+  "http://shiyu.local/pfmea/causeLayer": [
+   {
+    "@value": "parameter"
+   }
+  ],
+  "http://shiyu.local/pfmea/causeLayerZh": [
+   {
+    "@language": "zh",
+    "@value": "参数层"
+   }
+  ],
+  "http://shiyu.local/pfmea/causes": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-OP120-31"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "焊接参数不正确welding parameter not correct"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CP-OP120-05",
+  "@type": [
+   "http://shiyu.local/pfmea/ControlCharacteristic"
+  ],
+  "http://shiyu.local/pfmea/characteristicProcess": [
+   {
+    "@language": "zh",
+    "@value": "8"
+   }
+  ],
+  "http://shiyu.local/pfmea/characteristicProduct": [
+   {
+    "@language": "zh",
+    "@value": "recliner can not release"
+   }
+  ],
+  "http://shiyu.local/pfmea/controlMethod": [
+   {
+    "@language": "zh",
+    "@value": "96"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasCPName": [
+   {
+    "@language": "zh",
+    "@value": "Welding release lever on recliner"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasMeasurementMethod": [
+   {
+    "@language": "zh",
+    "@value": "working instructions"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasReactionPlan": [
+   {
+    "@language": "zh",
+    "@value": "None"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSpecification": [
+   {
+    "@language": "zh",
+    "@value": "3"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleFrequency": [
+   {
+    "@language": "zh",
+    "@value": "4"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleSize": [
+   {
+    "@language": "zh",
+    "@value": "100% visual inspection"
+   }
+  ],
+  "http://shiyu.local/pfmea/specialClass": [
+   {
+    "@language": "zh",
+    "@value": "employee forget to locate lever or rivet"
+   }
+  ],
+  "http://shiyu.local/pfmea/usesTooling": [
+   {
+    "@language": "zh",
+    "@value": "Missing release lever"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/EFF-OP130-37",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureEffect"
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "顾客不满意Customer dissatisfaction"
+   }
+  ],
+  "http://shiyu.local/pfmea/resultsIn": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-OP130-37"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/FM-60R-44",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureMode"
+  ],
+  "http://shiyu.local/pfmea/appliesTo": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_IB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_OB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60OB_7P_5P"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40OB_7P_5P"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasDetection": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 6
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "包装箱中混料mixed parts in container"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasOccurrence": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 1
+   }
+  ],
+  "http://shiyu.local/pfmea/hasRPN": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 18
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSeverity": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 3
+   }
+  ],
+  "http://shiyu.local/pfmea/occursAt": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/STP-60R"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CAU-OP130-33-02",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureCause"
+  ],
+  "http://shiyu.local/pfmea/causeLayer": [
+   {
+    "@value": "operation"
+   }
+  ],
+  "http://shiyu.local/pfmea/causeLayerZh": [
+   {
+    "@language": "zh",
+    "@value": "运维层"
+   }
+  ],
+  "http://shiyu.local/pfmea/causes": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-OP130-33"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "disc问题disc issue"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/FM-10R-04",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureMode"
+  ],
+  "http://shiyu.local/pfmea/appliesTo": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_IB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_OB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60OB_7P_5P"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40OB_7P_5P"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasDetection": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 8
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "数量错误incorrect quantity"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasOccurrence": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 2
+   }
+  ],
+  "http://shiyu.local/pfmea/hasRPN": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 48
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSeverity": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 3
+   }
+  ],
+  "http://shiyu.local/pfmea/occursAt": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/STP-10R"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/FM-OP120-30",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureMode"
+  ],
+  "http://shiyu.local/pfmea/appliesTo": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_IB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_OB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60OB_7P_5P"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40OB_7P_5P"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasDetection": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 5
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "welding lack of fusion"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasOccurrence": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 2
+   }
+  ],
+  "http://shiyu.local/pfmea/hasRPN": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 80
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSeverity": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 8
+   }
+  ],
+  "http://shiyu.local/pfmea/mappedToDefect": [
+   {
+    "@id": "http://shiyu.local/seat-line/id/ERR01"
+   }
+  ],
+  "http://shiyu.local/pfmea/occursAt": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/STP-OP120"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CAU-OP100110-20-01",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureCause"
+  ],
+  "http://shiyu.local/pfmea/causeLayer": [
+   {
+    "@value": "parameter"
+   }
+  ],
+  "http://shiyu.local/pfmea/causeLayerZh": [
+   {
+    "@language": "zh",
+    "@value": "参数层"
+   }
+  ],
+  "http://shiyu.local/pfmea/causes": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-OP100110-20"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "焊接参数不正确welding parameter not correct"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CP-30R-03",
+  "@type": [
+   "http://shiyu.local/pfmea/ControlCharacteristic"
+  ],
+  "http://shiyu.local/pfmea/characteristicProcess": [
+   {
+    "@language": "zh",
+    "@value": "外观appearance"
+   }
+  ],
+  "http://shiyu.local/pfmea/controlMethod": [
+   {
+    "@language": "zh",
+    "@value": "盘点记录 ?"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasCPName": [
+   {
+    "@language": "zh",
+    "@value": "Component storage 散件存储"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasMeasurementMethod": [
+   {
+    "@language": "zh",
+    "@value": "目视 visual"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasReactionPlan": [
+   {
+    "@language": "zh",
+    "@value": "隔离并通知主管 contain and inform supervisor"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSpecification": [
+   {
+    "@language": "zh",
+    "@value": "无生锈， 无油污， 无灰尘 no rust, no greasy dirt, no dust"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleFrequency": [
+   {
+    "@language": "zh",
+    "@value": "月/次 monthly"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleSize": [
+   {
+    "@language": "zh",
+    "@value": "1"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CAU-10R-03-01",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureCause"
+  ],
+  "http://shiyu.local/pfmea/causeLayer": [
+   {
+    "@value": "operation"
+   }
+  ],
+  "http://shiyu.local/pfmea/causeLayerZh": [
+   {
+    "@language": "zh",
+    "@value": "运维层"
+   }
+  ],
+  "http://shiyu.local/pfmea/causes": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-10R-03"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "供应商没有发正确的零件 supplier failed to ship correct parts"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CAU-OP130-37-01",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureCause"
+  ],
+  "http://shiyu.local/pfmea/causeLayer": [
+   {
+    "@value": "parameter"
+   }
+  ],
+  "http://shiyu.local/pfmea/causeLayerZh": [
+   {
+    "@language": "zh",
+    "@value": "参数层"
+   }
+  ],
+  "http://shiyu.local/pfmea/causes": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-OP130-37"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "程序设置错误programme set up wrong"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CAU-OP120-29-01",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureCause"
+  ],
+  "http://shiyu.local/pfmea/causeLayer": [
+   {
+    "@value": "operation"
+   }
+  ],
+  "http://shiyu.local/pfmea/causeLayerZh": [
+   {
+    "@language": "zh",
+    "@value": "运维层"
+   }
+  ],
+  "http://shiyu.local/pfmea/causes": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-OP120-29"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "焊接位置错误 the welding position is wrong"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CP-30R-05",
+  "@type": [
+   "http://shiyu.local/pfmea/ControlCharacteristic"
+  ],
+  "http://shiyu.local/pfmea/characteristicProcess": [
+   {
+    "@language": "zh",
+    "@value": "外观appearance"
+   }
+  ],
+  "http://shiyu.local/pfmea/controlMethod": [
+   {
+    "@language": "zh",
+    "@value": "盘点记录 ?"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasCPName": [
+   {
+    "@language": "zh",
+    "@value": "Component storage 散件存储"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasMeasurementMethod": [
+   {
+    "@language": "zh",
+    "@value": "目视 visual"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasReactionPlan": [
+   {
+    "@language": "zh",
+    "@value": "隔离并通知主管 contain and inform supervisor"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSpecification": [
+   {
+    "@language": "zh",
+    "@value": "无生锈， 无油污， 无灰尘 no rust, no greasy dirt, no dust"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleFrequency": [
+   {
+    "@language": "zh",
+    "@value": "月/次 monthly"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleSize": [
+   {
+    "@language": "zh",
+    "@value": "1"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CAU-OP130-38-02",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureCause"
+  ],
+  "http://shiyu.local/pfmea/causeLayer": [
+   {
+    "@value": "condition"
+   }
+  ],
+  "http://shiyu.local/pfmea/causeLayerZh": [
+   {
+    "@language": "zh",
+    "@value": "工况层"
+   }
+  ],
+  "http://shiyu.local/pfmea/causes": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-OP130-38"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "disc间隙问题disc issue"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CAU-OP100110-09-01",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureCause"
+  ],
+  "http://shiyu.local/pfmea/causeLayer": [
+   {
+    "@value": "condition"
+   }
+  ],
+  "http://shiyu.local/pfmea/causeLayerZh": [
+   {
+    "@language": "zh",
+    "@value": "工况层"
+   }
+  ],
+  "http://shiyu.local/pfmea/causes": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-OP100110-09"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "上工序来料不良"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CP-10R-02",
+  "@type": [
+   "http://shiyu.local/pfmea/ControlCharacteristic"
+  ],
+  "http://shiyu.local/pfmea/characteristicProcess": [
+   {
+    "@language": "zh",
+    "@value": "包装packaging"
+   }
+  ],
+  "http://shiyu.local/pfmea/controlMethod": [
+   {
+    "@language": "zh",
+    "@value": "成品入库单 MP-F003 进料检验报告 QA-F0034"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasCPName": [
+   {
+    "@language": "zh",
+    "@value": "接收原材料 receive raw material"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasMeasurementMethod": [
+   {
+    "@language": "zh",
+    "@value": "目视 visual"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasReactionPlan": [
+   {
+    "@language": "zh",
+    "@value": "拒收并通知主管 reject and inform supervisor"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSpecification": [
+   {
+    "@language": "zh",
+    "@value": "包装无破损， 零件无损坏 no damage on package and parts"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleFrequency": [
+   {
+    "@language": "zh",
+    "@value": "每批 each batch"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleSize": [
+   {
+    "@language": "zh",
+    "@value": "1"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/EFF-30R-06",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureEffect"
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "当组装到一起时不能满足工程意图 part maybe not meet enginneered intend when assembled together"
+   }
+  ],
+  "http://shiyu.local/pfmea/resultsIn": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-30R-06"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/EFF-OP120-23",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureEffect"
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "影响功能Influence recliner function"
+   }
+  ],
+  "http://shiyu.local/pfmea/resultsIn": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-OP120-23"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/FM-40R-07",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureMode"
+  ],
+  "http://shiyu.local/pfmea/appliesTo": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_IB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_OB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60OB_7P_5P"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40OB_7P_5P"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasDetection": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 6
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "物料批号不清晰正确货缺失"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasOccurrence": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 3
+   }
+  ],
+  "http://shiyu.local/pfmea/hasRPN": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 72
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSeverity": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 4
+   }
+  ],
+  "http://shiyu.local/pfmea/mappedToDefect": [
+   {
+    "@id": "http://shiyu.local/seat-line/id/ERR03"
+   }
+  ],
+  "http://shiyu.local/pfmea/occursAt": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/STP-40R"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CAU-10R-01-01",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureCause"
+  ],
+  "http://shiyu.local/pfmea/causeLayer": [
+   {
+    "@value": "hardware"
+   }
+  ],
+  "http://shiyu.local/pfmea/causeLayerZh": [
+   {
+    "@language": "zh",
+    "@value": "硬件层"
+   }
+  ],
+  "http://shiyu.local/pfmea/causes": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-10R-01"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "运输过程中零件损坏 parts damaged during transport"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/FM-OP130-39",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureMode"
+  ],
+  "http://shiyu.local/pfmea/appliesTo": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_IB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_OB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60OB_7P_5P"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40OB_7P_5P"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasDetection": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 6
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "漏测试及打标miss test and marking"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasOccurrence": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 2
+   }
+  ],
+  "http://shiyu.local/pfmea/hasRPN": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 84
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSeverity": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 7
+   }
+  ],
+  "http://shiyu.local/pfmea/mappedToDefect": [
+   {
+    "@id": "http://shiyu.local/seat-line/id/ERR03"
+   }
+  ],
+  "http://shiyu.local/pfmea/occursAt": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/STP-OP130"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CP-20R-01",
+  "@type": [
+   "http://shiyu.local/pfmea/ControlCharacteristic"
+  ],
+  "http://shiyu.local/pfmea/characteristicProcess": [
+   {
+    "@language": "zh",
+    "@value": "外观 尺寸appearance measurement"
+   }
+  ],
+  "http://shiyu.local/pfmea/controlMethod": [
+   {
+    "@language": "zh",
+    "@value": "进料检验报告 QA-F0034"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasCPName": [
+   {
+    "@language": "zh",
+    "@value": "Receiving inspection 来料检测"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasMeasurementMethod": [
+   {
+    "@language": "zh",
+    "@value": "目视 visual"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasReactionPlan": [
+   {
+    "@language": "zh",
+    "@value": "拒收并通知主管 reject and inform supervisor"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSpecification": [
+   {
+    "@language": "zh",
+    "@value": "来料符合图纸要求 见《进料检验程序》 MAPS-P078 incoming material meet the requirements of drwaings, see \"incoming inspection procedure\"MAPS-P078"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleFrequency": [
+   {
+    "@language": "zh",
+    "@value": "每批 each batch"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleSize": [
+   {
+    "@language": "zh",
+    "@value": "C=0 AQL=0.4"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CP-OP120-06",
+  "@type": [
+   "http://shiyu.local/pfmea/ControlCharacteristic"
+  ],
+  "http://shiyu.local/pfmea/characteristicProcess": [
+   {
+    "@language": "zh",
+    "@value": "8"
+   }
+  ],
+  "http://shiyu.local/pfmea/characteristicProduct": [
+   {
+    "@language": "zh",
+    "@value": "recliner can not release"
+   }
+  ],
+  "http://shiyu.local/pfmea/controlMethod": [
+   {
+    "@language": "zh",
+    "@value": "96"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasCPName": [
+   {
+    "@language": "zh",
+    "@value": "Welding release lever on recliner"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasMeasurementMethod": [
+   {
+    "@language": "zh",
+    "@value": "working instructions"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasReactionPlan": [
+   {
+    "@language": "zh",
+    "@value": "None"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSpecification": [
+   {
+    "@language": "zh",
+    "@value": "3"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleFrequency": [
+   {
+    "@language": "zh",
+    "@value": "4"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleSize": [
+   {
+    "@language": "zh",
+    "@value": "100% visual inspection"
+   }
+  ],
+  "http://shiyu.local/pfmea/specialClass": [
+   {
+    "@language": "zh",
+    "@value": "employee forget to locate lever or rivet"
+   }
+  ],
+  "http://shiyu.local/pfmea/usesTooling": [
+   {
+    "@language": "zh",
+    "@value": "Missing release lever"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/VAR-3rd_IB_LH_RH",
+  "@type": [
+   "http://shiyu.local/pfmea/ProductVariant"
+  ],
+  "http://shiyu.local/pfmea/hasCustomerPart": [
+   {
+    "@value": "FC00AAS93942"
+   },
+   {
+    "@value": "FC00AAS93925"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "三代 IB 内板 LH/RH"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasPartNumber": [
+   {
+    "@value": "K8 IB LH/RH Recliner assy"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CAU-10R-04-01",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureCause"
+  ],
+  "http://shiyu.local/pfmea/causeLayer": [
+   {
+    "@value": "operation"
+   }
+  ],
+  "http://shiyu.local/pfmea/causeLayerZh": [
+   {
+    "@language": "zh",
+    "@value": "运维层"
+   }
+  ],
+  "http://shiyu.local/pfmea/causes": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-10R-04"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "供应商没有发正确的零件数量supplier failed to ship correct quantity of parts"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/EFF-OP100110-20",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureEffect"
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "disc卡死 disc binding"
+   }
+  ],
+  "http://shiyu.local/pfmea/resultsIn": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-OP100110-20"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/STP-50R",
+  "@type": [
+   "http://shiyu.local/pfmea/ProcessStep"
+  ],
+  "http://shiyu.local/pfmea/controlledBy": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/CP-50R-01"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/CP-50R-02"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/CP-50R-03"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/CP-50R-04"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/CP-50R-05"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/CP-50R-06"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "50R"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasStepCode": [
+   {
+    "@value": "50R"
+   }
+  ],
+  "http://shiyu.local/pfmea/mappedToStation": [
+   {
+    "@id": "http://shiyu.local/seat-line/id/A02"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/FM-OP120-32",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureMode"
+  ],
+  "http://shiyu.local/pfmea/appliesTo": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_IB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_OB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60OB_7P_5P"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40OB_7P_5P"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasDetection": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 7
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "no weld spatter in hatched area around slide moouting area"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasOccurrence": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 2
+   }
+  ],
+  "http://shiyu.local/pfmea/hasRPN": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 70
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSeverity": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 5
+   }
+  ],
+  "http://shiyu.local/pfmea/mappedToDefect": [
+   {
+    "@id": "http://shiyu.local/seat-line/id/ERR01"
+   }
+  ],
+  "http://shiyu.local/pfmea/occursAt": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/STP-OP120"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/FM-OP130-35",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureMode"
+  ],
+  "http://shiyu.local/pfmea/appliesTo": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_IB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_OB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60OB_7P_5P"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40OB_7P_5P"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasDetection": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 5
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "解锁角度超差release angle out of spec"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasOccurrence": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 2
+   }
+  ],
+  "http://shiyu.local/pfmea/hasRPN": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 70
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSeverity": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 7
+   }
+  ],
+  "http://shiyu.local/pfmea/mappedToDefect": [
+   {
+    "@id": "http://shiyu.local/seat-line/id/ERR02"
+   }
+  ],
+  "http://shiyu.local/pfmea/occursAt": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/STP-OP130"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CAU-50R-40-01",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureCause"
+  ],
+  "http://shiyu.local/pfmea/causeLayer": [
+   {
+    "@value": "hardware"
+   }
+  ],
+  "http://shiyu.local/pfmea/causeLayerZh": [
+   {
+    "@language": "zh",
+    "@value": "硬件层"
+   }
+  ],
+  "http://shiyu.local/pfmea/causes": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-50R-40"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "机器人或激光器故障robot or laser device fault"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CP-60R-02",
+  "@type": [
+   "http://shiyu.local/pfmea/ControlCharacteristic"
+  ],
+  "http://shiyu.local/pfmea/controlMethod": [
+   {
+    "@language": "zh",
+    "@value": "连续 continous"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasMeasurementMethod": [
+   {
+    "@language": "zh",
+    "@value": "包装无混料 No Mixed material"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasReactionPlan": [
+   {
+    "@language": "zh",
+    "@value": "围堵记录 QA-F0044"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleFrequency": [
+   {
+    "@language": "zh",
+    "@value": "1"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleSize": [
+   {
+    "@language": "zh",
+    "@value": "目视 visual"
+   }
+  ],
+  "http://shiyu.local/pfmea/specialClass": [
+   {
+    "@language": "zh",
+    "@value": "包装packaging"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/FailureCause",
+  "@type": [
+   "http://www.w3.org/2002/07/owl#Class"
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CAU-OP100110-09-02",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureCause"
+  ],
+  "http://shiyu.local/pfmea/causeLayer": [
+   {
+    "@value": "hardware"
+   }
+  ],
+  "http://shiyu.local/pfmea/causeLayerZh": [
+   {
+    "@language": "zh",
+    "@value": "硬件层"
+   }
+  ],
+  "http://shiyu.local/pfmea/causes": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-OP100110-09"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "仿形块磨损"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/FM-60R-43",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureMode"
+  ],
+  "http://shiyu.local/pfmea/appliesTo": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_IB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_OB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60OB_7P_5P"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40OB_7P_5P"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasDetection": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 3
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "包装数量不正确not correct quatity"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasOccurrence": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 2
+   }
+  ],
+  "http://shiyu.local/pfmea/hasRPN": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 30
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSeverity": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 5
+   }
+  ],
+  "http://shiyu.local/pfmea/occursAt": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/STP-60R"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CAU-OP130-34-01",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureCause"
+  ],
+  "http://shiyu.local/pfmea/causeLayer": [
+   {
+    "@value": "parameter"
+   }
+  ],
+  "http://shiyu.local/pfmea/causeLayerZh": [
+   {
+    "@language": "zh",
+    "@value": "参数层"
+   }
+  ],
+  "http://shiyu.local/pfmea/causes": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-OP130-34"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "程序设置错误programme set up wrong"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/FM-OP100110-10",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureMode"
+  ],
+  "http://shiyu.local/pfmea/appliesTo": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_IB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_OB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60OB_7P_5P"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40OB_7P_5P"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasDetection": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 2
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "missing bushing漏装衬套"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasOccurrence": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 3
+   }
+  ],
+  "http://shiyu.local/pfmea/hasRPN": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 24
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSeverity": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 4
+   }
+  ],
+  "http://shiyu.local/pfmea/mappedToDefect": [
+   {
+    "@id": "http://shiyu.local/seat-line/id/ERR03"
+   }
+  ],
+  "http://shiyu.local/pfmea/occursAt": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/STP-OP100110"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CP-OP120-02",
+  "@type": [
+   "http://shiyu.local/pfmea/ControlCharacteristic"
+  ],
+  "http://shiyu.local/pfmea/characteristicProcess": [
+   {
+    "@language": "zh",
+    "@value": "8"
+   }
+  ],
+  "http://shiyu.local/pfmea/characteristicProduct": [
+   {
+    "@language": "zh",
+    "@value": "recliner can not release"
+   }
+  ],
+  "http://shiyu.local/pfmea/controlMethod": [
+   {
+    "@language": "zh",
+    "@value": "96"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasCPName": [
+   {
+    "@language": "zh",
+    "@value": "Welding release lever on recliner"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasMeasurementMethod": [
+   {
+    "@language": "zh",
+    "@value": "working instructions"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasReactionPlan": [
+   {
+    "@language": "zh",
+    "@value": "None"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSpecification": [
+   {
+    "@language": "zh",
+    "@value": "3"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleFrequency": [
+   {
+    "@language": "zh",
+    "@value": "4"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleSize": [
+   {
+    "@language": "zh",
+    "@value": "100% visual inspection"
+   }
+  ],
+  "http://shiyu.local/pfmea/specialClass": [
+   {
+    "@language": "zh",
+    "@value": "employee forget to locate lever or rivet"
+   }
+  ],
+  "http://shiyu.local/pfmea/usesTooling": [
+   {
+    "@language": "zh",
+    "@value": "Missing release lever"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/EFF-OP130-39",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureEffect"
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "顾客不满意Customer dissatisfaction"
+   }
+  ],
+  "http://shiyu.local/pfmea/resultsIn": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-OP130-39"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/EFF-OP120-31",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureEffect"
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "不能满足强度要求not meet welding strength requirement"
+   }
+  ],
+  "http://shiyu.local/pfmea/resultsIn": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-OP120-31"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/EFF-10R-02",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureEffect"
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "无法追溯lost tracerability"
+   }
+  ],
+  "http://shiyu.local/pfmea/resultsIn": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-10R-02"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CAU-OP100110-17-01",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureCause"
+  ],
+  "http://shiyu.local/pfmea/causeLayer": [
+   {
+    "@value": "parameter"
+   }
+  ],
+  "http://shiyu.local/pfmea/causeLayerZh": [
+   {
+    "@language": "zh",
+    "@value": "参数层"
+   }
+  ],
+  "http://shiyu.local/pfmea/causes": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-OP100110-17"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "焊接参数不正确welding parameter not correct"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/EFF-50R-42",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureEffect"
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "顾客不满意Customer dissatisfaction"
+   }
+  ],
+  "http://shiyu.local/pfmea/resultsIn": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-50R-42"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/EFF-OP120-29",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureEffect"
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "Influence customer assemble parts"
+   }
+  ],
+  "http://shiyu.local/pfmea/resultsIn": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-OP120-29"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CAU-50R-41-01",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureCause"
+  ],
+  "http://shiyu.local/pfmea/causeLayer": [
+   {
+    "@value": "condition"
+   }
+  ],
+  "http://shiyu.local/pfmea/causeLayerZh": [
+   {
+    "@language": "zh",
+    "@value": "工况层"
+   }
+  ],
+  "http://shiyu.local/pfmea/causes": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-50R-41"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "焊接区域有油脂welding zone have grease"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/FM-OP100110-17",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureMode"
+  ],
+  "http://shiyu.local/pfmea/appliesTo": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_IB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_OB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60OB_7P_5P"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40OB_7P_5P"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasDetection": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 3
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "a板和disc焊缝熔深太浅a bracket and disc welding penetration too small"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasOccurrence": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 3
+   }
+  ],
+  "http://shiyu.local/pfmea/hasRPN": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 72
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSeverity": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 8
+   }
+  ],
+  "http://shiyu.local/pfmea/mappedToDefect": [
+   {
+    "@id": "http://shiyu.local/seat-line/id/ERR01"
+   }
+  ],
+  "http://shiyu.local/pfmea/occursAt": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/STP-OP100110"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CP-10R-05",
+  "@type": [
+   "http://shiyu.local/pfmea/ControlCharacteristic"
+  ],
+  "http://shiyu.local/pfmea/characteristicProcess": [
+   {
+    "@language": "zh",
+    "@value": "包装packaging"
+   }
+  ],
+  "http://shiyu.local/pfmea/controlMethod": [
+   {
+    "@language": "zh",
+    "@value": "成品入库单 MP-F003 进料检验报告 QA-F0034"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasCPName": [
+   {
+    "@language": "zh",
+    "@value": "接收原材料 receive raw material"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasMeasurementMethod": [
+   {
+    "@language": "zh",
+    "@value": "目视 visual"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasReactionPlan": [
+   {
+    "@language": "zh",
+    "@value": "拒收并通知主管 reject and inform supervisor"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSpecification": [
+   {
+    "@language": "zh",
+    "@value": "包装无破损， 零件无损坏 no damage on package and parts"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleFrequency": [
+   {
+    "@language": "zh",
+    "@value": "每批 each batch"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleSize": [
+   {
+    "@language": "zh",
+    "@value": "1"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CP-30R-04",
+  "@type": [
+   "http://shiyu.local/pfmea/ControlCharacteristic"
+  ],
+  "http://shiyu.local/pfmea/characteristicProcess": [
+   {
+    "@language": "zh",
+    "@value": "外观appearance"
+   }
+  ],
+  "http://shiyu.local/pfmea/controlMethod": [
+   {
+    "@language": "zh",
+    "@value": "盘点记录 ?"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasCPName": [
+   {
+    "@language": "zh",
+    "@value": "Component storage 散件存储"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasMeasurementMethod": [
+   {
+    "@language": "zh",
+    "@value": "目视 visual"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasReactionPlan": [
+   {
+    "@language": "zh",
+    "@value": "隔离并通知主管 contain and inform supervisor"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSpecification": [
+   {
+    "@language": "zh",
+    "@value": "无生锈， 无油污， 无灰尘 no rust, no greasy dirt, no dust"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleFrequency": [
+   {
+    "@language": "zh",
+    "@value": "月/次 monthly"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleSize": [
+   {
+    "@language": "zh",
+    "@value": "1"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CAU-OP120-23-01",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureCause"
+  ],
+  "http://shiyu.local/pfmea/causeLayer": [
+   {
+    "@value": "operation"
+   }
+  ],
+  "http://shiyu.local/pfmea/causeLayerZh": [
+   {
+    "@language": "zh",
+    "@value": "运维层"
+   }
+  ],
+  "http://shiyu.local/pfmea/causes": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-OP120-23"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "作业员操作错误 Operator mistake operating"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CAU-OP120-24-01",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureCause"
+  ],
+  "http://shiyu.local/pfmea/causeLayer": [
+   {
+    "@value": "operation"
+   }
+  ],
+  "http://shiyu.local/pfmea/causeLayerZh": [
+   {
+    "@language": "zh",
+    "@value": "运维层"
+   }
+  ],
+  "http://shiyu.local/pfmea/causes": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-OP120-24"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "焊接熔深不够， 焊道短 The penetration not enough and the weling line too short"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/FailureMode",
+  "@type": [
+   "http://www.w3.org/2002/07/owl#Class"
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CP-OP100110-03",
+  "@type": [
+   "http://shiyu.local/pfmea/ControlCharacteristic"
+  ],
+  "http://shiyu.local/pfmea/characteristicProcess": [
+   {
+    "@language": "zh",
+    "@value": "Disc"
+   }
+  ],
+  "http://shiyu.local/pfmea/controlMethod": [
+   {
+    "@language": "zh",
+    "@value": "生产日报表 PD-F0001"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasCPName": [
+   {
+    "@language": "zh",
+    "@value": "Laser welding 激光焊接"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasMeasurementMethod": [
+   {
+    "@language": "zh",
+    "@value": "目视 visual"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasReactionPlan": [
+   {
+    "@language": "zh",
+    "@value": "调整并通知主管adjust and inform supervisor"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSpecification": [
+   {
+    "@language": "zh",
+    "@value": "Disc零件正确 correct Disc Part"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleFrequency": [
+   {
+    "@language": "zh",
+    "@value": "连续 continuous"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleSize": [
+   {
+    "@language": "zh",
+    "@value": "1"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/EFF-OP120-25",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureEffect"
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "影响功能Influence recliner function"
+   }
+  ],
+  "http://shiyu.local/pfmea/resultsIn": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-OP120-25"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CP-OP120-03",
+  "@type": [
+   "http://shiyu.local/pfmea/ControlCharacteristic"
+  ],
+  "http://shiyu.local/pfmea/characteristicProcess": [
+   {
+    "@language": "zh",
+    "@value": "8"
+   }
+  ],
+  "http://shiyu.local/pfmea/characteristicProduct": [
+   {
+    "@language": "zh",
+    "@value": "recliner can not release"
+   }
+  ],
+  "http://shiyu.local/pfmea/controlMethod": [
+   {
+    "@language": "zh",
+    "@value": "96"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasCPName": [
+   {
+    "@language": "zh",
+    "@value": "Welding release lever on recliner"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasMeasurementMethod": [
+   {
+    "@language": "zh",
+    "@value": "working instructions"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasReactionPlan": [
+   {
+    "@language": "zh",
+    "@value": "None"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSpecification": [
+   {
+    "@language": "zh",
+    "@value": "3"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleFrequency": [
+   {
+    "@language": "zh",
+    "@value": "4"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleSize": [
+   {
+    "@language": "zh",
+    "@value": "100% visual inspection"
+   }
+  ],
+  "http://shiyu.local/pfmea/specialClass": [
+   {
+    "@language": "zh",
+    "@value": "employee forget to locate lever or rivet"
+   }
+  ],
+  "http://shiyu.local/pfmea/usesTooling": [
+   {
+    "@language": "zh",
+    "@value": "Missing release lever"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/EFF-OP120-32",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureEffect"
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "Affect assemble"
+   }
+  ],
+  "http://shiyu.local/pfmea/resultsIn": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-OP120-32"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CAU-20R-05-01",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureCause"
+  ],
+  "http://shiyu.local/pfmea/causeLayer": [
+   {
+    "@value": "operation"
+   }
+  ],
+  "http://shiyu.local/pfmea/causeLayerZh": [
+   {
+    "@language": "zh",
+    "@value": "运维层"
+   }
+  ],
+  "http://shiyu.local/pfmea/causes": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-20R-05"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "供应商发送不合格的零件 supplier ships non-conforming parts"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CAU-OP120-27-01",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureCause"
+  ],
+  "http://shiyu.local/pfmea/causeLayer": [
+   {
+    "@value": "operation"
+   }
+  ],
+  "http://shiyu.local/pfmea/causeLayerZh": [
+   {
+    "@language": "zh",
+    "@value": "运维层"
+   }
+  ],
+  "http://shiyu.local/pfmea/causes": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-OP120-27"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "作业员忘记操作Operator forgets to operating"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/EFF-OP100110-17",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureEffect"
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "不能满足强度要求not meet welding strength requirement"
+   }
+  ],
+  "http://shiyu.local/pfmea/resultsIn": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-OP100110-17"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/FM-OP120-23",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureMode"
+  ],
+  "http://shiyu.local/pfmea/appliesTo": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_IB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_OB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60OB_7P_5P"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40OB_7P_5P"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasDetection": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 2
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "解锁片方向错误"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasOccurrence": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 2
+   }
+  ],
+  "http://shiyu.local/pfmea/hasRPN": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 32
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSeverity": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 8
+   }
+  ],
+  "http://shiyu.local/pfmea/mappedToDefect": [
+   {
+    "@id": "http://shiyu.local/seat-line/id/ERR03"
+   }
+  ],
+  "http://shiyu.local/pfmea/occursAt": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/STP-OP120"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CAU-OP100110-10-01",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureCause"
+  ],
+  "http://shiyu.local/pfmea/causeLayer": [
+   {
+    "@value": "operation"
+   }
+  ],
+  "http://shiyu.local/pfmea/causeLayerZh": [
+   {
+    "@language": "zh",
+    "@value": "运维层"
+   }
+  ],
+  "http://shiyu.local/pfmea/causes": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-OP100110-10"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "员工漏装"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/EFF-OP120-28",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureEffect"
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "调角器不够安全 The recliner not enough security"
+   }
+  ],
+  "http://shiyu.local/pfmea/resultsIn": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-OP120-28"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/FM-OP100110-09",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureMode"
+  ],
+  "http://shiyu.local/pfmea/appliesTo": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_IB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_OB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60OB_7P_5P"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40OB_7P_5P"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasDetection": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 2
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "disc角度错误(spec:23 degree) angle wrong disc"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasOccurrence": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 2
+   }
+  ],
+  "http://shiyu.local/pfmea/hasRPN": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 28
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSeverity": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 7
+   }
+  ],
+  "http://shiyu.local/pfmea/mappedToDefect": [
+   {
+    "@id": "http://shiyu.local/seat-line/id/ERR02"
+   }
+  ],
+  "http://shiyu.local/pfmea/occursAt": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/STP-OP100110"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/FM-OP130-36",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureMode"
+  ],
+  "http://shiyu.local/pfmea/appliesTo": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_IB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_OB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60OB_7P_5P"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40OB_7P_5P"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasDetection": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 5
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "后靠角度超差back angle out of spec"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasOccurrence": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 2
+   }
+  ],
+  "http://shiyu.local/pfmea/hasRPN": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 70
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSeverity": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 7
+   }
+  ],
+  "http://shiyu.local/pfmea/mappedToDefect": [
+   {
+    "@id": "http://shiyu.local/seat-line/id/ERR02"
+   }
+  ],
+  "http://shiyu.local/pfmea/occursAt": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/STP-OP130"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CP-40R-04",
+  "@type": [
+   "http://shiyu.local/pfmea/ControlCharacteristic"
+  ],
+  "http://shiyu.local/pfmea/controlMethod": [
+   {
+    "@language": "zh",
+    "@value": "批次跟踪表 PD-F0002"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasCPName": [
+   {
+    "@language": "zh",
+    "@value": "Porductiom Preparing"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasMeasurementMethod": [
+   {
+    "@language": "zh",
+    "@value": "目视 visual"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasReactionPlan": [
+   {
+    "@language": "zh",
+    "@value": "隔离并通知主管contain and inform supervisor"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSpecification": [
+   {
+    "@language": "zh",
+    "@value": "所有物料批号清晰正确 all batch number clear and correct"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleFrequency": [
+   {
+    "@language": "zh",
+    "@value": "每批 each batch"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleSize": [
+   {
+    "@language": "zh",
+    "@value": "1人 1 person"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CAU-50R-41-04",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureCause"
+  ],
+  "http://shiyu.local/pfmea/causeLayer": [
+   {
+    "@value": "parameter"
+   }
+  ],
+  "http://shiyu.local/pfmea/causeLayerZh": [
+   {
+    "@language": "zh",
+    "@value": "参数层"
+   }
+  ],
+  "http://shiyu.local/pfmea/causes": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-50R-41"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "2mm焊接参数不正确welding poramater not correct"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/EFF-OP100110-16",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureEffect"
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "Porosity decrease the integrity of the weld 有气孔影响焊接的完整性"
+   }
+  ],
+  "http://shiyu.local/pfmea/resultsIn": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-OP100110-16"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/FM-OP120-27",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureMode"
+  ],
+  "http://shiyu.local/pfmea/appliesTo": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_IB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_OB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60OB_7P_5P"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40OB_7P_5P"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasDetection": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 2
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "忘记装止挡片missing stopper"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasOccurrence": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 2
+   }
+  ],
+  "http://shiyu.local/pfmea/hasRPN": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 36
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSeverity": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 9
+   }
+  ],
+  "http://shiyu.local/pfmea/mappedToDefect": [
+   {
+    "@id": "http://shiyu.local/seat-line/id/ERR03"
+   }
+  ],
+  "http://shiyu.local/pfmea/occursAt": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/STP-OP120"
+   }
+  ],
+  "http://shiyu.local/pfmea/specialClass": [
+   {
+    "@value": "CC"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CP-20R-04",
+  "@type": [
+   "http://shiyu.local/pfmea/ControlCharacteristic"
+  ],
+  "http://shiyu.local/pfmea/characteristicProcess": [
+   {
+    "@language": "zh",
+    "@value": "外观 尺寸appearance measurement"
+   }
+  ],
+  "http://shiyu.local/pfmea/controlMethod": [
+   {
+    "@language": "zh",
+    "@value": "进料检验报告 QA-F0034"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasCPName": [
+   {
+    "@language": "zh",
+    "@value": "Receiving inspection 来料检测"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasMeasurementMethod": [
+   {
+    "@language": "zh",
+    "@value": "目视 visual"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasReactionPlan": [
+   {
+    "@language": "zh",
+    "@value": "拒收并通知主管 reject and inform supervisor"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSpecification": [
+   {
+    "@language": "zh",
+    "@value": "来料符合图纸要求 见《进料检验程序》 MAPS-P078 incoming material meet the requirements of drwaings, see \"incoming inspection procedure\"MAPS-P078"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleFrequency": [
+   {
+    "@language": "zh",
+    "@value": "每批 each batch"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleSize": [
+   {
+    "@language": "zh",
+    "@value": "C=0 AQL=0.4"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CP-40R-01",
+  "@type": [
+   "http://shiyu.local/pfmea/ControlCharacteristic"
+  ],
+  "http://shiyu.local/pfmea/controlMethod": [
+   {
+    "@language": "zh",
+    "@value": "批次跟踪表 PD-F0002"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasCPName": [
+   {
+    "@language": "zh",
+    "@value": "Porductiom Preparing"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasMeasurementMethod": [
+   {
+    "@language": "zh",
+    "@value": "目视 visual"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasReactionPlan": [
+   {
+    "@language": "zh",
+    "@value": "隔离并通知主管contain and inform supervisor"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSpecification": [
+   {
+    "@language": "zh",
+    "@value": "所有物料批号清晰正确 all batch number clear and correct"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleFrequency": [
+   {
+    "@language": "zh",
+    "@value": "每批 each batch"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleSize": [
+   {
+    "@language": "zh",
+    "@value": "1人 1 person"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CP-OP120-01",
+  "@type": [
+   "http://shiyu.local/pfmea/ControlCharacteristic"
+  ],
+  "http://shiyu.local/pfmea/characteristicProcess": [
+   {
+    "@language": "zh",
+    "@value": "8"
+   }
+  ],
+  "http://shiyu.local/pfmea/characteristicProduct": [
+   {
+    "@language": "zh",
+    "@value": "recliner can not release"
+   }
+  ],
+  "http://shiyu.local/pfmea/controlMethod": [
+   {
+    "@language": "zh",
+    "@value": "96"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasCPName": [
+   {
+    "@language": "zh",
+    "@value": "Welding release lever on recliner"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasMeasurementMethod": [
+   {
+    "@language": "zh",
+    "@value": "working instructions"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasReactionPlan": [
+   {
+    "@language": "zh",
+    "@value": "None"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSpecification": [
+   {
+    "@language": "zh",
+    "@value": "3"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleFrequency": [
+   {
+    "@language": "zh",
+    "@value": "4"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleSize": [
+   {
+    "@language": "zh",
+    "@value": "100% visual inspection"
+   }
+  ],
+  "http://shiyu.local/pfmea/specialClass": [
+   {
+    "@language": "zh",
+    "@value": "employee forget to locate lever or rivet"
+   }
+  ],
+  "http://shiyu.local/pfmea/usesTooling": [
+   {
+    "@language": "zh",
+    "@value": "Missing release lever"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/ProductVariant",
+  "@type": [
+   "http://www.w3.org/2002/07/owl#Class"
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/FailureEffect",
+  "@type": [
+   "http://www.w3.org/2002/07/owl#Class"
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/EFF-OP100110-21",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureEffect"
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "不能满足强度要求not meet welding strength requirement"
+   }
+  ],
+  "http://shiyu.local/pfmea/resultsIn": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-OP100110-21"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CP-OP100110-01",
+  "@type": [
+   "http://shiyu.local/pfmea/ControlCharacteristic"
+  ],
+  "http://shiyu.local/pfmea/characteristicProcess": [
+   {
+    "@language": "zh",
+    "@value": "Disc"
+   }
+  ],
+  "http://shiyu.local/pfmea/controlMethod": [
+   {
+    "@language": "zh",
+    "@value": "生产日报表 PD-F0001"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasCPName": [
+   {
+    "@language": "zh",
+    "@value": "Laser welding 激光焊接"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasMeasurementMethod": [
+   {
+    "@language": "zh",
+    "@value": "目视 visual"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasReactionPlan": [
+   {
+    "@language": "zh",
+    "@value": "调整并通知主管adjust and inform supervisor"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSpecification": [
+   {
+    "@language": "zh",
+    "@value": "Disc零件正确 correct Disc Part"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleFrequency": [
+   {
+    "@language": "zh",
+    "@value": "连续 continuous"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleSize": [
+   {
+    "@language": "zh",
+    "@value": "1"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/EFF-OP130-36",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureEffect"
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "顾客不满意Customer dissatisfaction"
+   }
+  ],
+  "http://shiyu.local/pfmea/resultsIn": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-OP130-36"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/EFF-OP130-35",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureEffect"
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "顾客不满意Customer dissatisfaction"
+   }
+  ],
+  "http://shiyu.local/pfmea/resultsIn": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-OP130-35"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CAU-OP100110-19-02",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureCause"
+  ],
+  "http://shiyu.local/pfmea/causeLayer": [
+   {
+    "@value": "hardware"
+   }
+  ],
+  "http://shiyu.local/pfmea/causeLayerZh": [
+   {
+    "@language": "zh",
+    "@value": "硬件层"
+   }
+  ],
+  "http://shiyu.local/pfmea/causes": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-OP100110-19"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "保护镜污染cover lens contaminate"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/STP-20R",
+  "@type": [
+   "http://shiyu.local/pfmea/ProcessStep"
+  ],
+  "http://shiyu.local/pfmea/controlledBy": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/CP-20R-01"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/CP-20R-02"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/CP-20R-03"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/CP-20R-04"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/CP-20R-05"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/CP-20R-06"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "20R"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasStepCode": [
+   {
+    "@value": "20R"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/STP-40R",
+  "@type": [
+   "http://shiyu.local/pfmea/ProcessStep"
+  ],
+  "http://shiyu.local/pfmea/controlledBy": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/CP-40R-01"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/CP-40R-02"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/CP-40R-03"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/CP-40R-04"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/CP-40R-05"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/CP-40R-06"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "40R"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasStepCode": [
+   {
+    "@value": "40R"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40IB",
+  "@type": [
+   "http://shiyu.local/pfmea/ProductVariant"
+  ],
+  "http://shiyu.local/pfmea/hasCustomerPart": [
+   {
+    "@value": "FC00AAS95220"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "二代 40IB"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasPartNumber": [
+   {
+    "@value": "K8 2nd 40IB"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/EFF-OP100110-19",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureEffect"
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "不能满足强度要求not meet welding strength requirement"
+   }
+  ],
+  "http://shiyu.local/pfmea/resultsIn": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-OP100110-19"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/FM-OP130-33",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureMode"
+  ],
+  "http://shiyu.local/pfmea/appliesTo": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_IB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_OB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60OB_7P_5P"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40OB_7P_5P"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasDetection": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 4
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "解锁扭矩大high torque release"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasOccurrence": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 2
+   }
+  ],
+  "http://shiyu.local/pfmea/hasRPN": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 56
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSeverity": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 7
+   }
+  ],
+  "http://shiyu.local/pfmea/mappedToDefect": [
+   {
+    "@id": "http://shiyu.local/seat-line/id/ERR03"
+   }
+  ],
+  "http://shiyu.local/pfmea/occursAt": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/STP-OP130"
+   }
+  ],
+  "http://shiyu.local/pfmea/specialClass": [
+   {
+    "@value": "KPC"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/FM-OP100110-18",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureMode"
+  ],
+  "http://shiyu.local/pfmea/appliesTo": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_IB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_OB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60OB_7P_5P"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40OB_7P_5P"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasDetection": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 3
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "a板和disc焊缝熔深太深a bracket and disc welding penetration too big"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasOccurrence": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 3
+   }
+  ],
+  "http://shiyu.local/pfmea/hasRPN": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 81
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSeverity": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 9
+   }
+  ],
+  "http://shiyu.local/pfmea/mappedToDefect": [
+   {
+    "@id": "http://shiyu.local/seat-line/id/ERR01"
+   }
+  ],
+  "http://shiyu.local/pfmea/occursAt": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/STP-OP100110"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/STP-OP130",
+  "@type": [
+   "http://shiyu.local/pfmea/ProcessStep"
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "OP130"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasStepCode": [
+   {
+    "@value": "OP130"
+   }
+  ],
+  "http://shiyu.local/pfmea/mappedToStation": [
+   {
+    "@id": "http://shiyu.local/seat-line/id/FS08"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/EFF-50R-40",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureEffect"
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "不能满足强度要求not meet welding strength requirement"
+   }
+  ],
+  "http://shiyu.local/pfmea/resultsIn": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-50R-40"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/FM-10R-01",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureMode"
+  ],
+  "http://shiyu.local/pfmea/appliesTo": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_IB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_OB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60OB_7P_5P"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40OB_7P_5P"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasDetection": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 8
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "零件被损坏damage parts"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasOccurrence": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 2
+   }
+  ],
+  "http://shiyu.local/pfmea/hasRPN": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 64
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSeverity": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 4
+   }
+  ],
+  "http://shiyu.local/pfmea/occursAt": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/STP-10R"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CAU-10R-02-01",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureCause"
+  ],
+  "http://shiyu.local/pfmea/causeLayer": [
+   {
+    "@value": "operation"
+   }
+  ],
+  "http://shiyu.local/pfmea/causeLayerZh": [
+   {
+    "@language": "zh",
+    "@value": "运维层"
+   }
+  ],
+  "http://shiyu.local/pfmea/causes": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-10R-02"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "供应商未填写完整正确"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CAU-40R-07-01",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureCause"
+  ],
+  "http://shiyu.local/pfmea/causeLayer": [
+   {
+    "@value": "operation"
+   }
+  ],
+  "http://shiyu.local/pfmea/causeLayerZh": [
+   {
+    "@language": "zh",
+    "@value": "运维层"
+   }
+  ],
+  "http://shiyu.local/pfmea/causes": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-40R-07"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "未及时填写批次跟踪表"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/EFF-OP100110-11",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureEffect"
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "无法进行焊接 影响客户安装May impact customer installation"
+   }
+  ],
+  "http://shiyu.local/pfmea/resultsIn": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-OP100110-11"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/FM-30R-06",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureMode"
+  ],
+  "http://shiyu.local/pfmea/appliesTo": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_IB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_OB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60OB_7P_5P"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40OB_7P_5P"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasDetection": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 5
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "仓储时零件被损坏或污染components are contaminated and/or damaged in storage"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasOccurrence": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 3
+   }
+  ],
+  "http://shiyu.local/pfmea/hasRPN": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 60
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSeverity": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 4
+   }
+  ],
+  "http://shiyu.local/pfmea/occursAt": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/STP-30R"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CAU-OP120-28-01",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureCause"
+  ],
+  "http://shiyu.local/pfmea/causeLayer": [
+   {
+    "@value": "operation"
+   }
+  ],
+  "http://shiyu.local/pfmea/causeLayerZh": [
+   {
+    "@language": "zh",
+    "@value": "运维层"
+   }
+  ],
+  "http://shiyu.local/pfmea/causes": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-OP120-28"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "焊接熔深不够， 焊道短 The penetration not enough and the weling line too short"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/resultsIn",
+  "@type": [
+   "http://www.w3.org/2002/07/owl#ObjectProperty"
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/EFF-40R-07",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureEffect"
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "无法追溯lost tracerability"
+   }
+  ],
+  "http://shiyu.local/pfmea/resultsIn": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-40R-07"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CP-20R-05",
+  "@type": [
+   "http://shiyu.local/pfmea/ControlCharacteristic"
+  ],
+  "http://shiyu.local/pfmea/characteristicProcess": [
+   {
+    "@language": "zh",
+    "@value": "外观 尺寸appearance measurement"
+   }
+  ],
+  "http://shiyu.local/pfmea/controlMethod": [
+   {
+    "@language": "zh",
+    "@value": "进料检验报告 QA-F0034"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasCPName": [
+   {
+    "@language": "zh",
+    "@value": "Receiving inspection 来料检测"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasMeasurementMethod": [
+   {
+    "@language": "zh",
+    "@value": "目视 visual"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasReactionPlan": [
+   {
+    "@language": "zh",
+    "@value": "拒收并通知主管 reject and inform supervisor"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSpecification": [
+   {
+    "@language": "zh",
+    "@value": "来料符合图纸要求 见《进料检验程序》 MAPS-P078 incoming material meet the requirements of drwaings, see \"incoming inspection procedure\"MAPS-P078"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleFrequency": [
+   {
+    "@language": "zh",
+    "@value": "每批 each batch"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleSize": [
+   {
+    "@language": "zh",
+    "@value": "C=0 AQL=0.4"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CP-50R-05",
+  "@type": [
+   "http://shiyu.local/pfmea/ControlCharacteristic"
+  ],
+  "http://shiyu.local/pfmea/characteristicProcess": [
+   {
+    "@language": "zh",
+    "@value": "焊点数welding spot quantity"
+   }
+  ],
+  "http://shiyu.local/pfmea/controlMethod": [
+   {
+    "@language": "zh",
+    "@value": "围堵记录 QA-F0044"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasCPName": [
+   {
+    "@language": "zh",
+    "@value": "围堵"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasMeasurementMethod": [
+   {
+    "@language": "zh",
+    "@value": "目视 visual"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasReactionPlan": [
+   {
+    "@language": "zh",
+    "@value": "隔离并通知主管调整contain and inform supervisor to adjust"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSpecification": [
+   {
+    "@language": "zh",
+    "@value": "焊点无漏焊 No Missing welding"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleFrequency": [
+   {
+    "@language": "zh",
+    "@value": "连续 continuous"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleSize": [
+   {
+    "@language": "zh",
+    "@value": "1"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CP-OP100110-06",
+  "@type": [
+   "http://shiyu.local/pfmea/ControlCharacteristic"
+  ],
+  "http://shiyu.local/pfmea/characteristicProcess": [
+   {
+    "@language": "zh",
+    "@value": "Disc"
+   }
+  ],
+  "http://shiyu.local/pfmea/controlMethod": [
+   {
+    "@language": "zh",
+    "@value": "生产日报表 PD-F0001"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasCPName": [
+   {
+    "@language": "zh",
+    "@value": "Laser welding 激光焊接"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasMeasurementMethod": [
+   {
+    "@language": "zh",
+    "@value": "目视 visual"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasReactionPlan": [
+   {
+    "@language": "zh",
+    "@value": "调整并通知主管adjust and inform supervisor"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSpecification": [
+   {
+    "@language": "zh",
+    "@value": "Disc零件正确 correct Disc Part"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleFrequency": [
+   {
+    "@language": "zh",
+    "@value": "连续 continuous"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleSize": [
+   {
+    "@language": "zh",
+    "@value": "1"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CP-10R-06",
+  "@type": [
+   "http://shiyu.local/pfmea/ControlCharacteristic"
+  ],
+  "http://shiyu.local/pfmea/characteristicProcess": [
+   {
+    "@language": "zh",
+    "@value": "包装packaging"
+   }
+  ],
+  "http://shiyu.local/pfmea/controlMethod": [
+   {
+    "@language": "zh",
+    "@value": "成品入库单 MP-F003 进料检验报告 QA-F0034"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasCPName": [
+   {
+    "@language": "zh",
+    "@value": "接收原材料 receive raw material"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasMeasurementMethod": [
+   {
+    "@language": "zh",
+    "@value": "目视 visual"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasReactionPlan": [
+   {
+    "@language": "zh",
+    "@value": "拒收并通知主管 reject and inform supervisor"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSpecification": [
+   {
+    "@language": "zh",
+    "@value": "包装无破损， 零件无损坏 no damage on package and parts"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleFrequency": [
+   {
+    "@language": "zh",
+    "@value": "每批 each batch"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleSize": [
+   {
+    "@language": "zh",
+    "@value": "1"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/EFF-OP100110-14",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureEffect"
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "Convexity and poor quality in the lap weld. This defect decrease the integrity of the weld. 焊接时有凸起和不良缺陷 这种缺陷降低焊接的完整性"
+   }
+  ],
+  "http://shiyu.local/pfmea/resultsIn": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-OP100110-14"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/FM-50R-40",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureMode"
+  ],
+  "http://shiyu.local/pfmea/appliesTo": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_IB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_OB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60OB_7P_5P"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40OB_7P_5P"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasDetection": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 2
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "焊缝漏焊welding missing"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasOccurrence": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 2
+   }
+  ],
+  "http://shiyu.local/pfmea/hasRPN": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 28
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSeverity": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 7
+   }
+  ],
+  "http://shiyu.local/pfmea/mappedToDefect": [
+   {
+    "@id": "http://shiyu.local/seat-line/id/ERR01"
+   }
+  ],
+  "http://shiyu.local/pfmea/occursAt": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/STP-50R"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/FM-50R-42",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureMode"
+  ],
+  "http://shiyu.local/pfmea/appliesTo": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_IB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_OB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60OB_7P_5P"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40OB_7P_5P"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasDetection": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 4
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "出货位置错误wrong ship position"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasOccurrence": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 2
+   }
+  ],
+  "http://shiyu.local/pfmea/hasRPN": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 56
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSeverity": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 7
+   }
+  ],
+  "http://shiyu.local/pfmea/mappedToDefect": [
+   {
+    "@id": "http://shiyu.local/seat-line/id/ERR02"
+   }
+  ],
+  "http://shiyu.local/pfmea/occursAt": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/STP-50R"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CP-20R-02",
+  "@type": [
+   "http://shiyu.local/pfmea/ControlCharacteristic"
+  ],
+  "http://shiyu.local/pfmea/characteristicProcess": [
+   {
+    "@language": "zh",
+    "@value": "外观 尺寸appearance measurement"
+   }
+  ],
+  "http://shiyu.local/pfmea/controlMethod": [
+   {
+    "@language": "zh",
+    "@value": "进料检验报告 QA-F0034"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasCPName": [
+   {
+    "@language": "zh",
+    "@value": "Receiving inspection 来料检测"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasMeasurementMethod": [
+   {
+    "@language": "zh",
+    "@value": "目视 visual"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasReactionPlan": [
+   {
+    "@language": "zh",
+    "@value": "拒收并通知主管 reject and inform supervisor"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSpecification": [
+   {
+    "@language": "zh",
+    "@value": "来料符合图纸要求 见《进料检验程序》 MAPS-P078 incoming material meet the requirements of drwaings, see \"incoming inspection procedure\"MAPS-P078"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleFrequency": [
+   {
+    "@language": "zh",
+    "@value": "每批 each batch"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleSize": [
+   {
+    "@language": "zh",
+    "@value": "C=0 AQL=0.4"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CAU-50R-42-01",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureCause"
+  ],
+  "http://shiyu.local/pfmea/causeLayer": [
+   {
+    "@value": "parameter"
+   }
+  ],
+  "http://shiyu.local/pfmea/causeLayerZh": [
+   {
+    "@language": "zh",
+    "@value": "参数层"
+   }
+  ],
+  "http://shiyu.local/pfmea/causes": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-50R-42"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "程序设置错误programme set up wrong"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/FM-OP010-08",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureMode"
+  ],
+  "http://shiyu.local/pfmea/appliesTo": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_IB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_OB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60OB_7P_5P"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40OB_7P_5P"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasDetection": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 3
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "fault to make the serial number in the part打码故障"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasOccurrence": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 5
+   }
+  ],
+  "http://shiyu.local/pfmea/hasRPN": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 75
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSeverity": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 5
+   }
+  ],
+  "http://shiyu.local/pfmea/mappedToDefect": [
+   {
+    "@id": "http://shiyu.local/seat-line/id/ERR01"
+   }
+  ],
+  "http://shiyu.local/pfmea/occursAt": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/STP-OP010"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/FM-10R-02",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureMode"
+  ],
+  "http://shiyu.local/pfmea/appliesTo": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_IB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_OB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60OB_7P_5P"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40OB_7P_5P"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasDetection": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 8
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "零件标识不清晰， 料号， 批号， 版本号等标识不正确或缺失label unclear or batch# missing"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasOccurrence": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 2
+   }
+  ],
+  "http://shiyu.local/pfmea/hasRPN": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 64
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSeverity": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 4
+   }
+  ],
+  "http://shiyu.local/pfmea/mappedToDefect": [
+   {
+    "@id": "http://shiyu.local/seat-line/id/ERR03"
+   }
+  ],
+  "http://shiyu.local/pfmea/occursAt": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/STP-10R"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CAU-OP130-38-01",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureCause"
+  ],
+  "http://shiyu.local/pfmea/causeLayer": [
+   {
+    "@value": "operation"
+   }
+  ],
+  "http://shiyu.local/pfmea/causeLayerZh": [
+   {
+    "@language": "zh",
+    "@value": "运维层"
+   }
+  ],
+  "http://shiyu.local/pfmea/causes": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/FM-OP130-38"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "B板和disc焊缝熔深太深B bracket and disc welding penetration too big"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/STP-OP120",
+  "@type": [
+   "http://shiyu.local/pfmea/ProcessStep"
+  ],
+  "http://shiyu.local/pfmea/controlledBy": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/CP-OP120-01"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/CP-OP120-02"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/CP-OP120-03"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/CP-OP120-04"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/CP-OP120-05"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/CP-OP120-06"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "OP120"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasStepCode": [
+   {
+    "@value": "OP120"
+   }
+  ],
+  "http://shiyu.local/pfmea/mappedToStation": [
+   {
+    "@id": "http://shiyu.local/seat-line/id/FS06"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/FM-OP130-38",
+  "@type": [
+   "http://shiyu.local/pfmea/FailureMode"
+  ],
+  "http://shiyu.local/pfmea/appliesTo": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_IB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-3rd_OB_LH_RH"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60OB_7P_5P"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_60IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40IB"
+   },
+   {
+    "@id": "http://shiyu.local/pfmea/id/VAR-2nd_40OB_7P_5P"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasDetection": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 3
+   }
+  ],
+  "http://shiyu.local/pfmea/hasName": [
+   {
+    "@language": "zh",
+    "@value": "disc锁不住disc can not lock"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasOccurrence": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 3
+   }
+  ],
+  "http://shiyu.local/pfmea/hasRPN": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 72
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSeverity": [
+   {
+    "@type": "http://www.w3.org/2001/XMLSchema#integer",
+    "@value": 8
+   }
+  ],
+  "http://shiyu.local/pfmea/mappedToDefect": [
+   {
+    "@id": "http://shiyu.local/seat-line/id/ERR03"
+   }
+  ],
+  "http://shiyu.local/pfmea/occursAt": [
+   {
+    "@id": "http://shiyu.local/pfmea/id/STP-OP130"
+   }
+  ]
+ },
+ {
+  "@id": "http://shiyu.local/pfmea/id/CP-20R-03",
+  "@type": [
+   "http://shiyu.local/pfmea/ControlCharacteristic"
+  ],
+  "http://shiyu.local/pfmea/characteristicProcess": [
+   {
+    "@language": "zh",
+    "@value": "外观 尺寸appearance measurement"
+   }
+  ],
+  "http://shiyu.local/pfmea/controlMethod": [
+   {
+    "@language": "zh",
+    "@value": "进料检验报告 QA-F0034"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasCPName": [
+   {
+    "@language": "zh",
+    "@value": "Receiving inspection 来料检测"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasMeasurementMethod": [
+   {
+    "@language": "zh",
+    "@value": "目视 visual"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasReactionPlan": [
+   {
+    "@language": "zh",
+    "@value": "拒收并通知主管 reject and inform supervisor"
+   }
+  ],
+  "http://shiyu.local/pfmea/hasSpecification": [
+   {
+    "@language": "zh",
+    "@value": "来料符合图纸要求 见《进料检验程序》 MAPS-P078 incoming material meet the requirements of drwaings, see \"incoming inspection procedure\"MAPS-P078"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleFrequency": [
+   {
+    "@language": "zh",
+    "@value": "每批 each batch"
+   }
+  ],
+  "http://shiyu.local/pfmea/sampleSize": [
+   {
+    "@language": "zh",
+    "@value": "C=0 AQL=0.4"
+   }
+  ]
+ }
+]

@@ -1,0 +1,22 @@
+# DeepAgent PLC — 前端 + Nginx 反向代理镜像
+# 把前端静态页（frontend/html/web.com/index）与 nginx 反向代理（frontend/conf.d/web.com.conf）
+# 一起打进镜像。对外只暴露 8001 端口；前端所有 API 走 /dev/ 前缀，由 nginx 剥掉前缀后
+# 转发到后端应用服务 deepagent-plc:8000。
+FROM nginx:1.27-alpine
+
+# 清理官方默认站点配置与默认静态页，避免 listen 80 冲突
+RUN rm -f /etc/nginx/conf.d/default.conf \
+    && rm -rf /usr/share/nginx/html/*
+
+# 前端静态文件（对应原服务器 /etc/nginx/html/web.com/index）
+COPY html/web.com/index /usr/share/nginx/html/web.com/index
+
+# nginx 站点配置（listen 8001 + /dev/ 反代到 deepagent-plc:8000）
+COPY conf.d/web.com.conf /etc/nginx/conf.d/web.com.conf
+
+# 日志 / 缓存目录（官方镜像软链到 stdout/stderr，可写）
+RUN mkdir -p /var/log/nginx /var/cache/nginx
+
+EXPOSE 8001
+
+CMD ["nginx", "-g", "daemon off;"]

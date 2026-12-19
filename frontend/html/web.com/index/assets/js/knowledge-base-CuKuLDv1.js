@@ -1,0 +1,1 @@
+import{aq as t}from"./index-UbjcgAWS.js";const o="/dev/api/documents",a=e=>{const s=new FormData;return s.append("file",e),t.post(`${o}/upload`,s)},c=(e={})=>t.get(o,{params:e}),d=e=>t.delete(`${o}/${e}`),u=e=>t.post(`${o}/search`,e),m=e=>t.get(`${o}/${e}/chunks`),g=e=>t.get(`${o}/${e}/summary`);export{g as a,c as b,d,m as g,u as s,a as u};

@@ -1,0 +1,36 @@
+{
+  "_meta": {
+    "table_name": "ai_efficiency_daily",
+    "table_comment": "AI 人效价值日聚合表 — 按「日期 + 用户 + 维度」实时 UPSERT，供趋势/汇总快查",
+    "database": "testdb",
+    "engine": "InnoDB",
+    "charset": "utf8mb4",
+    "domain": "ai_efficiency",
+    "row_count_approx": 0
+  },
+  "fields": [
+    {"name": "id", "type": "BIGINT", "nullable": false, "key": "PRI", "comment": "自增主键"},
+    {"name": "stat_date", "type": "DATE", "nullable": false, "key": "MUL", "comment": "统计日期"},
+    {"name": "user_id", "type": "BIGINT", "nullable": false, "key": "", "comment": "用户ID（0=匿名哨兵，MySQL UNIQUE 键含 NULL 可重复故用 0）"},
+    {"name": "dimension", "type": "VARCHAR(16)", "nullable": false, "key": "MUL", "comment": "聚合维度: all=总量 / intent=按意图 / skill=按技能 / source=按来源"},
+    {"name": "dimension_value", "type": "VARCHAR(128)", "nullable": false, "key": "MUL", "comment": "维度取值（dimension=all 时为空串）"},
+    {"name": "event_count", "type": "INT", "nullable": false, "key": "", "comment": "AI 协作次数"},
+    {"name": "total_elapsed_ms", "type": "DECIMAL(18,2)", "nullable": false, "key": "", "comment": "AI 总耗时(ms)"},
+    {"name": "total_saved_hours", "type": "DECIMAL(14,4)", "nullable": false, "key": "", "comment": "等效节省工时合计(小时)"},
+    {"name": "total_saved_value", "type": "DECIMAL(16,4)", "nullable": false, "key": "", "comment": "节省价值合计(元)"},
+    {"name": "currency", "type": "VARCHAR(8)", "nullable": false, "key": "", "comment": "币种"},
+    {"name": "updated_at", "type": "DATETIME", "nullable": false, "key": "", "comment": "更新时间"}
+  ],
+  "indexes": [
+    {"name": "PRIMARY", "columns": ["id"], "unique": true},
+    {"name": "uk_date_user_dim", "columns": ["stat_date", "user_id", "dimension", "dimension_value"], "unique": true},
+    {"name": "idx_stat_date", "columns": ["stat_date"]},
+    {"name": "idx_dimension", "columns": ["dimension", "dimension_value"]}
+  ],
+  "field_notes": {
+    "dimension 取值": "all / intent / skill / source",
+    "写入方式": "明细写入时增量 UPSERT；对账时可由 rebuild_daily(stat_date) 从明细重建",
+    "去重口径": "dimension=all/intent/source 仅累加「主记录」(conversation/report)；dimension=skill 累加全部技能调用，用于维度下钻"
+  },
+  "sample_data": []
+}

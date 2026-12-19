@@ -1,0 +1,143 @@
+{
+  "domain": "conversation",
+  "engine": "mysql",
+  "description": "对话历史归档（conversation_archive，从 SQLite 热库滚动归档）",
+  "tables": {
+    "conversation_archive": {
+      "comment": "对话历史归档表",
+      "columns": [
+        {
+          "name": "id",
+          "type": "BIGINT",
+          "nullable": true,
+          "default": null,
+          "key": "PRI",
+          "auto_increment": true,
+          "extra": "",
+          "comment": ""
+        },
+        {
+          "name": "conversation_id",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "会话ID（对应 thread_id）"
+        },
+        {
+          "name": "message_id",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": null,
+          "key": "UNI",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "消息唯一ID"
+        },
+        {
+          "name": "role",
+          "type": "VARCHAR(16)",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "角色: user / assistant"
+        },
+        {
+          "name": "content",
+          "type": "LONGTEXT",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "消息正文"
+        },
+        {
+          "name": "metadata_json",
+          "type": "JSON",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "扩展元数据（JSON格式）"
+        },
+        {
+          "name": "user_id",
+          "type": "INT",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "用户ID（关联 auth 用户表）"
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "nullable": true,
+          "default": "CURRENT_TIMESTAMP",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "消息创建时间"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_conversation_id",
+          "columns": [
+            "conversation_id"
+          ],
+          "unique": false,
+          "type": "normal"
+        },
+        {
+          "name": "idx_created_at",
+          "columns": [
+            "created_at"
+          ],
+          "unique": false,
+          "type": "normal"
+        },
+        {
+          "name": "idx_role",
+          "columns": [
+            "role"
+          ],
+          "unique": false,
+          "type": "normal"
+        },
+        {
+          "name": "idx_user_id",
+          "columns": [
+            "user_id"
+          ],
+          "unique": false,
+          "type": "normal"
+        },
+        {
+          "name": "uk_message_id",
+          "columns": [
+            "message_id"
+          ],
+          "unique": true,
+          "type": "unique"
+        }
+      ],
+      "managed": true,
+      "ddl": "CREATE TABLE IF NOT EXISTS conversation_archive (\n    id              BIGINT AUTO_INCREMENT PRIMARY KEY,\n    conversation_id VARCHAR(64)  NOT NULL COMMENT '会话ID（对应 thread_id）',\n    message_id      VARCHAR(64)  NOT NULL COMMENT '消息唯一ID',\n    role            VARCHAR(16)  NOT NULL COMMENT '角色: user / assistant',\n    content         LONGTEXT     NOT NULL COMMENT '消息正文',\n    metadata_json   JSON         DEFAULT NULL COMMENT '扩展元数据（JSON格式）',\n    user_id         INT          DEFAULT NULL COMMENT '用户ID（关联 auth 用户表）',\n    created_at      DATETIME     DEFAULT CURRENT_TIMESTAMP COMMENT '消息创建时间',\n    INDEX idx_conversation_id (conversation_id),\n    INDEX idx_created_at (created_at),\n    INDEX idx_role (role),\n    INDEX idx_user_id (user_id),\n    UNIQUE KEY uk_message_id (message_id)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='对话历史归档表'",
+      "engine": "InnoDB"
+    }
+  },
+  "_meta": {
+    "description": "MySQL schema 真相源。ddl 字段与源码内联常量逐字节等价，重构 models 时通过 db_schema.get_table_ddl() 取用。",
+    "generated_from": [
+      "db_archive.py"
+    ]
+  }
+}

@@ -1,0 +1,1 @@
+import{G as s,aH as o,ab as r,t as i,aC as m}from"./index-UbjcgAWS.js";import c from"./EntityTablePage-Bi9d_EFJ.js";const g=s({__name:"Causes",emits:["changed"],setup(p,{emit:t}){const{t:n}=o(),a=t;return(u,e)=>(r(),i(c,{"entity-type":"cause",title:m(n)("pfmeaOntology.failure_cause"),onChanged:e[0]||(e[0]=l=>a("changed"))},null,8,["title"]))}});export{g as _};

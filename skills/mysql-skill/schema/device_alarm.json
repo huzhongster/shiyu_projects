@@ -1,0 +1,605 @@
+{
+  "domain": "device_alarm",
+  "engine": "mysql",
+  "description": "设备指标阈值/阈值状态/报警事件（metrics 阈值监控体系）",
+  "tables": {
+    "device_metric_thresholds": {
+      "comment": "设备指标告警阈值规则表",
+      "columns": [
+        {
+          "name": "id",
+          "type": "BIGINT",
+          "nullable": true,
+          "default": null,
+          "key": "PRI",
+          "auto_increment": true,
+          "extra": "",
+          "comment": "规则ID"
+        },
+        {
+          "name": "tenant_id",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": "'default'",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "租户ID（预留隔离）"
+        },
+        {
+          "name": "created_by",
+          "type": "INT",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "创建人用户ID（预留）"
+        },
+        {
+          "name": "device_id",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "设备/工位ID（标准化后，如 FS02）"
+        },
+        {
+          "name": "measurement",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "InfluxDB measurement，留空则按设备推导"
+        },
+        {
+          "name": "bucket",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": "'seat_line_data'",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "InfluxDB bucket（seat_line_data=座椅焊装线, seat_rail_line_data=第二排骨架线）"
+        },
+        {
+          "name": "metric_field",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "指标字段名（如 weld_current_a）"
+        },
+        {
+          "name": "metric_label",
+          "type": "VARCHAR(128)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "指标中文名（告警文案用）"
+        },
+        {
+          "name": "mode",
+          "type": "ENUM('range','target')",
+          "nullable": false,
+          "default": "'range'",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "阈值模式：range=上下限 target=目标值双向偏离"
+        },
+        {
+          "name": "upper_limit",
+          "type": "DOUBLE",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "上限（range模式）"
+        },
+        {
+          "name": "lower_limit",
+          "type": "DOUBLE",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "下限（range模式）"
+        },
+        {
+          "name": "target_value",
+          "type": "DOUBLE",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "目标值（target模式）"
+        },
+        {
+          "name": "deviation_base",
+          "type": "DOUBLE",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "偏离百分比分母覆盖值（阈值接近0时必填）"
+        },
+        {
+          "name": "pct_warning",
+          "type": "DOUBLE",
+          "nullable": false,
+          "default": "10",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "warning 偏离百分比"
+        },
+        {
+          "name": "pct_major",
+          "type": "DOUBLE",
+          "nullable": false,
+          "default": "20",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "major 偏离百分比"
+        },
+        {
+          "name": "pct_severe",
+          "type": "DOUBLE",
+          "nullable": false,
+          "default": "30",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "severe 偏离百分比"
+        },
+        {
+          "name": "agg_fn",
+          "type": "ENUM('last','mean','max','min')",
+          "nullable": false,
+          "default": "'last'",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "取数聚合函数"
+        },
+        {
+          "name": "window_sec",
+          "type": "INT",
+          "nullable": false,
+          "default": "300",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "取数回溯窗口（秒）"
+        },
+        {
+          "name": "consecutive_required",
+          "type": "INT",
+          "nullable": false,
+          "default": "1",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "连续命中次数才告警（去抖）"
+        },
+        {
+          "name": "throttle_sec",
+          "type": "INT",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "覆盖全局节流窗口（秒），NULL=用 notify_config"
+        },
+        {
+          "name": "notify_channels",
+          "type": "JSON",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "覆盖渠道列表，NULL=按级别路由"
+        },
+        {
+          "name": "notify_groups",
+          "type": "JSON",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "覆盖收件人分组，NULL=按级别路由"
+        },
+        {
+          "name": "enabled",
+          "type": "TINYINT(1)",
+          "nullable": false,
+          "default": "1",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "是否启用"
+        },
+        {
+          "name": "remark",
+          "type": "VARCHAR(255)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "备注"
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "创建时间"
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "key": "",
+          "auto_increment": false,
+          "extra": "on update CURRENT_TIMESTAMP",
+          "comment": "更新时间"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "uk_rule",
+          "columns": [
+            "tenant_id",
+            "device_id",
+            "metric_field",
+            "bucket"
+          ],
+          "unique": true,
+          "type": "unique"
+        },
+        {
+          "name": "idx_enabled",
+          "columns": [
+            "enabled"
+          ],
+          "unique": false,
+          "type": "normal"
+        },
+        {
+          "name": "idx_device",
+          "columns": [
+            "device_id"
+          ],
+          "unique": false,
+          "type": "normal"
+        }
+      ],
+      "managed": true,
+      "ddl": "CREATE TABLE IF NOT EXISTS device_metric_thresholds (\n    id                    BIGINT AUTO_INCREMENT PRIMARY KEY COMMENT '规则ID',\n    tenant_id             VARCHAR(64)  NOT NULL DEFAULT 'default' COMMENT '租户ID（预留隔离）',\n    created_by            INT          DEFAULT NULL COMMENT '创建人用户ID（预留）',\n    device_id             VARCHAR(32)  NOT NULL COMMENT '设备/工位ID（标准化后，如 FS02）',\n    measurement           VARCHAR(64)  DEFAULT NULL COMMENT 'InfluxDB measurement，留空则按设备推导',\n    bucket                VARCHAR(64)  NOT NULL DEFAULT 'seat_line_data'\n                             COMMENT 'InfluxDB bucket（seat_line_data=座椅焊装线, seat_rail_line_data=第二排骨架线）',\n    metric_field          VARCHAR(64)  NOT NULL COMMENT '指标字段名（如 weld_current_a）',\n    metric_label          VARCHAR(128) DEFAULT NULL COMMENT '指标中文名（告警文案用）',\n    mode                  ENUM('range','target') NOT NULL DEFAULT 'range'\n                             COMMENT '阈值模式：range=上下限  target=目标值双向偏离',\n    upper_limit           DOUBLE       DEFAULT NULL COMMENT '上限（range模式）',\n    lower_limit           DOUBLE       DEFAULT NULL COMMENT '下限（range模式）',\n    target_value          DOUBLE       DEFAULT NULL COMMENT '目标值（target模式）',\n    deviation_base        DOUBLE       DEFAULT NULL COMMENT '偏离百分比分母覆盖值（阈值接近0时必填）',\n    pct_warning           DOUBLE       NOT NULL DEFAULT 10 COMMENT 'warning 偏离百分比',\n    pct_major             DOUBLE       NOT NULL DEFAULT 20 COMMENT 'major 偏离百分比',\n    pct_severe            DOUBLE       NOT NULL DEFAULT 30 COMMENT 'severe 偏离百分比',\n    agg_fn                ENUM('last','mean','max','min') NOT NULL DEFAULT 'last'\n                             COMMENT '取数聚合函数',\n    window_sec            INT          NOT NULL DEFAULT 300 COMMENT '取数回溯窗口（秒）',\n    consecutive_required  INT          NOT NULL DEFAULT 1 COMMENT '连续命中次数才告警（去抖）',\n    throttle_sec          INT          DEFAULT NULL COMMENT '覆盖全局节流窗口（秒），NULL=用 notify_config',\n    notify_channels       JSON         DEFAULT NULL COMMENT '覆盖渠道列表，NULL=按级别路由',\n    notify_groups         JSON         DEFAULT NULL COMMENT '覆盖收件人分组，NULL=按级别路由',\n    enabled               TINYINT(1)   NOT NULL DEFAULT 1 COMMENT '是否启用',\n    remark                VARCHAR(255) DEFAULT NULL COMMENT '备注',\n    created_at            TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',\n    updated_at            TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP\n                             ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',\n    UNIQUE KEY uk_rule (tenant_id, device_id, metric_field, bucket),\n    KEY idx_enabled (enabled),\n    KEY idx_device (device_id)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci\nCOMMENT='设备指标告警阈值规则表'",
+      "engine": "InnoDB"
+    },
+    "device_metric_threshold_state": {
+      "comment": "设备指标阈值规则运行态表",
+      "columns": [
+        {
+          "name": "rule_id",
+          "type": "BIGINT",
+          "nullable": true,
+          "default": null,
+          "key": "PRI",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "规则ID（关联 device_metric_thresholds.id）"
+        },
+        {
+          "name": "last_level",
+          "type": "VARCHAR(16)",
+          "nullable": false,
+          "default": "'normal'",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "最近一次等级（升级去重依据）"
+        },
+        {
+          "name": "breach_streak",
+          "type": "INT",
+          "nullable": false,
+          "default": "0",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "连续越界次数"
+        },
+        {
+          "name": "last_eval_value",
+          "type": "DOUBLE",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "最近一次评估值"
+        },
+        {
+          "name": "last_deviation_pct",
+          "type": "DOUBLE",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "最近一次偏离百分比"
+        },
+        {
+          "name": "last_eval_at",
+          "type": "DATETIME",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "最近评估时间"
+        },
+        {
+          "name": "last_notified_at",
+          "type": "DATETIME",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "最近通知时间"
+        },
+        {
+          "name": "error_count",
+          "type": "INT",
+          "nullable": false,
+          "default": "0",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "连续取数失败次数"
+        },
+        {
+          "name": "last_error",
+          "type": "VARCHAR(255)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "最近错误信息"
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "key": "",
+          "auto_increment": false,
+          "extra": "on update CURRENT_TIMESTAMP",
+          "comment": "更新时间"
+        }
+      ],
+      "indexes": [],
+      "managed": true,
+      "ddl": "CREATE TABLE IF NOT EXISTS device_metric_threshold_state (\n    rule_id            BIGINT PRIMARY KEY COMMENT '规则ID（关联 device_metric_thresholds.id）',\n    last_level         VARCHAR(16) NOT NULL DEFAULT 'normal' COMMENT '最近一次等级（升级去重依据）',\n    breach_streak      INT         NOT NULL DEFAULT 0 COMMENT '连续越界次数',\n    last_eval_value    DOUBLE      DEFAULT NULL COMMENT '最近一次评估值',\n    last_deviation_pct DOUBLE      DEFAULT NULL COMMENT '最近一次偏离百分比',\n    last_eval_at       DATETIME    DEFAULT NULL COMMENT '最近评估时间',\n    last_notified_at   DATETIME    DEFAULT NULL COMMENT '最近通知时间',\n    error_count        INT         NOT NULL DEFAULT 0 COMMENT '连续取数失败次数',\n    last_error         VARCHAR(255) DEFAULT NULL COMMENT '最近错误信息',\n    updated_at         TIMESTAMP   NOT NULL DEFAULT CURRENT_TIMESTAMP\n                         ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间'\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci\nCOMMENT='设备指标阈值规则运行态表'",
+      "engine": "InnoDB"
+    },
+    "device_metric_alarm_events": {
+      "comment": "设备指标告警事件历史表",
+      "columns": [
+        {
+          "name": "id",
+          "type": "BIGINT",
+          "nullable": true,
+          "default": null,
+          "key": "PRI",
+          "auto_increment": true,
+          "extra": "",
+          "comment": "事件ID"
+        },
+        {
+          "name": "rule_id",
+          "type": "BIGINT",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "规则ID"
+        },
+        {
+          "name": "device_id",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "设备/工位ID"
+        },
+        {
+          "name": "metric_field",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "指标字段名"
+        },
+        {
+          "name": "level",
+          "type": "VARCHAR(16)",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "告警等级 warning/major/severe"
+        },
+        {
+          "name": "prev_level",
+          "type": "VARCHAR(16)",
+          "nullable": false,
+          "default": "'normal'",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "上一等级"
+        },
+        {
+          "name": "actual_value",
+          "type": "DOUBLE",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "实际值"
+        },
+        {
+          "name": "limit_value",
+          "type": "DOUBLE",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "越界侧阈值/目标值"
+        },
+        {
+          "name": "breach_side",
+          "type": "ENUM('above','below')",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "越界方向"
+        },
+        {
+          "name": "deviation_pct",
+          "type": "DOUBLE",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "偏离百分比"
+        },
+        {
+          "name": "title",
+          "type": "VARCHAR(255)",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "告警标题"
+        },
+        {
+          "name": "message",
+          "type": "TEXT",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "告警正文"
+        },
+        {
+          "name": "notified",
+          "type": "TINYINT(1)",
+          "nullable": false,
+          "default": "0",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "是否已通知"
+        },
+        {
+          "name": "notify_result",
+          "type": "JSON",
+          "nullable": true,
+          "default": "NULL",
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "通知结果"
+        },
+        {
+          "name": "event_time",
+          "type": "DATETIME",
+          "nullable": false,
+          "default": null,
+          "key": "",
+          "auto_increment": false,
+          "extra": "",
+          "comment": "事件时间"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_rule_time",
+          "columns": [
+            "rule_id",
+            "event_time"
+          ],
+          "unique": false,
+          "type": "normal"
+        },
+        {
+          "name": "idx_device_time",
+          "columns": [
+            "device_id",
+            "event_time"
+          ],
+          "unique": false,
+          "type": "normal"
+        },
+        {
+          "name": "idx_level",
+          "columns": [
+            "level"
+          ],
+          "unique": false,
+          "type": "normal"
+        }
+      ],
+      "managed": true,
+      "ddl": "CREATE TABLE IF NOT EXISTS device_metric_alarm_events (\n    id              BIGINT AUTO_INCREMENT PRIMARY KEY COMMENT '事件ID',\n    rule_id         BIGINT       NOT NULL COMMENT '规则ID',\n    device_id       VARCHAR(32)  NOT NULL COMMENT '设备/工位ID',\n    metric_field    VARCHAR(64)  NOT NULL COMMENT '指标字段名',\n    level           VARCHAR(16)  NOT NULL COMMENT '告警等级 warning/major/severe',\n    prev_level      VARCHAR(16)  NOT NULL DEFAULT 'normal' COMMENT '上一等级',\n    actual_value    DOUBLE       NOT NULL COMMENT '实际值',\n    limit_value     DOUBLE       DEFAULT NULL COMMENT '越界侧阈值/目标值',\n    breach_side     ENUM('above','below') DEFAULT NULL COMMENT '越界方向',\n    deviation_pct   DOUBLE       NOT NULL COMMENT '偏离百分比',\n    title           VARCHAR(255) DEFAULT NULL COMMENT '告警标题',\n    message         TEXT         DEFAULT NULL COMMENT '告警正文',\n    notified        TINYINT(1)   NOT NULL DEFAULT 0 COMMENT '是否已通知',\n    notify_result   JSON         DEFAULT NULL COMMENT '通知结果',\n    event_time      DATETIME     NOT NULL COMMENT '事件时间',\n    KEY idx_rule_time (rule_id, event_time),\n    KEY idx_device_time (device_id, event_time),\n    KEY idx_level (level)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci\nCOMMENT='设备指标告警事件历史表'",
+      "engine": "InnoDB"
+    }
+  },
+  "_meta": {
+    "description": "MySQL schema 真相源。ddl 字段与源码内联常量逐字节等价，重构 models 时通过 db_schema.get_table_ddl() 取用。",
+    "generated_from": [
+      "device_alarm/threshold_models.py"
+    ]
+  }
+}

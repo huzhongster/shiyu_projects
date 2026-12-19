@@ -1,0 +1,65 @@
+{
+  "_meta": {
+    "table_name": "oee_quality_inspections",
+    "table_comment": "OEE质量检验记录表 — 记录每次检验的合格/不良明细，对应六大损失中的启动废品+生产废品",
+    "database": "testdb",
+    "engine": "InnoDB",
+    "charset": "utf8mb4",
+    "row_count_approx": 11425
+  },
+  "fields": [
+    {"name": "id", "type": "BIGINT", "nullable": false, "key": "PRI", "comment": "自增主键"},
+    {"name": "machine_id", "type": "VARCHAR(20)", "nullable": false, "key": "MUL", "comment": "设备/产线编号"},
+    {"name": "shift_date", "type": "DATE", "nullable": false, "key": "", "comment": "所属班次日期"},
+    {"name": "shift_name", "type": "VARCHAR(10)", "nullable": true, "key": "", "comment": "所属班次名称"},
+    {"name": "inspection_time", "type": "DATETIME", "nullable": false, "key": "", "comment": "检验时间"},
+    {"name": "total_inspected", "type": "INT", "nullable": false, "key": "", "comment": "检验总数"},
+    {"name": "passed_count", "type": "INT", "nullable": false, "key": "", "comment": "合格数量(一次通过)"},
+    {"name": "defect_count", "type": "INT", "nullable": false, "key": "", "comment": "不良数量"},
+    {"name": "scrap_count", "type": "INT", "nullable": true, "key": "", "comment": "废品数量"},
+    {"name": "rework_count", "type": "INT", "nullable": true, "key": "", "comment": "返工数量"},
+    {"name": "defect_type", "type": "VARCHAR(30)", "nullable": true, "key": "MUL", "comment": "缺陷类型: dimension/surface/assembly/function/other"},
+    {"name": "defect_reason", "type": "VARCHAR(100)", "nullable": true, "key": "", "comment": "缺陷原因"},
+    {"name": "defect_category", "type": "VARCHAR(20)", "nullable": true, "key": "MUL", "comment": "缺陷分类: startup_defect/process_defect"},
+    {"name": "severity", "type": "VARCHAR(10)", "nullable": true, "key": "", "comment": "严重程度: critical/major/minor"},
+    {"name": "inspector", "type": "VARCHAR(30)", "nullable": true, "key": "", "comment": "检验员"},
+    {"name": "inspection_station", "type": "VARCHAR(30)", "nullable": true, "key": "", "comment": "检验工位"},
+    {"name": "batch_no", "type": "VARCHAR(50)", "nullable": true, "key": "", "comment": "批次号"},
+    {"name": "created_at", "type": "DATETIME", "nullable": false, "key": "", "comment": "记录创建时间"}
+  ],
+  "indexes": [
+    {"name": "idx_machine_date", "columns": ["machine_id", "shift_date"]},
+    {"name": "idx_defect_type", "columns": ["defect_type"]},
+    {"name": "idx_defect_category", "columns": ["defect_category"]}
+  ],
+  "defect_types": {
+    "dimension": "尺寸缺陷 — 尺寸超差、形位公差超标",
+    "surface": "表面缺陷 — 划伤、毛刺、氧化、色差",
+    "assembly": "装配缺陷 — 错装、漏装、间隙过大、对位偏移",
+    "function": "功能缺陷 — 性能不达标、功能失效",
+    "startup": "启动调试缺陷 — 开机暖机废品、换模后首件不合格、首件调试废品"
+  },
+  "sample_data": [
+    {
+      "id": 11425, "machine_id": "ASM-01", "shift_date": "2028-03-30", "shift_name": "晚班",
+      "inspection_time": "2028-03-30 22:31:31", "total_inspected": 87, "passed_count": 65,
+      "defect_count": 22, "scrap_count": 11, "rework_count": 11,
+      "defect_type": "dimension", "defect_reason": "平面度超差", "defect_category": "process_defect",
+      "severity": "major", "inspector": "质检员_N", "inspection_station": "检验站_B",
+      "batch_no": "BATCH-20280330-晚班"
+    },
+    {
+      "id": 11416, "machine_id": "INJ-01", "shift_date": "2028-03-30", "shift_name": "晚班",
+      "inspection_time": "2028-03-30 19:53:10", "total_inspected": 663, "passed_count": 636,
+      "defect_count": 27, "scrap_count": 21, "rework_count": 6,
+      "defect_type": "startup", "defect_reason": "首件调试废品", "defect_category": "startup_defect",
+      "severity": "major", "inspector": "质检员_M", "inspection_station": "检验站_A",
+      "batch_no": "BATCH-20280330-晚班"
+    }
+  ],
+  "common_queries": [
+    "SELECT machine_id, defect_type, SUM(defect_count) as total_defects FROM oee_quality_inspections WHERE shift_date BETWEEN '2026-01-01' AND '2026-06-30' GROUP BY machine_id, defect_type",
+    "SELECT defect_category, defect_reason, SUM(defect_count) as cnt FROM oee_quality_inspections GROUP BY defect_category, defect_reason ORDER BY cnt DESC",
+    "SELECT machine_id, SUM(total_inspected) as inspected, SUM(passed_count) as passed, ROUND(SUM(passed_count)/SUM(total_inspected)*100,1) as pass_rate FROM oee_quality_inspections GROUP BY machine_id"
+  ]
+}

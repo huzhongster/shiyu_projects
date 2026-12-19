@@ -1,0 +1,50 @@
+{
+  "_meta": {
+    "table_name": "ai_efficiency_record",
+    "table_comment": "AI 人效价值明细表 — 每次 AI 协作一行，记录 AI 实际耗时、折算系数、等效节省工时与价值",
+    "database": "testdb",
+    "engine": "InnoDB",
+    "charset": "utf8mb4",
+    "domain": "ai_efficiency",
+    "row_count_approx": 0
+  },
+  "fields": [
+    {"name": "id", "type": "BIGINT", "nullable": false, "key": "PRI", "comment": "自增主键"},
+    {"name": "event_id", "type": "VARCHAR(64)", "nullable": false, "key": "UNI", "comment": "事件唯一ID（uuid），用于幂等去重"},
+    {"name": "source_type", "type": "VARCHAR(32)", "nullable": false, "key": "MUL", "comment": "来源: conversation=AI对话 / tool=办公Agent技能 / skill=显式技能 / report=报告生成"},
+    {"name": "user_id", "type": "BIGINT", "nullable": true, "key": "MUL", "comment": "用户ID（NULL=匿名请求）"},
+    {"name": "username", "type": "VARCHAR(64)", "nullable": true, "key": "", "comment": "用户名快照"},
+    {"name": "endpoint", "type": "VARCHAR(64)", "nullable": true, "key": "", "comment": "入口: /chat /chat/stream /api/approve /recommended_questions"},
+    {"name": "intent", "type": "VARCHAR(64)", "nullable": true, "key": "MUL", "comment": "意图（root_cause/capacity/compare/data_query...）"},
+    {"name": "skill_name", "type": "VARCHAR(128)", "nullable": true, "key": "MUL", "comment": "技能名（source_type=tool/skill 时有值）"},
+    {"name": "thread_id", "type": "VARCHAR(64)", "nullable": true, "key": "MUL", "comment": "会话线程ID（关联原对话，用于历史记录回溯）"},
+    {"name": "request_id", "type": "VARCHAR(64)", "nullable": true, "key": "", "comment": "关联 llm_usage_log.request_id"},
+    {"name": "ai_elapsed_ms", "type": "DECIMAL(14,2)", "nullable": false, "key": "", "comment": "AI 实际耗时(ms)，人效计算的基数"},
+    {"name": "multiplier", "type": "DECIMAL(10,4)", "nullable": false, "key": "", "comment": "折算系数（AI 1 分钟 ≈ 人工 N 分钟）"},
+    {"name": "multiplier_key", "type": "VARCHAR(64)", "nullable": true, "key": "", "comment": "系数命中键: skill:x / intent:x / endpoint:x / default"},
+    {"name": "hourly_rate", "type": "DECIMAL(10,4)", "nullable": false, "key": "", "comment": "工时单价(元/小时)"},
+    {"name": "saved_hours", "type": "DECIMAL(12,4)", "nullable": false, "key": "", "comment": "等效节省工时(小时) = ai_elapsed_ms/3600000 × multiplier"},
+    {"name": "saved_value", "type": "DECIMAL(14,4)", "nullable": false, "key": "", "comment": "节省价值(元) = saved_hours × hourly_rate"},
+    {"name": "currency", "type": "VARCHAR(8)", "nullable": false, "key": "", "comment": "币种"},
+    {"name": "capped", "type": "TINYINT(1)", "nullable": false, "key": "", "comment": "是否触发 max_saved_hours 封顶（异常值保护）"},
+    {"name": "status", "type": "VARCHAR(16)", "nullable": false, "key": "", "comment": "ok/error"},
+    {"name": "metadata_json", "type": "JSON", "nullable": true, "key": "", "comment": "扩展元数据（技能列表/工具调用数/模型等）"},
+    {"name": "created_at", "type": "DATETIME", "nullable": false, "key": "MUL", "comment": "创建时间"}
+  ],
+  "indexes": [
+    {"name": "PRIMARY", "columns": ["id"], "unique": true},
+    {"name": "uk_event_id", "columns": ["event_id"], "unique": true},
+    {"name": "idx_created_at", "columns": ["created_at"]},
+    {"name": "idx_user_date", "columns": ["user_id", "created_at"]},
+    {"name": "idx_thread", "columns": ["thread_id"]},
+    {"name": "idx_source_skill", "columns": ["source_type", "skill_name"]},
+    {"name": "idx_intent", "columns": ["intent"]}
+  ],
+  "field_notes": {
+    "人效口径": "等效节省工时 = AI 实际耗时(小时) × 折算系数；节省价值 = 等效节省工时 × 工时单价",
+    "配置来源": "折算系数与工时单价来自 config/ai_efficiency_config.json（改后热生效，历史不回溯）",
+    "去重口径": "当 aggregation.dedupe_tool_under_conversation=true 时，source_type=conversation/report 的记录为「主记录」计入总量，tool/skill 记录仅作维度下钻，不重复计入总量",
+    "source_type 取值": "conversation / tool / skill / report"
+  },
+  "sample_data": []
+}

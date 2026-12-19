@@ -1,0 +1,1 @@
+import{G as o,aH as r,ab as s,t as i,aC as m}from"./index-UbjcgAWS.js";import l from"./EntityTablePage-Bi9d_EFJ.js";const d=o({__name:"FailureModes",emits:["changed"],setup(p,{emit:t}){const{t:n}=r(),a=t;return(u,e)=>(s(),i(l,{"entity-type":"failure_mode",title:m(n)("pfmeaOntology.failure_mode"),onChanged:e[0]||(e[0]=_=>a("changed"))},null,8,["title"]))}});export{d as _};

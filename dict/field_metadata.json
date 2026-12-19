@@ -1,0 +1,1114 @@
+{
+  "database_name": "testdb",
+  "generated_at": "2026-05-24 21:17:23",
+  "description": "PLC控制器生产日志解析结果的MySQL字段元信息、样例数据与类别映射",
+  "tables": [
+    {
+      "table_name": "production_cycles",
+      "table_comment": "PLC控制器生产周期记录表, 每行对应一次完整的视觉检测/扫码周期",
+      "ddl": "CREATE TABLE IF NOT EXISTS production_cycles (\n    id BIGINT AUTO_INCREMENT PRIMARY KEY COMMENT '自增主键',\n    log_date DATE NOT NULL COMMENT '日志日期, 格式YYYY-MM-DD',\n    cycle_start_datetime DATETIME(3) DEFAULT NULL COMMENT '周期开始完整日期时间, 格式YYYY-MM-DD HH:MM:SS.mmm',\n    cycle_end_datetime DATETIME(3) DEFAULT NULL COMMENT '周期结束完整日期时间, 格式YYYY-MM-DD HH:MM:SS.mmm',\n    duration_ms DOUBLE DEFAULT NULL COMMENT '周期耗时(毫秒), 从cycle_start到cycle_end的时间差',\n    nCmd INT DEFAULT NULL COMMENT '指令码, 通常为1(视觉检测指令)',\n    nFuncNo INT DEFAULT NULL COMMENT '功能号, 标识具体工序, 详见func_name字段及功能号映射表',\n    nFuncParam1 INT DEFAULT NULL COMMENT '功能参数1(工位号)',\n    nFuncParam2 INT DEFAULT NULL COMMENT '功能参数2(机器人号)',\n    func_name VARCHAR(50) DEFAULT NULL COMMENT '功能名称(解析自nFuncNo), 示例: V11-基准拍照, V12-偏移拍照, S11-扫码工站',\n    robot_x DOUBLE DEFAULT NULL COMMENT '机器人末端X坐标(mm)',\n    robot_y DOUBLE DEFAULT NULL COMMENT '机器人末端Y坐标(mm)',\n    robot_z DOUBLE DEFAULT NULL COMMENT '机器人末端Z坐标(mm)',\n    robot_a DOUBLE DEFAULT NULL COMMENT '机器人姿态角A(度), 绕Z轴旋转',\n    robot_b DOUBLE DEFAULT NULL COMMENT '机器人姿态角B(度), 绕Y轴旋转',\n    robot_c DOUBLE DEFAULT NULL COMMENT '机器人姿态角C(度), 绕X轴旋转',\n    vp_station VARCHAR(20) DEFAULT NULL COMMENT 'VP视觉工站名称, 如V11,V12,V21,V22,A11,A12等',\n    vp_data_x DOUBLE DEFAULT NULL COMMENT '传入VP视觉系统进行定位计算的X坐标(mm)',\n    vp_data_y DOUBLE DEFAULT NULL COMMENT '传入VP视觉系统进行定位计算的Y坐标(mm)',\n    vp_data_a DOUBLE DEFAULT NULL COMMENT '传入VP视觉系统进行定位计算的A角度(度)',\n    vp_scan_station VARCHAR(20) DEFAULT NULL COMMENT 'VP扫码工站名称, 如S11,S12等',\n    vp_is_ok BOOLEAN DEFAULT NULL COMMENT 'VP视觉检测是否通过: 1=通过(OK), 0=不通过(NG)',\n    vp_offset_type INT DEFAULT NULL COMMENT 'VP偏移类型: 1=正常偏移, 2=异常偏移偏大, 65535=未初始化/无效值',\n    vp_offset_x DOUBLE DEFAULT NULL COMMENT 'VP视觉检测偏移ΔX(mm), 拍照后计算的X方向补偿量',\n    vp_offset_y DOUBLE DEFAULT NULL COMMENT 'VP视觉检测偏移ΔY(mm), 拍照后计算的Y方向补偿量',\n    vp_offset_a DOUBLE DEFAULT NULL COMMENT 'VP视觉检测偏移ΔA(度), 拍照后计算的角度补偿量',\n    vp_step INT DEFAULT NULL COMMENT 'VP视觉处理步骤号, 标识VP内部的Step流程',\n    sn VARCHAR(100) DEFAULT NULL COMMENT '产品序列号(Serial Number), 由扫码枪读取, 格式如H28506S147000009',\n    sn_step INT DEFAULT NULL COMMENT 'SN写入PLC的步骤号, 通常为207或233',\n    nResult INT DEFAULT NULL COMMENT '执行结果码: 0=成功, 1=扫码失败, 10=视觉检测失败(NG), -1=未记录/未知',\n    step_start INT DEFAULT NULL COMMENT '周期起始步骤号, 来自Start消息的Step字段',\n    step_end INT DEFAULT NULL COMMENT '周期结束步骤号, 来自PC回复Robot的Step字段',\n    ret_cmd INT DEFAULT NULL COMMENT '握手返回码(RetCmd): 0=正常结束, -1=未记录/未知',\n    error_step VARCHAR(100) DEFAULT NULL COMMENT '错误步骤描述, 如Inspect_Camera1_2表示第2相机检测1号工站出错',\n    error_detail VARCHAR(50) DEFAULT NULL COMMENT '错误详情码, 来自PC回复Robot消息的nResult字段',\n    manual_reinspect BOOLEAN DEFAULT NULL COMMENT '是否触发人工复判: 1=是(触发人工介入), 0=否',\n    manual_rescan_count INT DEFAULT NULL COMMENT '人工复判中重扫次数, 每次人工再扫累加1',\n    manual_ng BOOLEAN DEFAULT NULL COMMENT '人工复判结果: 1=人工判定NG(不合格), 0=人工判定OK或未触发人工复判',\n    source_file VARCHAR(100) DEFAULT NULL COMMENT '来源日志文件名, 如2026-05-19.csv',\n    INDEX idx_log_date (log_date),\n    INDEX idx_func_no (nFuncNo),\n    INDEX idx_sn (sn),\n    INDEX idx_vp_is_ok (vp_is_ok),\n    INDEX idx_nresult (nResult)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='PLC控制器生产周期记录表, 每行对应一次完整的视觉检测/扫码周期';",
+      "columns": [
+        {
+          "name": "id",
+          "type": "BIGINT",
+          "nullable": false,
+          "key": "PRI",
+          "default": "AUTO_INCREMENT",
+          "comment": "自增主键"
+        },
+        {
+          "name": "log_date",
+          "type": "DATE",
+          "nullable": false,
+          "key": "MUL",
+          "default": null,
+          "comment": "日志日期, 格式YYYY-MM-DD"
+        },
+        {
+          "name": "cycle_start_datetime",
+          "type": "DATETIME(3)",
+          "nullable": true,
+          "key": "",
+          "default": null,
+          "comment": "周期开始完整日期时间, 格式YYYY-MM-DD HH:MM:SS.mmm"
+        },
+        {
+          "name": "cycle_end_datetime",
+          "type": "DATETIME(3)",
+          "nullable": true,
+          "key": "",
+          "default": null,
+          "comment": "周期结束完整日期时间, 格式YYYY-MM-DD HH:MM:SS.mmm"
+        },
+        {
+          "name": "duration_ms",
+          "type": "DOUBLE",
+          "nullable": true,
+          "key": "",
+          "default": null,
+          "comment": "周期耗时(毫秒), 从cycle_start到cycle_end的时间差"
+        },
+        {
+          "name": "nCmd",
+          "type": "INT",
+          "nullable": true,
+          "key": "",
+          "default": null,
+          "comment": "指令码, 通常为1(视觉检测指令)"
+        },
+        {
+          "name": "nFuncNo",
+          "type": "INT",
+          "nullable": true,
+          "key": "MUL",
+          "default": null,
+          "comment": "功能号, 标识具体工序, 详见func_name字段及功能号映射表"
+        },
+        {
+          "name": "nFuncParam1",
+          "type": "INT",
+          "nullable": true,
+          "key": "",
+          "default": null,
+          "comment": "功能参数1(工位号)"
+        },
+        {
+          "name": "nFuncParam2",
+          "type": "INT",
+          "nullable": true,
+          "key": "",
+          "default": null,
+          "comment": "功能参数2(机器人号)"
+        },
+        {
+          "name": "func_name",
+          "type": "VARCHAR(50)",
+          "nullable": true,
+          "key": "",
+          "default": null,
+          "comment": "功能名称(解析自nFuncNo), 示例: V11-基准拍照, V12-偏移拍照, S11-扫码工站"
+        },
+        {
+          "name": "robot_x",
+          "type": "DOUBLE",
+          "nullable": true,
+          "key": "",
+          "default": null,
+          "comment": "机器人末端X坐标(mm)"
+        },
+        {
+          "name": "robot_y",
+          "type": "DOUBLE",
+          "nullable": true,
+          "key": "",
+          "default": null,
+          "comment": "机器人末端Y坐标(mm)"
+        },
+        {
+          "name": "robot_z",
+          "type": "DOUBLE",
+          "nullable": true,
+          "key": "",
+          "default": null,
+          "comment": "机器人末端Z坐标(mm)"
+        },
+        {
+          "name": "robot_a",
+          "type": "DOUBLE",
+          "nullable": true,
+          "key": "",
+          "default": null,
+          "comment": "机器人姿态角A(度), 绕Z轴旋转"
+        },
+        {
+          "name": "robot_b",
+          "type": "DOUBLE",
+          "nullable": true,
+          "key": "",
+          "default": null,
+          "comment": "机器人姿态角B(度), 绕Y轴旋转"
+        },
+        {
+          "name": "robot_c",
+          "type": "DOUBLE",
+          "nullable": true,
+          "key": "",
+          "default": null,
+          "comment": "机器人姿态角C(度), 绕X轴旋转"
+        },
+        {
+          "name": "vp_station",
+          "type": "VARCHAR(20)",
+          "nullable": true,
+          "key": "",
+          "default": null,
+          "comment": "VP视觉工站名称, 如V11,V12,V21,V22,A11,A12等"
+        },
+        {
+          "name": "vp_data_x",
+          "type": "DOUBLE",
+          "nullable": true,
+          "key": "",
+          "default": null,
+          "comment": "传入VP视觉系统进行定位计算的X坐标(mm)"
+        },
+        {
+          "name": "vp_data_y",
+          "type": "DOUBLE",
+          "nullable": true,
+          "key": "",
+          "default": null,
+          "comment": "传入VP视觉系统进行定位计算的Y坐标(mm)"
+        },
+        {
+          "name": "vp_data_a",
+          "type": "DOUBLE",
+          "nullable": true,
+          "key": "",
+          "default": null,
+          "comment": "传入VP视觉系统进行定位计算的A角度(度)"
+        },
+        {
+          "name": "vp_scan_station",
+          "type": "VARCHAR(20)",
+          "nullable": true,
+          "key": "",
+          "default": null,
+          "comment": "VP扫码工站名称, 如S11,S12等"
+        },
+        {
+          "name": "vp_is_ok",
+          "type": "BOOLEAN",
+          "nullable": true,
+          "key": "MUL",
+          "default": null,
+          "comment": "VP视觉检测是否通过: 1=通过(OK), 0=不通过(NG)"
+        },
+        {
+          "name": "vp_offset_type",
+          "type": "INT",
+          "nullable": true,
+          "key": "",
+          "default": null,
+          "comment": "VP偏移类型: 1=正常偏移, 2=异常偏移偏大, 65535=未初始化/无效值"
+        },
+        {
+          "name": "vp_offset_x",
+          "type": "DOUBLE",
+          "nullable": true,
+          "key": "",
+          "default": null,
+          "comment": "VP视觉检测偏移ΔX(mm), 拍照后计算的X方向补偿量"
+        },
+        {
+          "name": "vp_offset_y",
+          "type": "DOUBLE",
+          "nullable": true,
+          "key": "",
+          "default": null,
+          "comment": "VP视觉检测偏移ΔY(mm), 拍照后计算的Y方向补偿量"
+        },
+        {
+          "name": "vp_offset_a",
+          "type": "DOUBLE",
+          "nullable": true,
+          "key": "",
+          "default": null,
+          "comment": "VP视觉检测偏移ΔA(度), 拍照后计算的角度补偿量"
+        },
+        {
+          "name": "vp_step",
+          "type": "INT",
+          "nullable": true,
+          "key": "",
+          "default": null,
+          "comment": "VP视觉处理步骤号, 标识VP内部的Step流程"
+        },
+        {
+          "name": "sn",
+          "type": "VARCHAR(100)",
+          "nullable": true,
+          "key": "MUL",
+          "default": null,
+          "comment": "产品序列号(Serial Number), 由扫码枪读取, 格式如H28506S147000009"
+        },
+        {
+          "name": "sn_step",
+          "type": "INT",
+          "nullable": true,
+          "key": "",
+          "default": null,
+          "comment": "SN写入PLC的步骤号, 通常为207或233"
+        },
+        {
+          "name": "nResult",
+          "type": "INT",
+          "nullable": true,
+          "key": "MUL",
+          "default": null,
+          "comment": "执行结果码: 0=成功, 1=扫码失败, 10=视觉检测失败(NG), -1=未记录/未知"
+        },
+        {
+          "name": "step_start",
+          "type": "INT",
+          "nullable": true,
+          "key": "",
+          "default": null,
+          "comment": "周期起始步骤号, 来自Start消息的Step字段"
+        },
+        {
+          "name": "step_end",
+          "type": "INT",
+          "nullable": true,
+          "key": "",
+          "default": null,
+          "comment": "周期结束步骤号, 来自PC回复Robot的Step字段"
+        },
+        {
+          "name": "ret_cmd",
+          "type": "INT",
+          "nullable": true,
+          "key": "",
+          "default": null,
+          "comment": "握手返回码(RetCmd): 0=正常结束, -1=未记录/未知"
+        },
+        {
+          "name": "error_step",
+          "type": "VARCHAR(100)",
+          "nullable": true,
+          "key": "",
+          "default": null,
+          "comment": "错误步骤描述, 如Inspect_Camera1_2表示第2相机检测1号工站出错"
+        },
+        {
+          "name": "error_detail",
+          "type": "INT",
+          "nullable": true,
+          "key": "",
+          "default": null,
+          "comment": "错误详情码, 来自PC回复Robot消息的nResult字段"
+        },
+        {
+          "name": "manual_reinspect",
+          "type": "BOOLEAN",
+          "nullable": true,
+          "key": "",
+          "default": null,
+          "comment": "是否触发人工复判: 1=是(触发人工介入), 0=否"
+        },
+        {
+          "name": "manual_rescan_count",
+          "type": "INT",
+          "nullable": true,
+          "key": "",
+          "default": null,
+          "comment": "人工复判中重扫次数, 每次人工再扫累加1"
+        },
+        {
+          "name": "manual_ng",
+          "type": "BOOLEAN",
+          "nullable": true,
+          "key": "",
+          "default": null,
+          "comment": "人工复判结果: 1=人工判定NG(不合格), 0=人工判定OK或未触发人工复判"
+        },
+        {
+          "name": "source_file",
+          "type": "VARCHAR(100)",
+          "nullable": true,
+          "key": "",
+          "default": null,
+          "comment": "来源日志文件名, 如2026-05-19.csv"
+        }
+      ],
+      "sample_data": [
+        {
+          "log_date": "2025-05-04",
+          "cycle_start_datetime": "2025-05-04 10:40:03.266",
+          "cycle_end_datetime": "2025-05-04 10:40:04.286",
+          "duration_ms": 1020,
+          "nCmd": 1,
+          "nFuncNo": 1912,
+          "nFuncParam1": 1,
+          "nFuncParam2": 14,
+          "func_name": "S12-扫码工站",
+          "robot_x": 0.0,
+          "robot_y": 0.0,
+          "robot_z": 0.0,
+          "robot_a": 0.0,
+          "robot_b": 0.0,
+          "robot_c": 0.0,
+          "vp_station": "",
+          "vp_data_x": 0.0,
+          "vp_data_y": 0.0,
+          "vp_data_a": 0.0,
+          "vp_scan_station": "",
+          "vp_is_ok": true,
+          "vp_offset_type": 0,
+          "vp_offset_x": 0.0,
+          "vp_offset_y": 0.0,
+          "vp_offset_a": 0.0,
+          "vp_step": 0,
+          "sn": "H28506S064000017",
+          "sn_step": 207,
+          "nResult": 0,
+          "step_start": 100,
+          "step_end": 300,
+          "ret_cmd": 0,
+          "error_step": "",
+          "error_detail": "",
+          "manual_reinspect": false,
+          "manual_rescan_count": 0,
+          "manual_ng": false,
+          "source_file": "2025-05-04.csv"
+        },
+        {
+          "log_date": "2025-05-04",
+          "cycle_start_datetime": "2025-05-04 10:41:42.409",
+          "cycle_end_datetime": "2025-05-04 10:41:43.242",
+          "duration_ms": 833,
+          "nCmd": 1,
+          "nFuncNo": 1011,
+          "nFuncParam1": 1,
+          "nFuncParam2": 14,
+          "func_name": "V11-基准拍照",
+          "robot_x": 1161.55,
+          "robot_y": 530.86,
+          "robot_z": 859.43,
+          "robot_a": -167.39,
+          "robot_b": -89.49,
+          "robot_c": -12.75,
+          "vp_station": "V11",
+          "vp_data_x": 1161.55,
+          "vp_data_y": 530.86,
+          "vp_data_a": -167.39,
+          "vp_scan_station": "",
+          "vp_is_ok": true,
+          "vp_offset_type": 1,
+          "vp_offset_x": 0.0,
+          "vp_offset_y": 0.0,
+          "vp_offset_a": 0.0,
+          "vp_step": 4,
+          "sn": "H28506S064000017",
+          "sn_step": 0,
+          "nResult": 0,
+          "step_start": 100,
+          "step_end": 300,
+          "ret_cmd": 0,
+          "error_step": "",
+          "error_detail": "",
+          "manual_reinspect": false,
+          "manual_rescan_count": 0,
+          "manual_ng": false,
+          "source_file": "2025-05-04.csv"
+        },
+        {
+          "log_date": "2025-05-04",
+          "cycle_start_datetime": "2025-05-04 10:41:46.331",
+          "cycle_end_datetime": "2025-05-04 10:41:47.036",
+          "duration_ms": 705,
+          "nCmd": 1,
+          "nFuncNo": 1012,
+          "nFuncParam1": 1,
+          "nFuncParam2": 14,
+          "func_name": "V12-偏移拍照",
+          "robot_x": 1050.73,
+          "robot_y": 655.16,
+          "robot_z": 859.47,
+          "robot_a": -167.39,
+          "robot_b": -89.49,
+          "robot_c": -12.75,
+          "vp_station": "V12",
+          "vp_data_x": 1050.73,
+          "vp_data_y": 655.16,
+          "vp_data_a": -167.39,
+          "vp_scan_station": "",
+          "vp_is_ok": true,
+          "vp_offset_type": 1,
+          "vp_offset_x": 0.26,
+          "vp_offset_y": 1.38,
+          "vp_offset_a": -0.16,
+          "vp_step": 4,
+          "sn": "H28506S064000017",
+          "sn_step": 0,
+          "nResult": 0,
+          "step_start": 100,
+          "step_end": 300,
+          "ret_cmd": 0,
+          "error_step": "",
+          "error_detail": "",
+          "manual_reinspect": false,
+          "manual_rescan_count": 0,
+          "manual_ng": false,
+          "source_file": "2025-05-04.csv"
+        },
+        {
+          "log_date": "2025-05-04",
+          "cycle_start_datetime": "2025-05-04 10:42:14.880",
+          "cycle_end_datetime": "2025-05-04 10:42:15.759",
+          "duration_ms": 879,
+          "nCmd": 1,
+          "nFuncNo": 1911,
+          "nFuncParam1": 1,
+          "nFuncParam2": 14,
+          "func_name": "S11-扫码工站",
+          "robot_x": 0.0,
+          "robot_y": 0.0,
+          "robot_z": 0.0,
+          "robot_a": 0.0,
+          "robot_b": 0.0,
+          "robot_c": 0.0,
+          "vp_station": "",
+          "vp_data_x": 0.0,
+          "vp_data_y": 0.0,
+          "vp_data_a": 0.0,
+          "vp_scan_station": "",
+          "vp_is_ok": true,
+          "vp_offset_type": 0,
+          "vp_offset_x": 0.0,
+          "vp_offset_y": 0.0,
+          "vp_offset_a": 0.0,
+          "vp_step": 0,
+          "sn": "H285010000417461601049562ESA",
+          "sn_step": 207,
+          "nResult": 0,
+          "step_start": 100,
+          "step_end": 300,
+          "ret_cmd": 0,
+          "error_step": "",
+          "error_detail": "",
+          "manual_reinspect": false,
+          "manual_rescan_count": 0,
+          "manual_ng": false,
+          "source_file": "2025-05-04.csv"
+        },
+        {
+          "log_date": "2025-05-04",
+          "cycle_start_datetime": "2025-05-04 10:42:21.458",
+          "cycle_end_datetime": "2025-05-04 10:42:22.444",
+          "duration_ms": 986,
+          "nCmd": 1,
+          "nFuncNo": 1111,
+          "nFuncParam1": 1,
+          "nFuncParam2": 14,
+          "func_name": "A11-基准拍照",
+          "robot_x": 530.19,
+          "robot_y": -186.41,
+          "robot_z": 660.92,
+          "robot_a": -89.19,
+          "robot_b": 28.34,
+          "robot_c": -90.12,
+          "vp_station": "A11",
+          "vp_data_x": 530.19,
+          "vp_data_y": -186.41,
+          "vp_data_a": -89.19,
+          "vp_scan_station": "",
+          "vp_is_ok": true,
+          "vp_offset_type": 0,
+          "vp_offset_x": 0.0,
+          "vp_offset_y": 0.0,
+          "vp_offset_a": 0.0,
+          "vp_step": 0,
+          "sn": "H285010000417461601049562ESA",
+          "sn_step": 0,
+          "nResult": 0,
+          "step_start": 100,
+          "step_end": 300,
+          "ret_cmd": 0,
+          "error_step": "",
+          "error_detail": "",
+          "manual_reinspect": false,
+          "manual_rescan_count": 0,
+          "manual_ng": false,
+          "source_file": "2025-05-04.csv"
+        },
+        {
+          "log_date": "2025-05-04",
+          "cycle_start_datetime": "2025-05-04 10:42:23.425",
+          "cycle_end_datetime": "2025-05-04 10:46:28.978",
+          "duration_ms": 245553,
+          "nCmd": 1,
+          "nFuncNo": 1112,
+          "nFuncParam1": 1,
+          "nFuncParam2": 14,
+          "func_name": "A12-偏移拍照",
+          "robot_x": 550.45,
+          "robot_y": -256.79,
+          "robot_z": 660.92,
+          "robot_a": -89.19,
+          "robot_b": 28.34,
+          "robot_c": -90.12,
+          "vp_station": "A21",
+          "vp_data_x": 550.45,
+          "vp_data_y": -256.79,
+          "vp_data_a": -89.19,
+          "vp_scan_station": "",
+          "vp_is_ok": false,
+          "vp_offset_type": 2,
+          "vp_offset_x": 0.0,
+          "vp_offset_y": 0.0,
+          "vp_offset_a": 0.0,
+          "vp_step": 4,
+          "sn": "H285010000417461601049562ESA",
+          "sn_step": 0,
+          "nResult": 10,
+          "step_start": 100,
+          "step_end": 0,
+          "ret_cmd": 0,
+          "error_step": "Inspect_Camera1_2",
+          "error_detail": "7",
+          "manual_reinspect": false,
+          "manual_rescan_count": 0,
+          "manual_ng": false,
+          "source_file": "2025-05-04.csv"
+        },
+        {
+          "log_date": "2025-05-04",
+          "cycle_start_datetime": "2025-05-04 10:47:46.932",
+          "cycle_end_datetime": "2025-05-04 10:47:47.682",
+          "duration_ms": 750,
+          "nCmd": 1,
+          "nFuncNo": 1021,
+          "nFuncParam1": 1,
+          "nFuncParam2": 14,
+          "func_name": "V21-基准拍照",
+          "robot_x": 1159.72,
+          "robot_y": 696.2,
+          "robot_z": 859.42,
+          "robot_a": -167.39,
+          "robot_b": -89.49,
+          "robot_c": -12.75,
+          "vp_station": "V21",
+          "vp_data_x": 1159.72,
+          "vp_data_y": 696.2,
+          "vp_data_a": -167.39,
+          "vp_scan_station": "",
+          "vp_is_ok": true,
+          "vp_offset_type": 1,
+          "vp_offset_x": 0.0,
+          "vp_offset_y": 0.0,
+          "vp_offset_a": 0.0,
+          "vp_step": 4,
+          "sn": "H285010000417461601049562ESA",
+          "sn_step": 0,
+          "nResult": 0,
+          "step_start": 100,
+          "step_end": 300,
+          "ret_cmd": 0,
+          "error_step": "",
+          "error_detail": "",
+          "manual_reinspect": false,
+          "manual_rescan_count": 0,
+          "manual_ng": false,
+          "source_file": "2025-05-04.csv"
+        },
+        {
+          "log_date": "2025-05-04",
+          "cycle_start_datetime": "2025-05-04 10:47:48.836",
+          "cycle_end_datetime": "2025-05-04 10:47:49.590",
+          "duration_ms": 754,
+          "nCmd": 1,
+          "nFuncNo": 1022,
+          "nFuncParam1": 1,
+          "nFuncParam2": 14,
+          "func_name": "V22-偏移拍照",
+          "robot_x": 1050.16,
+          "robot_y": 818.87,
+          "robot_z": 859.42,
+          "robot_a": -167.39,
+          "robot_b": -89.49,
+          "robot_c": -12.75,
+          "vp_station": "V22",
+          "vp_data_x": 1050.16,
+          "vp_data_y": 818.87,
+          "vp_data_a": -167.39,
+          "vp_scan_station": "",
+          "vp_is_ok": true,
+          "vp_offset_type": 1,
+          "vp_offset_x": 0.58,
+          "vp_offset_y": 1.35,
+          "vp_offset_a": -0.29,
+          "vp_step": 4,
+          "sn": "H285010000417461601049562ESA",
+          "sn_step": 0,
+          "nResult": 0,
+          "step_start": 100,
+          "step_end": 300,
+          "ret_cmd": 0,
+          "error_step": "",
+          "error_detail": "",
+          "manual_reinspect": false,
+          "manual_rescan_count": 0,
+          "manual_ng": false,
+          "source_file": "2025-05-04.csv"
+        },
+        {
+          "log_date": "2025-05-04",
+          "cycle_start_datetime": "2025-05-04 11:03:13.015",
+          "cycle_end_datetime": "2025-05-04 11:03:13.765",
+          "duration_ms": 750,
+          "nCmd": 1,
+          "nFuncNo": 1031,
+          "nFuncParam1": 1,
+          "nFuncParam2": 14,
+          "func_name": "V31-基准拍照",
+          "robot_x": 1303.54,
+          "robot_y": 532.48,
+          "robot_z": 859.42,
+          "robot_a": -167.39,
+          "robot_b": -89.49,
+          "robot_c": -12.75,
+          "vp_station": "V31",
+          "vp_data_x": 1303.54,
+          "vp_data_y": 532.48,
+          "vp_data_a": -167.39,
+          "vp_scan_station": "",
+          "vp_is_ok": true,
+          "vp_offset_type": 1,
+          "vp_offset_x": 0.0,
+          "vp_offset_y": 0.0,
+          "vp_offset_a": 0.0,
+          "vp_step": 4,
+          "sn": "H2850100004174616010495629QA",
+          "sn_step": 0,
+          "nResult": 0,
+          "step_start": 100,
+          "step_end": 300,
+          "ret_cmd": 0,
+          "error_step": "",
+          "error_detail": "",
+          "manual_reinspect": false,
+          "manual_rescan_count": 0,
+          "manual_ng": false,
+          "source_file": "2025-05-04.csv"
+        },
+        {
+          "log_date": "2025-05-04",
+          "cycle_start_datetime": "2025-05-04 11:03:14.936",
+          "cycle_end_datetime": "2025-05-04 11:03:15.657",
+          "duration_ms": 721,
+          "nCmd": 1,
+          "nFuncNo": 1032,
+          "nFuncParam1": 1,
+          "nFuncParam2": 14,
+          "func_name": "V32-偏移拍照",
+          "robot_x": 1192.32,
+          "robot_y": 655.39,
+          "robot_z": 859.42,
+          "robot_a": -167.39,
+          "robot_b": -89.49,
+          "robot_c": -12.75,
+          "vp_station": "V32",
+          "vp_data_x": 1192.32,
+          "vp_data_y": 655.39,
+          "vp_data_a": -167.39,
+          "vp_scan_station": "",
+          "vp_is_ok": true,
+          "vp_offset_type": 1,
+          "vp_offset_x": 0.19,
+          "vp_offset_y": 1.24,
+          "vp_offset_a": -0.32,
+          "vp_step": 4,
+          "sn": "H2850100004174616010495629QA",
+          "sn_step": 0,
+          "nResult": 0,
+          "step_start": 100,
+          "step_end": 300,
+          "ret_cmd": 0,
+          "error_step": "",
+          "error_detail": "",
+          "manual_reinspect": false,
+          "manual_rescan_count": 0,
+          "manual_ng": false,
+          "source_file": "2025-05-04.csv"
+        }
+      ],
+      "category_mappings": [
+        {
+          "field": "nFuncNo",
+          "description": "功能号, 标识PLC工序类型, 与func_name一一对应",
+          "values": {
+            "1011": {
+              "name": "V11-基准拍照",
+              "desc": "1号相机工位1基准拍照, 获取产品基准位置"
+            },
+            "1012": {
+              "name": "V12-偏移拍照",
+              "desc": "1号相机工位1偏移拍照, 计算与基准的偏差量"
+            },
+            "1021": {
+              "name": "V21-基准拍照",
+              "desc": "2号相机工位2基准拍照"
+            },
+            "1022": {
+              "name": "V22-偏移拍照",
+              "desc": "2号相机工位2偏移拍照"
+            },
+            "1031": {
+              "name": "V31-基准拍照",
+              "desc": "3号相机工位3基准拍照"
+            },
+            "1032": {
+              "name": "V32-偏移拍照",
+              "desc": "3号相机工位3偏移拍照"
+            },
+            "1041": {
+              "name": "V41-基准拍照",
+              "desc": "4号相机工位4基准拍照"
+            },
+            "1042": {
+              "name": "V42-偏移拍照",
+              "desc": "4号相机工位4偏移拍照"
+            },
+            "1051": {
+              "name": "V51-基准拍照",
+              "desc": "5号相机工位5基准拍照"
+            },
+            "1052": {
+              "name": "V52-偏移拍照",
+              "desc": "5号相机工位5偏移拍照"
+            },
+            "1061": {
+              "name": "V61-基准拍照",
+              "desc": "6号相机工位6基准拍照"
+            },
+            "1062": {
+              "name": "V62-偏移拍照",
+              "desc": "6号相机工位6偏移拍照"
+            },
+            "1071": {
+              "name": "V71-基准拍照",
+              "desc": "7号相机工位7基准拍照"
+            },
+            "1072": {
+              "name": "V72-偏移拍照",
+              "desc": "7号相机工位7偏移拍照"
+            },
+            "1081": {
+              "name": "V81-基准拍照",
+              "desc": "8号相机工位8基准拍照"
+            },
+            "1082": {
+              "name": "V82-偏移拍照",
+              "desc": "8号相机工位8偏移拍照"
+            },
+            "1111": {
+              "name": "A11-基准拍照",
+              "desc": "A组相机工位1基准拍照"
+            },
+            "1112": {
+              "name": "A12-偏移拍照",
+              "desc": "A组相机工位1偏移拍照"
+            },
+            "1911": {
+              "name": "S11-扫码工站",
+              "desc": "扫码工站1, 读取产品SN条码"
+            },
+            "1912": {
+              "name": "S12-扫码工站",
+              "desc": "扫码工站2, 读取产品SN条码"
+            },
+            "2000": {
+              "name": "配方切换",
+              "desc": "PLC配方/型号切换流程"
+            },
+            "1": {
+              "name": "VP补偿值1",
+              "desc": "VP视觉补偿值写入(类型1)"
+            },
+            "2": {
+              "name": "VP补偿值2",
+              "desc": "VP视觉补偿值写入(类型2)"
+            }
+          },
+          "note": "数字为字符串key, 因为JSON的key必须是字符串. 其他未列出的nFuncNo对应func_name值为'未知功能(N)'"
+        },
+        {
+          "field": "vp_offset_type",
+          "description": "VP视觉检测偏移类型, 标识当前检测出的偏移量是否在正常范围内",
+          "values": {
+            "1": {
+              "name": "正常偏移",
+              "desc": "检测通过, 偏移量在容差范围内, vp_is_ok=True"
+            },
+            "2": {
+              "name": "异常偏移",
+              "desc": "检测异常, 偏移量超出容差范围, vp_is_ok=False"
+            },
+            "65535": {
+              "name": "未初始化/无效",
+              "desc": "该周期未进行VP视觉检测(如纯扫码工站), 或VP未返回有效偏移数据"
+            }
+          }
+        },
+        {
+          "field": "nResult",
+          "description": "周期执行结果码, 标识本轮视觉检测或扫码的最终结果",
+          "values": {
+            "-1": {
+              "name": "未记录/未知",
+              "desc": "日志中未找到PC回复Robot的nResult行, 或周期异常中断"
+            },
+            "0": {
+              "name": "成功(OK)",
+              "desc": "视觉检测通过或扫码成功, PC回复Robot nResult=0"
+            },
+            "1": {
+              "name": "扫码失败",
+              "desc": "扫码枪未能读取产品SN条码, 或SN格式校验不通过"
+            },
+            "10": {
+              "name": "视觉检测失败(NG)",
+              "desc": "VP视觉检测判定为NG(不合格), 通常伴随vp_is_ok=False"
+            }
+          }
+        },
+        {
+          "field": "ret_cmd",
+          "description": "握手返回码, 来自周期结束时的RetCmd字段",
+          "values": {
+            "0": {
+              "name": "正常结束",
+              "desc": "周期正常完成, PLC与PC握手成功"
+            },
+            "-1": {
+              "name": "未记录/未知",
+              "desc": "日志中未找到RetCmd行, 或周期异常中断"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "table_name": "system_events",
+      "table_comment": "PLC系统级事件记录表, 记录PLC连接/断开/配方切换/线程异常等非周期事件",
+      "ddl": "CREATE TABLE IF NOT EXISTS system_events (\n    id BIGINT AUTO_INCREMENT PRIMARY KEY COMMENT '自增主键',\n    log_date DATE NOT NULL COMMENT '日志日期, 格式YYYY-MM-DD',\n    timestamp VARCHAR(15) DEFAULT NULL COMMENT '时间戳, 格式HH:MM:SS.mmm',\n    full_datetime DATETIME(3) DEFAULT NULL COMMENT '完整日期时间, 格式YYYY-MM-DD HH:MM:SS.mmm',\n    event_type VARCHAR(30) DEFAULT NULL COMMENT '系统事件类型编码, 详见事件类型映射表',\n    event_detail VARCHAR(200) DEFAULT NULL COMMENT '系统事件详情描述(人类可读)',\n    extra_info JSON DEFAULT NULL COMMENT '附加信息(JSON格式), 包含事件相关的结构化补充数据',\n    source_file VARCHAR(100) DEFAULT NULL COMMENT '来源日志文件名',\n    INDEX idx_log_date (log_date),\n    INDEX idx_event_type (event_type)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='PLC系统级事件记录表, 记录PLC连接/断开/配方切换/线程异常等非周期事件';",
+      "columns": [
+        {
+          "name": "id",
+          "type": "BIGINT",
+          "nullable": false,
+          "key": "PRI",
+          "default": "AUTO_INCREMENT",
+          "comment": "自增主键"
+        },
+        {
+          "name": "log_date",
+          "type": "DATE",
+          "nullable": false,
+          "key": "MUL",
+          "default": null,
+          "comment": "日志日期, 格式YYYY-MM-DD"
+        },
+        {
+          "name": "timestamp",
+          "type": "VARCHAR(15)",
+          "nullable": true,
+          "key": "",
+          "default": null,
+          "comment": "时间戳, 格式HH:MM:SS.mmm"
+        },
+        {
+          "name": "full_datetime",
+          "type": "DATETIME(3)",
+          "nullable": true,
+          "key": "",
+          "default": null,
+          "comment": "完整日期时间, 格式YYYY-MM-DD HH:MM:SS.mmm"
+        },
+        {
+          "name": "event_type",
+          "type": "VARCHAR(30)",
+          "nullable": true,
+          "key": "MUL",
+          "default": null,
+          "comment": "系统事件类型编码, 详见event_type_categories映射表"
+        },
+        {
+          "name": "event_detail",
+          "type": "VARCHAR(200)",
+          "nullable": true,
+          "key": "",
+          "default": null,
+          "comment": "系统事件详情描述(人类可读)"
+        },
+        {
+          "name": "extra_info",
+          "type": "JSON",
+          "nullable": true,
+          "key": "",
+          "default": null,
+          "comment": "附加信息(JSON格式), 包含事件相关的结构化补充数据"
+        },
+        {
+          "name": "source_file",
+          "type": "VARCHAR(100)",
+          "nullable": true,
+          "key": "",
+          "default": null,
+          "comment": "来源日志文件名"
+        }
+      ],
+      "sample_data": [
+        {
+          "log_date": "2025-05-04",
+          "timestamp": "09:47:24.558",
+          "full_datetime": "2025-05-04 09:47:24.558",
+          "event_type": "system_init",
+          "event_detail": "开始初始化系统",
+          "extra_info": "",
+          "source_file": "2025-05-04.csv"
+        },
+        {
+          "log_date": "2025-05-04",
+          "timestamp": "09:47:56.461",
+          "full_datetime": "2025-05-04 09:47:56.461",
+          "event_type": "system_online",
+          "event_detail": "系统进入在线模式",
+          "extra_info": "",
+          "source_file": "2025-05-04.csv"
+        },
+        {
+          "log_date": "2025-05-04",
+          "timestamp": "09:47:56.596",
+          "full_datetime": "2025-05-04 09:47:56.596",
+          "event_type": "plc_connect",
+          "event_detail": "连接PLC成功",
+          "extra_info": "",
+          "source_file": "2025-05-04.csv"
+        },
+        {
+          "log_date": "2025-05-04",
+          "timestamp": "10:43:38.555",
+          "full_datetime": "2025-05-04 10:43:38.555",
+          "event_type": "system_offline",
+          "event_detail": "系统进入离线模式",
+          "extra_info": "",
+          "source_file": "2025-05-04.csv"
+        },
+        {
+          "log_date": "2025-05-04",
+          "timestamp": "15:50:11.445",
+          "full_datetime": "2025-05-04 15:50:11.445",
+          "event_type": "plc_disconnect",
+          "event_detail": "断开PLC成功",
+          "extra_info": "",
+          "source_file": "2025-05-04.csv"
+        },
+        {
+          "log_date": "2025-05-05",
+          "timestamp": "13:54:00.309",
+          "full_datetime": "2025-05-05 13:54:00.309",
+          "event_type": "recipe_success",
+          "event_detail": "切换配方成功",
+          "extra_info": "",
+          "source_file": "2025-05-05.csv"
+        },
+        {
+          "log_date": "2025-05-05",
+          "timestamp": "13:54:00.345",
+          "full_datetime": "2025-05-05 13:54:00.345",
+          "event_type": "wait_plc",
+          "event_detail": "等待PLC nCmd归零",
+          "extra_info": "{\"step\": 402}",
+          "source_file": "2025-05-05.csv"
+        },
+        {
+          "log_date": "2025-05-05",
+          "timestamp": "17:58:13.364",
+          "full_datetime": "2025-05-05 17:58:13.364",
+          "event_type": "no_changeover",
+          "event_detail": "型号=SG2",
+          "extra_info": "",
+          "source_file": "2025-05-05.csv"
+        },
+        {
+          "log_date": "2025-05-12",
+          "timestamp": "09:49:01.249",
+          "full_datetime": "2025-05-12 09:49:01.249",
+          "event_type": "thread_crash",
+          "event_detail": "PLC接收线程崩溃,需重启软件",
+          "extra_info": "",
+          "source_file": "2025-05-12.csv"
+        },
+        {
+          "log_date": "2025-05-13",
+          "timestamp": "16:29:26.445",
+          "full_datetime": "2025-05-13 16:29:26.445",
+          "event_type": "offline_warning",
+          "event_detail": "项目执行中离线警告",
+          "extra_info": "",
+          "source_file": "2025-05-13.csv"
+        }
+      ],
+      "category_mappings": [
+        {
+          "field": "event_type",
+          "description": "系统事件类型编码, 标识非生产周期的系统级操作或异常",
+          "values": {
+            "system_init": {
+              "name": "系统初始化",
+              "desc": "PLC通信软件启动, 开始初始化系统模块"
+            },
+            "system_online": {
+              "name": "系统在线",
+              "desc": "系统由离线切换为在线模式, 开始正常处理生产周期"
+            },
+            "system_offline": {
+              "name": "系统离线",
+              "desc": "系统由在线切换为离线模式, 暂停生产周期处理"
+            },
+            "offline_warning": {
+              "name": "离线警告",
+              "desc": "系统处于离线模式但仍有项目在执行中, 提示需切换为在线模式"
+            },
+            "plc_connect": {
+              "name": "PLC连接成功",
+              "desc": "与PLC控制器建立TCP连接成功(Connect PLC Successfully)"
+            },
+            "plc_disconnect": {
+              "name": "PLC断开",
+              "desc": "主动断开与PLC控制器的连接(Disconnect PLC OK)"
+            },
+            "plc_read_fail": {
+              "name": "PLC读取失败",
+              "desc": "读取PLC数据失败, 系统将尝试重新连接PLC"
+            },
+            "thread_crash": {
+              "name": "线程崩溃",
+              "desc": "接收PLC数据的后台线程异常退出, 需要重启软件"
+            },
+            "recipe_start": {
+              "name": "配方切换开始",
+              "desc": "PLC发起配方/型号切换请求(nFuncNo=2000)"
+            },
+            "recipe_name": {
+              "name": "配方名称",
+              "desc": "PLC下发目标配方名称(如VppName=SG2)"
+            },
+            "recipe_success": {
+              "name": "配方切换成功",
+              "desc": "配方切换流程执行成功"
+            },
+            "recipe_response": {
+              "name": "配方响应",
+              "desc": "PC向PLC回复配方切换结果"
+            },
+            "no_changeover": {
+              "name": "无需换型",
+              "desc": "当前型号与目标型号一致, 跳过配方切换流程"
+            },
+            "plc_cmd_end": {
+              "name": "PLC命令结束",
+              "desc": "PLC命令周期结束(CamToPLC_RetCmd)"
+            },
+            "wait_plc": {
+              "name": "等待PLC",
+              "desc": "等待PLC侧nCmd_offset信号归零"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

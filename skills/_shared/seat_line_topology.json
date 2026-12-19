@@ -1,0 +1,260 @@
+{
+  "_meta": {
+    "description": "汽车座椅焊装产线知识图谱拓扑结构（可程序化遍历）",
+    "version": "1.0",
+    "generated_from": "汽车座椅焊装产线知识图谱本体节点和上下游关系.md",
+    "date": "2026-08-11",
+    "takt_time_s": 218,
+    "bucket": "seat_line_data",
+    "measurement_prefix": "seat_line"
+  },
+
+  "nodes": {
+    "materials": {
+      "M01": {"name": "坐垫散件",          "category": "material"},
+      "M02": {"name": "靠背散件",          "category": "material"},
+      "M03": {"name": "调角器组件",        "category": "material"},
+      "M04": {"name": "标准紧固件(螺栓)",  "category": "material"},
+      "M05": {"name": "焊接辅料",          "category": "material"},
+      "M06": {"name": "滑轨组件",          "category": "material"}
+    },
+    "stations": {
+      "FS01": {"name": "坐垫散件上料预定位工位",    "type": "loading",     "measurement": "FS01", "mqtt_topic": "seat_line/FS01/loading"},
+      "FS02": {"name": "坐垫机器人焊接工作站",      "type": "welding",     "measurement": "FS02", "mqtt_topic": "seat_line/FS02/welding"},
+      "FS03": {"name": "坐垫焊后校正&初检工位",     "type": "inspection",  "measurement": "FS03", "mqtt_topic": "seat_line/FS03/inspection"},
+      "FS04": {"name": "靠背散件上料工位",          "type": "loading",     "measurement": "FS04", "mqtt_topic": "seat_line/FS04/loading"},
+      "FS05": {"name": "靠背机器人焊接工作站",      "type": "welding",     "measurement": "FS05", "mqtt_topic": "seat_line/FS05/welding"},
+      "FS06": {"name": "调角器压装+骨架合拼工位",   "type": "assembly",   "measurement": "FS06", "mqtt_topic": "seat_line/FS06/assembly"},
+      "FS07": {"name": "总成补焊机器人工作站",      "type": "welding",     "measurement": "FS07", "mqtt_topic": "seat_line/FS07/welding"},
+      "FS08": {"name": "功能附件装配工位",          "type": "assembly",    "measurement": "FS08", "mqtt_topic": "seat_line/FS08/assembly"},
+      "FS09": {"name": "激光尺寸检测工位",          "type": "inspection",  "measurement": "FS09", "mqtt_topic": "seat_line/FS09/inspection"},
+      "FS10": {"name": "AI视觉&PT抽检工位",         "type": "inspection",  "measurement": "FS10", "mqtt_topic": "seat_line/FS10/inspection"},
+      "FS11": {"name": "激光打码&成品下线工位",     "type": "offline",     "measurement": "FS11", "mqtt_topic": "seat_line/FS11/offline"}
+    },
+    "auxiliary": {
+      "A01": {"name": "滑轨预装辅线",   "category": "auxiliary", "measurement": "A01", "mqtt_topic": "seat_line/A01/pre_assembly"},
+      "A02": {"name": "返修隔离区",     "category": "auxiliary", "measurement": "A02", "mqtt_topic": "seat_line/A02/rework"},
+      "A03": {"name": "原料料架仓储区", "category": "auxiliary", "measurement": "A03", "mqtt_topic": "seat_line/A03/inventory"}
+    },
+    "products": {
+      "P01": {"name": "坐垫焊接半成品",     "category": "product"},
+      "P02": {"name": "靠背焊接半成品",     "category": "product"},
+      "P03": {"name": "座椅骨架合装半成品", "category": "product"},
+      "P04": {"name": "座椅总成成品",       "category": "product"}
+    },
+    "equipment": {
+      "EQ01": {"name": "焊接机器人",       "type": "robot"},
+      "EQ02": {"name": "伺服压装机",       "type": "press"},
+      "EQ03": {"name": "激光尺寸扫描仪",   "type": "scanner"},
+      "EQ04": {"name": "AI视觉检测相机",   "type": "camera"},
+      "EQ05": {"name": "激光打码机",       "type": "marker"}
+    },
+    "errors": {
+      "ERR01": {"name": "焊接不良件", "category": "defect"},
+      "ERR02": {"name": "尺寸超差件", "category": "defect"},
+      "ERR03": {"name": "装配缺陷件", "category": "defect"}
+    }
+  },
+
+  "edges": {
+    "material_supply": [
+      {"from": "A03", "to": "FS01", "material": "M01", "label": "供给物料"},
+      {"from": "A03", "to": "FS04", "material": "M02", "label": "供给物料"},
+      {"from": "A03", "to": "FS06", "material": ["M03", "M06"], "label": "供给物料"},
+      {"from": "A01", "to": "FS06", "material": "M06", "label": "供给物料"}
+    ],
+    "material_input": [
+      {"from": "M01", "to": "FS01", "label": "投入工位"},
+      {"from": "M02", "to": "FS04", "label": "投入工位"},
+      {"from": "M03", "to": "FS06", "label": "投入工位"},
+      {"from": "M06", "to": "FS06", "label": "投入工位"}
+    ],
+    "process_flow": [
+      {"from": "FS01", "to": "FS02", "label": "输出半成品至下游工位", "product": "坐垫预定位工件"},
+      {"from": "FS02", "to": "FS03", "label": "输出半成品至下游工位", "product": "P01"},
+      {"from": "FS03", "to": "FS04", "label": "输出半成品至下游工位", "product": "P01(初检合格)"},
+      {"from": "FS04", "to": "FS05", "label": "输出半成品至下游工位", "product": "靠背预定位工件"},
+      {"from": "FS05", "to": "FS06", "label": "输出半成品至下游工位", "product": "P02"},
+      {"from": "FS06", "to": "FS07", "label": "输出半成品至下游工位", "product": "P03"},
+      {"from": "FS07", "to": "FS08", "label": "输出半成品至下游工位", "product": "补焊后骨架半成品"},
+      {"from": "FS08", "to": "FS09", "label": "输出半成品至下游工位", "product": "装配后总成"},
+      {"from": "FS09", "to": "FS10", "label": "输出半成品至下游工位", "product": "尺寸检测合格件"},
+      {"from": "FS10", "to": "FS11", "label": "输出半成品至下游工位", "product": "视觉检测合格件"}
+    ],
+    "production_output": [
+      {"from": "FS02", "to": "P01", "label": "产出"},
+      {"from": "FS05", "to": "P02", "label": "产出"},
+      {"from": "FS06", "to": "P03", "label": "产出"},
+      {"from": "FS11", "to": "P04", "label": "产出"}
+    ],
+    "equipment_mount": [
+      {"station": "FS02", "equipment": "EQ01", "label": "搭载设备"},
+      {"station": "FS05", "equipment": "EQ01", "label": "搭载设备"},
+      {"station": "FS07", "equipment": "EQ01", "label": "搭载设备"},
+      {"station": "FS06", "equipment": "EQ02", "label": "搭载设备"},
+      {"station": "FS09", "equipment": "EQ03", "label": "搭载设备"},
+      {"station": "FS10", "equipment": "EQ04", "label": "搭载设备"},
+      {"station": "FS11", "equipment": "EQ05", "label": "搭载设备"}
+    ],
+    "defect_flow": [
+      {"from": "FS03", "to": "A02", "label": "检出不良输送至"},
+      {"from": "FS09", "to": "A02", "label": "检出不良输送至"},
+      {"from": "FS10", "to": "A02", "label": "检出不良输送至"}
+    ],
+    "defect_production": [
+      {"from": "FS03", "to": "ERR01", "label": "产生不良品类型"},
+      {"from": "FS09", "to": "ERR02", "label": "产生不良品类型"},
+      {"from": "FS10", "to": "ERR03", "label": "产生不良品类型"}
+    ],
+    "rework_return": [
+      {"from": "A02", "to": "FS07", "label": "返修合格后回流至"}
+    ]
+  },
+
+  "eq_to_stations": {
+    "EQ01": {"stations": ["FS02", "FS05", "FS07"], "name": "焊接机器人"},
+    "EQ02": {"stations": ["FS06"], "name": "伺服压装机"},
+    "EQ03": {"stations": ["FS09"], "name": "激光尺寸扫描仪"},
+    "EQ04": {"stations": ["FS10"], "name": "AI视觉检测相机"},
+    "EQ05": {"stations": ["FS11"], "name": "激光打码机"}
+  },
+
+  "station_to_eq": {
+    "FS02": "EQ01",
+    "FS05": "EQ01",
+    "FS07": "EQ01",
+    "FS06": "EQ02",
+    "FS09": "EQ03",
+    "FS10": "EQ04",
+    "FS11": "EQ05"
+  },
+
+  "station_fields": {
+    "FS01": {"key_fields": ["load_count", "cycle_time_s", "part_present_left", "part_present_right", "fixture_clamped", "safety_door_closed"]},
+    "FS02": {"key_fields": ["weld_current_a", "weld_voltage_v", "wire_feed_speed_mm_s", "shield_gas_flow_l_min", "weld_time_s", "spot_count", "robot_joint_temp_c", "robot_power_kw", "robot_speed_percent", "output_count", "ng_count", "cycle_time_s"]},
+    "FS03": {"key_fields": ["ok_count", "ng_count", "cycle_time_s"]},
+    "FS04": {"key_fields": ["load_count", "cycle_time_s", "part_present", "fixture_clamped"]},
+    "FS05": {"key_fields": ["weld_current_a", "weld_voltage_v", "wire_feed_speed_mm_s", "shield_gas_flow_l_min", "weld_time_s", "spot_count", "robot_joint_temp_c", "robot_power_kw", "robot_speed_percent", "output_count", "ng_count", "cycle_time_s"]},
+    "FS06": {"key_fields": ["press_force_kn", "press_displacement_mm", "press_speed_mm_s", "recliner_torque_nm", "alignment_ok", "cushion_present", "backrest_present", "recliner_left_present", "recliner_right_present", "slide_rail_left_present", "slide_rail_right_present", "cycle_time_s", "output_count"]},
+    "FS07": {"key_fields": ["weld_current_a", "weld_voltage_v", "wire_feed_speed_mm_s", "shield_gas_flow_l_min", "weld_time_s", "supplement_spot_count", "rework_input_count", "robot_joint_temp_c", "robot_power_kw", "robot_speed_percent", "cycle_time_s", "output_count"]},
+    "FS08": {"key_fields": ["attached_count", "screw_torque_nm", "clip_engage_ok", "cycle_time_s"]},
+    "FS09": {"key_fields": ["max_deviation_mm", "scan_time_s", "scan_points_count", "laser_power_percent", "cycle_time_s", "ok_count", "ng_count"]},
+    "FS10": {"key_fields": ["ai_score", "confidence", "defect_bbox_count", "capture_count", "inference_time_ms", "camera_exposure_us", "cycle_time_s", "ok_count", "ng_count"]},
+    "FS11": {"key_fields": ["laser_power_percent", "marking_time_s", "marking_quality_ok", "barcode_readable", "cycle_time_s", "output_count", "total_output_today"]},
+    "A01":  {"key_fields": ["slide_rail_assy_count", "cycle_time_s", "grease_amount_g", "slide_force_n", "left_rail_ok", "right_rail_ok", "buffer_count"]},
+    "A02":  {"key_fields": ["rework_time_min", "rework_pass", "scrap_flag", "pending_rework_count", "completed_rework_count", "scrap_count"]},
+    "A03":  {"key_fields": ["M01_坐垫散件_stock", "M02_靠背散件_stock", "M03_调角器组件_stock", "M04_标准紧固件_stock", "M05_焊接辅料_stock", "M06_滑轨组件_stock", "low_stock_alarm"]}
+  },
+
+  "valid_station_ids": ["FS01","FS02","FS03","FS04","FS05","FS06","FS07","FS08","FS09","FS10","FS11","A01","A02","A03"],
+  "valid_equipment_ids": ["EQ01","EQ02","EQ03","EQ04","EQ05"],
+  "valid_material_ids": ["M01","M02","M03","M04","M05","M06"],
+  "valid_product_ids": ["P01","P02","P03","P04"],
+  "valid_error_ids": ["ERR01","ERR02","ERR03"],
+  "all_valid_ids": ["FS01","FS02","FS03","FS04","FS05","FS06","FS07","FS08","FS09","FS10","FS11","A01","A02","A03","EQ01","EQ02","EQ03","EQ04","EQ05","M01","M02","M03","M04","M05","M06","P01","P02","P03","P04","ERR01","ERR02","ERR03"],
+
+  "field_semantics": {
+    "_meta": {
+      "description": "字段语义字典：semantics(累计/瞬时/单周期) + storage_class(InfluxDB field/tag) + unit + aggregation",
+      "version": "1.0"
+    },
+    "output_fields": {
+      "FS01": "load_count",
+      "FS02": "output_count",
+      "FS03": "ok_count",
+      "FS04": "load_count",
+      "FS05": "output_count",
+      "FS06": "output_count",
+      "FS07": "output_count",
+      "FS08": "sequence",
+      "FS09": "ok_count",
+      "FS10": "ok_count",
+      "FS11": "output_count",
+      "A01": "slide_rail_assy_count",
+      "A02": "completed_rework_count"
+    },
+    "fields": {
+      "output_count":            {"semantics": "cumulative", "storage_class": "field", "unit": "件", "aggregation": "last"},
+      "load_count":              {"semantics": "cumulative", "storage_class": "field", "unit": "件", "aggregation": "last"},
+      "ok_count":                {"semantics": "cumulative", "storage_class": "field", "unit": "件", "aggregation": "last"},
+      "ng_count":                {"semantics": "cumulative", "storage_class": "field", "unit": "件", "aggregation": "last"},
+      "sequence":                {"semantics": "cumulative", "storage_class": "field", "unit": "件", "aggregation": "last"},
+      "total_output_today":      {"semantics": "per_day", "storage_class": "field", "unit": "件", "aggregation": "last", "note": "当日合格下线数, 生产日界(08:00)重置"},
+      "slide_rail_assy_count":   {"semantics": "cumulative", "storage_class": "field", "unit": "件", "aggregation": "last"},
+      "completed_rework_count":  {"semantics": "cumulative", "storage_class": "field", "unit": "件", "aggregation": "last"},
+      "pending_rework_count":    {"semantics": "cumulative", "storage_class": "field", "unit": "件", "aggregation": "last"},
+      "scrap_count":             {"semantics": "cumulative", "storage_class": "field", "unit": "件", "aggregation": "last"},
+      "rework_input_count":      {"semantics": "cumulative", "storage_class": "field", "unit": "件", "aggregation": "last"},
+      "attached_count":          {"semantics": "per_cycle",  "storage_class": "field", "unit": "件/周期", "aggregation": "last", "note": "单周期装配件数，非累计计数"},
+      "spot_count":              {"semantics": "per_cycle",  "storage_class": "field", "unit": "点/周期", "aggregation": "last"},
+      "supplement_spot_count":   {"semantics": "per_cycle",  "storage_class": "field", "unit": "点/周期", "aggregation": "last"},
+      "capture_count":           {"semantics": "per_cycle",  "storage_class": "field", "unit": "次/周期", "aggregation": "last"},
+      "scan_points_count":       {"semantics": "per_cycle",  "storage_class": "field", "unit": "点/周期", "aggregation": "last"},
+      "defect_bbox_count":       {"semantics": "per_cycle",  "storage_class": "field", "unit": "个/周期", "aggregation": "last"},
+      "cycle_time_s":            {"semantics": "instant",    "storage_class": "field", "unit": "s", "aggregation": "mean"},
+      "weld_current_a":          {"semantics": "instant",    "storage_class": "field", "unit": "A", "aggregation": "mean"},
+      "weld_voltage_v":          {"semantics": "instant",    "storage_class": "field", "unit": "V", "aggregation": "mean"},
+      "wire_feed_speed_mm_s":    {"semantics": "instant",    "storage_class": "field", "unit": "mm/s", "aggregation": "mean"},
+      "shield_gas_flow_l_min":   {"semantics": "instant",    "storage_class": "field", "unit": "L/min", "aggregation": "mean"},
+      "weld_time_s":             {"semantics": "instant",    "storage_class": "field", "unit": "s", "aggregation": "mean"},
+      "robot_joint_temp_c":      {"semantics": "instant",    "storage_class": "field", "unit": "℃", "aggregation": "mean"},
+      "robot_power_kw":          {"semantics": "instant",    "storage_class": "field", "unit": "kW", "aggregation": "mean"},
+      "robot_speed_percent":     {"semantics": "instant",    "storage_class": "field", "unit": "%", "aggregation": "mean"},
+      "press_force_kn":          {"semantics": "instant",    "storage_class": "field", "unit": "kN", "aggregation": "mean"},
+      "press_displacement_mm":   {"semantics": "instant",    "storage_class": "field", "unit": "mm", "aggregation": "mean"},
+      "press_speed_mm_s":        {"semantics": "instant",    "storage_class": "field", "unit": "mm/s", "aggregation": "mean"},
+      "recliner_torque_nm":      {"semantics": "instant",    "storage_class": "field", "unit": "N·m", "aggregation": "mean"},
+      "screw_torque_nm":         {"semantics": "instant",    "storage_class": "field", "unit": "N·m", "aggregation": "mean"},
+      "max_deviation_mm":        {"semantics": "instant",    "storage_class": "field", "unit": "mm", "aggregation": "max"},
+      "scan_time_s":             {"semantics": "instant",    "storage_class": "field", "unit": "s", "aggregation": "mean"},
+      "laser_power_percent":     {"semantics": "instant",    "storage_class": "field", "unit": "%", "aggregation": "mean"},
+      "marking_time_s":          {"semantics": "instant",    "storage_class": "field", "unit": "s", "aggregation": "mean"},
+      "ai_score":                {"semantics": "instant",    "storage_class": "field", "unit": "分", "aggregation": "mean"},
+      "confidence":              {"semantics": "instant",    "storage_class": "field", "unit": "%", "aggregation": "mean"},
+      "inference_time_ms":       {"semantics": "instant",    "storage_class": "field", "unit": "ms", "aggregation": "mean"},
+      "camera_exposure_us":      {"semantics": "instant",    "storage_class": "field", "unit": "µs", "aggregation": "mean"},
+      "grease_amount_g":         {"semantics": "instant",    "storage_class": "field", "unit": "g", "aggregation": "mean"},
+      "slide_force_n":           {"semantics": "instant",    "storage_class": "field", "unit": "N", "aggregation": "mean"},
+      "buffer_count":            {"semantics": "instant",    "storage_class": "field", "unit": "件", "aggregation": "last"},
+      "rework_time_min":         {"semantics": "instant",    "storage_class": "field", "unit": "min", "aggregation": "mean"},
+      "M01_坐垫散件_stock":      {"semantics": "instant",    "storage_class": "field", "unit": "件", "aggregation": "last"},
+      "M02_靠背散件_stock":      {"semantics": "instant",    "storage_class": "field", "unit": "件", "aggregation": "last"},
+      "M03_调角器组件_stock":    {"semantics": "instant",    "storage_class": "field", "unit": "件", "aggregation": "last"},
+      "M04_标准紧固件_stock":    {"semantics": "instant",    "storage_class": "field", "unit": "件", "aggregation": "last"},
+      "M05_焊接辅料_stock":      {"semantics": "instant",    "storage_class": "field", "unit": "件", "aggregation": "last"},
+      "M06_滑轨组件_stock":      {"semantics": "instant",    "storage_class": "field", "unit": "件", "aggregation": "last"},
+      "low_stock_alarm":         {"semantics": "instant",    "storage_class": "field", "unit": "0/1", "aggregation": "last"},
+      "alignment_ok":            {"semantics": "instant",    "storage_class": "field", "unit": "bool", "aggregation": "last"},
+      "clip_engage_ok":          {"semantics": "instant",    "storage_class": "field", "unit": "bool", "aggregation": "last"},
+      "marking_quality_ok":      {"semantics": "instant",    "storage_class": "field", "unit": "bool", "aggregation": "last"},
+      "barcode_readable":        {"semantics": "instant",    "storage_class": "field", "unit": "bool", "aggregation": "last"},
+      "rework_pass":             {"semantics": "instant",    "storage_class": "field", "unit": "bool", "aggregation": "last"},
+      "scrap_flag":              {"semantics": "instant",    "storage_class": "field", "unit": "bool", "aggregation": "last"},
+      "part_present_left":       {"semantics": "instant",    "storage_class": "field", "unit": "bool", "aggregation": "last"},
+      "part_present_right":      {"semantics": "instant",    "storage_class": "field", "unit": "bool", "aggregation": "last"},
+      "part_present":            {"semantics": "instant",    "storage_class": "field", "unit": "bool", "aggregation": "last"},
+      "fixture_clamped":         {"semantics": "instant",    "storage_class": "field", "unit": "bool", "aggregation": "last"},
+      "safety_door_closed":      {"semantics": "instant",    "storage_class": "field", "unit": "bool", "aggregation": "last"},
+      "cushion_present":         {"semantics": "instant",    "storage_class": "field", "unit": "bool", "aggregation": "last"},
+      "backrest_present":        {"semantics": "instant",    "storage_class": "field", "unit": "bool", "aggregation": "last"},
+      "recliner_left_present":   {"semantics": "instant",    "storage_class": "field", "unit": "bool", "aggregation": "last"},
+      "recliner_right_present":  {"semantics": "instant",    "storage_class": "field", "unit": "bool", "aggregation": "last"},
+      "slide_rail_left_present": {"semantics": "instant",    "storage_class": "field", "unit": "bool", "aggregation": "last"},
+      "slide_rail_right_present":{"semantics": "instant",    "storage_class": "field", "unit": "bool", "aggregation": "last"},
+      "left_rail_ok":            {"semantics": "instant",    "storage_class": "field", "unit": "bool", "aggregation": "last"},
+      "right_rail_ok":           {"semantics": "instant",    "storage_class": "field", "unit": "bool", "aggregation": "last"},
+      "status":                  {"semantics": "instant",    "storage_class": "tag", "unit": "enum", "aggregation": "last"},
+      "alarm_code":              {"semantics": "instant",    "storage_class": "tag", "unit": "code", "aggregation": "last"},
+      "station_id":              {"semantics": "instant",    "storage_class": "tag", "unit": "string", "aggregation": "last"},
+      "station_name":            {"semantics": "instant",    "storage_class": "tag", "unit": "string", "aggregation": "last"},
+      "equipment_id":            {"semantics": "instant",    "storage_class": "tag", "unit": "string", "aggregation": "last"},
+      "input_from":              {"semantics": "instant",    "storage_class": "tag", "unit": "string", "aggregation": "last"},
+      "output_to":               {"semantics": "instant",    "storage_class": "tag", "unit": "string", "aggregation": "last"},
+      "product":                 {"semantics": "instant",    "storage_class": "tag", "unit": "string", "aggregation": "last"},
+      "mqtt_topic":              {"semantics": "instant",    "storage_class": "tag", "unit": "string", "aggregation": "last"},
+      "operator_id":             {"semantics": "instant",    "storage_class": "tag", "unit": "string", "aggregation": "last"},
+      "shift":                   {"semantics": "instant",    "storage_class": "tag", "unit": "string", "aggregation": "last"},
+      "result":                  {"semantics": "instant",    "storage_class": "tag", "unit": "string", "aggregation": "last"}
+    }
+  }
+}

@@ -1,0 +1,1 @@
+import{G as o,aH as a,ab as p,t as r,aC as i}from"./index-UbjcgAWS.js";import m from"./EntityTablePage-Bi9d_EFJ.js";const g=o({__name:"ProcessSteps",emits:["changed"],setup(c,{emit:t}){const{t:n}=a(),s=t;return(l,e)=>(p(),r(m,{"entity-type":"step",title:i(n)("pfmeaOntology.process_steps"),onChanged:e[0]||(e[0]=_=>s("changed"))},null,8,["title"]))}});export{g as _};

@@ -1,0 +1,42 @@
+{
+  "channels": {
+    "email": {
+      "enabled": true,
+      "smtp_host": "smtp.qq.com",
+      "smtp_port": 465,
+      "use_ssl": true,
+      "sender": "747552283@qq.com",
+      "sender_name": "产线停线风险监控",
+      "username": "747552283@qq.com"
+    },
+    "sms": {
+      "enabled": true,
+      "sign_name": "合肥玉锦十雨智能科技有限",
+      "template_code": "SMS_507375058",
+      "template_params": ["code"]
+    },
+    "webhook": {
+      "enabled": false,
+      "url": "",
+      "type": "dingtalk"
+    }
+  },
+  "recipients": {
+    "line_managers": {
+      "emails": ["747552283@qq.com"],
+      "phones": ["18610294247"]
+    },
+    "oncall": {
+      "emails": ["747552283@qq.com"],
+      "phones": ["18610294247"]
+    }
+  },
+  "routing": {
+    "warning": {"channels": ["email"], "groups": ["line_managers"]},
+    "major": {"channels": ["email", "sms", "webhook"], "groups": ["line_managers", "oncall"]},
+    "severe": {"channels": ["email", "sms", "webhook"], "groups": ["line_managers", "oncall"]},
+    "critical": {"channels": ["email", "sms", "webhook"], "groups": ["line_managers", "oncall"]}
+  },
+  "throttle_seconds": 1800,
+  "description": "告警通知配置。email.password 走环境变量 SMTP_PASSWORD 注入，不落盘；sms 复用 config/sms_config.json 的阿里云凭据，但 template_code 需为告警专用模板；webhook.url 支持钉钉/飞书机器人。routing 按告警级别路由渠道与收件人组。throttle_seconds 内同产线同级别只发一次。"
+}

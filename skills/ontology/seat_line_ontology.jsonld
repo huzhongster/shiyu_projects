@@ -1,0 +1,3304 @@
+[
+  {
+    "@id": "http://shiyu.local/seat-line/id/A01",
+    "@type": [
+      "http://shiyu.local/seat-line/Auxiliary"
+    ],
+    "http://shiyu.local/seat-line/hasField": [
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.slide_rail_assy_count"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.cycle_time_s"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.grease_amount_g"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.slide_force_n"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.left_rail_ok"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.right_rail_ok"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.buffer_count"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@language": "zh",
+        "@value": "滑轨预装辅线"
+      }
+    ],
+    "http://shiyu.local/seat-line/nodeType": [
+      {
+        "@value": "auxiliary"
+      }
+    ],
+    "http://shiyu.local/seat-line/supplies": [
+      {
+        "@id": "http://shiyu.local/seat-line/id/FS06"
+      }
+    ],
+    "http://shiyu.local/seat-line/taktTime": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#float",
+        "@value": "90.0"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/field.shield_gas_flow_l_min",
+    "@type": [
+      "http://shiyu.local/seat-line/MeasurementProperty"
+    ],
+    "http://shiyu.local/seat-line/fieldAggregation": [
+      {
+        "@value": "mean"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldSemantics": [
+      {
+        "@value": "instant"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldStorageClass": [
+      {
+        "@value": "field"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldUnit": [
+      {
+        "@value": "L/min"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@value": "shield_gas_flow_l_min"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/field.weld_time_s",
+    "@type": [
+      "http://shiyu.local/seat-line/MeasurementProperty"
+    ],
+    "http://shiyu.local/seat-line/fieldAggregation": [
+      {
+        "@value": "mean"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldSemantics": [
+      {
+        "@value": "instant"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldStorageClass": [
+      {
+        "@value": "field"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldUnit": [
+      {
+        "@value": "s"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@value": "weld_time_s"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/field.press_displacement_mm",
+    "@type": [
+      "http://shiyu.local/seat-line/MeasurementProperty"
+    ],
+    "http://shiyu.local/seat-line/fieldAggregation": [
+      {
+        "@value": "mean"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldSemantics": [
+      {
+        "@value": "instant"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldStorageClass": [
+      {
+        "@value": "field"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldUnit": [
+      {
+        "@value": "mm"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@value": "press_displacement_mm"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/FS01",
+    "@type": [
+      "http://shiyu.local/seat-line/Station"
+    ],
+    "http://shiyu.local/seat-line/hasField": [
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.load_count"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.cycle_time_s"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.part_present_left"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.part_present_right"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.fixture_clamped"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.safety_door_closed"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@language": "zh",
+        "@value": "坐垫散件上料预定位工位"
+      }
+    ],
+    "http://shiyu.local/seat-line/nodeType": [
+      {
+        "@value": "loading"
+      }
+    ],
+    "http://shiyu.local/seat-line/processFlowTo": [
+      {
+        "@id": "http://shiyu.local/seat-line/id/FS02"
+      }
+    ],
+    "http://shiyu.local/seat-line/taktTime": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#float",
+        "@value": "90.0"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/P04",
+    "@type": [
+      "http://shiyu.local/seat-line/Product"
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@language": "zh",
+        "@value": "座椅总成成品"
+      }
+    ],
+    "http://shiyu.local/seat-line/nodeType": [
+      {
+        "@value": "product"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/field.scan_time_s",
+    "@type": [
+      "http://shiyu.local/seat-line/MeasurementProperty"
+    ],
+    "http://shiyu.local/seat-line/fieldAggregation": [
+      {
+        "@value": "mean"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldSemantics": [
+      {
+        "@value": "instant"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldStorageClass": [
+      {
+        "@value": "field"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldUnit": [
+      {
+        "@value": "s"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@value": "scan_time_s"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/EQ01",
+    "@type": [
+      "http://shiyu.local/seat-line/Equipment"
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@language": "zh",
+        "@value": "焊接机器人"
+      }
+    ],
+    "http://shiyu.local/seat-line/installedAt": [
+      {
+        "@id": "http://shiyu.local/seat-line/id/FS02"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/FS05"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/FS07"
+      }
+    ],
+    "http://shiyu.local/seat-line/nodeType": [
+      {
+        "@value": "robot"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/field.cushion_present",
+    "@type": [
+      "http://shiyu.local/seat-line/MeasurementProperty"
+    ],
+    "http://shiyu.local/seat-line/fieldAggregation": [
+      {
+        "@value": "last"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldSemantics": [
+      {
+        "@value": "instant"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldStorageClass": [
+      {
+        "@value": "field"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldUnit": [
+      {
+        "@value": "bool"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@value": "cushion_present"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/M02",
+    "@type": [
+      "http://shiyu.local/seat-line/Material"
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@language": "zh",
+        "@value": "靠背散件"
+      }
+    ],
+    "http://shiyu.local/seat-line/materialInput": [
+      {
+        "@id": "http://shiyu.local/seat-line/id/FS04"
+      }
+    ],
+    "http://shiyu.local/seat-line/nodeType": [
+      {
+        "@value": "material"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/field.M06_滑轨组件_stock",
+    "@type": [
+      "http://shiyu.local/seat-line/MeasurementProperty"
+    ],
+    "http://shiyu.local/seat-line/fieldAggregation": [
+      {
+        "@value": "last"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldSemantics": [
+      {
+        "@value": "instant"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldStorageClass": [
+      {
+        "@value": "field"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldUnit": [
+      {
+        "@value": "件"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@value": "M06_滑轨组件_stock"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/field.press_speed_mm_s",
+    "@type": [
+      "http://shiyu.local/seat-line/MeasurementProperty"
+    ],
+    "http://shiyu.local/seat-line/fieldAggregation": [
+      {
+        "@value": "mean"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldSemantics": [
+      {
+        "@value": "instant"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldStorageClass": [
+      {
+        "@value": "field"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldUnit": [
+      {
+        "@value": "mm/s"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@value": "press_speed_mm_s"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/field.spot_count",
+    "@type": [
+      "http://shiyu.local/seat-line/MeasurementProperty"
+    ],
+    "http://shiyu.local/seat-line/fieldAggregation": [
+      {
+        "@value": "last"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldSemantics": [
+      {
+        "@value": "per_cycle"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldStorageClass": [
+      {
+        "@value": "field"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldUnit": [
+      {
+        "@value": "点/周期"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@value": "spot_count"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/field.screw_torque_nm",
+    "@type": [
+      "http://shiyu.local/seat-line/MeasurementProperty"
+    ],
+    "http://shiyu.local/seat-line/fieldAggregation": [
+      {
+        "@value": "mean"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldSemantics": [
+      {
+        "@value": "instant"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldStorageClass": [
+      {
+        "@value": "field"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldUnit": [
+      {
+        "@value": "N·m"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@value": "screw_torque_nm"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/FS11",
+    "@type": [
+      "http://shiyu.local/seat-line/Station"
+    ],
+    "http://shiyu.local/seat-line/hasField": [
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.laser_power_percent"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.marking_time_s"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.marking_quality_ok"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.barcode_readable"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.cycle_time_s"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.total_output_today"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@language": "zh",
+        "@value": "激光打码&成品下线工位"
+      }
+    ],
+    "http://shiyu.local/seat-line/nodeType": [
+      {
+        "@value": "offline"
+      }
+    ],
+    "http://shiyu.local/seat-line/produces": [
+      {
+        "@id": "http://shiyu.local/seat-line/id/P04"
+      }
+    ],
+    "http://shiyu.local/seat-line/taktTime": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#float",
+        "@value": "90.0"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/field.M02_靠背散件_stock",
+    "@type": [
+      "http://shiyu.local/seat-line/MeasurementProperty"
+    ],
+    "http://shiyu.local/seat-line/fieldAggregation": [
+      {
+        "@value": "last"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldSemantics": [
+      {
+        "@value": "instant"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldStorageClass": [
+      {
+        "@value": "field"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldUnit": [
+      {
+        "@value": "件"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@value": "M02_靠背散件_stock"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/field.confidence",
+    "@type": [
+      "http://shiyu.local/seat-line/MeasurementProperty"
+    ],
+    "http://shiyu.local/seat-line/fieldAggregation": [
+      {
+        "@value": "mean"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldSemantics": [
+      {
+        "@value": "instant"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldStorageClass": [
+      {
+        "@value": "field"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldUnit": [
+      {
+        "@value": "%"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@value": "confidence"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/field.grease_amount_g",
+    "@type": [
+      "http://shiyu.local/seat-line/MeasurementProperty"
+    ],
+    "http://shiyu.local/seat-line/fieldAggregation": [
+      {
+        "@value": "mean"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldSemantics": [
+      {
+        "@value": "instant"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldStorageClass": [
+      {
+        "@value": "field"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldUnit": [
+      {
+        "@value": "g"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@value": "grease_amount_g"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/field.slide_force_n",
+    "@type": [
+      "http://shiyu.local/seat-line/MeasurementProperty"
+    ],
+    "http://shiyu.local/seat-line/fieldAggregation": [
+      {
+        "@value": "mean"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldSemantics": [
+      {
+        "@value": "instant"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldStorageClass": [
+      {
+        "@value": "field"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldUnit": [
+      {
+        "@value": "N"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@value": "slide_force_n"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/EQ04",
+    "@type": [
+      "http://shiyu.local/seat-line/Equipment"
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@language": "zh",
+        "@value": "AI视觉检测相机"
+      }
+    ],
+    "http://shiyu.local/seat-line/installedAt": [
+      {
+        "@id": "http://shiyu.local/seat-line/id/FS10"
+      }
+    ],
+    "http://shiyu.local/seat-line/nodeType": [
+      {
+        "@value": "camera"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/field.recliner_left_present",
+    "@type": [
+      "http://shiyu.local/seat-line/MeasurementProperty"
+    ],
+    "http://shiyu.local/seat-line/fieldAggregation": [
+      {
+        "@value": "last"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldSemantics": [
+      {
+        "@value": "instant"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldStorageClass": [
+      {
+        "@value": "field"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldUnit": [
+      {
+        "@value": "bool"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@value": "recliner_left_present"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/field.scrap_count",
+    "@type": [
+      "http://shiyu.local/seat-line/MeasurementProperty"
+    ],
+    "http://shiyu.local/seat-line/fieldAggregation": [
+      {
+        "@value": "last"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldSemantics": [
+      {
+        "@value": "cumulative"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldStorageClass": [
+      {
+        "@value": "field"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldUnit": [
+      {
+        "@value": "件"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@value": "scrap_count"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/field.part_present_right",
+    "@type": [
+      "http://shiyu.local/seat-line/MeasurementProperty"
+    ],
+    "http://shiyu.local/seat-line/fieldAggregation": [
+      {
+        "@value": "last"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldSemantics": [
+      {
+        "@value": "instant"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldStorageClass": [
+      {
+        "@value": "field"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldUnit": [
+      {
+        "@value": "bool"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@value": "part_present_right"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/field.safety_door_closed",
+    "@type": [
+      "http://shiyu.local/seat-line/MeasurementProperty"
+    ],
+    "http://shiyu.local/seat-line/fieldAggregation": [
+      {
+        "@value": "last"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldSemantics": [
+      {
+        "@value": "instant"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldStorageClass": [
+      {
+        "@value": "field"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldUnit": [
+      {
+        "@value": "bool"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@value": "safety_door_closed"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/field.right_rail_ok",
+    "@type": [
+      "http://shiyu.local/seat-line/MeasurementProperty"
+    ],
+    "http://shiyu.local/seat-line/fieldAggregation": [
+      {
+        "@value": "last"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldSemantics": [
+      {
+        "@value": "instant"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldStorageClass": [
+      {
+        "@value": "field"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldUnit": [
+      {
+        "@value": "bool"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@value": "right_rail_ok"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/field.robot_joint_temp_c",
+    "@type": [
+      "http://shiyu.local/seat-line/MeasurementProperty"
+    ],
+    "http://shiyu.local/seat-line/fieldAggregation": [
+      {
+        "@value": "mean"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldSemantics": [
+      {
+        "@value": "instant"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldStorageClass": [
+      {
+        "@value": "field"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldUnit": [
+      {
+        "@value": "℃"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@value": "robot_joint_temp_c"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/P03",
+    "@type": [
+      "http://shiyu.local/seat-line/Product"
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@language": "zh",
+        "@value": "座椅骨架合装半成品"
+      }
+    ],
+    "http://shiyu.local/seat-line/nodeType": [
+      {
+        "@value": "product"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/field.M05_焊接辅料_stock",
+    "@type": [
+      "http://shiyu.local/seat-line/MeasurementProperty"
+    ],
+    "http://shiyu.local/seat-line/fieldAggregation": [
+      {
+        "@value": "last"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldSemantics": [
+      {
+        "@value": "instant"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldStorageClass": [
+      {
+        "@value": "field"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldUnit": [
+      {
+        "@value": "件"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@value": "M05_焊接辅料_stock"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/field.scan_points_count",
+    "@type": [
+      "http://shiyu.local/seat-line/MeasurementProperty"
+    ],
+    "http://shiyu.local/seat-line/fieldAggregation": [
+      {
+        "@value": "last"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldSemantics": [
+      {
+        "@value": "per_cycle"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldStorageClass": [
+      {
+        "@value": "field"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldUnit": [
+      {
+        "@value": "点/周期"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@value": "scan_points_count"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/A02",
+    "@type": [
+      "http://shiyu.local/seat-line/Auxiliary"
+    ],
+    "http://shiyu.local/seat-line/hasField": [
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.rework_time_min"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.rework_pass"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.scrap_flag"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.pending_rework_count"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.completed_rework_count"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.scrap_count"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@language": "zh",
+        "@value": "返修隔离区"
+      }
+    ],
+    "http://shiyu.local/seat-line/nodeType": [
+      {
+        "@value": "auxiliary"
+      }
+    ],
+    "http://shiyu.local/seat-line/reworkReturn": [
+      {
+        "@id": "http://shiyu.local/seat-line/id/FS07"
+      }
+    ],
+    "http://shiyu.local/seat-line/taktTime": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#float",
+        "@value": "90.0"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/FS02",
+    "@type": [
+      "http://shiyu.local/seat-line/Station"
+    ],
+    "http://shiyu.local/seat-line/hasField": [
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.weld_current_a"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.weld_voltage_v"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.wire_feed_speed_mm_s"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.shield_gas_flow_l_min"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.weld_time_s"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.spot_count"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.robot_joint_temp_c"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.robot_power_kw"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.robot_speed_percent"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.output_count"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.ng_count"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.cycle_time_s"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@language": "zh",
+        "@value": "坐垫机器人焊接工作站"
+      }
+    ],
+    "http://shiyu.local/seat-line/nodeType": [
+      {
+        "@value": "welding"
+      }
+    ],
+    "http://shiyu.local/seat-line/processFlowTo": [
+      {
+        "@id": "http://shiyu.local/seat-line/id/FS03"
+      }
+    ],
+    "http://shiyu.local/seat-line/produces": [
+      {
+        "@id": "http://shiyu.local/seat-line/id/P01"
+      }
+    ],
+    "http://shiyu.local/seat-line/taktTime": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#float",
+        "@value": "90.0"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/field.robot_power_kw",
+    "@type": [
+      "http://shiyu.local/seat-line/MeasurementProperty"
+    ],
+    "http://shiyu.local/seat-line/fieldAggregation": [
+      {
+        "@value": "mean"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldSemantics": [
+      {
+        "@value": "instant"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldStorageClass": [
+      {
+        "@value": "field"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldUnit": [
+      {
+        "@value": "kW"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@value": "robot_power_kw"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/field.inference_time_ms",
+    "@type": [
+      "http://shiyu.local/seat-line/MeasurementProperty"
+    ],
+    "http://shiyu.local/seat-line/fieldAggregation": [
+      {
+        "@value": "mean"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldSemantics": [
+      {
+        "@value": "instant"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldStorageClass": [
+      {
+        "@value": "field"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldUnit": [
+      {
+        "@value": "ms"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@value": "inference_time_ms"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/M05",
+    "@type": [
+      "http://shiyu.local/seat-line/Material"
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@language": "zh",
+        "@value": "焊接辅料"
+      }
+    ],
+    "http://shiyu.local/seat-line/nodeType": [
+      {
+        "@value": "material"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/field.max_deviation_mm",
+    "@type": [
+      "http://shiyu.local/seat-line/MeasurementProperty"
+    ],
+    "http://shiyu.local/seat-line/fieldAggregation": [
+      {
+        "@value": "max"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldSemantics": [
+      {
+        "@value": "instant"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldStorageClass": [
+      {
+        "@value": "field"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldUnit": [
+      {
+        "@value": "mm"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@value": "max_deviation_mm"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/field.rework_pass",
+    "@type": [
+      "http://shiyu.local/seat-line/MeasurementProperty"
+    ],
+    "http://shiyu.local/seat-line/fieldAggregation": [
+      {
+        "@value": "last"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldSemantics": [
+      {
+        "@value": "instant"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldStorageClass": [
+      {
+        "@value": "field"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldUnit": [
+      {
+        "@value": "bool"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@value": "rework_pass"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/FS09",
+    "@type": [
+      "http://shiyu.local/seat-line/Station"
+    ],
+    "http://shiyu.local/seat-line/defectFlowTo": [
+      {
+        "@id": "http://shiyu.local/seat-line/id/A02"
+      }
+    ],
+    "http://shiyu.local/seat-line/defectProduces": [
+      {
+        "@id": "http://shiyu.local/seat-line/id/ERR02"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasField": [
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.max_deviation_mm"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.scan_time_s"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.scan_points_count"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.laser_power_percent"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.cycle_time_s"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.ok_count"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.ng_count"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@language": "zh",
+        "@value": "激光尺寸检测工位"
+      }
+    ],
+    "http://shiyu.local/seat-line/nodeType": [
+      {
+        "@value": "inspection"
+      }
+    ],
+    "http://shiyu.local/seat-line/processFlowTo": [
+      {
+        "@id": "http://shiyu.local/seat-line/id/FS10"
+      }
+    ],
+    "http://shiyu.local/seat-line/taktTime": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#float",
+        "@value": "90.0"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/field.slide_rail_assy_count",
+    "@type": [
+      "http://shiyu.local/seat-line/MeasurementProperty"
+    ],
+    "http://shiyu.local/seat-line/fieldAggregation": [
+      {
+        "@value": "last"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldSemantics": [
+      {
+        "@value": "cumulative"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldStorageClass": [
+      {
+        "@value": "field"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldUnit": [
+      {
+        "@value": "件"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@value": "slide_rail_assy_count"
+      }
+    ],
+    "http://shiyu.local/seat-line/isOutputField": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#boolean",
+        "@value": true
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/field.recliner_torque_nm",
+    "@type": [
+      "http://shiyu.local/seat-line/MeasurementProperty"
+    ],
+    "http://shiyu.local/seat-line/fieldAggregation": [
+      {
+        "@value": "mean"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldSemantics": [
+      {
+        "@value": "instant"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldStorageClass": [
+      {
+        "@value": "field"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldUnit": [
+      {
+        "@value": "N·m"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@value": "recliner_torque_nm"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/field.barcode_readable",
+    "@type": [
+      "http://shiyu.local/seat-line/MeasurementProperty"
+    ],
+    "http://shiyu.local/seat-line/fieldAggregation": [
+      {
+        "@value": "last"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldSemantics": [
+      {
+        "@value": "instant"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldStorageClass": [
+      {
+        "@value": "field"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldUnit": [
+      {
+        "@value": "bool"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@value": "barcode_readable"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/field.part_present",
+    "@type": [
+      "http://shiyu.local/seat-line/MeasurementProperty"
+    ],
+    "http://shiyu.local/seat-line/fieldAggregation": [
+      {
+        "@value": "last"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldSemantics": [
+      {
+        "@value": "instant"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldStorageClass": [
+      {
+        "@value": "field"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldUnit": [
+      {
+        "@value": "bool"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@value": "part_present"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/FS06",
+    "@type": [
+      "http://shiyu.local/seat-line/Station"
+    ],
+    "http://shiyu.local/seat-line/hasField": [
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.press_force_kn"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.press_displacement_mm"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.press_speed_mm_s"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.recliner_torque_nm"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.alignment_ok"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.cushion_present"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.backrest_present"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.recliner_left_present"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.recliner_right_present"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.slide_rail_left_present"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.slide_rail_right_present"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.cycle_time_s"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.output_count"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@language": "zh",
+        "@value": "调角器压装+骨架合拼工位"
+      }
+    ],
+    "http://shiyu.local/seat-line/nodeType": [
+      {
+        "@value": "assembly"
+      }
+    ],
+    "http://shiyu.local/seat-line/processFlowTo": [
+      {
+        "@id": "http://shiyu.local/seat-line/id/FS07"
+      }
+    ],
+    "http://shiyu.local/seat-line/produces": [
+      {
+        "@id": "http://shiyu.local/seat-line/id/P03"
+      }
+    ],
+    "http://shiyu.local/seat-line/taktTime": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#float",
+        "@value": "90.0"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/field.robot_speed_percent",
+    "@type": [
+      "http://shiyu.local/seat-line/MeasurementProperty"
+    ],
+    "http://shiyu.local/seat-line/fieldAggregation": [
+      {
+        "@value": "mean"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldSemantics": [
+      {
+        "@value": "instant"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldStorageClass": [
+      {
+        "@value": "field"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldUnit": [
+      {
+        "@value": "%"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@value": "robot_speed_percent"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/field.M04_标准紧固件_stock",
+    "@type": [
+      "http://shiyu.local/seat-line/MeasurementProperty"
+    ],
+    "http://shiyu.local/seat-line/fieldAggregation": [
+      {
+        "@value": "last"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldSemantics": [
+      {
+        "@value": "instant"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldStorageClass": [
+      {
+        "@value": "field"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldUnit": [
+      {
+        "@value": "件"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@value": "M04_标准紧固件_stock"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/field.slide_rail_left_present",
+    "@type": [
+      "http://shiyu.local/seat-line/MeasurementProperty"
+    ],
+    "http://shiyu.local/seat-line/fieldAggregation": [
+      {
+        "@value": "last"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldSemantics": [
+      {
+        "@value": "instant"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldStorageClass": [
+      {
+        "@value": "field"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldUnit": [
+      {
+        "@value": "bool"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@value": "slide_rail_left_present"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/field.defect_bbox_count",
+    "@type": [
+      "http://shiyu.local/seat-line/MeasurementProperty"
+    ],
+    "http://shiyu.local/seat-line/fieldAggregation": [
+      {
+        "@value": "last"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldSemantics": [
+      {
+        "@value": "per_cycle"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldStorageClass": [
+      {
+        "@value": "field"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldUnit": [
+      {
+        "@value": "个/周期"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@value": "defect_bbox_count"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/field.left_rail_ok",
+    "@type": [
+      "http://shiyu.local/seat-line/MeasurementProperty"
+    ],
+    "http://shiyu.local/seat-line/fieldAggregation": [
+      {
+        "@value": "last"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldSemantics": [
+      {
+        "@value": "instant"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldStorageClass": [
+      {
+        "@value": "field"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldUnit": [
+      {
+        "@value": "bool"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@value": "left_rail_ok"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/M04",
+    "@type": [
+      "http://shiyu.local/seat-line/Material"
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@language": "zh",
+        "@value": "标准紧固件(螺栓)"
+      }
+    ],
+    "http://shiyu.local/seat-line/nodeType": [
+      {
+        "@value": "material"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/ERR03",
+    "@type": [
+      "http://shiyu.local/seat-line/Defect"
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@language": "zh",
+        "@value": "装配缺陷件"
+      }
+    ],
+    "http://shiyu.local/seat-line/nodeType": [
+      {
+        "@value": "defect"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/A03",
+    "@type": [
+      "http://shiyu.local/seat-line/Auxiliary"
+    ],
+    "http://shiyu.local/seat-line/hasField": [
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.M01_坐垫散件_stock"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.M02_靠背散件_stock"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.M03_调角器组件_stock"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.M04_标准紧固件_stock"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.M05_焊接辅料_stock"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.M06_滑轨组件_stock"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.low_stock_alarm"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@language": "zh",
+        "@value": "原料料架仓储区"
+      }
+    ],
+    "http://shiyu.local/seat-line/nodeType": [
+      {
+        "@value": "auxiliary"
+      }
+    ],
+    "http://shiyu.local/seat-line/supplies": [
+      {
+        "@id": "http://shiyu.local/seat-line/id/FS01"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/FS04"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/FS06"
+      }
+    ],
+    "http://shiyu.local/seat-line/taktTime": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#float",
+        "@value": "90.0"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/field.M03_调角器组件_stock",
+    "@type": [
+      "http://shiyu.local/seat-line/MeasurementProperty"
+    ],
+    "http://shiyu.local/seat-line/fieldAggregation": [
+      {
+        "@value": "last"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldSemantics": [
+      {
+        "@value": "instant"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldStorageClass": [
+      {
+        "@value": "field"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldUnit": [
+      {
+        "@value": "件"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@value": "M03_调角器组件_stock"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/EQ05",
+    "@type": [
+      "http://shiyu.local/seat-line/Equipment"
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@language": "zh",
+        "@value": "激光打码机"
+      }
+    ],
+    "http://shiyu.local/seat-line/installedAt": [
+      {
+        "@id": "http://shiyu.local/seat-line/id/FS11"
+      }
+    ],
+    "http://shiyu.local/seat-line/nodeType": [
+      {
+        "@value": "marker"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/field.alignment_ok",
+    "@type": [
+      "http://shiyu.local/seat-line/MeasurementProperty"
+    ],
+    "http://shiyu.local/seat-line/fieldAggregation": [
+      {
+        "@value": "last"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldSemantics": [
+      {
+        "@value": "instant"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldStorageClass": [
+      {
+        "@value": "field"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldUnit": [
+      {
+        "@value": "bool"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@value": "alignment_ok"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/field.rework_time_min",
+    "@type": [
+      "http://shiyu.local/seat-line/MeasurementProperty"
+    ],
+    "http://shiyu.local/seat-line/fieldAggregation": [
+      {
+        "@value": "mean"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldSemantics": [
+      {
+        "@value": "instant"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldStorageClass": [
+      {
+        "@value": "field"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldUnit": [
+      {
+        "@value": "min"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@value": "rework_time_min"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/FS04",
+    "@type": [
+      "http://shiyu.local/seat-line/Station"
+    ],
+    "http://shiyu.local/seat-line/hasField": [
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.load_count"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.cycle_time_s"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.part_present"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.fixture_clamped"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@language": "zh",
+        "@value": "靠背散件上料工位"
+      }
+    ],
+    "http://shiyu.local/seat-line/nodeType": [
+      {
+        "@value": "loading"
+      }
+    ],
+    "http://shiyu.local/seat-line/processFlowTo": [
+      {
+        "@id": "http://shiyu.local/seat-line/id/FS05"
+      }
+    ],
+    "http://shiyu.local/seat-line/taktTime": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#float",
+        "@value": "90.0"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/field.press_force_kn",
+    "@type": [
+      "http://shiyu.local/seat-line/MeasurementProperty"
+    ],
+    "http://shiyu.local/seat-line/fieldAggregation": [
+      {
+        "@value": "mean"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldSemantics": [
+      {
+        "@value": "instant"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldStorageClass": [
+      {
+        "@value": "field"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldUnit": [
+      {
+        "@value": "kN"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@value": "press_force_kn"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/field.low_stock_alarm",
+    "@type": [
+      "http://shiyu.local/seat-line/MeasurementProperty"
+    ],
+    "http://shiyu.local/seat-line/fieldAggregation": [
+      {
+        "@value": "last"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldSemantics": [
+      {
+        "@value": "instant"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldStorageClass": [
+      {
+        "@value": "field"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldUnit": [
+      {
+        "@value": "0/1"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@value": "low_stock_alarm"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/field.marking_quality_ok",
+    "@type": [
+      "http://shiyu.local/seat-line/MeasurementProperty"
+    ],
+    "http://shiyu.local/seat-line/fieldAggregation": [
+      {
+        "@value": "last"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldSemantics": [
+      {
+        "@value": "instant"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldStorageClass": [
+      {
+        "@value": "field"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldUnit": [
+      {
+        "@value": "bool"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@value": "marking_quality_ok"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/M03",
+    "@type": [
+      "http://shiyu.local/seat-line/Material"
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@language": "zh",
+        "@value": "调角器组件"
+      }
+    ],
+    "http://shiyu.local/seat-line/materialInput": [
+      {
+        "@id": "http://shiyu.local/seat-line/id/FS06"
+      }
+    ],
+    "http://shiyu.local/seat-line/nodeType": [
+      {
+        "@value": "material"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/FS07",
+    "@type": [
+      "http://shiyu.local/seat-line/Station"
+    ],
+    "http://shiyu.local/seat-line/hasField": [
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.weld_current_a"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.weld_voltage_v"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.wire_feed_speed_mm_s"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.shield_gas_flow_l_min"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.weld_time_s"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.supplement_spot_count"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.rework_input_count"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.robot_joint_temp_c"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.robot_power_kw"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.robot_speed_percent"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.cycle_time_s"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.output_count"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@language": "zh",
+        "@value": "总成补焊机器人工作站"
+      }
+    ],
+    "http://shiyu.local/seat-line/nodeType": [
+      {
+        "@value": "welding"
+      }
+    ],
+    "http://shiyu.local/seat-line/processFlowTo": [
+      {
+        "@id": "http://shiyu.local/seat-line/id/FS08"
+      }
+    ],
+    "http://shiyu.local/seat-line/taktTime": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#float",
+        "@value": "90.0"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/field.total_output_today",
+    "@type": [
+      "http://shiyu.local/seat-line/MeasurementProperty"
+    ],
+    "http://shiyu.local/seat-line/fieldAggregation": [
+      {
+        "@value": "last"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldSemantics": [
+      {
+        "@value": "cumulative"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldStorageClass": [
+      {
+        "@value": "field"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldUnit": [
+      {
+        "@value": "件"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@value": "total_output_today"
+      }
+    ],
+    "http://shiyu.local/seat-line/isOutputField": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#boolean",
+        "@value": true
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/field.capture_count",
+    "@type": [
+      "http://shiyu.local/seat-line/MeasurementProperty"
+    ],
+    "http://shiyu.local/seat-line/fieldAggregation": [
+      {
+        "@value": "last"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldSemantics": [
+      {
+        "@value": "per_cycle"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldStorageClass": [
+      {
+        "@value": "field"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldUnit": [
+      {
+        "@value": "次/周期"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@value": "capture_count"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/field.rework_input_count",
+    "@type": [
+      "http://shiyu.local/seat-line/MeasurementProperty"
+    ],
+    "http://shiyu.local/seat-line/fieldAggregation": [
+      {
+        "@value": "last"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldSemantics": [
+      {
+        "@value": "cumulative"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldStorageClass": [
+      {
+        "@value": "field"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldUnit": [
+      {
+        "@value": "件"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@value": "rework_input_count"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/field.M01_坐垫散件_stock",
+    "@type": [
+      "http://shiyu.local/seat-line/MeasurementProperty"
+    ],
+    "http://shiyu.local/seat-line/fieldAggregation": [
+      {
+        "@value": "last"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldSemantics": [
+      {
+        "@value": "instant"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldStorageClass": [
+      {
+        "@value": "field"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldUnit": [
+      {
+        "@value": "件"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@value": "M01_坐垫散件_stock"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/field.ai_score",
+    "@type": [
+      "http://shiyu.local/seat-line/MeasurementProperty"
+    ],
+    "http://shiyu.local/seat-line/fieldAggregation": [
+      {
+        "@value": "mean"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldSemantics": [
+      {
+        "@value": "instant"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldStorageClass": [
+      {
+        "@value": "field"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldUnit": [
+      {
+        "@value": "分"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@value": "ai_score"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/processFlowTo",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#TransitiveProperty"
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/field.supplement_spot_count",
+    "@type": [
+      "http://shiyu.local/seat-line/MeasurementProperty"
+    ],
+    "http://shiyu.local/seat-line/fieldAggregation": [
+      {
+        "@value": "last"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldSemantics": [
+      {
+        "@value": "per_cycle"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldStorageClass": [
+      {
+        "@value": "field"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldUnit": [
+      {
+        "@value": "点/周期"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@value": "supplement_spot_count"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/field.marking_time_s",
+    "@type": [
+      "http://shiyu.local/seat-line/MeasurementProperty"
+    ],
+    "http://shiyu.local/seat-line/fieldAggregation": [
+      {
+        "@value": "mean"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldSemantics": [
+      {
+        "@value": "instant"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldStorageClass": [
+      {
+        "@value": "field"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldUnit": [
+      {
+        "@value": "s"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@value": "marking_time_s"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/field.output_count",
+    "@type": [
+      "http://shiyu.local/seat-line/MeasurementProperty"
+    ],
+    "http://shiyu.local/seat-line/fieldAggregation": [
+      {
+        "@value": "last"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldSemantics": [
+      {
+        "@value": "cumulative"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldStorageClass": [
+      {
+        "@value": "field"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldUnit": [
+      {
+        "@value": "件"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@value": "output_count"
+      }
+    ],
+    "http://shiyu.local/seat-line/isOutputField": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#boolean",
+        "@value": true
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/field.attached_count",
+    "@type": [
+      "http://shiyu.local/seat-line/MeasurementProperty"
+    ],
+    "http://shiyu.local/seat-line/fieldAggregation": [
+      {
+        "@value": "last"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldSemantics": [
+      {
+        "@value": "per_cycle"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldStorageClass": [
+      {
+        "@value": "field"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldUnit": [
+      {
+        "@value": "件/周期"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@value": "attached_count"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/field.weld_voltage_v",
+    "@type": [
+      "http://shiyu.local/seat-line/MeasurementProperty"
+    ],
+    "http://shiyu.local/seat-line/fieldAggregation": [
+      {
+        "@value": "mean"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldSemantics": [
+      {
+        "@value": "instant"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldStorageClass": [
+      {
+        "@value": "field"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldUnit": [
+      {
+        "@value": "V"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@value": "weld_voltage_v"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/field.ok_count",
+    "@type": [
+      "http://shiyu.local/seat-line/MeasurementProperty"
+    ],
+    "http://shiyu.local/seat-line/fieldAggregation": [
+      {
+        "@value": "last"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldSemantics": [
+      {
+        "@value": "cumulative"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldStorageClass": [
+      {
+        "@value": "field"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldUnit": [
+      {
+        "@value": "件"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@value": "ok_count"
+      }
+    ],
+    "http://shiyu.local/seat-line/isOutputField": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#boolean",
+        "@value": true
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/field.weld_current_a",
+    "@type": [
+      "http://shiyu.local/seat-line/MeasurementProperty"
+    ],
+    "http://shiyu.local/seat-line/fieldAggregation": [
+      {
+        "@value": "mean"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldSemantics": [
+      {
+        "@value": "instant"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldStorageClass": [
+      {
+        "@value": "field"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldUnit": [
+      {
+        "@value": "A"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@value": "weld_current_a"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/FS10",
+    "@type": [
+      "http://shiyu.local/seat-line/Station"
+    ],
+    "http://shiyu.local/seat-line/defectFlowTo": [
+      {
+        "@id": "http://shiyu.local/seat-line/id/A02"
+      }
+    ],
+    "http://shiyu.local/seat-line/defectProduces": [
+      {
+        "@id": "http://shiyu.local/seat-line/id/ERR03"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasField": [
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.ai_score"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.confidence"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.defect_bbox_count"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.capture_count"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.inference_time_ms"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.camera_exposure_us"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.cycle_time_s"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.ok_count"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.ng_count"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@language": "zh",
+        "@value": "AI视觉&PT抽检工位"
+      }
+    ],
+    "http://shiyu.local/seat-line/nodeType": [
+      {
+        "@value": "inspection"
+      }
+    ],
+    "http://shiyu.local/seat-line/processFlowTo": [
+      {
+        "@id": "http://shiyu.local/seat-line/id/FS11"
+      }
+    ],
+    "http://shiyu.local/seat-line/taktTime": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#float",
+        "@value": "90.0"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/FS08",
+    "@type": [
+      "http://shiyu.local/seat-line/Station"
+    ],
+    "http://shiyu.local/seat-line/hasField": [
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.attached_count"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.screw_torque_nm"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.clip_engage_ok"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.cycle_time_s"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@language": "zh",
+        "@value": "功能附件装配工位"
+      }
+    ],
+    "http://shiyu.local/seat-line/nodeType": [
+      {
+        "@value": "assembly"
+      }
+    ],
+    "http://shiyu.local/seat-line/processFlowTo": [
+      {
+        "@id": "http://shiyu.local/seat-line/id/FS09"
+      }
+    ],
+    "http://shiyu.local/seat-line/taktTime": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#float",
+        "@value": "90.0"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/field.laser_power_percent",
+    "@type": [
+      "http://shiyu.local/seat-line/MeasurementProperty"
+    ],
+    "http://shiyu.local/seat-line/fieldAggregation": [
+      {
+        "@value": "mean"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldSemantics": [
+      {
+        "@value": "instant"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldStorageClass": [
+      {
+        "@value": "field"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldUnit": [
+      {
+        "@value": "%"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@value": "laser_power_percent"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/EQ02",
+    "@type": [
+      "http://shiyu.local/seat-line/Equipment"
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@language": "zh",
+        "@value": "伺服压装机"
+      }
+    ],
+    "http://shiyu.local/seat-line/installedAt": [
+      {
+        "@id": "http://shiyu.local/seat-line/id/FS06"
+      }
+    ],
+    "http://shiyu.local/seat-line/nodeType": [
+      {
+        "@value": "press"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/FS05",
+    "@type": [
+      "http://shiyu.local/seat-line/Station"
+    ],
+    "http://shiyu.local/seat-line/hasField": [
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.weld_current_a"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.weld_voltage_v"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.wire_feed_speed_mm_s"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.shield_gas_flow_l_min"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.weld_time_s"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.spot_count"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.robot_joint_temp_c"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.robot_power_kw"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.robot_speed_percent"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.output_count"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.ng_count"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.cycle_time_s"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@language": "zh",
+        "@value": "靠背机器人焊接工作站"
+      }
+    ],
+    "http://shiyu.local/seat-line/nodeType": [
+      {
+        "@value": "welding"
+      }
+    ],
+    "http://shiyu.local/seat-line/processFlowTo": [
+      {
+        "@id": "http://shiyu.local/seat-line/id/FS06"
+      }
+    ],
+    "http://shiyu.local/seat-line/produces": [
+      {
+        "@id": "http://shiyu.local/seat-line/id/P02"
+      }
+    ],
+    "http://shiyu.local/seat-line/taktTime": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#float",
+        "@value": "90.0"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/ERR01",
+    "@type": [
+      "http://shiyu.local/seat-line/Defect"
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@language": "zh",
+        "@value": "焊接不良件"
+      }
+    ],
+    "http://shiyu.local/seat-line/nodeType": [
+      {
+        "@value": "defect"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/field.part_present_left",
+    "@type": [
+      "http://shiyu.local/seat-line/MeasurementProperty"
+    ],
+    "http://shiyu.local/seat-line/fieldAggregation": [
+      {
+        "@value": "last"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldSemantics": [
+      {
+        "@value": "instant"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldStorageClass": [
+      {
+        "@value": "field"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldUnit": [
+      {
+        "@value": "bool"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@value": "part_present_left"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/P02",
+    "@type": [
+      "http://shiyu.local/seat-line/Product"
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@language": "zh",
+        "@value": "靠背焊接半成品"
+      }
+    ],
+    "http://shiyu.local/seat-line/nodeType": [
+      {
+        "@value": "product"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/field.clip_engage_ok",
+    "@type": [
+      "http://shiyu.local/seat-line/MeasurementProperty"
+    ],
+    "http://shiyu.local/seat-line/fieldAggregation": [
+      {
+        "@value": "last"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldSemantics": [
+      {
+        "@value": "instant"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldStorageClass": [
+      {
+        "@value": "field"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldUnit": [
+      {
+        "@value": "bool"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@value": "clip_engage_ok"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/M06",
+    "@type": [
+      "http://shiyu.local/seat-line/Material"
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@language": "zh",
+        "@value": "滑轨组件"
+      }
+    ],
+    "http://shiyu.local/seat-line/materialInput": [
+      {
+        "@id": "http://shiyu.local/seat-line/id/FS06"
+      }
+    ],
+    "http://shiyu.local/seat-line/nodeType": [
+      {
+        "@value": "material"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/FS03",
+    "@type": [
+      "http://shiyu.local/seat-line/Station"
+    ],
+    "http://shiyu.local/seat-line/defectFlowTo": [
+      {
+        "@id": "http://shiyu.local/seat-line/id/A02"
+      }
+    ],
+    "http://shiyu.local/seat-line/defectProduces": [
+      {
+        "@id": "http://shiyu.local/seat-line/id/ERR01"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasField": [
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.ok_count"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.ng_count"
+      },
+      {
+        "@id": "http://shiyu.local/seat-line/id/field.cycle_time_s"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@language": "zh",
+        "@value": "坐垫焊后校正&初检工位"
+      }
+    ],
+    "http://shiyu.local/seat-line/nodeType": [
+      {
+        "@value": "inspection"
+      }
+    ],
+    "http://shiyu.local/seat-line/processFlowTo": [
+      {
+        "@id": "http://shiyu.local/seat-line/id/FS04"
+      }
+    ],
+    "http://shiyu.local/seat-line/taktTime": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#float",
+        "@value": "90.0"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/field.pending_rework_count",
+    "@type": [
+      "http://shiyu.local/seat-line/MeasurementProperty"
+    ],
+    "http://shiyu.local/seat-line/fieldAggregation": [
+      {
+        "@value": "last"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldSemantics": [
+      {
+        "@value": "cumulative"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldStorageClass": [
+      {
+        "@value": "field"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldUnit": [
+      {
+        "@value": "件"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@value": "pending_rework_count"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/ERR02",
+    "@type": [
+      "http://shiyu.local/seat-line/Defect"
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@language": "zh",
+        "@value": "尺寸超差件"
+      }
+    ],
+    "http://shiyu.local/seat-line/nodeType": [
+      {
+        "@value": "defect"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/field.slide_rail_right_present",
+    "@type": [
+      "http://shiyu.local/seat-line/MeasurementProperty"
+    ],
+    "http://shiyu.local/seat-line/fieldAggregation": [
+      {
+        "@value": "last"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldSemantics": [
+      {
+        "@value": "instant"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldStorageClass": [
+      {
+        "@value": "field"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldUnit": [
+      {
+        "@value": "bool"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@value": "slide_rail_right_present"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/EQ03",
+    "@type": [
+      "http://shiyu.local/seat-line/Equipment"
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@language": "zh",
+        "@value": "激光尺寸扫描仪"
+      }
+    ],
+    "http://shiyu.local/seat-line/installedAt": [
+      {
+        "@id": "http://shiyu.local/seat-line/id/FS09"
+      }
+    ],
+    "http://shiyu.local/seat-line/nodeType": [
+      {
+        "@value": "scanner"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/field.fixture_clamped",
+    "@type": [
+      "http://shiyu.local/seat-line/MeasurementProperty"
+    ],
+    "http://shiyu.local/seat-line/fieldAggregation": [
+      {
+        "@value": "last"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldSemantics": [
+      {
+        "@value": "instant"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldStorageClass": [
+      {
+        "@value": "field"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldUnit": [
+      {
+        "@value": "bool"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@value": "fixture_clamped"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/field.backrest_present",
+    "@type": [
+      "http://shiyu.local/seat-line/MeasurementProperty"
+    ],
+    "http://shiyu.local/seat-line/fieldAggregation": [
+      {
+        "@value": "last"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldSemantics": [
+      {
+        "@value": "instant"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldStorageClass": [
+      {
+        "@value": "field"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldUnit": [
+      {
+        "@value": "bool"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@value": "backrest_present"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/field.completed_rework_count",
+    "@type": [
+      "http://shiyu.local/seat-line/MeasurementProperty"
+    ],
+    "http://shiyu.local/seat-line/fieldAggregation": [
+      {
+        "@value": "last"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldSemantics": [
+      {
+        "@value": "cumulative"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldStorageClass": [
+      {
+        "@value": "field"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldUnit": [
+      {
+        "@value": "件"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@value": "completed_rework_count"
+      }
+    ],
+    "http://shiyu.local/seat-line/isOutputField": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#boolean",
+        "@value": true
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/field.load_count",
+    "@type": [
+      "http://shiyu.local/seat-line/MeasurementProperty"
+    ],
+    "http://shiyu.local/seat-line/fieldAggregation": [
+      {
+        "@value": "last"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldSemantics": [
+      {
+        "@value": "cumulative"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldStorageClass": [
+      {
+        "@value": "field"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldUnit": [
+      {
+        "@value": "件"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@value": "load_count"
+      }
+    ],
+    "http://shiyu.local/seat-line/isOutputField": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#boolean",
+        "@value": true
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/P01",
+    "@type": [
+      "http://shiyu.local/seat-line/Product"
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@language": "zh",
+        "@value": "坐垫焊接半成品"
+      }
+    ],
+    "http://shiyu.local/seat-line/nodeType": [
+      {
+        "@value": "product"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/field.ng_count",
+    "@type": [
+      "http://shiyu.local/seat-line/MeasurementProperty"
+    ],
+    "http://shiyu.local/seat-line/fieldAggregation": [
+      {
+        "@value": "last"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldSemantics": [
+      {
+        "@value": "cumulative"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldStorageClass": [
+      {
+        "@value": "field"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldUnit": [
+      {
+        "@value": "件"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@value": "ng_count"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/field.camera_exposure_us",
+    "@type": [
+      "http://shiyu.local/seat-line/MeasurementProperty"
+    ],
+    "http://shiyu.local/seat-line/fieldAggregation": [
+      {
+        "@value": "mean"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldSemantics": [
+      {
+        "@value": "instant"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldStorageClass": [
+      {
+        "@value": "field"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldUnit": [
+      {
+        "@value": "µs"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@value": "camera_exposure_us"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/field.recliner_right_present",
+    "@type": [
+      "http://shiyu.local/seat-line/MeasurementProperty"
+    ],
+    "http://shiyu.local/seat-line/fieldAggregation": [
+      {
+        "@value": "last"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldSemantics": [
+      {
+        "@value": "instant"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldStorageClass": [
+      {
+        "@value": "field"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldUnit": [
+      {
+        "@value": "bool"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@value": "recliner_right_present"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/M01",
+    "@type": [
+      "http://shiyu.local/seat-line/Material"
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@language": "zh",
+        "@value": "坐垫散件"
+      }
+    ],
+    "http://shiyu.local/seat-line/materialInput": [
+      {
+        "@id": "http://shiyu.local/seat-line/id/FS01"
+      }
+    ],
+    "http://shiyu.local/seat-line/nodeType": [
+      {
+        "@value": "material"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/field.buffer_count",
+    "@type": [
+      "http://shiyu.local/seat-line/MeasurementProperty"
+    ],
+    "http://shiyu.local/seat-line/fieldAggregation": [
+      {
+        "@value": "last"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldSemantics": [
+      {
+        "@value": "instant"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldStorageClass": [
+      {
+        "@value": "field"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldUnit": [
+      {
+        "@value": "件"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@value": "buffer_count"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/field.wire_feed_speed_mm_s",
+    "@type": [
+      "http://shiyu.local/seat-line/MeasurementProperty"
+    ],
+    "http://shiyu.local/seat-line/fieldAggregation": [
+      {
+        "@value": "mean"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldSemantics": [
+      {
+        "@value": "instant"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldStorageClass": [
+      {
+        "@value": "field"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldUnit": [
+      {
+        "@value": "mm/s"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@value": "wire_feed_speed_mm_s"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/field.scrap_flag",
+    "@type": [
+      "http://shiyu.local/seat-line/MeasurementProperty"
+    ],
+    "http://shiyu.local/seat-line/fieldAggregation": [
+      {
+        "@value": "last"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldSemantics": [
+      {
+        "@value": "instant"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldStorageClass": [
+      {
+        "@value": "field"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldUnit": [
+      {
+        "@value": "bool"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@value": "scrap_flag"
+      }
+    ]
+  },
+  {
+    "@id": "http://shiyu.local/seat-line/id/field.cycle_time_s",
+    "@type": [
+      "http://shiyu.local/seat-line/MeasurementProperty"
+    ],
+    "http://shiyu.local/seat-line/fieldAggregation": [
+      {
+        "@value": "mean"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldSemantics": [
+      {
+        "@value": "instant"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldStorageClass": [
+      {
+        "@value": "field"
+      }
+    ],
+    "http://shiyu.local/seat-line/fieldUnit": [
+      {
+        "@value": "s"
+      }
+    ],
+    "http://shiyu.local/seat-line/hasName": [
+      {
+        "@value": "cycle_time_s"
+      }
+    ]
+  }
+]

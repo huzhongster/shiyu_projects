@@ -1,0 +1,61 @@
+# ══ 密钥（绝不入库）══
+.env
+secrets*.env
+
+# ── Python ──
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ── 编辑器 / IDE ──
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# ── 运行日志 / 一次性输出 ──
+nohup.out
+err
+err.*
+out
+out.*
+*.log
+log/
+skills/log/
+
+# ── 构建产物 / 镜像包 / 打包物 ──
+**/*.tar
+**/*.tar.gz
+*.zip
+build.log
+
+# ── 运行数据（TDengine 独立部署的真实库文件）──
+tdengine/data/
+tdengine/log/
+
+# ── Agent 运行产物 / 向量索引 ──
+large_tool_results/
+data/documents/
+static/vectors.db
+
+# ── 临时目录 / 调试文件 ──
+temp.*
+temp.md
+tmp.sh
+tmp_latest*.flux
+temp1_dir/
+temp2_dir/
+root/
+
+# ── 可再生报告 / 业务快照 ──
+*.pdf
+*.xlsx
+data/*.md
+alarm_analysis_report_*.md
+alarm_analysis_report_*.json
+/*.html
+
+# ── 前端 ──
+node_modules/
