@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+
+# 环境变量：生产配置与本地私有配置不入库
+.env
+.env.prod
+.env.*.local
+!.env.example
+!.env.test
+
+# 日志与运行期产物
+logs/
+log/
+data/log/
+data/uploads/
+large_tool_results/
+prod_acceptance_reports/
+
+# 数据库导出中转目录（--dump-dir 产物，体积大且含业务数据，不入库）
+db_dump/
+dump_*/
+
+# 前端
+fronted/**/node_modules/
+fronted/**/dist/
+fronted/**/.vite/
+
+# 编辑器
+.vscode/
+.idea/
+.DS_Store

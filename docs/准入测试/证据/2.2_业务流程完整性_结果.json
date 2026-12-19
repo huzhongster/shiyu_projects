@@ -1,0 +1,1092 @@
+{
+  "started_at": "2026-12-17T14:30:28",
+  "finished_at": "2026-12-17T14:30:58",
+  "tool": "tools/business_flow_test.py",
+  "base": "http://127.0.0.1:8012",
+  "summary": {
+    "flows_total": 9,
+    "flows_covered": 9,
+    "flow_coverage_pct": 100.0,
+    "cases_total": 61,
+    "cases_passed": 61,
+    "cases_failed": 0,
+    "case_pass_rate_pct": 100.0,
+    "normal_total": 37,
+    "normal_passed": 37,
+    "abnormal_total": 24,
+    "abnormal_passed": 24,
+    "cleanup": {
+      "conversations": [
+        "5e8f2286-93d2-4299-87f4-3d388cdb612d",
+        "798f7b47-59a3-4872-9b75-f0d4cfbe17ff"
+      ],
+      "rectify": [
+        "RW119"
+      ],
+      "kb": [
+        "KB-20261112-0001"
+      ],
+      "evidence": [
+        "FLOW-EV-1797489057106"
+      ],
+      "attachments": [
+        "att-30ef7374d6344ed5"
+      ],
+      "users": [
+        "flowtest_9205b89d"
+      ]
+    }
+  },
+  "flows": [
+    {
+      "id": "F1",
+      "name": "质量分析问答",
+      "requirement": "1.5.4 知识问答与智能检索（正常 + 异常降级）",
+      "cases": [
+        {
+          "id": "F1-N1",
+          "title": "同步问答 /qa/ask（Agent/兜底回复）",
+          "type": "正常",
+          "method": "POST",
+          "path": "/api/v1/qa/ask",
+          "ok": true,
+          "detail": {
+            "status": 200,
+            "code": 0,
+            "engine": "agent",
+            "answer_chars": 1120
+          },
+          "elapsed_ms": 11775.5
+        },
+        {
+          "id": "F1-N2",
+          "title": "SSE 流式问答 /qa/stream（start/token/done 完整）",
+          "type": "正常",
+          "method": "POST",
+          "path": "/api/v1/qa/stream",
+          "ok": true,
+          "detail": {
+            "status": 200,
+            "frames": 818,
+            "done": true,
+            "first_frame_ms": 320.5,
+            "total_ms": 11411.8,
+            "types": [
+              "done",
+              "message",
+              "meta",
+              "start",
+              "step",
+              "token",
+              "tool_end",
+              "tool_start",
+              "usage"
+            ],
+            "error": ""
+          },
+          "elapsed_ms": 11412.0
+        },
+        {
+          "id": "F1-N3",
+          "title": "推荐问句 /qa/suggestions",
+          "type": "正常",
+          "method": "GET",
+          "path": "/api/v1/qa/suggestions",
+          "ok": true,
+          "detail": {
+            "status": 200,
+            "items": 6
+          },
+          "elapsed_ms": 37.4
+        },
+        {
+          "id": "F1-N4",
+          "title": "问答链路健康检查 /qa/health",
+          "type": "正常",
+          "method": "GET",
+          "path": "/api/v1/qa/health",
+          "ok": true,
+          "detail": {
+            "status": 200,
+            "agent": true,
+            "llm": {
+              "configured": true,
+              "model": "deepseek-v4-flash",
+              "baseUrl": "CHANGE_ME_URL",
+              "apiKeyMasked": "CHANGE_ME"
+            }
+          },
+          "elapsed_ms": 41.1
+        },
+        {
+          "id": "F1-E1",
+          "title": "未认证访问被 40101 拒绝",
+          "type": "异常",
+          "method": "POST",
+          "path": "/api/v1/qa/ask",
+          "ok": true,
+          "detail": {
+            "status": 401,
+            "code": 40101
+          },
+          "elapsed_ms": 1.5
+        },
+        {
+          "id": "F1-E2",
+          "title": "缺少 question 参数被参数校验拒绝",
+          "type": "异常",
+          "method": "POST",
+          "path": "/api/v1/qa/ask",
+          "ok": true,
+          "detail": {
+            "status": 400,
+            "code": 40001
+          },
+          "elapsed_ms": 24.5
+        }
+      ],
+      "started_at": "2026-12-17T14:30:28",
+      "total": 6,
+      "passed": 6,
+      "failed": 0,
+      "ok": true,
+      "normal_total": 4,
+      "normal_passed": 4,
+      "abnormal_total": 2,
+      "abnormal_passed": 2
+    },
+    {
+      "id": "F2",
+      "name": "设备健康度评分与快照",
+      "requirement": "1.4.6 产线和设备预测性维护和预警（health-v1 + 日快照）",
+      "cases": [
+        {
+          "id": "F2-N1",
+          "title": "设备健康度清单与趋势 /equipment/health",
+          "type": "正常",
+          "method": "GET",
+          "path": "/api/v1/equipment/health",
+          "ok": true,
+          "detail": {
+            "status": 200,
+            "latest": 100,
+            "stats": [
+              "source",
+              "snapshotDate",
+              "freshness",
+              "dates",
+              "latest",
+              "healthTrend",
+              "tempTrend",
+              "focus"
+            ]
+          },
+          "elapsed_ms": 362.3
+        },
+        {
+          "id": "F2-N2",
+          "title": "健康度筛选（设备类型/阈值）",
+          "type": "正常",
+          "method": "GET",
+          "path": "/api/v1/equipment/health",
+          "ok": true,
+          "detail": {
+            "status": 200,
+            "latest": 90
+          },
+          "elapsed_ms": 330.1
+        },
+        {
+          "id": "F2-N3",
+          "title": "PdM 车间健康总览 /equipment/pdm/overview",
+          "type": "正常",
+          "method": "GET",
+          "path": "/api/v1/equipment/pdm/overview",
+          "ok": true,
+          "detail": {
+            "status": 200,
+            "keys": [
+              "asOf",
+              "snapshotDate",
+              "freshness",
+              "scope",
+              "kpis",
+              "dates",
+              "options",
+              "matrix",
+              "topRisks",
+              "alarms"
+            ]
+          },
+          "elapsed_ms": 465.1
+        },
+        {
+          "id": "F2-N4",
+          "title": "PdM 近 24h 测点汇总 /equipment/pdm/ts-summary",
+          "type": "正常",
+          "method": "GET",
+          "path": "/api/v1/equipment/pdm/ts-summary",
+          "ok": true,
+          "detail": {
+            "status": 200
+          },
+          "elapsed_ms": 60.9
+        },
+        {
+          "id": "F2-E1",
+          "title": "非法 min_score 参数返回 40001",
+          "type": "异常",
+          "method": "GET",
+          "path": "/api/v1/equipment/health",
+          "ok": true,
+          "detail": {
+            "status": 400,
+            "code": 40001
+          },
+          "elapsed_ms": 26.2
+        },
+        {
+          "id": "F2-E2",
+          "title": "历史快照序列未交付返回 50101（约定行为）",
+          "type": "异常",
+          "method": "GET",
+          "path": "/api/v1/equipment/health/snapshot",
+          "ok": true,
+          "detail": {
+            "status": 501,
+            "code": 50101,
+            "phase": "C 未交付（前端已降级为只读当前快照）"
+          },
+          "elapsed_ms": 21.6
+        }
+      ],
+      "started_at": "2026-12-17T14:30:52",
+      "total": 6,
+      "passed": 6,
+      "failed": 0,
+      "ok": true,
+      "normal_total": 4,
+      "normal_passed": 4,
+      "abnormal_total": 2,
+      "abnormal_passed": 2
+    },
+    {
+      "id": "F3",
+      "name": "质量巡检与整改闭环",
+      "requirement": "1.5.1 / 1.5.2 发现问题→定位原因→协同整改→效果验证",
+      "cases": [
+        {
+          "id": "F3-N1",
+          "title": "巡检总览/计划/台账/告警/统计/调度器读取",
+          "type": "正常",
+          "method": "GET",
+          "path": "/api/v1/inspect/*",
+          "ok": true,
+          "detail": {
+            "/api/v1/inspect/overview": 200,
+            "/api/v1/inspect/plans": 200,
+            "/api/v1/inspect/runs?page_size=5": 200,
+            "/api/v1/inspect/alarms?page_size=5": 200,
+            "/api/v1/inspect/stats": 200,
+            "/api/v1/inspect/scheduler": 200
+          },
+          "elapsed_ms": 437.5
+        },
+        {
+          "id": "F3-N2",
+          "title": "巡检计划清单（含健康日快照/SPC/设备等）",
+          "type": "正常",
+          "method": "GET",
+          "path": "/api/v1/inspect/plans",
+          "ok": true,
+          "detail": {
+            "plans": 11,
+            "sample": [
+              "INS-CPK-1H",
+              "INS-EQ-10M",
+              "INS-HEALTH-DAILY",
+              "INS-RW-DAY",
+              "INS-SPC-5M",
+              "INS-SUP-DAY"
+            ]
+          },
+          "elapsed_ms": 50.4
+        },
+        {
+          "id": "F3-N3",
+          "title": "整改工单闭环：新建→详情→反馈→验证→关闭",
+          "type": "正常",
+          "method": "POST",
+          "path": "/api/v1/rectify/...",
+          "ok": true,
+          "detail": {
+            "rw": "RW119",
+            "steps": [
+              {
+                "step": "GET RW119",
+                "status": 200,
+                "code": 0
+              },
+              {
+                "step": "POST feedback",
+                "status": 200,
+                "code": 0
+              },
+              {
+                "step": "POST verify",
+                "status": 200,
+                "code": 0
+              },
+              {
+                "step": "POST close",
+                "status": 200,
+                "code": 0
+              }
+            ],
+            "final_status": "已闭环",
+            "kb": "是"
+          },
+          "elapsed_ms": 426.5
+        },
+        {
+          "id": "F3-N4",
+          "title": "整改闭环统计 /rectify/stats",
+          "type": "正常",
+          "method": "GET",
+          "path": "/api/v1/rectify/stats",
+          "ok": true,
+          "detail": {
+            "status": 200,
+            "keys": [
+              "total",
+              "closed",
+              "open",
+              "overdue",
+              "kb",
+              "byStatus",
+              "bySource",
+              "byDept",
+              "closeRate",
+              "truncated"
+            ]
+          },
+          "elapsed_ms": 21.0
+        },
+        {
+          "id": "F3-E1",
+          "title": "未知整改工单返回 40401",
+          "type": "异常",
+          "method": "GET",
+          "path": "/api/v1/rectify/NOPE_NOT_EXIST",
+          "ok": true,
+          "detail": {
+            "status": 404,
+            "code": 40401
+          },
+          "elapsed_ms": 20.5
+        },
+        {
+          "id": "F3-E2",
+          "title": "未知巡检计划立即执行返回 404",
+          "type": "异常",
+          "method": "POST",
+          "path": "/api/v1/inspect/plans/NOPE/run",
+          "ok": true,
+          "detail": {
+            "status": 404,
+            "code": 40401
+          },
+          "elapsed_ms": 27.1
+        }
+      ],
+      "started_at": "2026-12-17T14:30:53",
+      "total": 6,
+      "passed": 6,
+      "failed": 0,
+      "ok": true,
+      "normal_total": 4,
+      "normal_passed": 4,
+      "abnormal_total": 2,
+      "abnormal_passed": 2
+    },
+    {
+      "id": "F4",
+      "name": "供应商画像/评分/SPC/告警",
+      "requirement": "1.4.4 / 1.4.5 质量画像、风险预警与 SPC",
+      "cases": [
+        {
+          "id": "F4-N1",
+          "title": "供应商质量画像全量快照 /supplier/profile",
+          "type": "正常",
+          "method": "GET",
+          "path": "/api/v1/supplier/profile",
+          "ok": true,
+          "detail": {
+            "status": 200,
+            "dates": 3,
+            "sample_code": "SUP-T3-001"
+          },
+          "elapsed_ms": 36.4
+        },
+        {
+          "id": "F4-N2",
+          "title": "评分卡/T1/风险分布/告警/SPC 判异/规则/维度读取",
+          "type": "正常",
+          "method": "GET",
+          "path": "/api/v1/supplier/*",
+          "ok": true,
+          "detail": {
+            "checked": 9
+          },
+          "elapsed_ms": 286.5
+        },
+        {
+          "id": "F4-N3",
+          "title": "单供应商详情 /supplier/{code}",
+          "type": "正常",
+          "method": "GET",
+          "path": "/api/v1/supplier/{code}",
+          "ok": true,
+          "detail": {
+            "status": 200,
+            "code": "SUP-T3-001"
+          },
+          "elapsed_ms": 27.6
+        },
+        {
+          "id": "F4-N4",
+          "title": "T1 质量画像卡 /supplier/t1/{code}",
+          "type": "正常",
+          "method": "GET",
+          "path": "/api/v1/supplier/t1/{code}",
+          "ok": true,
+          "detail": {
+            "status": 200,
+            "code": "SUP-T1-003"
+          },
+          "elapsed_ms": 115.6
+        },
+        {
+          "id": "F4-E1",
+          "title": "未知供应商返回 40401",
+          "type": "异常",
+          "method": "GET",
+          "path": "/api/v1/supplier/NOPE_NOT_EXIST",
+          "ok": true,
+          "detail": {
+            "status": 404,
+            "code": 40401
+          },
+          "elapsed_ms": 24.1
+        },
+        {
+          "id": "F4-E2",
+          "title": "SPC 曲线缺少必填参数被拒",
+          "type": "异常",
+          "method": "GET",
+          "path": "/api/v1/supplier/{code}/spc/series",
+          "ok": true,
+          "detail": {
+            "status": 400,
+            "code": 40001
+          },
+          "elapsed_ms": 20.6
+        }
+      ],
+      "started_at": "2026-12-17T14:30:54",
+      "total": 6,
+      "passed": 6,
+      "failed": 0,
+      "ok": true,
+      "normal_total": 4,
+      "normal_passed": 4,
+      "abnormal_total": 2,
+      "abnormal_passed": 2
+    },
+    {
+      "id": "F5",
+      "name": "拧紧质量分析",
+      "requirement": "1.4.6 / 拧紧质量分析（ToolsNet 只读通道）",
+      "cases": [
+        {
+          "id": "F5-N1",
+          "title": "拧紧筛选项 /tightening/filters",
+          "type": "正常",
+          "method": "GET",
+          "path": "/api/v1/tightening/filters",
+          "ok": true,
+          "detail": {
+            "status": 200,
+            "keys": [
+              "dataWindow",
+              "tools",
+              "toolCount",
+              "metrics",
+              "buckets",
+              "statusChoices",
+              "limits",
+              "defaults"
+            ]
+          },
+          "elapsed_ms": 52.7
+        },
+        {
+          "id": "F5-N2",
+          "title": "实时曲线/CPK/SPC/按枪汇总/结果明细读取",
+          "type": "正常",
+          "method": "GET",
+          "path": "/api/v1/tightening/*",
+          "ok": true,
+          "detail": {
+            "checked": 5
+          },
+          "elapsed_ms": 273.6
+        },
+        {
+          "id": "F5-E1",
+          "title": "根因分析未交付明确返回 50101",
+          "type": "异常",
+          "method": "GET",
+          "path": "/api/v1/tightening/rootcause",
+          "ok": true,
+          "detail": {
+            "status": 501,
+            "code": 50101,
+            "phase": "D 未交付（工具/数据物理不支持供应商穿透）"
+          },
+          "elapsed_ms": 21.8
+        },
+        {
+          "id": "F5-E2",
+          "title": "未知拧紧枪序列号返回 404",
+          "type": "异常",
+          "method": "GET",
+          "path": "/api/v1/tightening/spc?serial=NOPE",
+          "ok": true,
+          "detail": {
+            "status": 404
+          },
+          "elapsed_ms": 21.6
+        },
+        {
+          "id": "F5-E3",
+          "title": "未知拧紧指标返回 400",
+          "type": "异常",
+          "method": "GET",
+          "path": "/api/v1/tightening/spc?metric=bad",
+          "ok": true,
+          "detail": {
+            "status": 400
+          },
+          "elapsed_ms": 21.1
+        },
+        {
+          "id": "F5-E4",
+          "title": "时间窗倒挂被拒",
+          "type": "异常",
+          "method": "GET",
+          "path": "/api/v1/tightening/spc",
+          "ok": true,
+          "detail": {
+            "status": 400,
+            "code": 40002
+          },
+          "elapsed_ms": 23.9
+        }
+      ],
+      "started_at": "2026-12-17T14:30:55",
+      "total": 6,
+      "passed": 6,
+      "failed": 0,
+      "ok": true,
+      "normal_total": 2,
+      "normal_passed": 2,
+      "abnormal_total": 4,
+      "abnormal_passed": 4
+    },
+    {
+      "id": "F6",
+      "name": "时序异常检测与快照",
+      "requirement": "1.4.6 / 1.4.7 设备时序异常检测（TDengine + 快照）",
+      "cases": [
+        {
+          "id": "F6-N1",
+          "title": "时序数据源清单 /ts/sources",
+          "type": "正常",
+          "method": "GET",
+          "path": "/api/v1/ts/sources",
+          "ok": true,
+          "detail": {
+            "status": 200,
+            "available": true
+          },
+          "elapsed_ms": 48.7
+        },
+        {
+          "id": "F6-N2",
+          "title": "点位清单 /ts/points?source=equip&live=0",
+          "type": "正常",
+          "method": "GET",
+          "path": "/api/v1/ts/points",
+          "ok": true,
+          "detail": {
+            "status": 200,
+            "keys": [
+              "source",
+              "measurement",
+              "label",
+              "kind",
+              "live",
+              "groups",
+              "totals",
+              "notes"
+            ]
+          },
+          "elapsed_ms": 77.7
+        },
+        {
+          "id": "F6-N3",
+          "title": "设备时序异常检测 /ts/anomalies（7 天窗口）",
+          "type": "正常",
+          "method": "GET",
+          "path": "/api/v1/ts/anomalies",
+          "ok": true,
+          "detail": {
+            "status": 200,
+            "source": "snapshot",
+            "verdict": "abnormal"
+          },
+          "elapsed_ms": 390.6
+        },
+        {
+          "id": "F6-N4",
+          "title": "时序异常规则字典 /ts/anomaly-rules",
+          "type": "正常",
+          "method": "GET",
+          "path": "/api/v1/ts/anomaly-rules",
+          "ok": true,
+          "detail": {
+            "status": 200
+          },
+          "elapsed_ms": 25.0
+        },
+        {
+          "id": "F6-E1",
+          "title": "未知设备子表返回 404",
+          "type": "异常",
+          "method": "GET",
+          "path": "/api/v1/ts/anomalies",
+          "ok": true,
+          "detail": {
+            "status": 404
+          },
+          "elapsed_ms": 384.0
+        },
+        {
+          "id": "F6-E2",
+          "title": "未知测点列返回 400",
+          "type": "异常",
+          "method": "GET",
+          "path": "/api/v1/ts/anomalies",
+          "ok": true,
+          "detail": {
+            "status": 400
+          },
+          "elapsed_ms": 357.8
+        },
+        {
+          "id": "F6-E3",
+          "title": "缺少 entity/param 被参数校验拒绝",
+          "type": "异常",
+          "method": "GET",
+          "path": "/api/v1/ts/anomalies",
+          "ok": true,
+          "detail": {
+            "status": 400
+          },
+          "elapsed_ms": 21.7
+        }
+      ],
+      "started_at": "2026-12-17T14:30:55",
+      "total": 7,
+      "passed": 7,
+      "failed": 0,
+      "ok": true,
+      "normal_total": 4,
+      "normal_passed": 4,
+      "abnormal_total": 3,
+      "abnormal_passed": 3
+    },
+    {
+      "id": "F7",
+      "name": "附件上传/解析/下载",
+      "requirement": "1.5.4 问答附件（上传 → 解析 → 预览/下载 → 删除）",
+      "cases": [
+        {
+          "id": "F7-N1",
+          "title": "上传 txt 附件并解析",
+          "type": "正常",
+          "method": "POST",
+          "path": "/api/v1/attachments",
+          "ok": true,
+          "detail": {
+            "status": 200,
+            "accepted": 1,
+            "id": "att-30ef7374d6344ed5",
+            "parse_format": null
+          },
+          "elapsed_ms": 45.3
+        },
+        {
+          "id": "F7-N2",
+          "title": "附件列表与详情查询",
+          "type": "正常",
+          "method": "GET",
+          "path": "/api/v1/attachments",
+          "ok": true,
+          "detail": {
+            "list_count": 1,
+            "detail_status": 200
+          },
+          "elapsed_ms": 54.9
+        },
+        {
+          "id": "F7-N3",
+          "title": "附件原文件内容下载/预览",
+          "type": "正常",
+          "method": "GET",
+          "path": "/api/v1/attachments/{id}/content",
+          "ok": true,
+          "detail": {
+            "status": 200,
+            "bytes": 45
+          },
+          "elapsed_ms": 53.4
+        },
+        {
+          "id": "F7-N4",
+          "title": "删除附件后详情不可见",
+          "type": "正常",
+          "method": "DELETE",
+          "path": "/api/v1/attachments/{id}",
+          "ok": true,
+          "detail": {
+            "delete_status": 200,
+            "after_status": 404
+          },
+          "elapsed_ms": 66.2
+        },
+        {
+          "id": "F7-E1",
+          "title": "非法扩展名 .exe 被拒绝（部分成功语义）",
+          "type": "异常",
+          "method": "POST",
+          "path": "/api/v1/attachments",
+          "ok": true,
+          "detail": {
+            "status": 200,
+            "rejected": [
+              {
+                "name": "evil.exe",
+                "reason": "不支持的文件类型 .exe，可上传：.bmp、.csv、.docx、.jpeg、.jpg、.json、.log、.md、.pdf、.png、.txt、.webp、.xlsx"
+              }
+            ]
+          },
+          "elapsed_ms": 21.7
+        },
+        {
+          "id": "F7-E2",
+          "title": "未携带文件被参数校验拒绝",
+          "type": "异常",
+          "method": "POST",
+          "path": "/api/v1/attachments",
+          "ok": true,
+          "detail": {
+            "status": 400,
+            "code": 40001
+          },
+          "elapsed_ms": 20.8
+        },
+        {
+          "id": "F7-E3",
+          "title": "未知附件 ID 返回 404",
+          "type": "异常",
+          "method": "GET",
+          "path": "/api/v1/attachments/NOPE_NOT_EXIST",
+          "ok": true,
+          "detail": {
+            "status": 404
+          },
+          "elapsed_ms": 27.6
+        }
+      ],
+      "started_at": "2026-12-17T14:30:56",
+      "total": 7,
+      "passed": 7,
+      "failed": 0,
+      "ok": true,
+      "normal_total": 4,
+      "normal_passed": 4,
+      "abnormal_total": 3,
+      "abnormal_passed": 3
+    },
+    {
+      "id": "F8",
+      "name": "知识库与证据存证溯源",
+      "requirement": "1.4.2 / 1.4.3 / 1.4.3.2 知识库与区块链存证",
+      "cases": [
+        {
+          "id": "F8-N1",
+          "title": "知识库 Markdown 上传 /kb/upload",
+          "type": "正常",
+          "method": "POST",
+          "path": "/api/v1/kb/upload",
+          "ok": true,
+          "detail": {
+            "status": 200,
+            "docId": "KB-20261112-0001",
+            "duplicated": false
+          },
+          "elapsed_ms": 60.1
+        },
+        {
+          "id": "F8-N2",
+          "title": "文档解析 + 分片 + 分片明细",
+          "type": "正常",
+          "method": "POST",
+          "path": "/api/v1/kb/documents/{id}/parse|chunk",
+          "ok": true,
+          "detail": {
+            "parse": 200,
+            "chunk": 200,
+            "chunks": 2
+          },
+          "elapsed_ms": 118.4
+        },
+        {
+          "id": "F8-N3",
+          "title": "知识检索 + 在线预览 + 原文件下载",
+          "type": "正常",
+          "method": "GET",
+          "path": "/api/v1/kb/search|preview|download",
+          "ok": true,
+          "detail": {
+            "search_status": 200,
+            "hits": 1,
+            "preview_status": 200,
+            "download_status": 200
+          },
+          "elapsed_ms": 99.2
+        },
+        {
+          "id": "F8-N4",
+          "title": "删除文档后不可访问",
+          "type": "正常",
+          "method": "DELETE",
+          "path": "/api/v1/kb/documents/{id}",
+          "ok": true,
+          "detail": {
+            "delete_status": 200,
+            "after_status": 404
+          },
+          "elapsed_ms": 86.0
+        },
+        {
+          "id": "F8-E1",
+          "title": "OCR 未支持/非法参数被拒",
+          "type": "异常",
+          "method": "POST",
+          "path": "/api/v1/kb/documents/{id}/parse?ocr=1",
+          "ok": true,
+          "detail": {
+            "status": 400
+          },
+          "elapsed_ms": 20.6
+        },
+        {
+          "id": "F8-E2",
+          "title": "未知知识文档返回 404",
+          "type": "异常",
+          "method": "GET",
+          "path": "/api/v1/kb/documents/NOPE_NOT_EXIST",
+          "ok": true,
+          "detail": {
+            "status": 404
+          },
+          "elapsed_ms": 26.5
+        },
+        {
+          "id": "F8-N5",
+          "title": "存证类型/台账/看板读取",
+          "type": "正常",
+          "method": "GET",
+          "path": "/api/v1/evidence/*",
+          "ok": true,
+          "detail": {
+            "types": 8,
+            "list": 5,
+            "stats_total": 120
+          },
+          "elapsed_ms": 103.5
+        },
+        {
+          "id": "F8-N6",
+          "title": "存证本地登记（chain=0，不依赖外部链）",
+          "type": "正常",
+          "method": "POST",
+          "path": "/api/v1/evidence/submit",
+          "ok": true,
+          "detail": {
+            "status": 200,
+            "ref": "FLOW-EV-1797489057106",
+            "item_status": "local_hash",
+            "sha256": "0a45d1fb3bfce815c5d178b31a6237b1de1a0fda82d92a9f295e1ec9d117b6c5"
+          },
+          "elapsed_ms": 42.7
+        },
+        {
+          "id": "F8-N7",
+          "title": "存证详情与哈希复算字段",
+          "type": "正常",
+          "method": "GET",
+          "path": "/api/v1/evidence/detail",
+          "ok": true,
+          "detail": {
+            "status": 200,
+            "status_field": "local_hash"
+          },
+          "elapsed_ms": 27.1
+        },
+        {
+          "id": "F8-E3",
+          "title": "未知存证记录返回 404",
+          "type": "异常",
+          "method": "GET",
+          "path": "/api/v1/evidence/detail",
+          "ok": true,
+          "detail": {
+            "status": 404
+          },
+          "elapsed_ms": 27.0
+        }
+      ],
+      "started_at": "2026-12-17T14:30:57",
+      "total": 10,
+      "passed": 10,
+      "failed": 0,
+      "ok": true,
+      "normal_total": 7,
+      "normal_passed": 7,
+      "abnormal_total": 3,
+      "abnormal_passed": 3
+    },
+    {
+      "id": "F9",
+      "name": "认证登录/会话/角色",
+      "requirement": "基础安全 / 登录、验证码、令牌、退出与越权拦截",
+      "cases": [
+        {
+          "id": "F9-N1",
+          "title": "验证码 + 注册并自动登录",
+          "type": "正常",
+          "method": "POST",
+          "path": "/api/v1/auth/register",
+          "ok": true,
+          "detail": {
+            "status": 200,
+            "username": "CHANGE_ME",
+            "user_id": 121,
+            "token_chars": 43
+          },
+          "elapsed_ms": 115.2
+        },
+        {
+          "id": "F9-N2",
+          "title": "已登录读取 /auth/me",
+          "type": "正常",
+          "method": "GET",
+          "path": "/api/v1/auth/me",
+          "ok": true,
+          "detail": {
+            "status": 200,
+            "username": "CHANGE_ME"
+          },
+          "elapsed_ms": 26.5
+        },
+        {
+          "id": "F9-N3",
+          "title": "退出登录后旧令牌失效（40101）",
+          "type": "正常",
+          "method": "POST",
+          "path": "/api/v1/auth/logout",
+          "ok": true,
+          "detail": {
+            "logout_status": 200,
+            "after_me_status": 401
+          },
+          "elapsed_ms": 38.9
+        },
+        {
+          "id": "F9-N4",
+          "title": "重新登录签发新令牌",
+          "type": "正常",
+          "method": "POST",
+          "path": "/api/v1/auth/login",
+          "ok": true,
+          "detail": {
+            "status": 200,
+            "token_chars": 43
+          },
+          "elapsed_ms": 96.9
+        },
+        {
+          "id": "F9-E1",
+          "title": "错误口令登录返回 40101",
+          "type": "异常",
+          "method": "POST",
+          "path": "/api/v1/auth/login",
+          "ok": true,
+          "detail": {
+            "status": 401,
+            "code": 40101
+          },
+          "elapsed_ms": 92.9
+        },
+        {
+          "id": "F9-E2",
+          "title": "错误验证码被拒",
+          "type": "异常",
+          "method": "POST",
+          "path": "/api/v1/auth/login",
+          "ok": true,
+          "detail": {
+            "status": 400,
+            "code": 40001
+          },
+          "elapsed_ms": 42.8
+        },
+        {
+          "id": "F9-E3",
+          "title": "未携带令牌访问 /auth/me 返回 40101",
+          "type": "异常",
+          "method": "GET",
+          "path": "/api/v1/auth/me",
+          "ok": true,
+          "detail": {
+            "status": 401
+          },
+          "elapsed_ms": 1.2
+        }
+      ],
+      "started_at": "2026-12-17T14:30:57",
+      "total": 7,
+      "passed": 7,
+      "failed": 0,
+      "ok": true,
+      "normal_total": 4,
+      "normal_passed": 4,
+      "abnormal_total": 3,
+      "abnormal_passed": 3
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "_meta": {
+    "kind": "tightening_limits",
+    "version": "1.0.0",
+    "source": "Atlas Copco ToolsNet 8.13 表结构（ACDC.ProgramParameter / ACDC.ResultTightening）+ 《江淮涂装车间设备与工序技术标准及指标规范手册》拧紧工艺段 + IATF 16949 过程能力惯例",
+    "reviewed": false,
+    "nature": "建议值（未经现场标定，只能作为预警初值，不得直接作为停机判据）",
+    "doc": "拧紧质量分析（扭矩 / 终拧角度 / 拧入角度）的规格限兜底、状态判定白名单、Cpk 分级与取数上限。改本文件不需要改代码；服务端按 mtime 热加载（@lru_cache key 含 mtime）。",
+    "priority_note": "规格限优先级：① ACDC.ProgramParameter（ProgramParameterTypeID = 1/2/8）→ ② 本文件 metrics.<x>.limits → ③ 统计降级 mean ± 3σ_within。响应里的 limits.source 会标明实际取到了哪一级。",
+    "status_note": "ACDC.ResultStatusType 的 ID 在不同 ToolsNet 版本会漂移（ID=1 是『OK But repaired』不是 OK），**永远按 LanguageConstant 判定**，禁止写死 ID。"
+  },
+  "status": {
+    "_comment": "OK / NOK 白名单（按 LanguageConstant 匹配）。不在这两个集合里的状态（BATCH_INCREMENT、FREE_RUNNING、ITEM、NOT_USED 等）既不是合格也不是不合格，从良品率分母中剔除 —— 它们本来就不是一次真实的拧紧动作。",
+    "ok_constants": [
+      "OK",
+      "OK_REPAIRED",
+      "MANUAL_OK",
+      "CONFIRM_AS_OK",
+      "APPLICATION_OK",
+      "QUIT_OK",
+      "LOOSENING_OK"
+    ],
+    "nok_constants": [
+      "NOK",
+      "NOK_STOPPED",
+      "NOK_REJECTED",
+      "RESULT_FILTERED_NOK",
+      "LOW",
+      "HIGH",
+      "LOOSENING_NOK",
+      "MANUAL_NOK",
+      "CONFIRM_AS_NOT_OK",
+      "QUIT_NIO",
+      "SCRAPPED"
+    ]
+  },
+  "metrics": {
+    "torque": {
+      "_comment": "终拧扭矩（Nm）。列 ACDC.ResultTightening.FinalTorque；对应 ProgramParameterTypeID=1『Final Torque』。",
+      "label": "终拧扭矩",
+      "unit": "Nm",
+      "column": "rt.FinalTorque",
+      "statusColumn": "rt.FinalTorqueStatusID",
+      "paramTypeIds": [
+        1
+      ],
+      "sourceTable": "ResultTightening",
+      "decimals": 2,
+      "limits": {
+        "lsl": 40.0,
+        "target": 50.0,
+        "usl": 60.0
+      },
+      "hardCapFrom": "Tool.MaxTorque",
+      "zeroIsMissing": false
+    },
+    "angle": {
+      "_comment": "终拧角度（°）。列 ACDC.ResultTightening.FinalAngle；对应 ProgramParameterTypeID=2『Final Angle』。0 值在演示库里是『无角度监控』的占位，按缺失处理。",
+      "label": "终拧角度",
+      "unit": "°",
+      "column": "rt.FinalAngle",
+      "statusColumn": "rt.FinalAngleStatusID",
+      "paramTypeIds": [
+        2
+      ],
+      "sourceTable": "ResultTightening",
+      "decimals": 2,
+      "limits": {
+        "lsl": 20.0,
+        "target": 45.0,
+        "usl": 70.0
+      },
+      "hardCapFrom": null,
+      "zeroIsMissing": true
+    },
+    "rundown": {
+      "_comment": "拧入角度（°）。列 ACDC.ResultTightening.RundownAngle；对应 ProgramParameterTypeID=8『Rundown Angle』。这一项是『螺纹咬合前转了几圈』的量，量级比终拧角度大一个数量级，规格限必须分开配。",
+      "label": "拧入角度",
+      "unit": "°",
+      "column": "rt.RundownAngle",
+      "statusColumn": "rt.RundownAngleStatusID",
+      "paramTypeIds": [
+        8
+      ],
+      "sourceTable": "ResultTightening",
+      "decimals": 1,
+      "limits": {
+        "lsl": 500.0,
+        "target": 2700.0,
+        "usl": 5000.0
+      },
+      "hardCapFrom": null,
+      "zeroIsMissing": true
+    }
+  },
+  "cpk": {
+    "_comment": "过程能力分级门槛（IATF 16949 / PPAP 惯例）。index 取 Cpk（组内 σ）与 Ppk（整体 σ）中更保守的那个，与 services/quality.py 口径一致 —— 两个页面同一把尺子。",
+    "gradeThresholds": [
+      {
+        "min": 1.67,
+        "grade": "A+",
+        "label": "过程能力优秀"
+      },
+      {
+        "min": 1.33,
+        "grade": "A",
+        "label": "过程能力充足"
+      },
+      {
+        "min": 1.0,
+        "grade": "B",
+        "label": "过程能力临界"
+      },
+      {
+        "min": 0.67,
+        "grade": "C",
+        "label": "过程能力不足"
+      },
+      {
+        "min": -9999,
+        "grade": "D",
+        "label": "过程能力严重不足"
+      }
+    ],
+    "adequate": 1.33,
+    "minSamples": 25,
+    "minSamplesNote": "少于 25 个样本算不出可信 Cpk（3σ 估计的抽样误差 >30%）。样本不足时返回 cpk=null 并给 grade='N/A'，**不给凑合值**。",
+    "minSigma": 1e-09
+  },
+  "series": {
+    "_comment": "取数与抽稀上限。raw 桶返回原始点，其余桶按时间取每桶均值（同时返回桶内 n / min / max，前端可画区间带）。",
+    "defaultHours": 24,
+    "maxPoints": 5000,
+    "detailMax": 200,
+    "maxRawRows": 20000,
+    "maxRawRowsNote": "单次请求最多从 ACDC.Result 取回的原始行数。超出时**不报错**，只取最近 N 条并在响应里返回 truncation.truncated=true（前端显示黄色告警条，Cpk/控制限标记为仅供参考）。调大它等于让单次请求扫更多行、返回更大的 JSON，请结合现场库规模与页面响应时间评估。",
+    "buckets": {
+      "raw": 0,
+      "1m": 60,
+      "5m": 300,
+      "15m": 900,
+      "1h": 3600
+    },
+    "defaultBucket": "raw"
+  },
+  "by_serial": {
+    "_comment": "按枪序列号的规格限覆盖（现场标定后填写）。键 = ACDC.Tool.SerialNumber，值 = {metric: {lsl, usl, target}}。为空时全部走 ProgramParameter / metrics 兜底。示例：\n  \"C6460834\": { \"torque\": { \"lsl\": 42.0, \"target\": 50.0, \"usl\": 58.0 } }",
+    "_example": {
+      "C6460834": {
+        "torque": {
+          "lsl": 42.0,
+          "target": 50.0,
+          "usl": 58.0
+        }
+      }
+    }
+  },
+  "scope_defaults": {
+    "_comment": "首屏默认筛选：不指定枪 → 按结果数取 TOP 枪（前端下拉里第一个）。时间窗不存在时锚定到数据末尾，**绝不用 Date.now()**（POC 数据截止 2026-12-10，系统时间永远超前，锚 now 会得到一屏空白）。",
+    "topTools": 30,
+    "anchorToDataMax": true,
+    "statusFilter": "all",
+    "_serials_comment": "拧紧分析（按枪汇总 / 实时曲线 / 控制图）只暴露这几把枪：非空时 /filters 的枪清单与 /stats 的汇总范围都收敛到这个白名单，topTools 不再生效。留空数组 = 不限制（回到 TOP N 行为）。",
+    "serials": [
+      "A7391531",
+      "A6800193",
+      "A6830172"
+    ]
+  }
+}

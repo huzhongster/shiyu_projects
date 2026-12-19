@@ -1,0 +1,707 @@
+{
+  "started_at": "2026-12-17T13:30:45",
+  "base": "http://127.0.0.1:8012",
+  "env": {
+    "rounds": 30,
+    "ai_rounds": 3
+  },
+  "core_read_api": [
+    {
+      "method": "GET",
+      "path": "/health",
+      "rounds": 30,
+      "cold_ms": 5.5,
+      "cold_status": 200,
+      "ok": 30,
+      "statuses": {
+        "200": 30
+      },
+      "stats": {
+        "count": 30,
+        "min": 4.1,
+        "avg": 4.3,
+        "p50": 4.3,
+        "p95": 4.6,
+        "p99": 4.6,
+        "max": 4.6
+      },
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/overview/kpi",
+      "rounds": 30,
+      "cold_ms": 518.4,
+      "cold_status": 200,
+      "ok": 30,
+      "statuses": {
+        "200": 30
+      },
+      "stats": {
+        "count": 30,
+        "min": 160.8,
+        "avg": 193.7,
+        "p50": 191.9,
+        "p95": 229.9,
+        "p99": 231.2,
+        "max": 231.6
+      },
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/spc/package?include_series=0",
+      "rounds": 30,
+      "cold_ms": 39.2,
+      "cold_status": 200,
+      "ok": 30,
+      "statuses": {
+        "200": 30
+      },
+      "stats": {
+        "count": 30,
+        "min": 28.7,
+        "avg": 32.5,
+        "p50": 32.0,
+        "p95": 35.4,
+        "p99": 35.4,
+        "max": 35.4
+      },
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/alarm/list",
+      "rounds": 30,
+      "cold_ms": 27.0,
+      "cold_status": 200,
+      "ok": 30,
+      "statuses": {
+        "200": 30
+      },
+      "stats": {
+        "count": 30,
+        "min": 21.7,
+        "avg": 25.1,
+        "p50": 25.8,
+        "p95": 28.3,
+        "p99": 32.1,
+        "max": 33.2
+      },
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/supplier/profile",
+      "rounds": 30,
+      "cold_ms": 29.9,
+      "cold_status": 200,
+      "ok": 30,
+      "statuses": {
+        "200": 30
+      },
+      "stats": {
+        "count": 30,
+        "min": 27.6,
+        "avg": 31.0,
+        "p50": 31.8,
+        "p95": 33.4,
+        "p99": 33.5,
+        "max": 33.6
+      },
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/supplier/t1/summary",
+      "rounds": 30,
+      "cold_ms": 38.7,
+      "cold_status": 200,
+      "ok": 30,
+      "statuses": {
+        "200": 30
+      },
+      "stats": {
+        "count": 30,
+        "min": 33.6,
+        "avg": 38.7,
+        "p50": 38.0,
+        "p95": 45.4,
+        "p99": 48.8,
+        "max": 49.4
+      },
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/supplier/alerts",
+      "rounds": 30,
+      "cold_ms": 27.5,
+      "cold_status": 200,
+      "ok": 30,
+      "statuses": {
+        "200": 30
+      },
+      "stats": {
+        "count": 30,
+        "min": 26.7,
+        "avg": 29.9,
+        "p50": 29.4,
+        "p95": 33.8,
+        "p99": 34.6,
+        "max": 34.7
+      },
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tightening/filters",
+      "rounds": 30,
+      "cold_ms": 56.9,
+      "cold_status": 200,
+      "ok": 30,
+      "statuses": {
+        "200": 30
+      },
+      "stats": {
+        "count": 30,
+        "min": 20.1,
+        "avg": 22.8,
+        "p50": 23.4,
+        "p95": 25.3,
+        "p99": 25.6,
+        "max": 25.7
+      },
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tightening/spc",
+      "rounds": 30,
+      "cold_ms": 44.9,
+      "cold_status": 200,
+      "ok": 30,
+      "statuses": {
+        "200": 30
+      },
+      "stats": {
+        "count": 30,
+        "min": 20.5,
+        "avg": 24.7,
+        "p50": 25.2,
+        "p95": 26.0,
+        "p99": 26.9,
+        "max": 27.2
+      },
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tightening/stats",
+      "rounds": 30,
+      "cold_ms": 38.9,
+      "cold_status": 200,
+      "ok": 30,
+      "statuses": {
+        "200": 30
+      },
+      "stats": {
+        "count": 30,
+        "min": 20.4,
+        "avg": 23.4,
+        "p50": 23.6,
+        "p95": 26.2,
+        "p99": 28.3,
+        "max": 28.9
+      },
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/equipment/health",
+      "rounds": 30,
+      "cold_ms": 297.2,
+      "cold_status": 200,
+      "ok": 30,
+      "statuses": {
+        "200": 30
+      },
+      "stats": {
+        "count": 30,
+        "min": 188.0,
+        "avg": 222.8,
+        "p50": 215.1,
+        "p95": 268.9,
+        "p99": 290.2,
+        "max": 297.2
+      },
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/equipment/pdm/overview",
+      "rounds": 30,
+      "cold_ms": 334.8,
+      "cold_status": 200,
+      "ok": 30,
+      "statuses": {
+        "200": 30
+      },
+      "stats": {
+        "count": 30,
+        "min": 21.7,
+        "avg": 25.4,
+        "p50": 26.6,
+        "p95": 27.3,
+        "p99": 27.5,
+        "max": 27.6
+      },
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ts/sources",
+      "rounds": 30,
+      "cold_ms": 269.1,
+      "cold_status": 200,
+      "ok": 30,
+      "statuses": {
+        "200": 30
+      },
+      "stats": {
+        "count": 30,
+        "min": 20.3,
+        "avg": 24.7,
+        "p50": 22.0,
+        "p95": 38.2,
+        "p99": 43.2,
+        "max": 43.5
+      },
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ts/points",
+      "rounds": 30,
+      "cold_ms": 2199.7,
+      "cold_status": 200,
+      "ok": 30,
+      "statuses": {
+        "200": 30
+      },
+      "stats": {
+        "count": 30,
+        "min": 76.4,
+        "avg": 86.5,
+        "p50": 79.3,
+        "p95": 112.1,
+        "p99": 113.7,
+        "max": 113.9
+      },
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/trace/package",
+      "rounds": 30,
+      "cold_ms": 1876.7,
+      "cold_status": 200,
+      "ok": 30,
+      "statuses": {
+        "200": 30
+      },
+      "stats": {
+        "count": 30,
+        "min": 292.0,
+        "avg": 334.5,
+        "p50": 311.6,
+        "p95": 422.6,
+        "p99": 425.5,
+        "max": 426.5
+      },
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/rectify/list",
+      "rounds": 30,
+      "cold_ms": 38.1,
+      "cold_status": 200,
+      "ok": 30,
+      "statuses": {
+        "200": 30
+      },
+      "stats": {
+        "count": 30,
+        "min": 20.7,
+        "avg": 24.7,
+        "p50": 25.7,
+        "p95": 26.1,
+        "p99": 26.1,
+        "max": 26.1
+      },
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/inspect/overview",
+      "rounds": 30,
+      "cold_ms": 80.0,
+      "cold_status": 200,
+      "ok": 30,
+      "statuses": {
+        "200": 30
+      },
+      "stats": {
+        "count": 30,
+        "min": 72.2,
+        "avg": 82.9,
+        "p50": 83.6,
+        "p95": 92.1,
+        "p99": 94.5,
+        "max": 94.8
+      },
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/inspect/plans",
+      "rounds": 30,
+      "cold_ms": 30.4,
+      "cold_status": 200,
+      "ok": 30,
+      "statuses": {
+        "200": 30
+      },
+      "stats": {
+        "count": 30,
+        "min": 27.7,
+        "avg": 30.9,
+        "p50": 30.6,
+        "p95": 36.3,
+        "p99": 38.9,
+        "max": 39.2
+      },
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/inspect/runs?page_size=5",
+      "rounds": 30,
+      "cold_ms": 35.0,
+      "cold_status": 200,
+      "ok": 30,
+      "statuses": {
+        "200": 30
+      },
+      "stats": {
+        "count": 30,
+        "min": 33.0,
+        "avg": 35.9,
+        "p50": 35.5,
+        "p95": 40.9,
+        "p99": 41.6,
+        "max": 41.7
+      },
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/inspect/alarms?page_size=5",
+      "rounds": 30,
+      "cold_ms": 34.3,
+      "cold_status": 200,
+      "ok": 30,
+      "statuses": {
+        "200": 30
+      },
+      "stats": {
+        "count": 30,
+        "min": 33.4,
+        "avg": 37.9,
+        "p50": 36.8,
+        "p95": 49.0,
+        "p99": 58.5,
+        "max": 60.3
+      },
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/knowledge/package",
+      "rounds": 30,
+      "cold_ms": 115.3,
+      "cold_status": 200,
+      "ok": 30,
+      "statuses": {
+        "200": 30
+      },
+      "stats": {
+        "count": 30,
+        "min": 26.0,
+        "avg": 27.8,
+        "p50": 26.6,
+        "p95": 33.5,
+        "p99": 37.2,
+        "max": 38.6
+      },
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/fmea/list",
+      "rounds": 30,
+      "cold_ms": 35.2,
+      "cold_status": 200,
+      "ok": 30,
+      "statuses": {
+        "200": 30
+      },
+      "stats": {
+        "count": 30,
+        "min": 34.2,
+        "avg": 37.7,
+        "p50": 37.8,
+        "p95": 40.1,
+        "p99": 40.9,
+        "max": 41.1
+      },
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/qa/suggestions",
+      "rounds": 30,
+      "cold_ms": 20.6,
+      "cold_status": 200,
+      "ok": 30,
+      "statuses": {
+        "200": 30
+      },
+      "stats": {
+        "count": 30,
+        "min": 20.1,
+        "avg": 22.7,
+        "p50": 21.6,
+        "p95": 27.0,
+        "p99": 28.3,
+        "max": 28.3
+      },
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/qa/health",
+      "rounds": 30,
+      "cold_ms": 25.7,
+      "cold_status": 200,
+      "ok": 30,
+      "statuses": {
+        "200": 30
+      },
+      "stats": {
+        "count": 30,
+        "min": 20.1,
+        "avg": 22.6,
+        "p50": 20.9,
+        "p95": 26.3,
+        "p99": 27.5,
+        "max": 27.7
+      },
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/conversations?page_size=20",
+      "rounds": 30,
+      "cold_ms": 39.5,
+      "cold_status": 200,
+      "ok": 30,
+      "statuses": {
+        "200": 30
+      },
+      "stats": {
+        "count": 30,
+        "min": 34.9,
+        "avg": 39.0,
+        "p50": 38.7,
+        "p95": 42.8,
+        "p99": 46.0,
+        "max": 47.0
+      },
+      "errors": []
+    }
+  ],
+  "legacy_paths": [
+    {
+      "method": "GET",
+      "path": "/api/v1/supplier/overview",
+      "rounds": 5,
+      "statuses": {
+        "404": 5
+      },
+      "stats": {
+        "count": 5,
+        "min": 20.6,
+        "avg": 21.1,
+        "p50": 20.9,
+        "p95": 21.8,
+        "p99": 21.8,
+        "max": 21.8
+      },
+      "errors": [
+        "40401 NOT_FOUND: 供应商 overview 不存在",
+        "40401 NOT_FOUND: 供应商 overview 不存在",
+        "40401 NOT_FOUND: 供应商 overview 不存在"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ts/summary",
+      "rounds": 5,
+      "statuses": {
+        "404": 5
+      },
+      "stats": {
+        "count": 5,
+        "min": 20.3,
+        "avg": 20.5,
+        "p50": 20.5,
+        "p95": 20.7,
+        "p99": 20.8,
+        "max": 20.8
+      },
+      "errors": [
+        "40401 NOT_FOUND: 接口不存在",
+        "40401 NOT_FOUND: 接口不存在",
+        "40401 NOT_FOUND: 接口不存在"
+      ]
+    }
+  ],
+  "ai": {
+    "inspect_run_all": {
+      "method": "POST",
+      "path": "/api/v1/inspect/run-all",
+      "rounds": 3,
+      "ok": 3,
+      "stats": {
+        "count": 3,
+        "min": 14755.4,
+        "avg": 14929.5,
+        "p50": 14976.0,
+        "p95": 15049.0,
+        "p99": 15055.5,
+        "max": 15057.1
+      },
+      "threshold_ms": {
+        "total_ms": 90000,
+        "note": "前端 run-all 超时 90s"
+      },
+      "errors": []
+    },
+    "qa_ask": {
+      "method": "POST",
+      "path": "/api/v1/qa/ask",
+      "rounds": 3,
+      "ok": 3,
+      "stats": {
+        "count": 3,
+        "min": 10362.9,
+        "avg": 10557.2,
+        "p50": 10421.8,
+        "p95": 10840.5,
+        "p99": 10877.7,
+        "max": 10887.0
+      },
+      "threshold_ms": {
+        "total_ms": 90000,
+        "note": "前端 qa/ask 超时 90s"
+      },
+      "errors": [],
+      "thread_ids": [
+        "8b02f3d4-ebf4-4a15-8c40-93caa6837a1f",
+        "9aab46df-fa9a-4333-bcfb-e59b460c80e9",
+        "d3246fb1-f586-41f2-9a58-d8d1cf5796b2"
+      ]
+    },
+    "qa_stream": {
+      "method": "POST",
+      "path": "/api/v1/qa/stream",
+      "rounds": 3,
+      "ok": 3,
+      "stats": {
+        "count": 3,
+        "min": 7550.6,
+        "avg": 8910.2,
+        "p50": 8643.2,
+        "p95": 10347.5,
+        "p99": 10499.0,
+        "max": 10536.9
+      },
+      "first_frame_stats": {
+        "count": 3,
+        "min": 66.9,
+        "avg": 69.4,
+        "p50": 68.2,
+        "p95": 72.6,
+        "p99": 73.0,
+        "max": 73.1
+      },
+      "first_token_stats": {
+        "count": 3,
+        "min": 5020.4,
+        "avg": 6347.0,
+        "p50": 6035.3,
+        "p95": 7790.2,
+        "p99": 7946.2,
+        "max": 7985.2
+      },
+      "frames": [
+        727,
+        803,
+        789
+      ],
+      "threshold_ms": {
+        "first_frame_ms": 3000,
+        "total_ms": 180000,
+        "note": "前端流式总超时 180s"
+      },
+      "errors": [],
+      "thread_ids": [
+        "318f25ff-3fc4-40e7-b7ea-7c72cf681c7b",
+        "8b02f3d4-ebf4-4a15-8c40-93caa6837a1f",
+        "96fb5947-833b-4450-baae-1e710d279e21",
+        "9aab46df-fa9a-4333-bcfb-e59b460c80e9",
+        "b798c173-ff4a-42fd-9c28-43b559f32c72",
+        "d3246fb1-f586-41f2-9a58-d8d1cf5796b2"
+      ]
+    },
+    "cleanup": {
+      "new_thread_ids": [
+        "318f25ff-3fc4-40e7-b7ea-7c72cf681c7b",
+        "8b02f3d4-ebf4-4a15-8c40-93caa6837a1f",
+        "96fb5947-833b-4450-baae-1e710d279e21",
+        "9aab46df-fa9a-4333-bcfb-e59b460c80e9",
+        "b798c173-ff4a-42fd-9c28-43b559f32c72",
+        "d3246fb1-f586-41f2-9a58-d8d1cf5796b2"
+      ],
+      "removed": [
+        "318f25ff-3fc4-40e7-b7ea-7c72cf681c7b",
+        "8b02f3d4-ebf4-4a15-8c40-93caa6837a1f",
+        "96fb5947-833b-4450-baae-1e710d279e21",
+        "9aab46df-fa9a-4333-bcfb-e59b460c80e9",
+        "b798c173-ff4a-42fd-9c28-43b559f32c72",
+        "d3246fb1-f586-41f2-9a58-d8d1cf5796b2"
+      ]
+    }
+  },
+  "summary": {
+    "core_endpoints": 25,
+    "core_all_ok": true,
+    "core_avg_ms": 59.3,
+    "core_max_avg_ms": 334.5,
+    "core_under_500ms": 25,
+    "core_under_1000ms": 25
+  },
+  "finished_at": "2026-12-17T13:33:21"
+}

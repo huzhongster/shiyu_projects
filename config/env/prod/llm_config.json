@@ -1,0 +1,27 @@
+{
+  "_comment": "【生产环境】LLM 运行时配置模板。JAC_ENV=prod 时本文件覆盖 config/llm_config.json 的同名段落。API Key 只从环境变量 / .env.prod 注入（LLM_API_KEY），绝不写进本文件。",
+  "_doc_placeholder": "server.py 与 tools/preflight.py 会校验本文件：残留 CHANGE_ME 会让生产启动失败（演练可设 JAC_ALLOW_PLACEHOLDER=1）。",
+  "_doc_base_url": "现场为内网 OpenAI 兼容网关 http://192.168.190.182:3000/v1，模型名 deepseek_v41_flash 以网关实际注册为准。",
+  "_doc_seed": "生产置空（null）：seed 会让回答在同一输入下高度确定，不利于应对数据漂移后的追问；测试环境保留固定 seed 便于回归。",
+  "llm": {
+    "model": "deepseek_v41_flash",
+    "base_url": "CHANGE_ME_URL",
+    "temperature": 0.1,
+    "max_tokens": 4096,
+    "timeout_s": 120,
+    "max_retries": 2,
+    "stream_usage": true,
+    "disable_thinking": true,
+    "seed": null
+  },
+  "_doc_multimodal": "multimodal 段没有 MM_* 环境变量时必须在此写实值：本段会覆盖基础文件，写 CHANGE_ME 会连图片识别一起打挂。当前复用主模型同一网关；若该型号不支持视觉，把 enabled 改 false 或填实际视觉模型。",
+  "multimodal": {
+    "enabled": true,
+    "model": "deepseek_v41_flash",
+    "base_url": "CHANGE_ME_URL",
+    "timeout_s": 60,
+    "max_tokens": 800,
+    "max_image_mb": 5,
+    "disable_thinking": true
+  }
+}

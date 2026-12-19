@@ -1,0 +1,1456 @@
+{
+  "started_at": "2026-12-17T13:44:55",
+  "base": "http://127.0.0.1:8012",
+  "server_pid": 3025419,
+  "hardware": {
+    "cpu_count": 4,
+    "mem_total_gb": 30.4,
+    "mem_used_pct_before": 74.6,
+    "loadavg_before": [
+      1.95166015625,
+      1.890625,
+      1.86865234375
+    ]
+  },
+  "workload": {
+    "strategy": "round-robin core read-only API mix, no think time",
+    "endpoints": [
+      "/api/v1/overview/kpi",
+      "/api/v1/alarm/list",
+      "/api/v1/spc/package?include_series=0",
+      "/api/v1/supplier/profile",
+      "/api/v1/tightening/spc",
+      "/api/v1/ts/sources",
+      "/api/v1/equipment/health",
+      "/api/v1/trace/package",
+      "/api/v1/rectify/list",
+      "/api/v1/inspect/overview",
+      "/api/v1/knowledge/package",
+      "/api/v1/qa/suggestions"
+    ]
+  },
+  "warmup": {
+    "users": 5,
+    "duration_s": 5.3,
+    "started_at": "2026-12-17T13:44:56",
+    "requests": 98,
+    "ok": 98,
+    "errors": 0,
+    "error_rate_pct": 0.0,
+    "rps": 18.5,
+    "latency_ms": {
+      "count": 98,
+      "min": 48.4,
+      "avg": 258.4,
+      "p50": 233.2,
+      "p95": 625.7,
+      "p99": 787.1,
+      "max": 1054.0
+    },
+    "latency_ok_ms": {
+      "count": 98,
+      "min": 48.4,
+      "avg": 258.4,
+      "p50": 233.2,
+      "p95": 625.7,
+      "p99": 787.1,
+      "max": 1054.0
+    },
+    "per_endpoint": {
+      "/api/v1/overview/kpi": {
+        "count": 6,
+        "errors": 0,
+        "latency_ms": {
+          "count": 6,
+          "min": 219.7,
+          "avg": 292.1,
+          "p50": 292.7,
+          "p95": 359.4,
+          "p99": 366.1,
+          "max": 367.8
+        }
+      },
+      "/api/v1/alarm/list": {
+        "count": 7,
+        "errors": 0,
+        "latency_ms": {
+          "count": 7,
+          "min": 71.5,
+          "avg": 121.8,
+          "p50": 104.5,
+          "p95": 208.0,
+          "p99": 228.1,
+          "max": 233.1
+        }
+      },
+      "/api/v1/spc/package?include_series=0": {
+        "count": 8,
+        "errors": 0,
+        "latency_ms": {
+          "count": 8,
+          "min": 80.8,
+          "avg": 200.3,
+          "p50": 151.0,
+          "p95": 326.7,
+          "p99": 327.6,
+          "max": 327.9
+        }
+      },
+      "/api/v1/supplier/profile": {
+        "count": 9,
+        "errors": 0,
+        "latency_ms": {
+          "count": 9,
+          "min": 93.3,
+          "avg": 219.4,
+          "p50": 218.2,
+          "p95": 388.1,
+          "p99": 435.1,
+          "max": 446.8
+        }
+      },
+      "/api/v1/tightening/spc": {
+        "count": 10,
+        "errors": 0,
+        "latency_ms": {
+          "count": 10,
+          "min": 72.1,
+          "avg": 173.7,
+          "p50": 159.4,
+          "p95": 315.7,
+          "p99": 349.9,
+          "max": 358.4
+        }
+      },
+      "/api/v1/ts/sources": {
+        "count": 10,
+        "errors": 0,
+        "latency_ms": {
+          "count": 10,
+          "min": 82.2,
+          "avg": 184.7,
+          "p50": 177.9,
+          "p95": 326.0,
+          "p99": 370.7,
+          "max": 381.9
+        }
+      },
+      "/api/v1/equipment/health": {
+        "count": 10,
+        "errors": 0,
+        "latency_ms": {
+          "count": 10,
+          "min": 271.2,
+          "avg": 406.6,
+          "p50": 377.2,
+          "p95": 533.8,
+          "p99": 543.0,
+          "max": 545.3
+        }
+      },
+      "/api/v1/trace/package": {
+        "count": 10,
+        "errors": 0,
+        "latency_ms": {
+          "count": 10,
+          "min": 396.0,
+          "avg": 666.4,
+          "p50": 658.7,
+          "p95": 930.2,
+          "p99": 1029.2,
+          "max": 1054.0
+        }
+      },
+      "/api/v1/rectify/list": {
+        "count": 8,
+        "errors": 0,
+        "latency_ms": {
+          "count": 8,
+          "min": 80.9,
+          "avg": 169.1,
+          "p50": 138.0,
+          "p95": 281.4,
+          "p99": 293.5,
+          "max": 296.6
+        }
+      },
+      "/api/v1/inspect/overview": {
+        "count": 8,
+        "errors": 0,
+        "latency_ms": {
+          "count": 8,
+          "min": 159.3,
+          "avg": 278.8,
+          "p50": 228.6,
+          "p95": 468.6,
+          "p99": 474.7,
+          "max": 476.3
+        }
+      },
+      "/api/v1/knowledge/package": {
+        "count": 6,
+        "errors": 0,
+        "latency_ms": {
+          "count": 6,
+          "min": 80.3,
+          "avg": 125.7,
+          "p50": 107.1,
+          "p95": 215.3,
+          "p99": 238.8,
+          "max": 244.6
+        }
+      },
+      "/api/v1/qa/suggestions": {
+        "count": 6,
+        "errors": 0,
+        "latency_ms": {
+          "count": 6,
+          "min": 48.4,
+          "avg": 82.4,
+          "p50": 94.8,
+          "p95": 104.3,
+          "p99": 104.7,
+          "max": 104.8
+        }
+      }
+    },
+    "error_samples": {},
+    "resources": {
+      "samples": 11,
+      "sys_cpu_avg": 59.4,
+      "sys_cpu_peak": 90.5,
+      "proc_cpu_avg_top": 98.6,
+      "proc_cpu_peak_top": 129.7,
+      "proc_cpu_peak_total": 32.4,
+      "mem_used_pct_avg": 74.7,
+      "mem_used_pct_peak": 74.7,
+      "rss_mb_avg": 889.4,
+      "rss_mb_peak": 889.4,
+      "threads_peak": 22,
+      "mem_total_gb": 30.4,
+      "cpu_count": 4
+    }
+  },
+  "baseline": {
+    "users": 1,
+    "duration_s": 30.01,
+    "started_at": "2026-12-17T13:45:01",
+    "requests": 384,
+    "ok": 384,
+    "errors": 0,
+    "error_rate_pct": 0.0,
+    "rps": 12.8,
+    "latency_ms": {
+      "count": 384,
+      "min": 20.1,
+      "avg": 77.7,
+      "p50": 29.8,
+      "p95": 302.5,
+      "p99": 312.3,
+      "max": 331.8
+    },
+    "latency_ok_ms": {
+      "count": 384,
+      "min": 20.1,
+      "avg": 77.7,
+      "p50": 29.8,
+      "p95": 302.5,
+      "p99": 312.3,
+      "max": 331.8
+    },
+    "per_endpoint": {
+      "/api/v1/overview/kpi": {
+        "count": 32,
+        "errors": 0,
+        "latency_ms": {
+          "count": 32,
+          "min": 155.2,
+          "avg": 159.3,
+          "p50": 158.5,
+          "p95": 164.1,
+          "p99": 169.0,
+          "max": 170.9
+        }
+      },
+      "/api/v1/alarm/list": {
+        "count": 32,
+        "errors": 0,
+        "latency_ms": {
+          "count": 32,
+          "min": 22.7,
+          "avg": 24.8,
+          "p50": 23.9,
+          "p95": 28.5,
+          "p99": 32.5,
+          "max": 34.0
+        }
+      },
+      "/api/v1/spc/package?include_series=0": {
+        "count": 32,
+        "errors": 0,
+        "latency_ms": {
+          "count": 32,
+          "min": 29.6,
+          "avg": 31.1,
+          "p50": 30.9,
+          "p95": 33.7,
+          "p99": 35.3,
+          "max": 35.9
+        }
+      },
+      "/api/v1/supplier/profile": {
+        "count": 32,
+        "errors": 0,
+        "latency_ms": {
+          "count": 32,
+          "min": 27.2,
+          "avg": 28.3,
+          "p50": 28.3,
+          "p95": 29.2,
+          "p99": 30.4,
+          "max": 31.0
+        }
+      },
+      "/api/v1/tightening/spc": {
+        "count": 32,
+        "errors": 0,
+        "latency_ms": {
+          "count": 32,
+          "min": 20.1,
+          "avg": 21.3,
+          "p50": 21.0,
+          "p95": 24.2,
+          "p99": 24.6,
+          "max": 24.6
+        }
+      },
+      "/api/v1/ts/sources": {
+        "count": 32,
+        "errors": 0,
+        "latency_ms": {
+          "count": 32,
+          "min": 20.1,
+          "avg": 20.8,
+          "p50": 20.8,
+          "p95": 21.7,
+          "p99": 22.2,
+          "max": 22.3
+        }
+      },
+      "/api/v1/equipment/health": {
+        "count": 32,
+        "errors": 0,
+        "latency_ms": {
+          "count": 32,
+          "min": 184.4,
+          "avg": 189.6,
+          "p50": 189.4,
+          "p95": 195.5,
+          "p99": 196.9,
+          "max": 197.1
+        }
+      },
+      "/api/v1/trace/package": {
+        "count": 32,
+        "errors": 0,
+        "latency_ms": {
+          "count": 32,
+          "min": 295.1,
+          "avg": 305.7,
+          "p50": 305.0,
+          "p95": 315.7,
+          "p99": 327.1,
+          "max": 331.8
+        }
+      },
+      "/api/v1/rectify/list": {
+        "count": 32,
+        "errors": 0,
+        "latency_ms": {
+          "count": 32,
+          "min": 21.4,
+          "avg": 23.8,
+          "p50": 22.6,
+          "p95": 26.8,
+          "p99": 36.6,
+          "max": 40.5
+        }
+      },
+      "/api/v1/inspect/overview": {
+        "count": 32,
+        "errors": 0,
+        "latency_ms": {
+          "count": 32,
+          "min": 70.3,
+          "avg": 74.2,
+          "p50": 73.3,
+          "p95": 78.9,
+          "p99": 88.4,
+          "max": 92.5
+        }
+      },
+      "/api/v1/knowledge/package": {
+        "count": 32,
+        "errors": 0,
+        "latency_ms": {
+          "count": 32,
+          "min": 30.8,
+          "avg": 32.2,
+          "p50": 31.9,
+          "p95": 35.1,
+          "p99": 36.9,
+          "max": 37.4
+        }
+      },
+      "/api/v1/qa/suggestions": {
+        "count": 32,
+        "errors": 0,
+        "latency_ms": {
+          "count": 32,
+          "min": 20.2,
+          "avg": 21.7,
+          "p50": 21.3,
+          "p95": 25.2,
+          "p99": 28.3,
+          "max": 29.2
+        }
+      }
+    },
+    "error_samples": {},
+    "resources": {
+      "samples": 60,
+      "sys_cpu_avg": 30.9,
+      "sys_cpu_peak": 50.8,
+      "proc_cpu_avg_top": 56.2,
+      "proc_cpu_peak_top": 73.9,
+      "proc_cpu_peak_total": 18.5,
+      "mem_used_pct_avg": 74.6,
+      "mem_used_pct_peak": 74.8,
+      "rss_mb_avg": 890.7,
+      "rss_mb_peak": 891.2,
+      "threads_peak": 22,
+      "mem_total_gb": 30.4,
+      "cpu_count": 4
+    }
+  },
+  "stages": [
+    {
+      "users": 10,
+      "duration_s": 60.56,
+      "started_at": "2026-12-17T13:45:32",
+      "requests": 1296,
+      "ok": 1296,
+      "errors": 0,
+      "error_rate_pct": 0.0,
+      "rps": 21.4,
+      "latency_ms": {
+        "count": 1296,
+        "min": 35.3,
+        "avg": 464.9,
+        "p50": 406.0,
+        "p95": 921.9,
+        "p99": 1170.9,
+        "max": 1330.2
+      },
+      "latency_ok_ms": {
+        "count": 1296,
+        "min": 35.3,
+        "avg": 464.9,
+        "p50": 406.0,
+        "p95": 921.9,
+        "p99": 1170.9,
+        "max": 1330.2
+      },
+      "per_endpoint": {
+        "/api/v1/overview/kpi": {
+          "count": 107,
+          "errors": 0,
+          "latency_ms": {
+            "count": 107,
+            "min": 329.1,
+            "avg": 693.4,
+            "p50": 682.1,
+            "p95": 987.0,
+            "p99": 1058.6,
+            "max": 1169.3
+          }
+        },
+        "/api/v1/alarm/list": {
+          "count": 107,
+          "errors": 0,
+          "latency_ms": {
+            "count": 107,
+            "min": 50.5,
+            "avg": 331.2,
+            "p50": 274.5,
+            "p95": 583.2,
+            "p99": 720.2,
+            "max": 793.4
+          }
+        },
+        "/api/v1/spc/package?include_series=0": {
+          "count": 108,
+          "errors": 0,
+          "latency_ms": {
+            "count": 108,
+            "min": 157.5,
+            "avg": 462.0,
+            "p50": 433.5,
+            "p95": 787.6,
+            "p99": 941.9,
+            "max": 954.4
+          }
+        },
+        "/api/v1/supplier/profile": {
+          "count": 109,
+          "errors": 0,
+          "latency_ms": {
+            "count": 109,
+            "min": 144.8,
+            "avg": 410.2,
+            "p50": 386.5,
+            "p95": 728.3,
+            "p99": 855.5,
+            "max": 953.5
+          }
+        },
+        "/api/v1/tightening/spc": {
+          "count": 109,
+          "errors": 0,
+          "latency_ms": {
+            "count": 109,
+            "min": 40.9,
+            "avg": 321.3,
+            "p50": 294.7,
+            "p95": 580.7,
+            "p99": 726.5,
+            "max": 794.3
+          }
+        },
+        "/api/v1/ts/sources": {
+          "count": 109,
+          "errors": 0,
+          "latency_ms": {
+            "count": 109,
+            "min": 35.3,
+            "avg": 315.9,
+            "p50": 268.9,
+            "p95": 531.8,
+            "p99": 709.5,
+            "max": 714.0
+          }
+        },
+        "/api/v1/equipment/health": {
+          "count": 109,
+          "errors": 0,
+          "latency_ms": {
+            "count": 109,
+            "min": 297.6,
+            "avg": 625.2,
+            "p50": 613.9,
+            "p95": 883.5,
+            "p99": 1003.9,
+            "max": 1116.2
+          }
+        },
+        "/api/v1/trace/package": {
+          "count": 109,
+          "errors": 0,
+          "latency_ms": {
+            "count": 109,
+            "min": 486.9,
+            "avg": 870.4,
+            "p50": 863.3,
+            "p95": 1237.7,
+            "p99": 1317.9,
+            "max": 1330.2
+          }
+        },
+        "/api/v1/rectify/list": {
+          "count": 109,
+          "errors": 0,
+          "latency_ms": {
+            "count": 109,
+            "min": 104.5,
+            "avg": 337.2,
+            "p50": 317.9,
+            "p95": 593.6,
+            "p99": 845.0,
+            "max": 856.4
+          }
+        },
+        "/api/v1/inspect/overview": {
+          "count": 107,
+          "errors": 0,
+          "latency_ms": {
+            "count": 107,
+            "min": 194.7,
+            "avg": 553.5,
+            "p50": 559.6,
+            "p95": 904.1,
+            "p99": 947.2,
+            "max": 1077.0
+          }
+        },
+        "/api/v1/knowledge/package": {
+          "count": 107,
+          "errors": 0,
+          "latency_ms": {
+            "count": 107,
+            "min": 95.3,
+            "avg": 361.7,
+            "p50": 341.4,
+            "p95": 608.1,
+            "p99": 721.6,
+            "max": 847.2
+          }
+        },
+        "/api/v1/qa/suggestions": {
+          "count": 106,
+          "errors": 0,
+          "latency_ms": {
+            "count": 106,
+            "min": 72.1,
+            "avg": 293.0,
+            "p50": 259.4,
+            "p95": 556.9,
+            "p99": 615.2,
+            "max": 679.8
+          }
+        }
+      },
+      "error_samples": {},
+      "resources": {
+        "samples": 121,
+        "sys_cpu_avg": 60.9,
+        "sys_cpu_peak": 98.0,
+        "proc_cpu_avg_top": 111.9,
+        "proc_cpu_peak_top": 135.8,
+        "proc_cpu_peak_total": 34.0,
+        "mem_used_pct_avg": 74.7,
+        "mem_used_pct_peak": 74.9,
+        "rss_mb_avg": 850.2,
+        "rss_mb_peak": 891.2,
+        "threads_peak": 27,
+        "mem_total_gb": 30.4,
+        "cpu_count": 4
+      },
+      "ratio_to_baseline": {
+        "avg": 5.98,
+        "p95": 3.05
+      },
+      "endpoint_avg_ratios": {
+        "/api/v1/overview/kpi": 4.35,
+        "/api/v1/alarm/list": 13.35,
+        "/api/v1/spc/package?include_series=0": 14.86,
+        "/api/v1/supplier/profile": 14.49,
+        "/api/v1/tightening/spc": 15.08,
+        "/api/v1/ts/sources": 15.19,
+        "/api/v1/equipment/health": 3.3,
+        "/api/v1/trace/package": 2.85,
+        "/api/v1/rectify/list": 14.17,
+        "/api/v1/inspect/overview": 7.46,
+        "/api/v1/knowledge/package": 11.23,
+        "/api/v1/qa/suggestions": 13.5
+      },
+      "max_endpoint_avg_ratio": 15.19
+    },
+    {
+      "users": 25,
+      "duration_s": 60.88,
+      "started_at": "2026-12-17T13:46:33",
+      "requests": 1250,
+      "ok": 1250,
+      "errors": 0,
+      "error_rate_pct": 0.0,
+      "rps": 20.5,
+      "latency_ms": {
+        "count": 1250,
+        "min": 147.8,
+        "avg": 1210.9,
+        "p50": 1145.5,
+        "p95": 1909.1,
+        "p99": 2747.7,
+        "max": 6011.0
+      },
+      "latency_ok_ms": {
+        "count": 1250,
+        "min": 147.8,
+        "avg": 1210.9,
+        "p50": 1145.5,
+        "p95": 1909.1,
+        "p99": 2747.7,
+        "max": 6011.0
+      },
+      "per_endpoint": {
+        "/api/v1/overview/kpi": {
+          "count": 104,
+          "errors": 0,
+          "latency_ms": {
+            "count": 104,
+            "min": 620.6,
+            "avg": 1449.5,
+            "p50": 1355.3,
+            "p95": 2146.9,
+            "p99": 3019.2,
+            "max": 3073.0
+          }
+        },
+        "/api/v1/alarm/list": {
+          "count": 103,
+          "errors": 0,
+          "latency_ms": {
+            "count": 103,
+            "min": 218.8,
+            "avg": 1086.9,
+            "p50": 1096.7,
+            "p95": 1479.7,
+            "p99": 2210.2,
+            "max": 2210.5
+          }
+        },
+        "/api/v1/spc/package?include_series=0": {
+          "count": 105,
+          "errors": 0,
+          "latency_ms": {
+            "count": 105,
+            "min": 634.0,
+            "avg": 1198.6,
+            "p50": 1154.1,
+            "p95": 1693.3,
+            "p99": 2175.2,
+            "max": 3271.6
+          }
+        },
+        "/api/v1/supplier/profile": {
+          "count": 104,
+          "errors": 0,
+          "latency_ms": {
+            "count": 104,
+            "min": 148.6,
+            "avg": 1093.7,
+            "p50": 1039.8,
+            "p95": 1775.8,
+            "p99": 2583.2,
+            "max": 2616.2
+          }
+        },
+        "/api/v1/tightening/spc": {
+          "count": 106,
+          "errors": 0,
+          "latency_ms": {
+            "count": 106,
+            "min": 493.2,
+            "avg": 1012.0,
+            "p50": 993.1,
+            "p95": 1498.3,
+            "p99": 1723.1,
+            "max": 1726.0
+          }
+        },
+        "/api/v1/ts/sources": {
+          "count": 108,
+          "errors": 0,
+          "latency_ms": {
+            "count": 108,
+            "min": 348.4,
+            "avg": 1056.9,
+            "p50": 1087.2,
+            "p95": 1594.8,
+            "p99": 1879.6,
+            "max": 1880.8
+          }
+        },
+        "/api/v1/equipment/health": {
+          "count": 104,
+          "errors": 0,
+          "latency_ms": {
+            "count": 104,
+            "min": 681.6,
+            "avg": 1368.0,
+            "p50": 1254.7,
+            "p95": 2169.6,
+            "p99": 2587.4,
+            "max": 3271.4
+          }
+        },
+        "/api/v1/trace/package": {
+          "count": 105,
+          "errors": 0,
+          "latency_ms": {
+            "count": 105,
+            "min": 961.4,
+            "avg": 1784.4,
+            "p50": 1602.4,
+            "p95": 3644.1,
+            "p99": 6002.0,
+            "max": 6011.0
+          }
+        },
+        "/api/v1/rectify/list": {
+          "count": 104,
+          "errors": 0,
+          "latency_ms": {
+            "count": 104,
+            "min": 219.6,
+            "avg": 998.9,
+            "p50": 1022.3,
+            "p95": 1364.4,
+            "p99": 1623.5,
+            "max": 1805.5
+          }
+        },
+        "/api/v1/inspect/overview": {
+          "count": 106,
+          "errors": 0,
+          "latency_ms": {
+            "count": 106,
+            "min": 618.1,
+            "avg": 1307.3,
+            "p50": 1208.4,
+            "p95": 2186.9,
+            "p99": 3242.2,
+            "max": 3271.4
+          }
+        },
+        "/api/v1/knowledge/package": {
+          "count": 100,
+          "errors": 0,
+          "latency_ms": {
+            "count": 100,
+            "min": 480.6,
+            "avg": 1156.5,
+            "p50": 1120.5,
+            "p95": 1712.0,
+            "p99": 2226.6,
+            "max": 2228.1
+          }
+        },
+        "/api/v1/qa/suggestions": {
+          "count": 101,
+          "errors": 0,
+          "latency_ms": {
+            "count": 101,
+            "min": 147.8,
+            "avg": 1011.9,
+            "p50": 1027.9,
+            "p95": 1614.8,
+            "p99": 1731.1,
+            "max": 1746.3
+          }
+        }
+      },
+      "error_samples": {},
+      "resources": {
+        "samples": 122,
+        "sys_cpu_avg": 64.8,
+        "sys_cpu_peak": 100.0,
+        "proc_cpu_avg_top": 110.4,
+        "proc_cpu_peak_top": 167.8,
+        "proc_cpu_peak_total": 41.9,
+        "mem_used_pct_avg": 74.4,
+        "mem_used_pct_peak": 74.7,
+        "rss_mb_avg": 832.5,
+        "rss_mb_peak": 843.5,
+        "threads_peak": 39,
+        "mem_total_gb": 30.4,
+        "cpu_count": 4
+      },
+      "ratio_to_baseline": {
+        "avg": 15.58,
+        "p95": 6.31
+      },
+      "endpoint_avg_ratios": {
+        "/api/v1/overview/kpi": 9.1,
+        "/api/v1/alarm/list": 43.83,
+        "/api/v1/spc/package?include_series=0": 38.54,
+        "/api/v1/supplier/profile": 38.65,
+        "/api/v1/tightening/spc": 47.51,
+        "/api/v1/ts/sources": 50.81,
+        "/api/v1/equipment/health": 7.22,
+        "/api/v1/trace/package": 5.84,
+        "/api/v1/rectify/list": 41.97,
+        "/api/v1/inspect/overview": 17.62,
+        "/api/v1/knowledge/package": 35.92,
+        "/api/v1/qa/suggestions": 46.63
+      },
+      "max_endpoint_avg_ratio": 50.81
+    },
+    {
+      "users": 50,
+      "duration_s": 60.84,
+      "started_at": "2026-12-17T13:47:34",
+      "requests": 1303,
+      "ok": 1303,
+      "errors": 0,
+      "error_rate_pct": 0.0,
+      "rps": 21.4,
+      "latency_ms": {
+        "count": 1303,
+        "min": 643.9,
+        "avg": 2322.6,
+        "p50": 2285.6,
+        "p95": 2867.1,
+        "p99": 4147.5,
+        "max": 5456.6
+      },
+      "latency_ok_ms": {
+        "count": 1303,
+        "min": 643.9,
+        "avg": 2322.6,
+        "p50": 2285.6,
+        "p95": 2867.1,
+        "p99": 4147.5,
+        "max": 5456.6
+      },
+      "per_endpoint": {
+        "/api/v1/overview/kpi": {
+          "count": 109,
+          "errors": 0,
+          "latency_ms": {
+            "count": 109,
+            "min": 876.7,
+            "avg": 2535.6,
+            "p50": 2480.0,
+            "p95": 2953.1,
+            "p99": 4093.2,
+            "max": 5456.6
+          }
+        },
+        "/api/v1/alarm/list": {
+          "count": 109,
+          "errors": 0,
+          "latency_ms": {
+            "count": 109,
+            "min": 643.9,
+            "avg": 2245.4,
+            "p50": 2215.2,
+            "p95": 2518.6,
+            "p99": 4049.5,
+            "max": 5259.0
+          }
+        },
+        "/api/v1/spc/package?include_series=0": {
+          "count": 109,
+          "errors": 0,
+          "latency_ms": {
+            "count": 109,
+            "min": 670.2,
+            "avg": 2268.4,
+            "p50": 2257.8,
+            "p95": 2781.0,
+            "p99": 2910.9,
+            "max": 4180.3
+          }
+        },
+        "/api/v1/supplier/profile": {
+          "count": 108,
+          "errors": 0,
+          "latency_ms": {
+            "count": 108,
+            "min": 698.1,
+            "avg": 2280.4,
+            "p50": 2236.5,
+            "p95": 2845.4,
+            "p99": 2916.0,
+            "max": 4310.3
+          }
+        },
+        "/api/v1/tightening/spc": {
+          "count": 110,
+          "errors": 0,
+          "latency_ms": {
+            "count": 110,
+            "min": 894.1,
+            "avg": 2233.1,
+            "p50": 2239.2,
+            "p95": 2564.6,
+            "p99": 3065.6,
+            "max": 4342.1
+          }
+        },
+        "/api/v1/ts/sources": {
+          "count": 109,
+          "errors": 0,
+          "latency_ms": {
+            "count": 109,
+            "min": 818.2,
+            "avg": 2235.1,
+            "p50": 2232.0,
+            "p95": 2631.9,
+            "p99": 3137.3,
+            "max": 4412.3
+          }
+        },
+        "/api/v1/equipment/health": {
+          "count": 110,
+          "errors": 0,
+          "latency_ms": {
+            "count": 110,
+            "min": 768.0,
+            "avg": 2298.1,
+            "p50": 2302.7,
+            "p95": 2809.8,
+            "p99": 3254.2,
+            "max": 4494.0
+          }
+        },
+        "/api/v1/trace/package": {
+          "count": 108,
+          "errors": 0,
+          "latency_ms": {
+            "count": 108,
+            "min": 1929.9,
+            "avg": 2630.8,
+            "p50": 2587.2,
+            "p95": 3361.9,
+            "p99": 3705.4,
+            "max": 4878.7
+          }
+        },
+        "/api/v1/rectify/list": {
+          "count": 107,
+          "errors": 0,
+          "latency_ms": {
+            "count": 107,
+            "min": 870.9,
+            "avg": 2252.5,
+            "p50": 2219.1,
+            "p95": 2628.1,
+            "p99": 3552.7,
+            "max": 4762.8
+          }
+        },
+        "/api/v1/inspect/overview": {
+          "count": 108,
+          "errors": 0,
+          "latency_ms": {
+            "count": 108,
+            "min": 799.0,
+            "avg": 2348.7,
+            "p50": 2303.7,
+            "p95": 2865.6,
+            "p99": 3681.0,
+            "max": 4878.1
+          }
+        },
+        "/api/v1/knowledge/package": {
+          "count": 108,
+          "errors": 0,
+          "latency_ms": {
+            "count": 108,
+            "min": 818.3,
+            "avg": 2266.3,
+            "p50": 2247.9,
+            "p95": 2568.6,
+            "p99": 3661.5,
+            "max": 4875.6
+          }
+        },
+        "/api/v1/qa/suggestions": {
+          "count": 108,
+          "errors": 0,
+          "latency_ms": {
+            "count": 108,
+            "min": 1272.5,
+            "avg": 2278.0,
+            "p50": 2251.3,
+            "p95": 2584.0,
+            "p99": 3740.0,
+            "max": 4964.6
+          }
+        }
+      },
+      "error_samples": {},
+      "resources": {
+        "samples": 122,
+        "sys_cpu_avg": 59.8,
+        "sys_cpu_peak": 98.0,
+        "proc_cpu_avg_top": 114.1,
+        "proc_cpu_peak_top": 137.7,
+        "proc_cpu_peak_total": 34.4,
+        "mem_used_pct_avg": 74.9,
+        "mem_used_pct_peak": 75.1,
+        "rss_mb_avg": 819.8,
+        "rss_mb_peak": 820.5,
+        "threads_peak": 39,
+        "mem_total_gb": 30.4,
+        "cpu_count": 4
+      },
+      "ratio_to_baseline": {
+        "avg": 29.89,
+        "p95": 9.48
+      },
+      "endpoint_avg_ratios": {
+        "/api/v1/overview/kpi": 15.92,
+        "/api/v1/alarm/list": 90.54,
+        "/api/v1/spc/package?include_series=0": 72.94,
+        "/api/v1/supplier/profile": 80.58,
+        "/api/v1/tightening/spc": 104.84,
+        "/api/v1/ts/sources": 107.46,
+        "/api/v1/equipment/health": 12.12,
+        "/api/v1/trace/package": 8.61,
+        "/api/v1/rectify/list": 94.64,
+        "/api/v1/inspect/overview": 31.65,
+        "/api/v1/knowledge/package": 70.38,
+        "/api/v1/qa/suggestions": 104.98
+      },
+      "max_endpoint_avg_ratio": 107.46
+    },
+    {
+      "users": 100,
+      "duration_s": 61.32,
+      "started_at": "2026-12-17T13:48:35",
+      "requests": 1272,
+      "ok": 1272,
+      "errors": 0,
+      "error_rate_pct": 0.0,
+      "rps": 20.7,
+      "latency_ms": {
+        "count": 1272,
+        "min": 659.7,
+        "avg": 4796.3,
+        "p50": 4753.7,
+        "p95": 5547.7,
+        "p99": 13791.7,
+        "max": 16668.6
+      },
+      "latency_ok_ms": {
+        "count": 1272,
+        "min": 659.7,
+        "avg": 4796.3,
+        "p50": 4753.7,
+        "p95": 5547.7,
+        "p99": 13791.7,
+        "max": 16668.6
+      },
+      "per_endpoint": {
+        "/api/v1/overview/kpi": {
+          "count": 106,
+          "errors": 0,
+          "latency_ms": {
+            "count": 106,
+            "min": 946.6,
+            "avg": 5002.5,
+            "p50": 4976.0,
+            "p95": 5783.3,
+            "p99": 13283.0,
+            "max": 16229.6
+          }
+        },
+        "/api/v1/alarm/list": {
+          "count": 105,
+          "errors": 0,
+          "latency_ms": {
+            "count": 105,
+            "min": 659.7,
+            "avg": 4799.4,
+            "p50": 4747.3,
+            "p95": 5544.2,
+            "p99": 13310.4,
+            "max": 16228.8
+          }
+        },
+        "/api/v1/spc/package?include_series=0": {
+          "count": 106,
+          "errors": 0,
+          "latency_ms": {
+            "count": 106,
+            "min": 687.3,
+            "avg": 4769.5,
+            "p50": 4694.1,
+            "p95": 5540.1,
+            "p99": 13600.0,
+            "max": 16623.2
+          }
+        },
+        "/api/v1/supplier/profile": {
+          "count": 107,
+          "errors": 0,
+          "latency_ms": {
+            "count": 107,
+            "min": 712.1,
+            "avg": 4797.7,
+            "p50": 4742.0,
+            "p95": 5475.4,
+            "p99": 13747.0,
+            "max": 16668.6
+          }
+        },
+        "/api/v1/tightening/spc": {
+          "count": 107,
+          "errors": 0,
+          "latency_ms": {
+            "count": 107,
+            "min": 898.8,
+            "avg": 4687.4,
+            "p50": 4710.1,
+            "p95": 5462.0,
+            "p99": 11300.0,
+            "max": 14116.7
+          }
+        },
+        "/api/v1/ts/sources": {
+          "count": 107,
+          "errors": 0,
+          "latency_ms": {
+            "count": 107,
+            "min": 945.7,
+            "avg": 4676.4,
+            "p50": 4746.5,
+            "p95": 5355.0,
+            "p99": 11503.7,
+            "max": 14297.2
+          }
+        },
+        "/api/v1/equipment/health": {
+          "count": 107,
+          "errors": 0,
+          "latency_ms": {
+            "count": 107,
+            "min": 1012.6,
+            "avg": 4694.1,
+            "p50": 4749.7,
+            "p95": 5491.5,
+            "p99": 11694.5,
+            "max": 14532.6
+          }
+        },
+        "/api/v1/trace/package": {
+          "count": 106,
+          "errors": 0,
+          "latency_ms": {
+            "count": 106,
+            "min": 1896.4,
+            "avg": 5098.0,
+            "p50": 5095.9,
+            "p95": 5904.8,
+            "p99": 12666.9,
+            "max": 15303.8
+          }
+        },
+        "/api/v1/rectify/list": {
+          "count": 105,
+          "errors": 0,
+          "latency_ms": {
+            "count": 105,
+            "min": 1127.9,
+            "avg": 4751.9,
+            "p50": 4696.1,
+            "p95": 5375.6,
+            "p99": 12317.3,
+            "max": 15048.5
+          }
+        },
+        "/api/v1/inspect/overview": {
+          "count": 105,
+          "errors": 0,
+          "latency_ms": {
+            "count": 105,
+            "min": 1306.4,
+            "avg": 4785.7,
+            "p50": 4710.4,
+            "p95": 5457.1,
+            "p99": 12690.3,
+            "max": 15298.3
+          }
+        },
+        "/api/v1/knowledge/package": {
+          "count": 105,
+          "errors": 0,
+          "latency_ms": {
+            "count": 105,
+            "min": 1278.5,
+            "avg": 4760.2,
+            "p50": 4706.6,
+            "p95": 5384.2,
+            "p99": 12691.9,
+            "max": 15406.9
+          }
+        },
+        "/api/v1/qa/suggestions": {
+          "count": 106,
+          "errors": 0,
+          "latency_ms": {
+            "count": 106,
+            "min": 1305.7,
+            "avg": 4735.1,
+            "p50": 4706.1,
+            "p95": 5543.5,
+            "p99": 12767.4,
+            "max": 15529.6
+          }
+        }
+      },
+      "error_samples": {},
+      "resources": {
+        "samples": 123,
+        "sys_cpu_avg": 61.5,
+        "sys_cpu_peak": 97.5,
+        "proc_cpu_avg_top": 111.9,
+        "proc_cpu_peak_top": 137.8,
+        "proc_cpu_peak_total": 34.5,
+        "mem_used_pct_avg": 75.0,
+        "mem_used_pct_peak": 75.3,
+        "rss_mb_avg": 823.1,
+        "rss_mb_peak": 824.3,
+        "threads_peak": 38,
+        "mem_total_gb": 30.4,
+        "cpu_count": 4
+      },
+      "ratio_to_baseline": {
+        "avg": 61.73,
+        "p95": 18.34
+      },
+      "endpoint_avg_ratios": {
+        "/api/v1/overview/kpi": 31.4,
+        "/api/v1/alarm/list": 193.52,
+        "/api/v1/spc/package?include_series=0": 153.36,
+        "/api/v1/supplier/profile": 169.53,
+        "/api/v1/tightening/spc": 220.07,
+        "/api/v1/ts/sources": 224.83,
+        "/api/v1/equipment/health": 24.76,
+        "/api/v1/trace/package": 16.68,
+        "/api/v1/rectify/list": 199.66,
+        "/api/v1/inspect/overview": 64.5,
+        "/api/v1/knowledge/package": 147.83,
+        "/api/v1/qa/suggestions": 218.21
+      },
+      "max_endpoint_avg_ratio": 224.83
+    }
+  ],
+  "qa_concurrency": {
+    "users": 5,
+    "duration_ms": 17287.3,
+    "ok": 5,
+    "errors": 0,
+    "error_rate_pct": 0.0,
+    "latency_ms": {
+      "count": 5,
+      "min": 12877.8,
+      "avg": 14764.6,
+      "p50": 13725.2,
+      "p95": 17144.5,
+      "p99": 17258.0,
+      "max": 17286.4
+    },
+    "engines": {
+      "agent": 5
+    },
+    "details": [
+      {
+        "i": 4,
+        "ok": true,
+        "engine": "agent",
+        "answer_chars": 1288,
+        "thread_id": "c4f072c3-ef94-432d-9cfe-24f4df63446d",
+        "status": 200,
+        "ms": 12877.8
+      },
+      {
+        "i": 0,
+        "ok": true,
+        "engine": "agent",
+        "answer_chars": 1240,
+        "thread_id": "8d8d23b4-79bc-43bb-8afb-e46239e96c5e",
+        "status": 200,
+        "ms": 13356.5
+      },
+      {
+        "i": 1,
+        "ok": true,
+        "engine": "agent",
+        "answer_chars": 1227,
+        "thread_id": "c8660e4b-c6fb-433d-b2a6-c1381e46054f",
+        "status": 200,
+        "ms": 13725.2
+      },
+      {
+        "i": 2,
+        "ok": true,
+        "engine": "agent",
+        "answer_chars": 1405,
+        "thread_id": "b22f083e-105f-426b-9988-6b6e4614fe42",
+        "status": 200,
+        "ms": 16577.1
+      },
+      {
+        "i": 3,
+        "ok": true,
+        "engine": "agent",
+        "answer_chars": 1469,
+        "thread_id": "4f920089-ee07-4c4d-abd2-4ac32af1bf02",
+        "status": 200,
+        "ms": 17286.4
+      }
+    ],
+    "cleanup": [
+      "4f920089-ee07-4c4d-abd2-4ac32af1bf02",
+      "8d8d23b4-79bc-43bb-8afb-e46239e96c5e",
+      "b22f083e-105f-426b-9988-6b6e4614fe42",
+      "c4f072c3-ef94-432d-9cfe-24f4df63446d",
+      "c8660e4b-c6fb-433d-b2a6-c1381e46054f"
+    ]
+  },
+  "summary": {
+    "baseline_avg_ms": 77.7,
+    "baseline_p95_ms": 302.5,
+    "stages": [
+      {
+        "users": 10,
+        "rps": 21.4,
+        "error_rate_pct": 0.0,
+        "avg_ms": 464.9,
+        "p95_ms": 921.9,
+        "ratio_avg": 5.98,
+        "ratio_p95": 3.05,
+        "within_2x": false,
+        "sys_cpu_peak": 98.0,
+        "mem_peak": 74.9,
+        "resource_ok": false
+      },
+      {
+        "users": 25,
+        "rps": 20.5,
+        "error_rate_pct": 0.0,
+        "avg_ms": 1210.9,
+        "p95_ms": 1909.1,
+        "ratio_avg": 15.58,
+        "ratio_p95": 6.31,
+        "within_2x": false,
+        "sys_cpu_peak": 100.0,
+        "mem_peak": 74.7,
+        "resource_ok": false
+      },
+      {
+        "users": 50,
+        "rps": 21.4,
+        "error_rate_pct": 0.0,
+        "avg_ms": 2322.6,
+        "p95_ms": 2867.1,
+        "ratio_avg": 29.89,
+        "ratio_p95": 9.48,
+        "within_2x": false,
+        "sys_cpu_peak": 98.0,
+        "mem_peak": 75.1,
+        "resource_ok": false
+      },
+      {
+        "users": 100,
+        "rps": 20.7,
+        "error_rate_pct": 0.0,
+        "avg_ms": 4796.3,
+        "p95_ms": 5547.7,
+        "ratio_avg": 61.73,
+        "ratio_p95": 18.34,
+        "within_2x": false,
+        "sys_cpu_peak": 97.5,
+        "mem_peak": 75.3,
+        "resource_ok": false
+      }
+    ],
+    "max_stable_concurrency": 100,
+    "all_stages_error_free": true
+  },
+  "finished_at": "2026-12-17T13:49:55"
+}

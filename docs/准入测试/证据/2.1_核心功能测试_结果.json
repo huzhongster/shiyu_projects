@@ -1,0 +1,1194 @@
+{
+  "report": "JAC-AC-05-TR 2.1 核心功能测试",
+  "generated_at": "2026-12-17 14:37:00",
+  "base": "http://127.0.0.1:8012",
+  "python": "/root/anaconda3/envs/shiyu/bin/python",
+  "health": {
+    "status": 200,
+    "service": "江淮涂装车间工艺质量分析 Agent",
+    "version": "1.0.0",
+    "agent_ready": true,
+    "api_v1": {
+      "ok": true,
+      "n_endpoints": 214,
+      "n_required": 27,
+      "missing": []
+    }
+  },
+  "route_contract": {
+    "openapi_status": 200,
+    "v1_paths": 200,
+    "v1_operations": 214,
+    "contract_baseline_paths": 200,
+    "contract_baseline_ops": 214
+  },
+  "test_catalog": {
+    "files": 69,
+    "test_functions": 866
+  },
+  "coverage": {
+    "definition": "2.1 核心功能需求条目同时满足路由存在、测试文件存在且 test_* 函数>0、只读活体探针 200 的比例",
+    "total_requirements": 22,
+    "covered_requirements": 22,
+    "coverage_pct": 100.0,
+    "uncovered": []
+  },
+  "matrix": [
+    {
+      "id": "1.2.2",
+      "name": "多源数据接入（主数据/业务事件/时序/批量导入）",
+      "routes": [
+        "/api/v1/datahub/ingest",
+        "/api/v1/datahub/import",
+        "/api/v1/datahub/catalog"
+      ],
+      "routes_present": 3,
+      "routes_missing": [],
+      "test_files": [
+        "tests/test_datasource.py",
+        "tests/test_mqtt_ingest.py",
+        "tests/test_db_dialect.py"
+      ],
+      "test_files_present": 3,
+      "test_files_missing": [],
+      "test_functions": 122,
+      "test_functions_by_file": {
+        "tests/test_datasource.py": 16,
+        "tests/test_mqtt_ingest.py": 74,
+        "tests/test_db_dialect.py": 32
+      },
+      "live_probes": [
+        {
+          "path": "/api/v1/datahub/ingest",
+          "status": 200,
+          "envelope_ok": true,
+          "business_code": 0,
+          "size": "1726 bytes",
+          "content_type": "application/json"
+        }
+      ],
+      "covered": true
+    },
+    {
+      "id": "1.2.3",
+      "name": "数据治理与质量校验（一致性/BOM/时序连续性）",
+      "routes": [
+        "/api/v1/datahub/govern",
+        "/api/v1/datahub/consistency",
+        "/api/v1/datahub/bom-integrity",
+        "/api/v1/datahub/ts-continuity"
+      ],
+      "routes_present": 4,
+      "routes_missing": [],
+      "test_files": [
+        "tests/test_db_dialect.py",
+        "tests/test_compat_dual.py",
+        "tests/test_datasource.py"
+      ],
+      "test_files_present": 3,
+      "test_files_missing": [],
+      "test_functions": 68,
+      "test_functions_by_file": {
+        "tests/test_db_dialect.py": 32,
+        "tests/test_compat_dual.py": 20,
+        "tests/test_datasource.py": 16
+      },
+      "live_probes": [
+        {
+          "path": "/api/v1/datahub/govern",
+          "status": 200,
+          "envelope_ok": true,
+          "business_code": 0,
+          "size": "886 bytes",
+          "content_type": "application/json"
+        },
+        {
+          "path": "/api/v1/datahub/consistency",
+          "status": 200,
+          "envelope_ok": true,
+          "business_code": 0,
+          "size": "1077 bytes",
+          "content_type": "application/json"
+        },
+        {
+          "path": "/api/v1/datahub/bom-integrity",
+          "status": 200,
+          "envelope_ok": true,
+          "business_code": 0,
+          "size": "4860 bytes",
+          "content_type": "application/json"
+        },
+        {
+          "path": "/api/v1/datahub/ts-continuity",
+          "status": 200,
+          "envelope_ok": true,
+          "business_code": 0,
+          "size": "4103 bytes",
+          "content_type": "application/json"
+        }
+      ],
+      "covered": true
+    },
+    {
+      "id": "1.2.4",
+      "name": "能力服务输出（标准化数据服务/对外能力接口）",
+      "routes": [
+        "/api/v1/datahub/service",
+        "/api/v1/datahub/catalog",
+        "/api/v1/auth/me"
+      ],
+      "routes_present": 3,
+      "routes_missing": [],
+      "test_files": [
+        "tests/test_routes_contract.py",
+        "tests/test_auth_api.py"
+      ],
+      "test_files_present": 2,
+      "test_files_missing": [],
+      "test_functions": 14,
+      "test_functions_by_file": {
+        "tests/test_routes_contract.py": 9,
+        "tests/test_auth_api.py": 5
+      },
+      "live_probes": [
+        {
+          "path": "/api/v1/datahub/service",
+          "status": 200,
+          "envelope_ok": true,
+          "business_code": 0,
+          "size": "1975 bytes",
+          "content_type": "application/json"
+        },
+        {
+          "path": "/api/v1/datahub/catalog",
+          "status": 200,
+          "envelope_ok": true,
+          "business_code": 0,
+          "size": "2029 bytes",
+          "content_type": "application/json"
+        }
+      ],
+      "covered": true
+    },
+    {
+      "id": "1.4.2",
+      "name": "全链路双向追溯（正向/反向/案例回写）",
+      "routes": [
+        "/api/v1/trace/package",
+        "/api/v1/trace/links",
+        "/api/v1/trace/impact",
+        "/api/v1/trace/bom",
+        "/api/v1/trace/lot/{lot}",
+        "/api/v1/trace/{vin}",
+        "/api/v1/trace/evidence",
+        "/api/v1/graph/trace"
+      ],
+      "routes_present": 8,
+      "routes_missing": [],
+      "test_files": [
+        "tests/test_trace_metrics.py",
+        "tests/test_stores.py"
+      ],
+      "test_files_present": 2,
+      "test_files_missing": [],
+      "test_functions": 10,
+      "test_functions_by_file": {
+        "tests/test_trace_metrics.py": 4,
+        "tests/test_stores.py": 6
+      },
+      "live_probes": [
+        {
+          "path": "/api/v1/trace/package",
+          "status": 200,
+          "envelope_ok": true,
+          "business_code": 0,
+          "size": "69218 bytes",
+          "content_type": "application/json"
+        }
+      ],
+      "covered": true
+    },
+    {
+      "id": "1.4.3",
+      "name": "本体知识库溯源与存证上链",
+      "routes": [
+        "/api/v1/knowledge/package",
+        "/api/v1/knowledge/ontology",
+        "/api/v1/knowledge/cases",
+        "/api/v1/evidence/stats",
+        "/api/v1/evidence/list",
+        "/api/v1/evidence/submit",
+        "/api/v1/evidence/verify"
+      ],
+      "routes_present": 7,
+      "routes_missing": [],
+      "test_files": [
+        "tests/test_stores.py",
+        "tests/test_routes_contract.py"
+      ],
+      "test_files_present": 2,
+      "test_files_missing": [],
+      "test_functions": 15,
+      "test_functions_by_file": {
+        "tests/test_stores.py": 6,
+        "tests/test_routes_contract.py": 9
+      },
+      "live_probes": [
+        {
+          "path": "/api/v1/knowledge/package",
+          "status": 200,
+          "envelope_ok": true,
+          "business_code": 0,
+          "size": "127480 bytes",
+          "content_type": "application/json"
+        },
+        {
+          "path": "/api/v1/evidence/stats",
+          "status": 200,
+          "envelope_ok": true,
+          "business_code": 0,
+          "size": "998 bytes",
+          "content_type": "application/json"
+        }
+      ],
+      "covered": true
+    },
+    {
+      "id": "1.4.4",
+      "name": "供应商质量画像、评分与风险分级",
+      "routes": [
+        "/api/v1/supplier/profile",
+        "/api/v1/supplier/scorecards",
+        "/api/v1/supplier/t1/summary",
+        "/api/v1/supplier/t1/profiles",
+        "/api/v1/supplier/risk/distribution"
+      ],
+      "routes_present": 5,
+      "routes_missing": [],
+      "test_files": [
+        "tests/test_supplier_score.py",
+        "tests/test_supplier_t1.py",
+        "tests/test_supplier_api.py",
+        "tests/test_supplier_spc.py",
+        "tests/test_iqc_metrics.py"
+      ],
+      "test_files_present": 5,
+      "test_files_missing": [],
+      "test_functions": 61,
+      "test_functions_by_file": {
+        "tests/test_supplier_score.py": 11,
+        "tests/test_supplier_t1.py": 23,
+        "tests/test_supplier_api.py": 10,
+        "tests/test_supplier_spc.py": 12,
+        "tests/test_iqc_metrics.py": 5
+      },
+      "live_probes": [
+        {
+          "path": "/api/v1/supplier/t1/summary",
+          "status": 200,
+          "envelope_ok": true,
+          "business_code": 0,
+          "size": "773 bytes",
+          "content_type": "application/json"
+        },
+        {
+          "path": "/api/v1/supplier/alerts",
+          "status": 200,
+          "envelope_ok": true,
+          "business_code": 0,
+          "size": "5017 bytes",
+          "content_type": "application/json"
+        }
+      ],
+      "covered": true
+    },
+    {
+      "id": "1.4.5",
+      "name": "风险预警推送与整改联动处置",
+      "routes": [
+        "/api/v1/supplier/alerts",
+        "/api/v1/supplier/alerts/{alert_id}/dispatch",
+        "/api/v1/alarm/list",
+        "/api/v1/alarm/stats",
+        "/api/v1/alarm/{alarm_id}/dispatch"
+      ],
+      "routes_present": 5,
+      "routes_missing": [],
+      "test_files": [
+        "tests/test_supplier_alert.py",
+        "tests/test_alarm_keyword.py",
+        "tests/test_rectify_alarm_writes.py"
+      ],
+      "test_files_present": 3,
+      "test_files_missing": [],
+      "test_functions": 38,
+      "test_functions_by_file": {
+        "tests/test_supplier_alert.py": 14,
+        "tests/test_alarm_keyword.py": 5,
+        "tests/test_rectify_alarm_writes.py": 19
+      },
+      "live_probes": [
+        {
+          "path": "/api/v1/alarm/stats",
+          "status": 200,
+          "envelope_ok": true,
+          "business_code": 0,
+          "size": "720 bytes",
+          "content_type": "application/json"
+        },
+        {
+          "path": "/api/v1/supplier/alerts",
+          "status": 200,
+          "envelope_ok": true,
+          "business_code": 0,
+          "size": "5017 bytes",
+          "content_type": "application/json"
+        }
+      ],
+      "covered": true
+    },
+    {
+      "id": "1.4.6",
+      "name": "产线设备预测性维护、健康度评分与维护窗口",
+      "routes": [
+        "/api/v1/equipment/list",
+        "/api/v1/equipment/health",
+        "/api/v1/equipment/health/snapshot",
+        "/api/v1/equipment/maintenance/window",
+        "/api/v1/equipment/pdm/overview",
+        "/api/v1/equipment/pdm/ts-summary",
+        "/api/v1/equipment/downtime/summary"
+      ],
+      "routes_present": 7,
+      "routes_missing": [],
+      "test_files": [
+        "tests/test_pdm_api.py",
+        "tests/test_pdm_overview.py",
+        "tests/test_health_api.py",
+        "tests/test_health_score.py",
+        "tests/test_health_daily_etl.py",
+        "tests/test_health_snapshot.py",
+        "tests/test_ts_summary.py",
+        "tests/test_ts_snapshot.py",
+        "tests/test_series_nok.py",
+        "tests/test_equipment_resolver.py"
+      ],
+      "test_files_present": 10,
+      "test_files_missing": [],
+      "test_functions": 69,
+      "test_functions_by_file": {
+        "tests/test_pdm_api.py": 3,
+        "tests/test_pdm_overview.py": 7,
+        "tests/test_health_api.py": 3,
+        "tests/test_health_score.py": 6,
+        "tests/test_health_daily_etl.py": 27,
+        "tests/test_health_snapshot.py": 3,
+        "tests/test_ts_summary.py": 3,
+        "tests/test_ts_snapshot.py": 3,
+        "tests/test_series_nok.py": 7,
+        "tests/test_equipment_resolver.py": 7
+      },
+      "live_probes": [
+        {
+          "path": "/api/v1/equipment/pdm/overview",
+          "status": 200,
+          "envelope_ok": true,
+          "business_code": 0,
+          "size": "16590 bytes",
+          "content_type": "application/json"
+        },
+        {
+          "path": "/api/v1/equipment/pdm/ts-summary?hours=24&anchor=data_end&mode=live",
+          "status": 200,
+          "envelope_ok": true,
+          "business_code": 0,
+          "size": "3193 bytes",
+          "content_type": "application/json"
+        }
+      ],
+      "covered": true
+    },
+    {
+      "id": "1.4.7",
+      "name": "四维根因分析引擎与智能报告建议",
+      "routes": [
+        "/api/v1/qa/ask",
+        "/api/v1/qa/stream",
+        "/api/v1/fmea/list",
+        "/api/v1/alarm/list",
+        "/api/v1/trace/package"
+      ],
+      "routes_present": 5,
+      "routes_missing": [],
+      "test_files": [
+        "tests/test_prompt_contract.py",
+        "tests/test_skills_contract.py",
+        "tests/test_qa_stream_timeline.py",
+        "tests/test_alarm_keyword.py"
+      ],
+      "test_files_present": 4,
+      "test_files_missing": [],
+      "test_functions": 42,
+      "test_functions_by_file": {
+        "tests/test_prompt_contract.py": 3,
+        "tests/test_skills_contract.py": 9,
+        "tests/test_qa_stream_timeline.py": 25,
+        "tests/test_alarm_keyword.py": 5
+      },
+      "live_probes": [
+        {
+          "path": "/api/v1/qa/health",
+          "status": 200,
+          "envelope_ok": true,
+          "business_code": 0,
+          "size": "415 bytes",
+          "content_type": "application/json"
+        },
+        {
+          "path": "/api/v1/qa/suggestions",
+          "status": 200,
+          "envelope_ok": true,
+          "business_code": 0,
+          "size": "1634 bytes",
+          "content_type": "application/json"
+        },
+        {
+          "path": "/api/v1/alarm/stats",
+          "status": 200,
+          "envelope_ok": true,
+          "business_code": 0,
+          "size": "720 bytes",
+          "content_type": "application/json"
+        }
+      ],
+      "covered": true
+    },
+    {
+      "id": "1.4.8",
+      "name": "SPC/CPK 过程质量智能管理",
+      "routes": [
+        "/api/v1/spc/package",
+        "/api/v1/spc/series",
+        "/api/v1/spc/cpk",
+        "/api/v1/spc/events",
+        "/api/v1/spc/limits",
+        "/api/v1/supplier/spc/violations",
+        "/api/v1/tightening/spc"
+      ],
+      "routes_present": 7,
+      "routes_missing": [],
+      "test_files": [
+        "tests/test_capability.py",
+        "tests/test_supplier_spc.py",
+        "tests/test_tightening_spc.py",
+        "tests/test_tightening_api.py",
+        "tests/test_series_nok.py"
+      ],
+      "test_files_present": 5,
+      "test_files_missing": [],
+      "test_functions": 60,
+      "test_functions_by_file": {
+        "tests/test_capability.py": 8,
+        "tests/test_supplier_spc.py": 12,
+        "tests/test_tightening_spc.py": 19,
+        "tests/test_tightening_api.py": 14,
+        "tests/test_series_nok.py": 7
+      },
+      "live_probes": [
+        {
+          "path": "/api/v1/spc/package",
+          "status": 200,
+          "envelope_ok": true,
+          "business_code": 0,
+          "size": "630786 bytes",
+          "content_type": "application/json"
+        }
+      ],
+      "covered": true
+    },
+    {
+      "id": "1.5.1",
+      "name": "协同整改闭环管理（自动生成/分派/跟踪/回流）",
+      "routes": [
+        "/api/v1/rectify",
+        "/api/v1/rectify/list",
+        "/api/v1/rectify/stats",
+        "/api/v1/rectify/{rw_no}",
+        "/api/v1/rectify/{rw_no}/close",
+        "/api/v1/rectify/{rw_no}/verify"
+      ],
+      "routes_present": 6,
+      "routes_missing": [],
+      "test_files": [
+        "tests/test_rectify_alarm_writes.py",
+        "tests/test_inspect_api.py"
+      ],
+      "test_files_present": 2,
+      "test_files_missing": [],
+      "test_functions": 52,
+      "test_functions_by_file": {
+        "tests/test_rectify_alarm_writes.py": 19,
+        "tests/test_inspect_api.py": 33
+      },
+      "live_probes": [
+        {
+          "path": "/api/v1/rectify/stats",
+          "status": 200,
+          "envelope_ok": true,
+          "business_code": 0,
+          "size": "561 bytes",
+          "content_type": "application/json"
+        },
+        {
+          "path": "/api/v1/rectify/list",
+          "status": 200,
+          "envelope_ok": true,
+          "business_code": 0,
+          "size": "8191 bytes",
+          "content_type": "application/json"
+        }
+      ],
+      "covered": true
+    },
+    {
+      "id": "1.5.2",
+      "name": "知识库文档上传、解析、分片与检索",
+      "routes": [
+        "/api/v1/kb/upload",
+        "/api/v1/kb/documents",
+        "/api/v1/kb/documents/{doc_id}/parse",
+        "/api/v1/kb/documents/{doc_id}/chunk",
+        "/api/v1/kb/documents/{doc_id}/preview",
+        "/api/v1/kb/documents/{doc_id}/download",
+        "/api/v1/kb/search"
+      ],
+      "routes_present": 7,
+      "routes_missing": [],
+      "test_files": [
+        "tests/test_attachment.py",
+        "tests/test_routes_contract.py"
+      ],
+      "test_files_present": 2,
+      "test_files_missing": [],
+      "test_functions": 32,
+      "test_functions_by_file": {
+        "tests/test_attachment.py": 23,
+        "tests/test_routes_contract.py": 9
+      },
+      "live_probes": [
+        {
+          "path": "/api/v1/kb/documents",
+          "status": 200,
+          "envelope_ok": true,
+          "business_code": 0,
+          "size": "212 bytes",
+          "content_type": "application/json"
+        },
+        {
+          "path": "/api/v1/kb/search?q=%E6%B6%82%E8%A3%85",
+          "status": 200,
+          "envelope_ok": true,
+          "business_code": 0,
+          "size": "221 bytes",
+          "content_type": "application/json"
+        }
+      ],
+      "covered": true
+    },
+    {
+      "id": "1.5.3",
+      "name": "本体知识图谱与 PFMEA 失效知识库",
+      "routes": [
+        "/api/v1/knowledge/package",
+        "/api/v1/knowledge/ontology",
+        "/api/v1/knowledge/cases",
+        "/api/v1/fmea/list",
+        "/api/v1/fmea/stats",
+        "/api/v1/fmea/extract/jobs"
+      ],
+      "routes_present": 6,
+      "routes_missing": [],
+      "test_files": [
+        "tests/test_stores.py",
+        "tests/test_routes_contract.py"
+      ],
+      "test_files_present": 2,
+      "test_files_missing": [],
+      "test_functions": 15,
+      "test_functions_by_file": {
+        "tests/test_stores.py": 6,
+        "tests/test_routes_contract.py": 9
+      },
+      "live_probes": [
+        {
+          "path": "/api/v1/knowledge/package",
+          "status": 200,
+          "envelope_ok": true,
+          "business_code": 0,
+          "size": "127480 bytes",
+          "content_type": "application/json"
+        },
+        {
+          "path": "/api/v1/fmea/stats",
+          "status": 200,
+          "envelope_ok": true,
+          "business_code": 0,
+          "size": "318 bytes",
+          "content_type": "application/json"
+        }
+      ],
+      "covered": true
+    },
+    {
+      "id": "1.5.4",
+      "name": "知识问答、智能检索与多轮会话",
+      "routes": [
+        "/api/v1/qa/ask",
+        "/api/v1/qa/stream",
+        "/api/v1/qa/suggestions",
+        "/api/v1/qa/health",
+        "/api/v1/conversations",
+        "/api/v1/conversations/{thread_id}",
+        "/api/v1/conversations/{thread_id}/export",
+        "/api/v1/conversations/{thread_id}/trace"
+      ],
+      "routes_present": 8,
+      "routes_missing": [],
+      "test_files": [
+        "tests/test_api_live.py",
+        "tests/test_qa_stream_timeline.py",
+        "tests/test_sse_streaming.py",
+        "tests/test_prompt_contract.py",
+        "tests/test_skills_contract.py",
+        "tests/test_conversation_store.py",
+        "tests/test_conversation_artifacts.py"
+      ],
+      "test_files_present": 7,
+      "test_files_missing": [],
+      "test_functions": 60,
+      "test_functions_by_file": {
+        "tests/test_api_live.py": 8,
+        "tests/test_qa_stream_timeline.py": 25,
+        "tests/test_sse_streaming.py": 4,
+        "tests/test_prompt_contract.py": 3,
+        "tests/test_skills_contract.py": 9,
+        "tests/test_conversation_store.py": 10,
+        "tests/test_conversation_artifacts.py": 1
+      },
+      "live_probes": [
+        {
+          "path": "/api/v1/qa/health",
+          "status": 200,
+          "envelope_ok": true,
+          "business_code": 0,
+          "size": "415 bytes",
+          "content_type": "application/json"
+        },
+        {
+          "path": "/api/v1/qa/suggestions",
+          "status": 200,
+          "envelope_ok": true,
+          "business_code": 0,
+          "size": "1634 bytes",
+          "content_type": "application/json"
+        },
+        {
+          "path": "/api/v1/conversations?page_size=2",
+          "status": 200,
+          "envelope_ok": true,
+          "business_code": 0,
+          "size": "712 bytes",
+          "content_type": "application/json"
+        }
+      ],
+      "covered": true
+    },
+    {
+      "id": "S-1",
+      "name": "问答附件与视觉质检样本/任务",
+      "routes": [
+        "/api/v1/attachments",
+        "/api/v1/attachments/{attachment_id}",
+        "/api/v1/attachments/{attachment_id}/content",
+        "/api/v1/vision/meta",
+        "/api/v1/vision/samples",
+        "/api/v1/vision/tasks"
+      ],
+      "routes_present": 6,
+      "routes_missing": [],
+      "test_files": [
+        "tests/test_attachment.py",
+        "tests/test_vision_blob.py"
+      ],
+      "test_files_present": 2,
+      "test_files_missing": [],
+      "test_functions": 36,
+      "test_functions_by_file": {
+        "tests/test_attachment.py": 23,
+        "tests/test_vision_blob.py": 13
+      },
+      "live_probes": [
+        {
+          "path": "/api/v1/attachments?thread_id=audit-none",
+          "status": 200,
+          "envelope_ok": true,
+          "business_code": 0,
+          "size": "203 bytes",
+          "content_type": "application/json"
+        },
+        {
+          "path": "/api/v1/vision/meta",
+          "status": 200,
+          "envelope_ok": true,
+          "business_code": 0,
+          "size": "1099 bytes",
+          "content_type": "application/json"
+        }
+      ],
+      "covered": true
+    },
+    {
+      "id": "S-2",
+      "name": "认证、会话令牌与权限控制",
+      "routes": [
+        "/api/v1/auth/captcha",
+        "/api/v1/auth/register",
+        "/api/v1/auth/login",
+        "/api/v1/auth/logout",
+        "/api/v1/auth/me"
+      ],
+      "routes_present": 5,
+      "routes_missing": [],
+      "test_files": [
+        "tests/test_auth_api.py",
+        "tests/test_envelope.py",
+        "tests/test_error_taxonomy.py"
+      ],
+      "test_files_present": 3,
+      "test_files_missing": [],
+      "test_functions": 32,
+      "test_functions_by_file": {
+        "tests/test_auth_api.py": 5,
+        "tests/test_envelope.py": 18,
+        "tests/test_error_taxonomy.py": 9
+      },
+      "live_probes": [
+        {
+          "path": "/api/v1/auth/me",
+          "status": 200,
+          "envelope_ok": true,
+          "business_code": 0,
+          "size": "334 bytes",
+          "content_type": "application/json"
+        }
+      ],
+      "covered": true
+    },
+    {
+      "id": "S-3",
+      "name": "系统总览、配置与运行管理",
+      "routes": [
+        "/api/v1/overview/kpi",
+        "/api/v1/usage/requests",
+        "/api/v1/usage/efficiency",
+        "/api/v1/release/regression"
+      ],
+      "routes_present": 4,
+      "routes_missing": [],
+      "test_files": [
+        "tests/test_build_info.py",
+        "tests/test_config_env.py",
+        "tests/test_startup_diagnostics.py",
+        "tests/test_logging_setup.py",
+        "tests/test_locale.py",
+        "tests/test_routes_contract.py"
+      ],
+      "test_files_present": 6,
+      "test_files_missing": [],
+      "test_functions": 56,
+      "test_functions_by_file": {
+        "tests/test_build_info.py": 3,
+        "tests/test_config_env.py": 24,
+        "tests/test_startup_diagnostics.py": 5,
+        "tests/test_logging_setup.py": 5,
+        "tests/test_locale.py": 10,
+        "tests/test_routes_contract.py": 9
+      },
+      "live_probes": [
+        {
+          "path": "/api/v1/overview/kpi",
+          "status": 200,
+          "envelope_ok": true,
+          "business_code": 0,
+          "size": "3289 bytes",
+          "content_type": "application/json"
+        }
+      ],
+      "covered": true
+    },
+    {
+      "id": "S-4",
+      "name": "巡检计划、告警实例与执行调度",
+      "routes": [
+        "/api/v1/inspect/overview",
+        "/api/v1/inspect/plans",
+        "/api/v1/inspect/alarms",
+        "/api/v1/inspect/runs",
+        "/api/v1/inspect/scheduler",
+        "/api/v1/inspect/stats"
+      ],
+      "routes_present": 6,
+      "routes_missing": [],
+      "test_files": [
+        "tests/test_inspect_engine.py",
+        "tests/test_inspect_api.py",
+        "tests/test_inspect_store.py",
+        "tests/test_inspect_scanners.py",
+        "tests/test_inspect_ts_anomaly.py",
+        "tests/test_ts_anomaly.py",
+        "tests/test_alarm_keyword.py"
+      ],
+      "test_files_present": 7,
+      "test_files_missing": [],
+      "test_functions": 152,
+      "test_functions_by_file": {
+        "tests/test_inspect_engine.py": 41,
+        "tests/test_inspect_api.py": 33,
+        "tests/test_inspect_store.py": 28,
+        "tests/test_inspect_scanners.py": 19,
+        "tests/test_inspect_ts_anomaly.py": 8,
+        "tests/test_ts_anomaly.py": 18,
+        "tests/test_alarm_keyword.py": 5
+      },
+      "live_probes": [
+        {
+          "path": "/api/v1/inspect/overview",
+          "status": 200,
+          "envelope_ok": true,
+          "business_code": 0,
+          "size": "1706 bytes",
+          "content_type": "application/json"
+        }
+      ],
+      "covered": true
+    },
+    {
+      "id": "S-5",
+      "name": "拧紧质量分析（SPC/Cpk/曲线/明细）",
+      "routes": [
+        "/api/v1/tightening/filters",
+        "/api/v1/tightening/series",
+        "/api/v1/tightening/cpk",
+        "/api/v1/tightening/spc",
+        "/api/v1/tightening/stats",
+        "/api/v1/tightening/detail"
+      ],
+      "routes_present": 6,
+      "routes_missing": [],
+      "test_files": [
+        "tests/test_tightening_api.py",
+        "tests/test_tightening_spc.py",
+        "tests/test_tightening_truncation.py",
+        "tests/test_series_nok.py"
+      ],
+      "test_files_present": 4,
+      "test_files_missing": [],
+      "test_functions": 47,
+      "test_functions_by_file": {
+        "tests/test_tightening_api.py": 14,
+        "tests/test_tightening_spc.py": 19,
+        "tests/test_tightening_truncation.py": 7,
+        "tests/test_series_nok.py": 7
+      },
+      "live_probes": [
+        {
+          "path": "/api/v1/tightening/filters",
+          "status": 200,
+          "envelope_ok": true,
+          "business_code": 0,
+          "size": "1369 bytes",
+          "content_type": "application/json"
+        }
+      ],
+      "covered": true
+    },
+    {
+      "id": "S-6",
+      "name": "分析报告生成、查看与文件下载",
+      "routes": [
+        "/api/v1/reports",
+        "/api/v1/reports/{report_id}",
+        "/api/v1/reports/{report_id}/download"
+      ],
+      "routes_present": 3,
+      "routes_missing": [],
+      "test_files": [
+        "tests/test_conversation_store.py",
+        "tests/test_routes_contract.py"
+      ],
+      "test_files_present": 2,
+      "test_files_missing": [],
+      "test_functions": 19,
+      "test_functions_by_file": {
+        "tests/test_conversation_store.py": 10,
+        "tests/test_routes_contract.py": 9
+      },
+      "live_probes": [
+        {
+          "path": "/api/v1/reports",
+          "status": 200,
+          "envelope_ok": true,
+          "business_code": 0,
+          "size": "538 bytes",
+          "content_type": "application/json"
+        },
+        {
+          "path": "/api/v1/reports/1/download?fmt=md",
+          "status": 200,
+          "envelope_ok": true,
+          "business_code": null,
+          "size": "8537 bytes",
+          "content_type": "text/markdown; charset=utf-8"
+        }
+      ],
+      "covered": true
+    },
+    {
+      "id": "S-7",
+      "name": "设备时序异常检测与实时扫描",
+      "routes": [
+        "/api/v1/ts/anomalies",
+        "/api/v1/ts/anomaly-rules",
+        "/api/v1/ts/chart",
+        "/api/v1/ts/live/scan",
+        "/api/v1/ts/points",
+        "/api/v1/ts/samples",
+        "/api/v1/ts/sources"
+      ],
+      "routes_present": 7,
+      "routes_missing": [],
+      "test_files": [
+        "tests/test_ts_anomaly.py",
+        "tests/test_ts_live.py",
+        "tests/test_ts_foundation.py",
+        "tests/test_ts_chart.py",
+        "tests/test_inspect_ts_anomaly.py"
+      ],
+      "test_files_present": 5,
+      "test_files_missing": [],
+      "test_functions": 98,
+      "test_functions_by_file": {
+        "tests/test_ts_anomaly.py": 18,
+        "tests/test_ts_live.py": 9,
+        "tests/test_ts_foundation.py": 59,
+        "tests/test_ts_chart.py": 4,
+        "tests/test_inspect_ts_anomaly.py": 8
+      },
+      "live_probes": [
+        {
+          "path": "/api/v1/ts/anomaly-rules",
+          "status": 200,
+          "envelope_ok": true,
+          "business_code": 0,
+          "size": "7686 bytes",
+          "content_type": "application/json"
+        }
+      ],
+      "covered": true
+    },
+    {
+      "id": "S-8",
+      "name": "多数据库兼容与接口契约回归",
+      "routes": [
+        "/api/v1/ping",
+        "/api/v1/datahub/consistency",
+        "/health"
+      ],
+      "routes_present": 3,
+      "routes_missing": [],
+      "test_files": [
+        "tests/test_db_dialect.py",
+        "tests/test_compat_dual.py",
+        "tests/test_sql_params.py",
+        "tests/test_sql_no_revert.py",
+        "tests/test_toolsnet_sql.py",
+        "tests/test_toolsnet_placeholders.py",
+        "tests/test_migrate_dump_load.py",
+        "tests/test_load_dump_standalone.py",
+        "tests/test_stores.py",
+        "tests/test_routes_contract.py"
+      ],
+      "test_files_present": 10,
+      "test_files_missing": [],
+      "test_functions": 127,
+      "test_functions_by_file": {
+        "tests/test_db_dialect.py": 32,
+        "tests/test_compat_dual.py": 20,
+        "tests/test_sql_params.py": 9,
+        "tests/test_sql_no_revert.py": 4,
+        "tests/test_toolsnet_sql.py": 9,
+        "tests/test_toolsnet_placeholders.py": 2,
+        "tests/test_migrate_dump_load.py": 18,
+        "tests/test_load_dump_standalone.py": 18,
+        "tests/test_stores.py": 6,
+        "tests/test_routes_contract.py": 9
+      },
+      "live_probes": [
+        {
+          "path": "/api/v1/ping",
+          "status": 200,
+          "envelope_ok": true,
+          "business_code": 0,
+          "size": "247 bytes",
+          "content_type": "application/json"
+        },
+        {
+          "path": "/api/v1/datahub/consistency",
+          "status": 200,
+          "envelope_ok": true,
+          "business_code": 0,
+          "size": "1077 bytes",
+          "content_type": "application/json"
+        }
+      ],
+      "covered": true
+    }
+  ],
+  "pytest": {
+    "non_slow": {
+      "cmd": "/root/anaconda3/envs/shiyu/bin/python -m pytest -m not slow and not llm and not e2e --disable-warnings",
+      "env": {
+        "JAC_TEST_BASE": "http://127.0.0.1:8012"
+      },
+      "returncode": 0,
+      "seconds": 21.53,
+      "summary_line": "894 passed, 188 deselected, 5 warnings in 21.53s",
+      "passed": 894,
+      "deselected": 188,
+      "warnings": 5
+    },
+    "slow": {
+      "cmd": "/root/anaconda3/envs/shiyu/bin/python -m pytest -m slow --disable-warnings",
+      "env": {
+        "JAC_TEST_BASE": "http://127.0.0.1:8012"
+      },
+      "returncode": 0,
+      "seconds": 29.54,
+      "summary_line": "180 passed, 2 skipped, 900 deselected in 29.54s",
+      "passed": 180,
+      "skipped": 2,
+      "deselected": 900
+    }
+  },
+  "frontend": {
+    "cmd": "cd fronted/jac_poc_web && npm test",
+    "returncode": 0,
+    "seconds": 0.35,
+    "tests": 93,
+    "pass": 93,
+    "fail": 0,
+    "tail": "  ---\n  duration_ms: 0.150171\n  ...\n1..93\n# tests 93\n# suites 0\n# pass 93\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 205.371283"
+  },
+  "e2e_targeted": {
+    "source": "/tmp/e2e_workshop.json",
+    "ok": true,
+    "strict": false,
+    "finished_at": "2026-12-17T06:33:12.362Z",
+    "totals": {
+      "pages_total": 1,
+      "pages_ok": 1,
+      "pages_pending": 0,
+      "pages_fail": 0,
+      "console_errors": 0,
+      "expected_phase_errors": 0,
+      "duration_ms": 10164
+    },
+    "pages": [
+      {
+        "name": "maintenance-workshop-area",
+        "route": "/#/maintenance/workshop?area=%E9%9D%A2%E6%BC%86%E5%96%B7%E6%88%BF%E6%8E%92%E9%A3%8E",
+        "status": "PASS",
+        "console_errors": [],
+        "missing": [],
+        "dom": {
+          "missing": [],
+          "counts": {
+            ".pdm-matrix-cell.active": 1,
+            ".pdm-matrix-cell": 17,
+            ".pdm-risk-table tbody tr": 8,
+            ".pdm-density canvas": 1
+          },
+          "textHit": {
+            "面漆喷房排风": true,
+            "共 14 台设备": true
+          },
+          "textLen": 4279,
+          "title": "产业链协同制造与质量管控平台 · 尊界 S800 POC",
+          "canvases": 1,
+          "blankCanvases": 0,
+          "descLens": [],
+          "route": "#/maintenance/workshop?area=%E9%9D%A2%E6%BC%86%E5%96%B7%E6%88%BF%E6%8E%92%E9%A3%8E",
+          "pageHeight": 1000,
+          "topbar": "涂装工艺设备预测性维护\n车间健康总览"
+        },
+        "ms": 2962,
+        "screenshot": "data/log/regression/e2e/http/maintenance-workshop-area.png"
+      }
+    ]
+  },
+  "smoke_reports": {
+    "ok": true,
+    "base": "http://127.0.0.1:8012",
+    "strict": false,
+    "api_counts": {
+      "PASS": 3,
+      "PENDING": 0,
+      "WARN": 0,
+      "FAIL": 0,
+      "BLOCKED": 0
+    },
+    "negative_counts": {
+      "PASS": 0,
+      "PENDING": 0,
+      "WARN": 0,
+      "FAIL": 0,
+      "BLOCKED": 0
+    },
+    "records": [
+      {
+        "method": "GET",
+        "path": "/api/v1/reports",
+        "summary": "报告列表（标题/类型/生成时间/关联会话/文件大小）",
+        "status": 200,
+        "verdict": "PASS",
+        "note": "OK",
+        "elapsed_ms": 39.2,
+        "code": 0
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/reports/{report_id}",
+        "summary": "报告详情（Markdown 正文 + 元数据）",
+        "status": 200,
+        "verdict": "PASS",
+        "note": "OK",
+        "elapsed_ms": 31.2,
+        "code": 0
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/reports/{report_id}/download",
+        "summary": "下载报告文件（.md / .html）",
+        "status": 200,
+        "verdict": "PASS",
+        "note": "OK（文件下载，不套包络）",
+        "elapsed_ms": 29.5,
+        "code": null
+      }
+    ],
+    "negatives": [],
+    "bursts": [],
+    "slow": [],
+    "checked_at": "2026-12-17 14:35:57"
+  }
+}

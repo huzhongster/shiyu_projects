@@ -1,0 +1,7 @@
+node_modules/
+dist/
+dist_e2e/
+.shots/
+pdf_export/
+.DS_Store
+*.local

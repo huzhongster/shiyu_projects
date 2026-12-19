@@ -1,0 +1,11 @@
+{
+  "paths": 163,
+  "ops": 168,
+  "by_method": {
+    "DELETE": 2,
+    "GET": 129,
+    "PATCH": 3,
+    "POST": 33,
+    "PUT": 1
+  }
+}

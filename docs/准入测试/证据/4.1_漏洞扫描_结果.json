@@ -1,0 +1,469 @@
+{
+  "name": "4.1_漏洞扫描_结果",
+  "generated_at": "2026-12-17 13:00:03",
+  "base": "http://127.0.0.1:8012",
+  "meta": {
+    "base": "http://127.0.0.1:8012",
+    "started_at": "2026-12-17 12:59:36",
+    "python": "3.11.7",
+    "git_commit": "无 git 版本库",
+    "bandit": {
+      "version": "bandit 1.9.4",
+      "raw": "data/log/security/bandit.json",
+      "total": 433,
+      "by_severity": {
+        "MEDIUM": 374,
+        "LOW": 59
+      },
+      "by_rule": {
+        "B104": 2,
+        "B106": 1,
+        "B105": 16,
+        "B110": 31,
+        "B404": 1,
+        "B603": 1,
+        "B608": 371,
+        "B112": 6,
+        "B405": 1,
+        "B314": 1,
+        "B311": 2
+      },
+      "targets": [
+        "core",
+        "services",
+        "routes",
+        "dao",
+        "skills",
+        "server.py"
+      ]
+    },
+    "bandit_triage": {
+      "B104": {
+        "count": 2,
+        "severity": "MEDIUM"
+      },
+      "B106": {
+        "count": 1,
+        "severity": "LOW"
+      },
+      "B105": {
+        "count": 16,
+        "severity": "LOW"
+      },
+      "B110": {
+        "count": 31,
+        "severity": "LOW"
+      },
+      "B404": {
+        "count": 1,
+        "severity": "LOW"
+      },
+      "B603": {
+        "count": 1,
+        "severity": "LOW"
+      },
+      "B608": {
+        "count": 371,
+        "severity": "MEDIUM"
+      },
+      "B112": {
+        "count": 6,
+        "severity": "LOW"
+      },
+      "B405": {
+        "count": 1,
+        "severity": "LOW"
+      },
+      "B314": {
+        "count": 1,
+        "severity": "MEDIUM"
+      },
+      "B311": {
+        "count": 2,
+        "severity": "LOW"
+      }
+    },
+    "pip_audit": {
+      "requirements.txt": {
+        "raw": "data/log/security/pip_audit_requirements.json",
+        "dependencies": 94,
+        "vulnerable_dependencies": 0,
+        "vulnerabilities": 0
+      },
+      "docker/requirements.docker.txt": {
+        "raw": "data/log/security/pip_audit_requirements.docker.json",
+        "dependencies": 91,
+        "vulnerable_dependencies": 1,
+        "vulnerabilities": 76
+      }
+    },
+    "npm_version": "10.8.2",
+    "npm_audit": {
+      "全量依赖": {
+        "raw": "data/log/security/npm_audit_all.json",
+        "advisories": {
+          "info": 0,
+          "low": 0,
+          "moderate": 2,
+          "high": 0,
+          "critical": 1,
+          "total": 3
+        },
+        "packages": {
+          "echarts": {
+            "severity": "moderate",
+            "prod": true,
+            "direct": true,
+            "fixAvailable": {
+              "name": "echarts",
+              "version": "6.1.0",
+              "isSemVerMajor": true
+            }
+          },
+          "esbuild": {
+            "severity": "moderate",
+            "prod": false,
+            "direct": false,
+            "fixAvailable": {
+              "name": "vite",
+              "version": "6.4.6",
+              "isSemVerMajor": true
+            }
+          },
+          "vite": {
+            "severity": "critical",
+            "prod": false,
+            "direct": true,
+            "fixAvailable": {
+              "name": "vite",
+              "version": "6.4.6",
+              "isSemVerMajor": true
+            }
+          }
+        }
+      },
+      "生产依赖（--omit=dev）": {
+        "raw": "data/log/security/npm_audit_prod.json",
+        "advisories": {
+          "info": 0,
+          "low": 0,
+          "moderate": 1,
+          "high": 0,
+          "critical": 0,
+          "total": 1
+        },
+        "packages": {
+          "echarts": {
+            "severity": "moderate",
+            "prod": true,
+            "direct": true,
+            "fixAvailable": {
+              "name": "echarts",
+              "version": "6.1.0",
+              "isSemVerMajor": true
+            }
+          }
+        }
+      }
+    },
+    "secret_scan_hits": [
+      {
+        "file": "start_mysql_docker.sh",
+        "line": "28",
+        "kind": "明文数据库口令",
+        "sample": "PASSWORD=\"CHANGE_ME\""
+      },
+      {
+        "file": ".env.test",
+        "line": "58",
+        "kind": "OpenAI/LLM API Key",
+        "sample": "sk-6b3***"
+      },
+      {
+        "file": ".env",
+        "line": "40",
+        "kind": "OpenAI/LLM API Key",
+        "sample": "sk-6b3***"
+      },
+      {
+        "file": "start_neo4j_docker.sh",
+        "line": "31",
+        "kind": "明文数据库口令",
+        "sample": "PASSWORD=\"CHANGE_ME\""
+      },
+      {
+        "file": ".env.prod",
+        "line": "69",
+        "kind": "OpenAI/LLM API Key",
+        "sample": "sk-OF9***"
+      },
+      {
+        "file": ".env.prod",
+        "line": "79",
+        "kind": "OpenAI/LLM API Key",
+        "sample": "sk-OF9***"
+      },
+      {
+        "file": "out/jac-paint-1.0.0-linux-arm64/.env.prod.example",
+        "line": "85",
+        "kind": "OpenAI/LLM API Key",
+        "sample": "sk-OF9***"
+      },
+      {
+        "file": "out/jac-paint-1.0.0-linux-arm64/.env.prod.example",
+        "line": "93",
+        "kind": "OpenAI/LLM API Key",
+        "sample": "sk-OF9***"
+      },
+      {
+        "file": "docker/.env.prod.example",
+        "line": "85",
+        "kind": "OpenAI/LLM API Key",
+        "sample": "sk-OF9***"
+      },
+      {
+        "file": "docker/.env.prod.example",
+        "line": "93",
+        "kind": "OpenAI/LLM API Key",
+        "sample": "sk-OF9***"
+      }
+    ]
+  },
+  "counts": {
+    "WARN": 9,
+    "PASS": 12,
+    "FAIL": 2
+  },
+  "items": [
+    {
+      "id": "SAST-B608",
+      "title": "bandit B608（MEDIUM × 371）",
+      "method": "SAST / bandit",
+      "target": "core, services, routes, dao, skills, server.py",
+      "status": "WARN",
+      "detail": "371 处；现有 dao 层带写表白名单 + 只读守卫；计划逐步改为 dao.base.assert_table 标识符白名单 + 常量 SQL 模板；示例位置：dao/archive_dao.py:126, dao/archive_dao.py:157, dao/archive_dao.py:179",
+      "category": "SAST",
+      "severity": "MEDIUM"
+    },
+    {
+      "id": "SAST-B110",
+      "title": "bandit B110（LOW × 31）",
+      "method": "SAST / bandit",
+      "target": "core, services, routes, dao, skills, server.py",
+      "status": "PASS",
+      "detail": "31 处；非安全漏洞；示例位置：core/doc_parse.py:323, core/trace.py:34, routes/api_v1/attachment_routes.py:89",
+      "category": "SAST",
+      "severity": "LOW"
+    },
+    {
+      "id": "SAST-B105",
+      "title": "bandit B105（LOW × 16）",
+      "method": "SAST / bandit",
+      "target": "core, services, routes, dao, skills, server.py",
+      "status": "WARN",
+      "detail": "16 处；仅用于本地开发与 Docker 快速启动；生产 .env.prod 通过环境变量注入，缺失时占位符 CHANGE_ME 会显式报错；示例位置：core/chat_runtime.py:99, core/config_manager.py:57, core/config_manager.py:67",
+      "category": "SAST",
+      "severity": "LOW"
+    },
+    {
+      "id": "SAST-B112",
+      "title": "bandit B112（LOW × 6）",
+      "method": "SAST / bandit",
+      "target": "core, services, routes, dao, skills, server.py",
+      "status": "PASS",
+      "detail": "6 处；非安全漏洞；示例位置：services/datahub.py:150, services/health_daily_etl.py:362, services/knowledge.py:204",
+      "category": "SAST",
+      "severity": "LOW"
+    },
+    {
+      "id": "SAST-B104",
+      "title": "bandit B104（MEDIUM × 2）",
+      "method": "SAST / bandit",
+      "target": "core, services, routes, dao, skills, server.py",
+      "status": "PASS",
+      "detail": "2 处；生产通过容器网络策略与 nginx 反向代理限制来源，仅暴露 8080；示例位置：server.py:223, skills/_shared/jac_datasource.py:180",
+      "category": "SAST",
+      "severity": "MEDIUM"
+    },
+    {
+      "id": "SAST-B311",
+      "title": "bandit B311（LOW × 2）",
+      "method": "SAST / bandit",
+      "target": "core, services, routes, dao, skills, server.py",
+      "status": "PASS",
+      "detail": "2 处；不用于口令、令牌、验证码（验证码用 secrets.SystemRandom）；示例位置：skills/_shared/jac_stats.py:335, skills/_shared/selftest.py:162",
+      "category": "SAST",
+      "severity": "LOW"
+    },
+    {
+      "id": "SAST-B106",
+      "title": "bandit B106（LOW × 1）",
+      "method": "SAST / bandit",
+      "target": "core, services, routes, dao, skills, server.py",
+      "status": "PASS",
+      "detail": "1 处；空串兜底，无实际凭据；示例位置：core/baas_config.py:239",
+      "category": "SAST",
+      "severity": "LOW"
+    },
+    {
+      "id": "SAST-B314",
+      "title": "bandit B314（MEDIUM × 1）",
+      "method": "SAST / bandit",
+      "target": "core, services, routes, dao, skills, server.py",
+      "status": "PASS",
+      "detail": "1 处；Python 标准库 ElementTree 默认不展开外部实体；输入来源为 OCR / 标注导出文件；示例位置：services/vision.py:546",
+      "category": "SAST",
+      "severity": "MEDIUM"
+    },
+    {
+      "id": "SAST-B404",
+      "title": "bandit B404（LOW × 1）",
+      "method": "SAST / bandit",
+      "target": "core, services, routes, dao, skills, server.py",
+      "status": "PASS",
+      "detail": "1 处；见 B603；示例位置：core/skill_bridge.py:31",
+      "category": "SAST",
+      "severity": "LOW"
+    },
+    {
+      "id": "SAST-B405",
+      "title": "bandit B405（LOW × 1）",
+      "method": "SAST / bandit",
+      "target": "core, services, routes, dao, skills, server.py",
+      "status": "PASS",
+      "detail": "1 处；同上；示例位置：services/vision.py:28",
+      "category": "SAST",
+      "severity": "LOW"
+    },
+    {
+      "id": "SAST-B603",
+      "title": "bandit B603（LOW × 1）",
+      "method": "SAST / bandit",
+      "target": "core, services, routes, dao, skills, server.py",
+      "status": "PASS",
+      "detail": "1 处；命令为项目内技能脚本入口，参数经列表传递不经过 shell；示例位置：core/skill_bridge.py:285",
+      "category": "SAST",
+      "severity": "LOW"
+    },
+    {
+      "id": "SCA-PIP",
+      "title": "SCA pip-audit：requirements.txt",
+      "method": "SCA / pip-audit",
+      "target": "requirements.txt",
+      "status": "PASS",
+      "detail": "扫描依赖 94 个，已知漏洞 0 条",
+      "category": "SCA",
+      "severity": ""
+    },
+    {
+      "id": "SCA-PIP-DOCKER",
+      "title": "SCA pip-audit：docker/requirements.docker.txt",
+      "method": "SCA / pip-audit",
+      "target": "docker/requirements.docker.txt",
+      "status": "FAIL",
+      "detail": "扫描依赖 91 个，已知漏洞 76 条；涉及：pillow",
+      "category": "SCA",
+      "severity": "HIGH"
+    },
+    {
+      "id": "SCA-NPM-ALL",
+      "title": "SCA npm audit（全量依赖）",
+      "method": "SCA / npm audit",
+      "target": "fronted/jac_poc_web/package.json",
+      "status": "WARN",
+      "detail": "漏洞包 3 个：critical=1 high=0 moderate=2 low=0；仅开发/构建期依赖：esbuild, vite",
+      "category": "SCA",
+      "severity": "MEDIUM"
+    },
+    {
+      "id": "SCA-NPM-PROD",
+      "title": "SCA npm audit（生产依赖（--omit=dev））",
+      "method": "SCA / npm audit",
+      "target": "fronted/jac_poc_web/package.json",
+      "status": "WARN",
+      "detail": "漏洞包 1 个：critical=0 high=0 moderate=1 low=0",
+      "category": "SCA",
+      "severity": "MEDIUM"
+    },
+    {
+      "id": "CFG-SECRET",
+      "title": "仓库密钥硬编码扫描（自研正则）",
+      "method": "配置 / 密钥扫描",
+      "target": "全仓库文本文件（排除 node_modules / dist / tests / docs）",
+      "status": "FAIL",
+      "detail": "命中 10 处：API 密钥明文 8 处、明文口令 2 处；API 密钥位置：.env, .env.prod, .env.test, docker/.env.prod.example, out/jac-paint-1.0.0-linux-arm64/.env.prod.example；明文口令位置：start_mysql_docker.sh, start_neo4j_docker.sh",
+      "category": "CONFIG",
+      "severity": "HIGH"
+    },
+    {
+      "id": "CFG-TLS",
+      "title": "传输层加密（nginx TLS 配置）",
+      "method": "配置核查",
+      "target": "docker/nginx.conf",
+      "status": "WARN",
+      "detail": "nginx 仅配置 listen 8080 明文 HTTP，未启用 ssl_certificate / listen 443 ssl；本项目为单机内网 POC 部署，定级中危：上线前由反代/网关做 TLS 终结并强制跳转 HTTPS",
+      "category": "CONFIG",
+      "severity": "MEDIUM"
+    },
+    {
+      "id": "CFG-CORS",
+      "title": "CORS 跨域策略",
+      "method": "配置核查 + 运行时验证",
+      "target": "server.py / .env.example",
+      "status": "WARN",
+      "detail": "默认 JAC_CORS_ORIGINS=*（.env.example 示例值）；运行时携带 Origin: https://evil.example.com 预检 → access-control-allow-origin=https://evil.example.com",
+      "category": "CONFIG",
+      "severity": "LOW"
+    },
+    {
+      "id": "CFG-DOCS",
+      "title": "接口文档 / 元信息未鉴权暴露面",
+      "method": "配置核查 + 运行时验证",
+      "target": "/docs, /redoc, /openapi.json, /health, /meta",
+      "status": "WARN",
+      "detail": "/docs=200；/redoc=200；/openapi.json=200；/health=200；/meta=200；/docs 与 /openapi.json 无需登录即可访问（内网 POC 可接受，生产建议关闭或加内网限制）",
+      "category": "CONFIG",
+      "severity": "LOW"
+    },
+    {
+      "id": "CFG-USER",
+      "title": "容器运行用户（非 root）",
+      "method": "配置核查",
+      "target": "docker/Dockerfile",
+      "status": "WARN",
+      "detail": "Dockerfile 未声明 USER 指令，容器进程默认以 root 运行（建议补充非 root 用户，并配合只读根文件系统）",
+      "category": "CONFIG",
+      "severity": "MEDIUM"
+    },
+    {
+      "id": "CFG-PIN",
+      "title": "依赖版本钉选（可复现构建）",
+      "method": "配置核查",
+      "target": "requirements.txt",
+      "status": "WARN",
+      "detail": "共 27 条依赖声明，其中 == 钉选 0 条（文档说明使用 >= 以避免影响同机共享 conda 环境）",
+      "category": "CONFIG",
+      "severity": "LOW"
+    },
+    {
+      "id": "CFG-PLACEHOLDER",
+      "title": "生产敏感配置占位符（防误提交明文口令）",
+      "method": "配置核查",
+      "target": "config/**/*.json",
+      "status": "PASS",
+      "detail": "以下生产配置以 CHANGE_ME 占位、需由环境变量注入：config/baas_config.json, config/env/prod/db_config.json, config/env/prod/llm_config.json",
+      "category": "CONFIG",
+      "severity": ""
+    },
+    {
+      "id": "CFG-ENVPERM",
+      "title": ".env 文件权限",
+      "method": "配置核查",
+      "target": ".env*",
+      "status": "PASS",
+      "detail": ".env=0o600；.env.prod=0o600；.env.test=0o644；.env.example=0o644（含生产口令的 .env / .env.prod 均 600，未全开）",
+      "category": "CONFIG",
+      "severity": ""
+    }
+  ]
+}

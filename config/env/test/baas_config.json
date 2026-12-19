@@ -1,0 +1,15 @@
+{
+  "_comment": [
+    "测试环境覆盖层：只放非敏感兜底（mock + 占位符），避免无 env 机器误打真链。",
+    "真实网关凭据写 .env.test 的 JAC_BAAS_*（BASE_URL 要带 /luc/api），shell 环境变量优先。",
+    "本文件可入库。"
+  ],
+  "baas": {
+    "enabled": true,
+    "mode": "mock"
+  },
+  "evidence": {
+    "enabled": true,
+    "auto_compensate": false
+  }
+}

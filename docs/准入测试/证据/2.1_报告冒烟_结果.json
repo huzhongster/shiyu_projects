@@ -1,0 +1,55 @@
+{
+  "ok": true,
+  "base": "http://127.0.0.1:8012",
+  "strict": false,
+  "api_counts": {
+    "PASS": 3,
+    "PENDING": 0,
+    "WARN": 0,
+    "FAIL": 0,
+    "BLOCKED": 0
+  },
+  "negative_counts": {
+    "PASS": 0,
+    "PENDING": 0,
+    "WARN": 0,
+    "FAIL": 0,
+    "BLOCKED": 0
+  },
+  "records": [
+    {
+      "method": "GET",
+      "path": "/api/v1/reports",
+      "summary": "报告列表（标题/类型/生成时间/关联会话/文件大小）",
+      "status": 200,
+      "verdict": "PASS",
+      "note": "OK",
+      "elapsed_ms": 39.2,
+      "code": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reports/{report_id}",
+      "summary": "报告详情（Markdown 正文 + 元数据）",
+      "status": 200,
+      "verdict": "PASS",
+      "note": "OK",
+      "elapsed_ms": 31.2,
+      "code": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reports/{report_id}/download",
+      "summary": "下载报告文件（.md / .html）",
+      "status": 200,
+      "verdict": "PASS",
+      "note": "OK（文件下载，不套包络）",
+      "elapsed_ms": 29.5,
+      "code": null
+    }
+  ],
+  "negatives": [],
+  "bursts": [],
+  "slow": [],
+  "checked_at": "2026-12-17 14:35:57"
+}

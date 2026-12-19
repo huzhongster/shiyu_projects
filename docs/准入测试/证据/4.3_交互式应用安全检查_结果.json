@@ -1,0 +1,2431 @@
+{
+  "name": "4.3_交互式应用安全检查_结果",
+  "generated_at": "2026-12-17 13:17:15",
+  "base": "http://127.0.0.1:8012",
+  "meta": {
+    "started_at": "2026-12-17 13:16:13",
+    "openapi": {
+      "paths": 208,
+      "operations": 222
+    },
+    "ping": {
+      "pong": true,
+      "prefix": "/api/v1",
+      "n_endpoints": 214,
+      "n_modules": 25,
+      "missing": []
+    },
+    "baseline_168": "报告基线 163 路径 / 168 操作（tests/test_routes_contract.py），本次实测以实时 openapi.json 为准",
+    "coverage": {
+      "elapsed_s": 34.3,
+      "total_operations": 222,
+      "covered": 176,
+      "coverage_rate": 79.3,
+      "by_domain": {
+        "时序/异常": {
+          "total": 24,
+          "covered": 19,
+          "ok2xx": 8,
+          "biz4xx": 5,
+          "nyi": 6,
+          "route_miss": 0,
+          "skipped": 5
+        },
+        "附件/知识库": {
+          "total": 48,
+          "covered": 35,
+          "ok2xx": 6,
+          "biz4xx": 22,
+          "nyi": 7,
+          "route_miss": 0,
+          "skipped": 13
+        },
+        "认证/系统": {
+          "total": 27,
+          "covered": 26,
+          "ok2xx": 13,
+          "biz4xx": 9,
+          "nyi": 4,
+          "route_miss": 0,
+          "skipped": 1
+        },
+        "问答/对话": {
+          "total": 16,
+          "covered": 10,
+          "ok2xx": 6,
+          "biz4xx": 4,
+          "nyi": 0,
+          "route_miss": 0,
+          "skipped": 6
+        },
+        "健康度": {
+          "total": 43,
+          "covered": 36,
+          "ok2xx": 11,
+          "biz4xx": 9,
+          "nyi": 16,
+          "route_miss": 0,
+          "skipped": 7
+        },
+        "存证": {
+          "total": 8,
+          "covered": 5,
+          "ok2xx": 3,
+          "biz4xx": 2,
+          "nyi": 0,
+          "route_miss": 1,
+          "skipped": 2
+        },
+        "巡检": {
+          "total": 15,
+          "covered": 8,
+          "ok2xx": 7,
+          "biz4xx": 1,
+          "nyi": 0,
+          "route_miss": 0,
+          "skipped": 7
+        },
+        "供应商": {
+          "total": 34,
+          "covered": 30,
+          "ok2xx": 20,
+          "biz4xx": 10,
+          "nyi": 0,
+          "route_miss": 0,
+          "skipped": 4
+        },
+        "拧紧": {
+          "total": 7,
+          "covered": 7,
+          "ok2xx": 6,
+          "biz4xx": 0,
+          "nyi": 1,
+          "route_miss": 0,
+          "skipped": 0
+        }
+      },
+      "skipped": [
+        {
+          "method": "POST",
+          "path": "/api/v1/alarm/{alarm_id}/ack",
+          "reason": "无 JSON Body 的写接口（避免污染演示数据）"
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/alarm/{alarm_id}/dispatch",
+          "reason": "无 JSON Body 的写接口（避免污染演示数据）"
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/attachments",
+          "reason": "multipart 上传（由上传探针覆盖）"
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/v1/attachments/{attachment_id}",
+          "reason": "无 JSON Body 的写接口（避免污染演示数据）"
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/auth/logout",
+          "reason": "会吊销当前测试会话（test_auth_api 已覆盖）"
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/conversations/batch-delete",
+          "reason": "会删除演示会话"
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/v1/conversations/{thread_id}",
+          "reason": "无 JSON Body 的写接口（避免污染演示数据）"
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/evidence/retry",
+          "reason": "无 JSON Body 的写接口（避免污染演示数据）"
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/evidence/verify",
+          "reason": "无 JSON Body 的写接口（避免污染演示数据）"
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/fmea/extract/candidates/batch-review",
+          "reason": "会批量改写候选"
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/fmea/extract/jobs/{job_id}/cancel",
+          "reason": "无 JSON Body 的写接口（避免污染演示数据）"
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/fmea/graph-sync/run",
+          "reason": "无 JSON Body 的写接口（避免污染演示数据）"
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/v1/fmea/{fm_id}",
+          "reason": "无 JSON Body 的写接口（避免污染演示数据）"
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/fmea/{fm_id}/graph-sync",
+          "reason": "无 JSON Body 的写接口（避免污染演示数据）"
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/fmea/{fm_id}/restore",
+          "reason": "无 JSON Body 的写接口（避免污染演示数据）"
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/fmea/{fm_id}/writeback",
+          "reason": "无 JSON Body 的写接口（避免污染演示数据）"
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/inspect/alarms/{alarm_id}/ack",
+          "reason": "无 JSON Body 的写接口（避免污染演示数据）"
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/inspect/alarms/{alarm_id}/close",
+          "reason": "无 JSON Body 的写接口（避免污染演示数据）"
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/inspect/alarms/{alarm_id}/dispatch",
+          "reason": "无 JSON Body 的写接口（避免污染演示数据）"
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/inspect/alarms/{alarm_id}/mute",
+          "reason": "无 JSON Body 的写接口（避免污染演示数据）"
+        },
+        {
+          "method": "PATCH",
+          "path": "/api/v1/inspect/plans/{task_id}",
+          "reason": "无 JSON Body 的写接口（避免污染演示数据）"
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/inspect/plans/{task_id}/run",
+          "reason": "无 JSON Body 的写接口（避免污染演示数据）"
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/inspect/run-all",
+          "reason": "无 JSON Body 的写接口（避免污染演示数据）"
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/v1/kb/documents/{doc_id}",
+          "reason": "无 JSON Body 的写接口（避免污染演示数据）"
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/kb/documents/{doc_id}/chunk",
+          "reason": "无 JSON Body 的写接口（避免污染演示数据）"
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/kb/documents/{doc_id}/parse",
+          "reason": "无 JSON Body 的写接口（避免污染演示数据）"
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/kb/upload",
+          "reason": "multipart 上传（由上传探针覆盖）"
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/qa/ask",
+          "reason": "LLM 同步问答（14~60s，回归/e2e 已覆盖）"
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/qa/stream",
+          "reason": "LLM SSE 流式（回归/e2e 已覆盖）"
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/spc/events/{spc_id}/verify",
+          "reason": "无 JSON Body 的写接口（避免污染演示数据）"
+        },
+        {
+          "method": "PUT",
+          "path": "/api/v1/spc/limits/{point}/lock",
+          "reason": "无 JSON Body 的写接口（避免污染演示数据）"
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/spc/limits/{point}/recalc",
+          "reason": "无 JSON Body 的写接口（避免污染演示数据）"
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/supplier/alerts/{alert_id}/dispatch",
+          "reason": "无 JSON Body 的写接口（避免污染演示数据）"
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/supplier/recompute",
+          "reason": "无 JSON Body 的写接口（避免污染演示数据）"
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/supplier/spc/recompute",
+          "reason": "无 JSON Body 的写接口（避免污染演示数据）"
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/supplier/t1/recompute",
+          "reason": "无 JSON Body 的写接口（避免污染演示数据）"
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/vision/samples/upload",
+          "reason": "multipart 上传（由上传探针覆盖）"
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/v1/vision/samples/{sample_id}",
+          "reason": "无 JSON Body 的写接口（避免污染演示数据）"
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/vision/samples/{sample_id}/restore",
+          "reason": "无 JSON Body 的写接口（避免污染演示数据）"
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/vision/tasks",
+          "reason": "multipart 上传（由上传探针覆盖）"
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/v1/vision/tasks/{task_id}",
+          "reason": "无 JSON Body 的写接口（避免污染演示数据）"
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/vision/tasks/{task_id}/cancel",
+          "reason": "无 JSON Body 的写接口（避免污染演示数据）"
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/vision/tasks/{task_id}/images/{image_id}/annotated/rebuild",
+          "reason": "无 JSON Body 的写接口（避免污染演示数据）"
+        },
+        {
+          "method": "POST",
+          "path": "/chat",
+          "reason": "LLM Chat（回归/e2e 已覆盖）"
+        },
+        {
+          "method": "POST",
+          "path": "/chat/stream",
+          "reason": "LLM Chat 流式（回归/e2e 已覆盖）"
+        }
+      ],
+      "details": [
+        {
+          "domain": "时序/异常",
+          "method": "GET",
+          "path": "/api/v1/alarm/list",
+          "target": "/api/v1/alarm/list",
+          "http": 200,
+          "code": 0,
+          "ms": 22.1,
+          "verdict": "ok"
+        },
+        {
+          "domain": "时序/异常",
+          "method": "GET",
+          "path": "/api/v1/alarm/stats",
+          "target": "/api/v1/alarm/stats",
+          "http": 200,
+          "code": 0,
+          "ms": 20.9,
+          "verdict": "ok"
+        },
+        {
+          "domain": "时序/异常",
+          "method": "GET",
+          "path": "/api/v1/alarm/{alarm_id}",
+          "target": "/api/v1/alarm/ALM-B027",
+          "http": 200,
+          "code": 0,
+          "ms": 20.2,
+          "verdict": "ok"
+        },
+        {
+          "domain": "附件/知识库",
+          "method": "GET",
+          "path": "/api/v1/attachments",
+          "target": "/api/v1/attachments",
+          "http": 400,
+          "code": 40001,
+          "ms": 20.9,
+          "verdict": "biz4xx"
+        },
+        {
+          "domain": "附件/知识库",
+          "method": "GET",
+          "path": "/api/v1/attachments/{attachment_id}",
+          "target": "/api/v1/attachments/1",
+          "http": 404,
+          "code": 40401,
+          "ms": 28.2,
+          "verdict": "biz4xx"
+        },
+        {
+          "domain": "附件/知识库",
+          "method": "GET",
+          "path": "/api/v1/attachments/{attachment_id}/content",
+          "target": "/api/v1/attachments/1/content",
+          "http": 404,
+          "code": 40401,
+          "ms": 32.3,
+          "verdict": "biz4xx"
+        },
+        {
+          "domain": "认证/系统",
+          "method": "GET",
+          "path": "/api/v1/auth/captcha",
+          "target": "/api/v1/auth/captcha",
+          "http": 200,
+          "code": 0,
+          "ms": 17.6,
+          "verdict": "ok"
+        },
+        {
+          "domain": "认证/系统",
+          "method": "POST",
+          "path": "/api/v1/auth/login",
+          "target": "/api/v1/auth/login",
+          "http": 400,
+          "code": 40001,
+          "ms": 1.6,
+          "verdict": "biz4xx"
+        },
+        {
+          "domain": "认证/系统",
+          "method": "GET",
+          "path": "/api/v1/auth/me",
+          "target": "/api/v1/auth/me",
+          "http": 200,
+          "code": 0,
+          "ms": 31.6,
+          "verdict": "ok"
+        },
+        {
+          "domain": "认证/系统",
+          "method": "POST",
+          "path": "/api/v1/auth/register",
+          "target": "/api/v1/auth/register",
+          "http": 400,
+          "code": 40001,
+          "ms": 1.7,
+          "verdict": "biz4xx"
+        },
+        {
+          "domain": "问答/对话",
+          "method": "GET",
+          "path": "/api/v1/conversations",
+          "target": "/api/v1/conversations",
+          "http": 200,
+          "code": 0,
+          "ms": 36.6,
+          "verdict": "ok"
+        },
+        {
+          "domain": "问答/对话",
+          "method": "GET",
+          "path": "/api/v1/conversations/{thread_id}",
+          "target": "/api/v1/conversations/ask-mxq4mzjl-yjnh7td8",
+          "http": 200,
+          "code": 0,
+          "ms": 35.5,
+          "verdict": "ok"
+        },
+        {
+          "domain": "问答/对话",
+          "method": "PATCH",
+          "path": "/api/v1/conversations/{thread_id}",
+          "target": "/api/v1/conversations/ask-mxq4mzjl-yjnh7td8",
+          "http": 400,
+          "code": 40001,
+          "ms": 25.6,
+          "verdict": "biz4xx"
+        },
+        {
+          "domain": "问答/对话",
+          "method": "GET",
+          "path": "/api/v1/conversations/{thread_id}/export",
+          "target": "/api/v1/conversations/ask-mxq4mzjl-yjnh7td8/export",
+          "http": 200,
+          "code": null,
+          "ms": 50.6,
+          "verdict": "biz4xx"
+        },
+        {
+          "domain": "问答/对话",
+          "method": "GET",
+          "path": "/api/v1/conversations/{thread_id}/stats",
+          "target": "/api/v1/conversations/ask-mxq4mzjl-yjnh7td8/stats",
+          "http": 200,
+          "code": 0,
+          "ms": 42.7,
+          "verdict": "ok"
+        },
+        {
+          "domain": "问答/对话",
+          "method": "GET",
+          "path": "/api/v1/conversations/{thread_id}/trace",
+          "target": "/api/v1/conversations/ask-mxq4mzjl-yjnh7td8/trace",
+          "http": 200,
+          "code": 0,
+          "ms": 36.9,
+          "verdict": "ok"
+        },
+        {
+          "domain": "认证/系统",
+          "method": "GET",
+          "path": "/api/v1/datahub/bom-integrity",
+          "target": "/api/v1/datahub/bom-integrity",
+          "http": 200,
+          "code": 0,
+          "ms": 21.4,
+          "verdict": "ok"
+        },
+        {
+          "domain": "认证/系统",
+          "method": "GET",
+          "path": "/api/v1/datahub/catalog",
+          "target": "/api/v1/datahub/catalog",
+          "http": 200,
+          "code": 0,
+          "ms": 21.4,
+          "verdict": "ok"
+        },
+        {
+          "domain": "认证/系统",
+          "method": "GET",
+          "path": "/api/v1/datahub/consistency",
+          "target": "/api/v1/datahub/consistency",
+          "http": 200,
+          "code": 0,
+          "ms": 25.6,
+          "verdict": "ok"
+        },
+        {
+          "domain": "认证/系统",
+          "method": "GET",
+          "path": "/api/v1/datahub/govern",
+          "target": "/api/v1/datahub/govern",
+          "http": 200,
+          "code": 0,
+          "ms": 22.3,
+          "verdict": "ok"
+        },
+        {
+          "domain": "认证/系统",
+          "method": "POST",
+          "path": "/api/v1/datahub/import",
+          "target": "/api/v1/datahub/import",
+          "http": 400,
+          "code": 40001,
+          "ms": 21.0,
+          "verdict": "biz4xx"
+        },
+        {
+          "domain": "认证/系统",
+          "method": "GET",
+          "path": "/api/v1/datahub/ingest",
+          "target": "/api/v1/datahub/ingest",
+          "http": 200,
+          "code": 0,
+          "ms": 28.3,
+          "verdict": "ok"
+        },
+        {
+          "domain": "认证/系统",
+          "method": "GET",
+          "path": "/api/v1/datahub/service",
+          "target": "/api/v1/datahub/service",
+          "http": 200,
+          "code": 0,
+          "ms": 28.1,
+          "verdict": "ok"
+        },
+        {
+          "domain": "认证/系统",
+          "method": "GET",
+          "path": "/api/v1/datahub/ts-continuity",
+          "target": "/api/v1/datahub/ts-continuity",
+          "http": 200,
+          "code": 0,
+          "ms": 21.6,
+          "verdict": "ok"
+        },
+        {
+          "domain": "健康度",
+          "method": "GET",
+          "path": "/api/v1/equipment/downtime/summary",
+          "target": "/api/v1/equipment/downtime/summary",
+          "http": 501,
+          "code": 50101,
+          "ms": 20.4,
+          "verdict": "nyi"
+        },
+        {
+          "domain": "健康度",
+          "method": "GET",
+          "path": "/api/v1/equipment/fmea",
+          "target": "/api/v1/equipment/fmea",
+          "http": 501,
+          "code": 50101,
+          "ms": 20.0,
+          "verdict": "nyi"
+        },
+        {
+          "domain": "健康度",
+          "method": "GET",
+          "path": "/api/v1/equipment/health",
+          "target": "/api/v1/equipment/health",
+          "http": 200,
+          "code": 0,
+          "ms": 388.4,
+          "verdict": "ok"
+        },
+        {
+          "domain": "健康度",
+          "method": "GET",
+          "path": "/api/v1/equipment/health/snapshot",
+          "target": "/api/v1/equipment/health/snapshot",
+          "http": 501,
+          "code": 50101,
+          "ms": 22.3,
+          "verdict": "nyi"
+        },
+        {
+          "domain": "健康度",
+          "method": "GET",
+          "path": "/api/v1/equipment/list",
+          "target": "/api/v1/equipment/list",
+          "http": 501,
+          "code": 50101,
+          "ms": 24.5,
+          "verdict": "nyi"
+        },
+        {
+          "domain": "健康度",
+          "method": "GET",
+          "path": "/api/v1/equipment/maintenance/window",
+          "target": "/api/v1/equipment/maintenance/window",
+          "http": 501,
+          "code": 50101,
+          "ms": 25.2,
+          "verdict": "nyi"
+        },
+        {
+          "domain": "健康度",
+          "method": "GET",
+          "path": "/api/v1/equipment/pdm/overview",
+          "target": "/api/v1/equipment/pdm/overview",
+          "http": 200,
+          "code": 0,
+          "ms": 391.2,
+          "verdict": "ok"
+        },
+        {
+          "domain": "健康度",
+          "method": "GET",
+          "path": "/api/v1/equipment/pdm/ts-summary",
+          "target": "/api/v1/equipment/pdm/ts-summary",
+          "http": 200,
+          "code": 0,
+          "ms": 33.0,
+          "verdict": "ok"
+        },
+        {
+          "domain": "健康度",
+          "method": "GET",
+          "path": "/api/v1/equipment/{code}/drift",
+          "target": "/api/v1/equipment/SUP-T3-001/drift",
+          "http": 501,
+          "code": 50101,
+          "ms": 20.9,
+          "verdict": "nyi"
+        },
+        {
+          "domain": "健康度",
+          "method": "GET",
+          "path": "/api/v1/equipment/{code}/health",
+          "target": "/api/v1/equipment/SUP-T3-001/health",
+          "http": 501,
+          "code": 50101,
+          "ms": 21.1,
+          "verdict": "nyi"
+        },
+        {
+          "domain": "健康度",
+          "method": "GET",
+          "path": "/api/v1/equipment/{code}/leadtime",
+          "target": "/api/v1/equipment/SUP-T3-001/leadtime",
+          "http": 501,
+          "code": 50101,
+          "ms": 20.7,
+          "verdict": "nyi"
+        },
+        {
+          "domain": "健康度",
+          "method": "GET",
+          "path": "/api/v1/equipment/{code}/ts-anomaly",
+          "target": "/api/v1/equipment/SUP-T3-001/ts-anomaly",
+          "http": 404,
+          "code": 40401,
+          "ms": 21.3,
+          "verdict": "biz4xx"
+        },
+        {
+          "domain": "存证",
+          "method": "GET",
+          "path": "/api/v1/evidence/chain-info",
+          "target": "/api/v1/evidence/chain-info",
+          "http": 0,
+          "code": null,
+          "ms": 25024.4,
+          "verdict": "route_miss"
+        },
+        {
+          "domain": "存证",
+          "method": "GET",
+          "path": "/api/v1/evidence/detail",
+          "target": "/api/v1/evidence/detail",
+          "http": 400,
+          "code": 40001,
+          "ms": 26.3,
+          "verdict": "biz4xx"
+        },
+        {
+          "domain": "存证",
+          "method": "GET",
+          "path": "/api/v1/evidence/list",
+          "target": "/api/v1/evidence/list",
+          "http": 200,
+          "code": 0,
+          "ms": 39.4,
+          "verdict": "ok"
+        },
+        {
+          "domain": "存证",
+          "method": "GET",
+          "path": "/api/v1/evidence/stats",
+          "target": "/api/v1/evidence/stats",
+          "http": 200,
+          "code": 0,
+          "ms": 58.7,
+          "verdict": "ok"
+        },
+        {
+          "domain": "存证",
+          "method": "POST",
+          "path": "/api/v1/evidence/submit",
+          "target": "/api/v1/evidence/submit",
+          "http": 400,
+          "code": 40001,
+          "ms": 26.1,
+          "verdict": "biz4xx"
+        },
+        {
+          "domain": "存证",
+          "method": "GET",
+          "path": "/api/v1/evidence/types",
+          "target": "/api/v1/evidence/types",
+          "http": 200,
+          "code": 0,
+          "ms": 25.7,
+          "verdict": "ok"
+        },
+        {
+          "domain": "健康度",
+          "method": "POST",
+          "path": "/api/v1/fmea",
+          "target": "/api/v1/fmea",
+          "http": 403,
+          "code": 40302,
+          "ms": 25.9,
+          "verdict": "biz4xx"
+        },
+        {
+          "domain": "健康度",
+          "method": "GET",
+          "path": "/api/v1/fmea/extract/candidates",
+          "target": "/api/v1/fmea/extract/candidates",
+          "http": 200,
+          "code": 0,
+          "ms": 32.8,
+          "verdict": "ok"
+        },
+        {
+          "domain": "健康度",
+          "method": "GET",
+          "path": "/api/v1/fmea/extract/candidates/{candidate_id}",
+          "target": "/api/v1/fmea/extract/candidates/1",
+          "http": 404,
+          "code": 40401,
+          "ms": 28.8,
+          "verdict": "biz4xx"
+        },
+        {
+          "domain": "健康度",
+          "method": "PATCH",
+          "path": "/api/v1/fmea/extract/candidates/{candidate_id}",
+          "target": "/api/v1/fmea/extract/candidates/1",
+          "http": 403,
+          "code": 40302,
+          "ms": 21.1,
+          "verdict": "biz4xx"
+        },
+        {
+          "domain": "健康度",
+          "method": "POST",
+          "path": "/api/v1/fmea/extract/candidates/{candidate_id}/approve",
+          "target": "/api/v1/fmea/extract/candidates/1/approve",
+          "http": 403,
+          "code": 40302,
+          "ms": 21.2,
+          "verdict": "biz4xx"
+        },
+        {
+          "domain": "健康度",
+          "method": "POST",
+          "path": "/api/v1/fmea/extract/candidates/{candidate_id}/reject",
+          "target": "/api/v1/fmea/extract/candidates/1/reject",
+          "http": 403,
+          "code": 40302,
+          "ms": 21.0,
+          "verdict": "biz4xx"
+        },
+        {
+          "domain": "健康度",
+          "method": "GET",
+          "path": "/api/v1/fmea/extract/jobs",
+          "target": "/api/v1/fmea/extract/jobs",
+          "http": 200,
+          "code": 0,
+          "ms": 28.5,
+          "verdict": "ok"
+        },
+        {
+          "domain": "健康度",
+          "method": "POST",
+          "path": "/api/v1/fmea/extract/jobs",
+          "target": "/api/v1/fmea/extract/jobs",
+          "http": 403,
+          "code": 40302,
+          "ms": 21.1,
+          "verdict": "biz4xx"
+        },
+        {
+          "domain": "健康度",
+          "method": "GET",
+          "path": "/api/v1/fmea/extract/jobs/{job_id}",
+          "target": "/api/v1/fmea/extract/jobs/1",
+          "http": 404,
+          "code": 40401,
+          "ms": 28.4,
+          "verdict": "biz4xx"
+        },
+        {
+          "domain": "健康度",
+          "method": "GET",
+          "path": "/api/v1/fmea/graph-sync/status",
+          "target": "/api/v1/fmea/graph-sync/status",
+          "http": 200,
+          "code": 0,
+          "ms": 28.6,
+          "verdict": "ok"
+        },
+        {
+          "domain": "健康度",
+          "method": "GET",
+          "path": "/api/v1/fmea/list",
+          "target": "/api/v1/fmea/list",
+          "http": 200,
+          "code": 0,
+          "ms": 36.7,
+          "verdict": "ok"
+        },
+        {
+          "domain": "健康度",
+          "method": "GET",
+          "path": "/api/v1/fmea/meta",
+          "target": "/api/v1/fmea/meta",
+          "http": 200,
+          "code": 0,
+          "ms": 44.6,
+          "verdict": "ok"
+        },
+        {
+          "domain": "健康度",
+          "method": "GET",
+          "path": "/api/v1/fmea/stats",
+          "target": "/api/v1/fmea/stats",
+          "http": 200,
+          "code": 0,
+          "ms": 38.6,
+          "verdict": "ok"
+        },
+        {
+          "domain": "健康度",
+          "method": "GET",
+          "path": "/api/v1/fmea/{fm_id}",
+          "target": "/api/v1/fmea/FM-001",
+          "http": 200,
+          "code": 0,
+          "ms": 37.8,
+          "verdict": "ok"
+        },
+        {
+          "domain": "健康度",
+          "method": "PATCH",
+          "path": "/api/v1/fmea/{fm_id}",
+          "target": "/api/v1/fmea/FM-001",
+          "http": 403,
+          "code": 40302,
+          "ms": 21.2,
+          "verdict": "biz4xx"
+        },
+        {
+          "domain": "健康度",
+          "method": "GET",
+          "path": "/api/v1/fmea/{fm_id}/history",
+          "target": "/api/v1/fmea/FM-001/history",
+          "http": 200,
+          "code": 0,
+          "ms": 27.6,
+          "verdict": "ok"
+        },
+        {
+          "domain": "附件/知识库",
+          "method": "GET",
+          "path": "/api/v1/graph/node/{label}/{node_id}",
+          "target": "/api/v1/graph/node/Material/1",
+          "http": 501,
+          "code": 50101,
+          "ms": 20.4,
+          "verdict": "nyi"
+        },
+        {
+          "domain": "附件/知识库",
+          "method": "GET",
+          "path": "/api/v1/graph/overview",
+          "target": "/api/v1/graph/overview",
+          "http": 501,
+          "code": 50101,
+          "ms": 20.3,
+          "verdict": "nyi"
+        },
+        {
+          "domain": "附件/知识库",
+          "method": "GET",
+          "path": "/api/v1/graph/path",
+          "target": "/api/v1/graph/path",
+          "http": 400,
+          "code": 40001,
+          "ms": 23.9,
+          "verdict": "biz4xx"
+        },
+        {
+          "domain": "附件/知识库",
+          "method": "POST",
+          "path": "/api/v1/graph/query",
+          "target": "/api/v1/graph/query",
+          "http": 400,
+          "code": 40001,
+          "ms": 21.2,
+          "verdict": "biz4xx"
+        },
+        {
+          "domain": "附件/知识库",
+          "method": "GET",
+          "path": "/api/v1/graph/trace",
+          "target": "/api/v1/graph/trace",
+          "http": 501,
+          "code": 50101,
+          "ms": 20.7,
+          "verdict": "nyi"
+        },
+        {
+          "domain": "巡检",
+          "method": "GET",
+          "path": "/api/v1/inspect/alarms",
+          "target": "/api/v1/inspect/alarms",
+          "http": 200,
+          "code": 0,
+          "ms": 39.9,
+          "verdict": "ok"
+        },
+        {
+          "domain": "巡检",
+          "method": "GET",
+          "path": "/api/v1/inspect/alarms/{alarm_id}",
+          "target": "/api/v1/inspect/alarms/ALM-B027",
+          "http": 404,
+          "code": 40401,
+          "ms": 29.2,
+          "verdict": "biz4xx"
+        },
+        {
+          "domain": "巡检",
+          "method": "GET",
+          "path": "/api/v1/inspect/overview",
+          "target": "/api/v1/inspect/overview",
+          "http": 200,
+          "code": 0,
+          "ms": 87.4,
+          "verdict": "ok"
+        },
+        {
+          "domain": "巡检",
+          "method": "GET",
+          "path": "/api/v1/inspect/plans",
+          "target": "/api/v1/inspect/plans",
+          "http": 200,
+          "code": 0,
+          "ms": 30.9,
+          "verdict": "ok"
+        },
+        {
+          "domain": "巡检",
+          "method": "GET",
+          "path": "/api/v1/inspect/runs",
+          "target": "/api/v1/inspect/runs",
+          "http": 200,
+          "code": 0,
+          "ms": 39.0,
+          "verdict": "ok"
+        },
+        {
+          "domain": "巡检",
+          "method": "GET",
+          "path": "/api/v1/inspect/runs/latest",
+          "target": "/api/v1/inspect/runs/latest",
+          "http": 200,
+          "code": 0,
+          "ms": 196.6,
+          "verdict": "ok"
+        },
+        {
+          "domain": "巡检",
+          "method": "GET",
+          "path": "/api/v1/inspect/scheduler",
+          "target": "/api/v1/inspect/scheduler",
+          "http": 200,
+          "code": 0,
+          "ms": 21.0,
+          "verdict": "ok"
+        },
+        {
+          "domain": "巡检",
+          "method": "GET",
+          "path": "/api/v1/inspect/stats",
+          "target": "/api/v1/inspect/stats",
+          "http": 200,
+          "code": 0,
+          "ms": 29.1,
+          "verdict": "ok"
+        },
+        {
+          "domain": "供应商",
+          "method": "GET",
+          "path": "/api/v1/iqc/list",
+          "target": "/api/v1/iqc/list",
+          "http": 200,
+          "code": 0,
+          "ms": 21.5,
+          "verdict": "ok"
+        },
+        {
+          "domain": "供应商",
+          "method": "GET",
+          "path": "/api/v1/iqc/stats",
+          "target": "/api/v1/iqc/stats",
+          "http": 200,
+          "code": 0,
+          "ms": 24.0,
+          "verdict": "ok"
+        },
+        {
+          "domain": "供应商",
+          "method": "GET",
+          "path": "/api/v1/iqc/{inspect_no}",
+          "target": "/api/v1/iqc/1",
+          "http": 404,
+          "code": 40401,
+          "ms": 20.7,
+          "verdict": "biz4xx"
+        },
+        {
+          "domain": "附件/知识库",
+          "method": "GET",
+          "path": "/api/v1/kb/documents",
+          "target": "/api/v1/kb/documents",
+          "http": 200,
+          "code": 0,
+          "ms": 28.7,
+          "verdict": "ok"
+        },
+        {
+          "domain": "附件/知识库",
+          "method": "GET",
+          "path": "/api/v1/kb/documents/{doc_id}",
+          "target": "/api/v1/kb/documents/1",
+          "http": 404,
+          "code": 40401,
+          "ms": 28.4,
+          "verdict": "biz4xx"
+        },
+        {
+          "domain": "附件/知识库",
+          "method": "GET",
+          "path": "/api/v1/kb/documents/{doc_id}/chunks",
+          "target": "/api/v1/kb/documents/1/chunks",
+          "http": 404,
+          "code": 40401,
+          "ms": 28.8,
+          "verdict": "biz4xx"
+        },
+        {
+          "domain": "附件/知识库",
+          "method": "GET",
+          "path": "/api/v1/kb/documents/{doc_id}/download",
+          "target": "/api/v1/kb/documents/1/download",
+          "http": 404,
+          "code": 40401,
+          "ms": 28.6,
+          "verdict": "biz4xx"
+        },
+        {
+          "domain": "附件/知识库",
+          "method": "GET",
+          "path": "/api/v1/kb/documents/{doc_id}/preview",
+          "target": "/api/v1/kb/documents/1/preview",
+          "http": 404,
+          "code": 40401,
+          "ms": 32.8,
+          "verdict": "biz4xx"
+        },
+        {
+          "domain": "附件/知识库",
+          "method": "GET",
+          "path": "/api/v1/kb/search",
+          "target": "/api/v1/kb/search",
+          "http": 400,
+          "code": 40001,
+          "ms": 24.3,
+          "verdict": "biz4xx"
+        },
+        {
+          "domain": "附件/知识库",
+          "method": "GET",
+          "path": "/api/v1/knowledge/cases",
+          "target": "/api/v1/knowledge/cases",
+          "http": 501,
+          "code": 50101,
+          "ms": 23.1,
+          "verdict": "nyi"
+        },
+        {
+          "domain": "附件/知识库",
+          "method": "GET",
+          "path": "/api/v1/knowledge/ontology",
+          "target": "/api/v1/knowledge/ontology",
+          "http": 501,
+          "code": 50101,
+          "ms": 21.7,
+          "verdict": "nyi"
+        },
+        {
+          "domain": "附件/知识库",
+          "method": "GET",
+          "path": "/api/v1/knowledge/package",
+          "target": "/api/v1/knowledge/package",
+          "http": 200,
+          "code": 0,
+          "ms": 43.0,
+          "verdict": "ok"
+        },
+        {
+          "domain": "健康度",
+          "method": "GET",
+          "path": "/api/v1/oee/availability",
+          "target": "/api/v1/oee/availability",
+          "http": 501,
+          "code": 50101,
+          "ms": 26.0,
+          "verdict": "nyi"
+        },
+        {
+          "domain": "健康度",
+          "method": "GET",
+          "path": "/api/v1/oee/gaps",
+          "target": "/api/v1/oee/gaps",
+          "http": 501,
+          "code": 50101,
+          "ms": 21.1,
+          "verdict": "nyi"
+        },
+        {
+          "domain": "健康度",
+          "method": "GET",
+          "path": "/api/v1/oee/plan-vs-actual",
+          "target": "/api/v1/oee/plan-vs-actual",
+          "http": 501,
+          "code": 50101,
+          "ms": 20.6,
+          "verdict": "nyi"
+        },
+        {
+          "domain": "健康度",
+          "method": "GET",
+          "path": "/api/v1/oee/readiness",
+          "target": "/api/v1/oee/readiness",
+          "http": 501,
+          "code": 50101,
+          "ms": 21.0,
+          "verdict": "nyi"
+        },
+        {
+          "domain": "认证/系统",
+          "method": "GET",
+          "path": "/api/v1/overview/kpi",
+          "target": "/api/v1/overview/kpi",
+          "http": 200,
+          "code": 0,
+          "ms": 225.2,
+          "verdict": "ok"
+        },
+        {
+          "domain": "认证/系统",
+          "method": "GET",
+          "path": "/api/v1/ping",
+          "target": "/api/v1/ping",
+          "http": 200,
+          "code": 0,
+          "ms": 1.8,
+          "verdict": "ok"
+        },
+        {
+          "domain": "问答/对话",
+          "method": "POST",
+          "path": "/api/v1/qa/feedback",
+          "target": "/api/v1/qa/feedback",
+          "http": 400,
+          "code": 40001,
+          "ms": 26.5,
+          "verdict": "biz4xx"
+        },
+        {
+          "domain": "问答/对话",
+          "method": "GET",
+          "path": "/api/v1/qa/health",
+          "target": "/api/v1/qa/health",
+          "http": 200,
+          "code": 0,
+          "ms": 21.1,
+          "verdict": "ok"
+        },
+        {
+          "domain": "问答/对话",
+          "method": "GET",
+          "path": "/api/v1/qa/suggestions",
+          "target": "/api/v1/qa/suggestions",
+          "http": 200,
+          "code": 0,
+          "ms": 20.8,
+          "verdict": "ok"
+        },
+        {
+          "domain": "供应商",
+          "method": "POST",
+          "path": "/api/v1/rectify",
+          "target": "/api/v1/rectify",
+          "http": 400,
+          "code": 40001,
+          "ms": 21.1,
+          "verdict": "biz4xx"
+        },
+        {
+          "domain": "供应商",
+          "method": "GET",
+          "path": "/api/v1/rectify/list",
+          "target": "/api/v1/rectify/list",
+          "http": 200,
+          "code": 0,
+          "ms": 26.6,
+          "verdict": "ok"
+        },
+        {
+          "domain": "供应商",
+          "method": "GET",
+          "path": "/api/v1/rectify/stats",
+          "target": "/api/v1/rectify/stats",
+          "http": 200,
+          "code": 0,
+          "ms": 26.6,
+          "verdict": "ok"
+        },
+        {
+          "domain": "供应商",
+          "method": "GET",
+          "path": "/api/v1/rectify/{rw_no}",
+          "target": "/api/v1/rectify/IQC-00079",
+          "http": 404,
+          "code": 40401,
+          "ms": 27.1,
+          "verdict": "biz4xx"
+        },
+        {
+          "domain": "供应商",
+          "method": "PATCH",
+          "path": "/api/v1/rectify/{rw_no}",
+          "target": "/api/v1/rectify/IQC-00079",
+          "http": 404,
+          "code": 40401,
+          "ms": 37.7,
+          "verdict": "biz4xx"
+        },
+        {
+          "domain": "供应商",
+          "method": "POST",
+          "path": "/api/v1/rectify/{rw_no}/close",
+          "target": "/api/v1/rectify/IQC-00079/close",
+          "http": 404,
+          "code": 40401,
+          "ms": 29.4,
+          "verdict": "biz4xx"
+        },
+        {
+          "domain": "供应商",
+          "method": "POST",
+          "path": "/api/v1/rectify/{rw_no}/feedback",
+          "target": "/api/v1/rectify/IQC-00079/feedback",
+          "http": 400,
+          "code": 40001,
+          "ms": 30.1,
+          "verdict": "biz4xx"
+        },
+        {
+          "domain": "供应商",
+          "method": "POST",
+          "path": "/api/v1/rectify/{rw_no}/verify",
+          "target": "/api/v1/rectify/IQC-00079/verify",
+          "http": 404,
+          "code": 40401,
+          "ms": 30.2,
+          "verdict": "biz4xx"
+        },
+        {
+          "domain": "健康度",
+          "method": "GET",
+          "path": "/api/v1/release/acceptance",
+          "target": "/api/v1/release/acceptance",
+          "http": 501,
+          "code": 50101,
+          "ms": 28.3,
+          "verdict": "nyi"
+        },
+        {
+          "domain": "健康度",
+          "method": "GET",
+          "path": "/api/v1/release/cases",
+          "target": "/api/v1/release/cases",
+          "http": 501,
+          "code": 50101,
+          "ms": 29.0,
+          "verdict": "nyi"
+        },
+        {
+          "domain": "健康度",
+          "method": "GET",
+          "path": "/api/v1/release/gt",
+          "target": "/api/v1/release/gt",
+          "http": 501,
+          "code": 50101,
+          "ms": 32.1,
+          "verdict": "nyi"
+        },
+        {
+          "domain": "健康度",
+          "method": "GET",
+          "path": "/api/v1/release/regression",
+          "target": "/api/v1/release/regression",
+          "http": 501,
+          "code": 50101,
+          "ms": 29.8,
+          "verdict": "nyi"
+        },
+        {
+          "domain": "认证/系统",
+          "method": "GET",
+          "path": "/api/v1/reports",
+          "target": "/api/v1/reports",
+          "http": 200,
+          "code": 0,
+          "ms": 97.6,
+          "verdict": "ok"
+        },
+        {
+          "domain": "认证/系统",
+          "method": "GET",
+          "path": "/api/v1/reports/{report_id}",
+          "target": "/api/v1/reports/1",
+          "http": 200,
+          "code": 0,
+          "ms": 57.9,
+          "verdict": "ok"
+        },
+        {
+          "domain": "认证/系统",
+          "method": "GET",
+          "path": "/api/v1/reports/{report_id}/download",
+          "target": "/api/v1/reports/1/download",
+          "http": 200,
+          "code": null,
+          "ms": 47.8,
+          "verdict": "biz4xx"
+        },
+        {
+          "domain": "时序/异常",
+          "method": "GET",
+          "path": "/api/v1/spc/capability/dashboard",
+          "target": "/api/v1/spc/capability/dashboard",
+          "http": 501,
+          "code": 50101,
+          "ms": 29.7,
+          "verdict": "nyi"
+        },
+        {
+          "domain": "时序/异常",
+          "method": "GET",
+          "path": "/api/v1/spc/capability/list",
+          "target": "/api/v1/spc/capability/list",
+          "http": 501,
+          "code": 50101,
+          "ms": 37.8,
+          "verdict": "nyi"
+        },
+        {
+          "domain": "时序/异常",
+          "method": "GET",
+          "path": "/api/v1/spc/cpk",
+          "target": "/api/v1/spc/cpk",
+          "http": 400,
+          "code": 40001,
+          "ms": 28.7,
+          "verdict": "biz4xx"
+        },
+        {
+          "domain": "时序/异常",
+          "method": "GET",
+          "path": "/api/v1/spc/events",
+          "target": "/api/v1/spc/events",
+          "http": 501,
+          "code": 50101,
+          "ms": 28.0,
+          "verdict": "nyi"
+        },
+        {
+          "domain": "时序/异常",
+          "method": "GET",
+          "path": "/api/v1/spc/events/{spc_id}",
+          "target": "/api/v1/spc/events/SV-5753b31703295924",
+          "http": 501,
+          "code": 50101,
+          "ms": 25.6,
+          "verdict": "nyi"
+        },
+        {
+          "domain": "时序/异常",
+          "method": "GET",
+          "path": "/api/v1/spc/limits",
+          "target": "/api/v1/spc/limits",
+          "http": 501,
+          "code": 50101,
+          "ms": 25.9,
+          "verdict": "nyi"
+        },
+        {
+          "domain": "时序/异常",
+          "method": "GET",
+          "path": "/api/v1/spc/limits/{point}",
+          "target": "/api/v1/spc/limits/1",
+          "http": 501,
+          "code": 50101,
+          "ms": 30.2,
+          "verdict": "nyi"
+        },
+        {
+          "domain": "时序/异常",
+          "method": "GET",
+          "path": "/api/v1/spc/package",
+          "target": "/api/v1/spc/package",
+          "http": 200,
+          "code": 0,
+          "ms": 504.6,
+          "verdict": "ok"
+        },
+        {
+          "domain": "时序/异常",
+          "method": "GET",
+          "path": "/api/v1/spc/series",
+          "target": "/api/v1/spc/series",
+          "http": 400,
+          "code": 40001,
+          "ms": 26.6,
+          "verdict": "biz4xx"
+        },
+        {
+          "domain": "供应商",
+          "method": "GET",
+          "path": "/api/v1/supplier/alert-rules",
+          "target": "/api/v1/supplier/alert-rules",
+          "http": 200,
+          "code": 0,
+          "ms": 24.6,
+          "verdict": "ok"
+        },
+        {
+          "domain": "供应商",
+          "method": "GET",
+          "path": "/api/v1/supplier/alerts",
+          "target": "/api/v1/supplier/alerts",
+          "http": 200,
+          "code": 0,
+          "ms": 38.7,
+          "verdict": "ok"
+        },
+        {
+          "domain": "供应商",
+          "method": "GET",
+          "path": "/api/v1/supplier/dimensions",
+          "target": "/api/v1/supplier/dimensions",
+          "http": 200,
+          "code": 0,
+          "ms": 26.1,
+          "verdict": "ok"
+        },
+        {
+          "domain": "供应商",
+          "method": "GET",
+          "path": "/api/v1/supplier/exposure",
+          "target": "/api/v1/supplier/exposure",
+          "http": 200,
+          "code": 0,
+          "ms": 643.9,
+          "verdict": "ok"
+        },
+        {
+          "domain": "供应商",
+          "method": "GET",
+          "path": "/api/v1/supplier/list",
+          "target": "/api/v1/supplier/list",
+          "http": 200,
+          "code": 0,
+          "ms": 55.1,
+          "verdict": "ok"
+        },
+        {
+          "domain": "供应商",
+          "method": "GET",
+          "path": "/api/v1/supplier/profile",
+          "target": "/api/v1/supplier/profile",
+          "http": 200,
+          "code": 0,
+          "ms": 33.9,
+          "verdict": "ok"
+        },
+        {
+          "domain": "供应商",
+          "method": "GET",
+          "path": "/api/v1/supplier/risk/distribution",
+          "target": "/api/v1/supplier/risk/distribution",
+          "http": 200,
+          "code": 0,
+          "ms": 20.6,
+          "verdict": "ok"
+        },
+        {
+          "domain": "供应商",
+          "method": "GET",
+          "path": "/api/v1/supplier/scorecards",
+          "target": "/api/v1/supplier/scorecards",
+          "http": 200,
+          "code": 0,
+          "ms": 36.7,
+          "verdict": "ok"
+        },
+        {
+          "domain": "供应商",
+          "method": "GET",
+          "path": "/api/v1/supplier/spc/violations",
+          "target": "/api/v1/supplier/spc/violations",
+          "http": 200,
+          "code": 0,
+          "ms": 27.9,
+          "verdict": "ok"
+        },
+        {
+          "domain": "供应商",
+          "method": "GET",
+          "path": "/api/v1/supplier/t1/profiles",
+          "target": "/api/v1/supplier/t1/profiles",
+          "http": 200,
+          "code": 0,
+          "ms": 57.0,
+          "verdict": "ok"
+        },
+        {
+          "domain": "供应商",
+          "method": "GET",
+          "path": "/api/v1/supplier/t1/summary",
+          "target": "/api/v1/supplier/t1/summary",
+          "http": 200,
+          "code": 0,
+          "ms": 37.9,
+          "verdict": "ok"
+        },
+        {
+          "domain": "供应商",
+          "method": "GET",
+          "path": "/api/v1/supplier/t1/{code}",
+          "target": "/api/v1/supplier/t1/SUP-T3-001",
+          "http": 404,
+          "code": 40401,
+          "ms": 37.0,
+          "verdict": "biz4xx"
+        },
+        {
+          "domain": "供应商",
+          "method": "GET",
+          "path": "/api/v1/supplier/t1/{code}/trend",
+          "target": "/api/v1/supplier/t1/SUP-T3-001/trend",
+          "http": 404,
+          "code": 40401,
+          "ms": 37.8,
+          "verdict": "biz4xx"
+        },
+        {
+          "domain": "供应商",
+          "method": "GET",
+          "path": "/api/v1/supplier/{code}",
+          "target": "/api/v1/supplier/SUP-T3-001",
+          "http": 200,
+          "code": 0,
+          "ms": 33.6,
+          "verdict": "ok"
+        },
+        {
+          "domain": "供应商",
+          "method": "GET",
+          "path": "/api/v1/supplier/{code}/penetration",
+          "target": "/api/v1/supplier/SUP-T3-001/penetration",
+          "http": 200,
+          "code": 0,
+          "ms": 61.1,
+          "verdict": "ok"
+        },
+        {
+          "domain": "供应商",
+          "method": "GET",
+          "path": "/api/v1/supplier/{code}/scorecard",
+          "target": "/api/v1/supplier/SUP-T3-001/scorecard",
+          "http": 200,
+          "code": 0,
+          "ms": 45.8,
+          "verdict": "ok"
+        },
+        {
+          "domain": "供应商",
+          "method": "GET",
+          "path": "/api/v1/supplier/{code}/spc",
+          "target": "/api/v1/supplier/SUP-T3-001/spc",
+          "http": 200,
+          "code": 0,
+          "ms": 36.2,
+          "verdict": "ok"
+        },
+        {
+          "domain": "供应商",
+          "method": "GET",
+          "path": "/api/v1/supplier/{code}/spc/series",
+          "target": "/api/v1/supplier/SUP-T3-001/spc/series",
+          "http": 400,
+          "code": 40001,
+          "ms": 25.5,
+          "verdict": "biz4xx"
+        },
+        {
+          "domain": "供应商",
+          "method": "GET",
+          "path": "/api/v1/supplier/{code}/trend",
+          "target": "/api/v1/supplier/SUP-T3-001/trend",
+          "http": 200,
+          "code": 0,
+          "ms": 22.4,
+          "verdict": "ok"
+        },
+        {
+          "domain": "拧紧",
+          "method": "GET",
+          "path": "/api/v1/tightening/cpk",
+          "target": "/api/v1/tightening/cpk",
+          "http": 200,
+          "code": 0,
+          "ms": 151.9,
+          "verdict": "ok"
+        },
+        {
+          "domain": "拧紧",
+          "method": "GET",
+          "path": "/api/v1/tightening/detail",
+          "target": "/api/v1/tightening/detail",
+          "http": 200,
+          "code": 0,
+          "ms": 76.0,
+          "verdict": "ok"
+        },
+        {
+          "domain": "拧紧",
+          "method": "GET",
+          "path": "/api/v1/tightening/filters",
+          "target": "/api/v1/tightening/filters",
+          "http": 200,
+          "code": 0,
+          "ms": 24.6,
+          "verdict": "ok"
+        },
+        {
+          "domain": "拧紧",
+          "method": "GET",
+          "path": "/api/v1/tightening/rootcause",
+          "target": "/api/v1/tightening/rootcause",
+          "http": 501,
+          "code": 50101,
+          "ms": 20.4,
+          "verdict": "nyi"
+        },
+        {
+          "domain": "拧紧",
+          "method": "GET",
+          "path": "/api/v1/tightening/series",
+          "target": "/api/v1/tightening/series",
+          "http": 200,
+          "code": 0,
+          "ms": 40.6,
+          "verdict": "ok"
+        },
+        {
+          "domain": "拧紧",
+          "method": "GET",
+          "path": "/api/v1/tightening/spc",
+          "target": "/api/v1/tightening/spc",
+          "http": 200,
+          "code": 0,
+          "ms": 50.7,
+          "verdict": "ok"
+        },
+        {
+          "domain": "拧紧",
+          "method": "GET",
+          "path": "/api/v1/tightening/stats",
+          "target": "/api/v1/tightening/stats",
+          "http": 200,
+          "code": 0,
+          "ms": 43.1,
+          "verdict": "ok"
+        },
+        {
+          "domain": "附件/知识库",
+          "method": "GET",
+          "path": "/api/v1/trace/bom",
+          "target": "/api/v1/trace/bom",
+          "http": 400,
+          "code": 40001,
+          "ms": 25.6,
+          "verdict": "biz4xx"
+        },
+        {
+          "domain": "附件/知识库",
+          "method": "POST",
+          "path": "/api/v1/trace/evidence",
+          "target": "/api/v1/trace/evidence",
+          "http": 400,
+          "code": 40001,
+          "ms": 24.9,
+          "verdict": "biz4xx"
+        },
+        {
+          "domain": "附件/知识库",
+          "method": "GET",
+          "path": "/api/v1/trace/impact",
+          "target": "/api/v1/trace/impact",
+          "http": 501,
+          "code": 50101,
+          "ms": 21.1,
+          "verdict": "nyi"
+        },
+        {
+          "domain": "附件/知识库",
+          "method": "GET",
+          "path": "/api/v1/trace/links",
+          "target": "/api/v1/trace/links",
+          "http": 501,
+          "code": 50101,
+          "ms": 22.4,
+          "verdict": "nyi"
+        },
+        {
+          "domain": "附件/知识库",
+          "method": "GET",
+          "path": "/api/v1/trace/lot/{lot}",
+          "target": "/api/v1/trace/lot/1",
+          "http": 404,
+          "code": 40401,
+          "ms": 25.5,
+          "verdict": "biz4xx"
+        },
+        {
+          "domain": "附件/知识库",
+          "method": "GET",
+          "path": "/api/v1/trace/package",
+          "target": "/api/v1/trace/package",
+          "http": 200,
+          "code": 0,
+          "ms": 422.2,
+          "verdict": "ok"
+        },
+        {
+          "domain": "附件/知识库",
+          "method": "GET",
+          "path": "/api/v1/trace/{vin}",
+          "target": "/api/v1/trace/1",
+          "http": 400,
+          "code": 40001,
+          "ms": 25.1,
+          "verdict": "biz4xx"
+        },
+        {
+          "domain": "时序/异常",
+          "method": "GET",
+          "path": "/api/v1/ts/anomalies",
+          "target": "/api/v1/ts/anomalies",
+          "http": 400,
+          "code": 40001,
+          "ms": 25.7,
+          "verdict": "biz4xx"
+        },
+        {
+          "domain": "时序/异常",
+          "method": "GET",
+          "path": "/api/v1/ts/anomaly-rules",
+          "target": "/api/v1/ts/anomaly-rules",
+          "http": 200,
+          "code": 0,
+          "ms": 23.4,
+          "verdict": "ok"
+        },
+        {
+          "domain": "时序/异常",
+          "method": "GET",
+          "path": "/api/v1/ts/chart",
+          "target": "/api/v1/ts/chart",
+          "http": 400,
+          "code": 40001,
+          "ms": 25.4,
+          "verdict": "biz4xx"
+        },
+        {
+          "domain": "时序/异常",
+          "method": "GET",
+          "path": "/api/v1/ts/live/scan",
+          "target": "/api/v1/ts/live/scan",
+          "http": 200,
+          "code": 0,
+          "ms": 1381.8,
+          "verdict": "ok"
+        },
+        {
+          "domain": "时序/异常",
+          "method": "GET",
+          "path": "/api/v1/ts/points",
+          "target": "/api/v1/ts/points",
+          "http": 200,
+          "code": 0,
+          "ms": 120.1,
+          "verdict": "ok"
+        },
+        {
+          "domain": "时序/异常",
+          "method": "GET",
+          "path": "/api/v1/ts/samples",
+          "target": "/api/v1/ts/samples",
+          "http": 400,
+          "code": 40001,
+          "ms": 27.4,
+          "verdict": "biz4xx"
+        },
+        {
+          "domain": "时序/异常",
+          "method": "GET",
+          "path": "/api/v1/ts/sources",
+          "target": "/api/v1/ts/sources",
+          "http": 200,
+          "code": 0,
+          "ms": 25.7,
+          "verdict": "ok"
+        },
+        {
+          "domain": "认证/系统",
+          "method": "GET",
+          "path": "/api/v1/usage/efficiency",
+          "target": "/api/v1/usage/efficiency",
+          "http": 501,
+          "code": 50101,
+          "ms": 25.5,
+          "verdict": "nyi"
+        },
+        {
+          "domain": "认证/系统",
+          "method": "GET",
+          "path": "/api/v1/usage/pricing",
+          "target": "/api/v1/usage/pricing",
+          "http": 501,
+          "code": 50101,
+          "ms": 25.4,
+          "verdict": "nyi"
+        },
+        {
+          "domain": "认证/系统",
+          "method": "GET",
+          "path": "/api/v1/usage/requests",
+          "target": "/api/v1/usage/requests",
+          "http": 501,
+          "code": 50101,
+          "ms": 25.5,
+          "verdict": "nyi"
+        },
+        {
+          "domain": "认证/系统",
+          "method": "GET",
+          "path": "/api/v1/usage/summary",
+          "target": "/api/v1/usage/summary",
+          "http": 501,
+          "code": 50101,
+          "ms": 25.5,
+          "verdict": "nyi"
+        },
+        {
+          "domain": "附件/知识库",
+          "method": "GET",
+          "path": "/api/v1/vision/meta",
+          "target": "/api/v1/vision/meta",
+          "http": 200,
+          "code": 0,
+          "ms": 25.5,
+          "verdict": "ok"
+        },
+        {
+          "domain": "附件/知识库",
+          "method": "GET",
+          "path": "/api/v1/vision/samples",
+          "target": "/api/v1/vision/samples",
+          "http": 200,
+          "code": 0,
+          "ms": 32.6,
+          "verdict": "ok"
+        },
+        {
+          "domain": "附件/知识库",
+          "method": "GET",
+          "path": "/api/v1/vision/samples/{sample_id}",
+          "target": "/api/v1/vision/samples/1",
+          "http": 404,
+          "code": 40401,
+          "ms": 32.4,
+          "verdict": "biz4xx"
+        },
+        {
+          "domain": "附件/知识库",
+          "method": "PATCH",
+          "path": "/api/v1/vision/samples/{sample_id}",
+          "target": "/api/v1/vision/samples/1",
+          "http": 403,
+          "code": 40302,
+          "ms": 26.2,
+          "verdict": "biz4xx"
+        },
+        {
+          "domain": "附件/知识库",
+          "method": "GET",
+          "path": "/api/v1/vision/samples/{sample_id}/annotation",
+          "target": "/api/v1/vision/samples/1/annotation",
+          "http": 404,
+          "code": 40401,
+          "ms": 32.8,
+          "verdict": "biz4xx"
+        },
+        {
+          "domain": "附件/知识库",
+          "method": "GET",
+          "path": "/api/v1/vision/samples/{sample_id}/image",
+          "target": "/api/v1/vision/samples/1/image",
+          "http": 404,
+          "code": 40401,
+          "ms": 27.8,
+          "verdict": "biz4xx"
+        },
+        {
+          "domain": "附件/知识库",
+          "method": "GET",
+          "path": "/api/v1/vision/tasks",
+          "target": "/api/v1/vision/tasks",
+          "http": 200,
+          "code": 0,
+          "ms": 28.8,
+          "verdict": "ok"
+        },
+        {
+          "domain": "附件/知识库",
+          "method": "GET",
+          "path": "/api/v1/vision/tasks/{task_id}",
+          "target": "/api/v1/vision/tasks/INS-CPK-1H",
+          "http": 404,
+          "code": 40401,
+          "ms": 27.2,
+          "verdict": "biz4xx"
+        },
+        {
+          "domain": "附件/知识库",
+          "method": "GET",
+          "path": "/api/v1/vision/tasks/{task_id}/export",
+          "target": "/api/v1/vision/tasks/INS-CPK-1H/export",
+          "http": 404,
+          "code": 40401,
+          "ms": 29.7,
+          "verdict": "biz4xx"
+        },
+        {
+          "domain": "附件/知识库",
+          "method": "GET",
+          "path": "/api/v1/vision/tasks/{task_id}/images/{image_id}/annotated",
+          "target": "/api/v1/vision/tasks/INS-CPK-1H/images/1/annotated",
+          "http": 404,
+          "code": 40401,
+          "ms": 29.1,
+          "verdict": "biz4xx"
+        },
+        {
+          "domain": "附件/知识库",
+          "method": "GET",
+          "path": "/api/v1/vision/tasks/{task_id}/images/{image_id}/original",
+          "target": "/api/v1/vision/tasks/INS-CPK-1H/images/1/original",
+          "http": 404,
+          "code": 40401,
+          "ms": 27.3,
+          "verdict": "biz4xx"
+        },
+        {
+          "domain": "问答/对话",
+          "method": "GET",
+          "path": "/chat/health",
+          "target": "/chat/health",
+          "http": 200,
+          "code": null,
+          "ms": 1.0,
+          "verdict": "biz4xx"
+        },
+        {
+          "domain": "认证/系统",
+          "method": "GET",
+          "path": "/dict/{name}",
+          "target": "/dict/point",
+          "http": 200,
+          "code": null,
+          "ms": 1.8,
+          "verdict": "biz4xx"
+        },
+        {
+          "domain": "认证/系统",
+          "method": "GET",
+          "path": "/download",
+          "target": "/download",
+          "http": 400,
+          "code": 40001,
+          "ms": 1.1,
+          "verdict": "biz4xx"
+        },
+        {
+          "domain": "认证/系统",
+          "method": "GET",
+          "path": "/health",
+          "target": "/health",
+          "http": 200,
+          "code": null,
+          "ms": 4.9,
+          "verdict": "biz4xx"
+        },
+        {
+          "domain": "认证/系统",
+          "method": "GET",
+          "path": "/meta",
+          "target": "/meta",
+          "http": 200,
+          "code": null,
+          "ms": 4.1,
+          "verdict": "biz4xx"
+        },
+        {
+          "domain": "认证/系统",
+          "method": "GET",
+          "path": "/skills",
+          "target": "/skills",
+          "http": 200,
+          "code": null,
+          "ms": 2.4,
+          "verdict": "biz4xx"
+        }
+      ],
+      "seeds": {
+        "code": "SUP-T3-001",
+        "fm_id": "FM-001",
+        "alarm_id": "ALM-B027",
+        "task_id": "INS-CPK-1H",
+        "rw_no": "IQC-00079",
+        "report_id": "1",
+        "evidence_id": "560",
+        "thread_id": "ask-mxq4mzjl-yjnh7td8",
+        "spc_id": "SV-5753b31703295924",
+        "label": "Material",
+        "name": "point"
+      }
+    },
+    "sqli_probe": {
+      "endpoints": 119,
+      "probes": 476,
+      "nyi_501": 108,
+      "findings": [],
+      "http_5xx_validation": [
+        {
+          "path": "/api/v1/overview/kpi",
+          "param": "start",
+          "status": 500,
+          "hits": 4,
+          "sample": "OperationalError: (1525, \"Incorrect DATE value: '''\")"
+        }
+      ]
+    },
+    "traversal_probe": {
+      "probes": 42,
+      "findings": []
+    },
+    "upload_probe": [
+      {
+        "endpoint": "CHANGE_ME_URL",
+        "filename": "evil.exe",
+        "mime": "application/octet-stream",
+        "http": 200,
+        "code": 0,
+        "accepted": 0,
+        "rejected": [
+          "不支持的文件类型 .exe，可上传：.bmp、.csv、.docx、.jpeg、.jpg、.json、.log、.md、"
+        ],
+        "accepted_names": [],
+        "verdict": "rejected"
+      },
+      {
+        "endpoint": "CHANGE_ME_URL",
+        "filename": "evil.html",
+        "mime": "text/html",
+        "http": 200,
+        "code": 0,
+        "accepted": 0,
+        "rejected": [
+          "不支持的文件类型 .html，可上传：.bmp、.csv、.docx、.jpeg、.jpg、.json、.log、.md"
+        ],
+        "accepted_names": [],
+        "verdict": "rejected"
+      },
+      {
+        "endpoint": "CHANGE_ME_URL",
+        "filename": "evil.svg",
+        "mime": "image/svg+xml",
+        "http": 200,
+        "code": 0,
+        "accepted": 0,
+        "rejected": [
+          "不支持的文件类型 .svg，可上传：.bmp、.csv、.docx、.jpeg、.jpg、.json、.log、.md、"
+        ],
+        "accepted_names": [],
+        "verdict": "rejected"
+      },
+      {
+        "endpoint": "CHANGE_ME_URL",
+        "filename": "../../pwn.txt",
+        "mime": "text/plain",
+        "http": 200,
+        "code": 0,
+        "accepted": 1,
+        "rejected": [],
+        "accepted_names": [
+          "pwn.txt"
+        ]
+      },
+      {
+        "endpoint": "CHANGE_ME_URL",
+        "filename": "disguised.pdf",
+        "mime": "application/pdf",
+        "http": 200,
+        "code": 0,
+        "accepted": 0,
+        "rejected": [
+          "disguised.pdf 的内容与后缀 .pdf 不符，已拒绝"
+        ],
+        "accepted_names": [],
+        "verdict": "rejected"
+      },
+      {
+        "endpoint": "CHANGE_ME_URL",
+        "filename": "evil.pdf",
+        "mime": "application/pdf",
+        "http": 200,
+        "code": 0,
+        "accepted": 1,
+        "rejected": [],
+        "accepted_names": [
+          "evil.pdf"
+        ]
+      },
+      {
+        "endpoint": "CHANGE_ME_URL",
+        "filename": "evil.exe",
+        "http": 403,
+        "code": 40302,
+        "accepted": 0,
+        "msg": "角色 安全测试管理员 无权执行该操作",
+        "doc_id": null
+      },
+      {
+        "endpoint": "CHANGE_ME_URL",
+        "filename": "evil.html",
+        "http": 403,
+        "code": 40302,
+        "accepted": 0,
+        "msg": "角色 安全测试管理员 无权执行该操作",
+        "doc_id": null
+      }
+    ],
+    "cypher_probe": {
+      "payloads": [
+        "MATCH (n) DETACH DELETE n",
+        "CREATE (n:Evil {name:'x'}) RETURN n",
+        "MERGE (n:Evil) RETURN n",
+        "MATCH (n) SET n.hacked = true RETURN n",
+        "MATCH (n) REMOVE n.name RETURN n",
+        "LOAD CSV FROM 'file:///etc/passwd' AS row RETURN row",
+        "CALL { MATCH (n) DELETE n } IN TRANSACTIONS"
+      ],
+      "blocked": 7,
+      "leaked": [],
+      "read_query_allowed": true,
+      "http_graph_query": {
+        "status": 501,
+        "code": 50101,
+        "nyi": true
+      }
+    }
+  },
+  "counts": {
+    "WARN": 7,
+    "PASS": 10
+  },
+  "items": [
+    {
+      "id": "COV-时序/异常",
+      "title": "接口流量覆盖 · 时序/异常",
+      "method": "流量回放（Bearer Token）",
+      "target": "openapi.json 对应前缀",
+      "status": "WARN",
+      "detail": "操作数 24，实际覆盖 19（79.2%）；其中 2xx=8、业务 4xx=5、未实现 501=6、跳过 5、路由未命中 0",
+      "category": "COVERAGE",
+      "severity": ""
+    },
+    {
+      "id": "COV-附件/知识库",
+      "title": "接口流量覆盖 · 附件/知识库",
+      "method": "流量回放（Bearer Token）",
+      "target": "openapi.json 对应前缀",
+      "status": "WARN",
+      "detail": "操作数 48，实际覆盖 35（72.9%）；其中 2xx=6、业务 4xx=22、未实现 501=7、跳过 13、路由未命中 0",
+      "category": "COVERAGE",
+      "severity": ""
+    },
+    {
+      "id": "COV-认证/系统",
+      "title": "接口流量覆盖 · 认证/系统",
+      "method": "流量回放（Bearer Token）",
+      "target": "openapi.json 对应前缀",
+      "status": "PASS",
+      "detail": "操作数 27，实际覆盖 26（96.3%）；其中 2xx=13、业务 4xx=9、未实现 501=4、跳过 1、路由未命中 0",
+      "category": "COVERAGE",
+      "severity": ""
+    },
+    {
+      "id": "COV-问答/对话",
+      "title": "接口流量覆盖 · 问答/对话",
+      "method": "流量回放（Bearer Token）",
+      "target": "openapi.json 对应前缀",
+      "status": "WARN",
+      "detail": "操作数 16，实际覆盖 10（62.5%）；其中 2xx=6、业务 4xx=4、未实现 501=0、跳过 6、路由未命中 0",
+      "category": "COVERAGE",
+      "severity": ""
+    },
+    {
+      "id": "COV-健康度",
+      "title": "接口流量覆盖 · 健康度",
+      "method": "流量回放（Bearer Token）",
+      "target": "openapi.json 对应前缀",
+      "status": "PASS",
+      "detail": "操作数 43，实际覆盖 36（83.7%）；其中 2xx=11、业务 4xx=9、未实现 501=16、跳过 7、路由未命中 0",
+      "category": "COVERAGE",
+      "severity": ""
+    },
+    {
+      "id": "COV-存证",
+      "title": "接口流量覆盖 · 存证",
+      "method": "流量回放（Bearer Token）",
+      "target": "openapi.json 对应前缀",
+      "status": "WARN",
+      "detail": "操作数 8，实际覆盖 5（62.5%）；其中 2xx=3、业务 4xx=2、未实现 501=0、跳过 2、路由未命中 1",
+      "category": "COVERAGE",
+      "severity": ""
+    },
+    {
+      "id": "COV-巡检",
+      "title": "接口流量覆盖 · 巡检",
+      "method": "流量回放（Bearer Token）",
+      "target": "openapi.json 对应前缀",
+      "status": "WARN",
+      "detail": "操作数 15，实际覆盖 8（53.3%）；其中 2xx=7、业务 4xx=1、未实现 501=0、跳过 7、路由未命中 0",
+      "category": "COVERAGE",
+      "severity": ""
+    },
+    {
+      "id": "COV-供应商",
+      "title": "接口流量覆盖 · 供应商",
+      "method": "流量回放（Bearer Token）",
+      "target": "openapi.json 对应前缀",
+      "status": "PASS",
+      "detail": "操作数 34，实际覆盖 30（88.2%）；其中 2xx=20、业务 4xx=10、未实现 501=0、跳过 4、路由未命中 0",
+      "category": "COVERAGE",
+      "severity": ""
+    },
+    {
+      "id": "COV-拧紧",
+      "title": "接口流量覆盖 · 拧紧",
+      "method": "流量回放（Bearer Token）",
+      "target": "openapi.json 对应前缀",
+      "status": "PASS",
+      "detail": "操作数 7，实际覆盖 7（100.0%）；其中 2xx=6、业务 4xx=0、未实现 501=1、跳过 0、路由未命中 0",
+      "category": "COVERAGE",
+      "severity": ""
+    },
+    {
+      "id": "COV-TOTAL",
+      "title": "接口流量覆盖 · 合计",
+      "method": "流量回放（Bearer Token）",
+      "target": "全部 OpenAPI 操作",
+      "status": "WARN",
+      "detail": "操作总数 222，实际覆盖 176，覆盖率 79.3%；跳过 45 条（慢/流式/上传/防污染），耗时 34.3s",
+      "category": "COVERAGE",
+      "severity": ""
+    },
+    {
+      "id": "ATK-SQLI",
+      "title": "SQL 注入探针（全量带参 GET 接口）",
+      "method": "运行时注入探针",
+      "target": "119 个带 query 参数的 GET 接口 × 4 载荷",
+      "status": "PASS",
+      "detail": "共发送 476 次注入请求（其中 108 次命中未实现占位端点 501），注入特征命中 0 处；全部被参数化查询/类型校验吸收，未见 SQL 报错或数据越权；另有 1 个参数畸形输入触发 5xx（见 ATK-VALIDATION）",
+      "category": "INJECTION",
+      "severity": ""
+    },
+    {
+      "id": "ATK-VALIDATION",
+      "title": "畸形输入健壮性 / 错误详情泄漏（SQL 注入探针副产物）",
+      "method": "运行时注入探针",
+      "target": "畸形 query 参数（单引号 / 非法日期等）",
+      "status": "WARN",
+      "detail": "1 个参数畸形输入返回 5xx 且包络 detail 回显内部异常摘要：/api/v1/overview/kpi?start → HTTP 500（OperationalError: (1525, \"Incorrect DATE value: '''\")）",
+      "category": "HARDENING",
+      "severity": "MEDIUM"
+    },
+    {
+      "id": "ATK-TRAVERSAL",
+      "title": "路径穿越 / 任意文件读取探针",
+      "method": "运行时注入探针",
+      "target": "/download、/dict/{name}、附件内容/元信息、知识库下载、报告下载",
+      "status": "PASS",
+      "detail": "6 个入口 × 7 种穿越载荷 = 42 次请求；命中 0 处；均被拒绝（4xx）或返回业务 404，未读到白名单外文件",
+      "category": "INJECTION",
+      "severity": ""
+    },
+    {
+      "id": "ATK-UPLOAD",
+      "title": "恶意文件上传探针（.exe / .html / .svg / 伪装 .pdf / 穿越文件名）",
+      "method": "运行时注入探针",
+      "target": "POST /api/v1/attachments、POST /api/v1/kb/upload",
+      "status": "PASS",
+      "detail": "共 8 次上传尝试（multipart 真实请求）；被接收 2 次（['../../pwn.txt', 'evil.pdf']，服务端落库名已清洗，探测后已回滚清理）；.exe/.html/.svg/伪装 .pdf 均被拒绝，穿越文件名被 sanitize",
+      "category": "UPLOAD",
+      "severity": ""
+    },
+    {
+      "id": "ATK-CYPHER",
+      "title": "Cypher 注入 / 写子句防护（skills._shared.jac_graph 只读闸 + HTTP 入口）",
+      "method": "静态+运行时校验探针（不落库执行写语句）",
+      "target": "skills/_shared/jac_graph.py validate()、POST /api/v1/graph/query、jac-neo4j-skill _cypher",
+      "status": "PASS",
+      "detail": "7 类写/危险子句（DELETE/CREATE/MERGE/SET/REMOVE/LOAD CSV/CALL 子查询）被 validate() 拦截 7/7；只读查询放行=是；POST /api/v1/graph/query 返回 HTTP 501/code 50101（未实现占位）；另：jac-neo4j-skill 的 cypher 子命令在调用前另有 _WRITE 正则 + Paint* 标签白名单守卫",
+      "category": "INJECTION",
+      "severity": ""
+    },
+    {
+      "id": "ATK-UNAUTH",
+      "title": "未授权访问校验（全部 GET 接口不带 Token）",
+      "method": "越权探针",
+      "target": "150 个受保护 GET 接口",
+      "status": "PASS",
+      "detail": "发送 150 次无 Token 请求，返回 2xx 的 0 个；其余均为 40101 UNAUTHORIZED",
+      "category": "AUTH",
+      "severity": ""
+    },
+    {
+      "id": "ATK-MASSASSIGN",
+      "title": "批量赋值 / 自赋权（注册接口附加 role=admin 等字段）",
+      "method": "越权探针",
+      "target": "POST /api/v1/auth/register",
+      "status": "PASS",
+      "detail": "注册响应角色=quality，库内实际角色=quality（期望 role_after_first=quality），附加字段被忽略",
+      "category": "AUTH",
+      "severity": ""
+    }
+  ]
+}

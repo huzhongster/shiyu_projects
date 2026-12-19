@@ -1,0 +1,3814 @@
+{
+  "started_at": "2026-12-17T13:26:39",
+  "frontend": "http://127.0.0.1:5174",
+  "api_base": "CHANGE_ME_URL",
+  "runs": 5,
+  "cache_state": "浏览器每次加载禁用缓存（Network.setCacheDisabled）；服务端预热后",
+  "viewport": {
+    "width": 1680,
+    "height": 1000
+  },
+  "pages": [
+    {
+      "name": "overview",
+      "route": "/overview",
+      "key_selector": ".ov-stat",
+      "is_key": true,
+      "ok": true,
+      "ok_runs": 5,
+      "runs": [
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 1028.0,
+          "ttfb_ms": 2.2,
+          "dom_ms": 172.9,
+          "load_ms": 181.8,
+          "full_ms": 1028.0,
+          "api_count": 7,
+          "api_max_ms": 269.3,
+          "api_slowest": "/api/v1/overview/kpi",
+          "api_errors": [],
+          "run": 1,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 1015.8,
+          "ttfb_ms": 2.2,
+          "dom_ms": 166.3,
+          "load_ms": 174.1,
+          "full_ms": 1015.8,
+          "api_count": 7,
+          "api_max_ms": 251.3,
+          "api_slowest": "/api/v1/overview/kpi",
+          "api_errors": [],
+          "run": 2,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 1021.6,
+          "ttfb_ms": 3.7,
+          "dom_ms": 172.6,
+          "load_ms": 175.4,
+          "full_ms": 1021.6,
+          "api_count": 7,
+          "api_max_ms": 260.3,
+          "api_slowest": "/api/v1/overview/kpi",
+          "api_errors": [],
+          "run": 3,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 1015.4,
+          "ttfb_ms": 2.4,
+          "dom_ms": 180.7,
+          "load_ms": 190.1,
+          "full_ms": 1015.4,
+          "api_count": 7,
+          "api_max_ms": 264.2,
+          "api_slowest": "/api/v1/overview/kpi",
+          "api_errors": [],
+          "run": 4,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 1035.2,
+          "ttfb_ms": 2.2,
+          "dom_ms": 186.6,
+          "load_ms": 192.1,
+          "full_ms": 1035.2,
+          "api_count": 7,
+          "api_max_ms": 304.4,
+          "api_slowest": "/api/v1/overview/kpi",
+          "api_errors": [],
+          "run": 5,
+          "attempts": 1
+        }
+      ],
+      "stats": {
+        "full": {
+          "avg": 1023.2,
+          "p95": 1033.8,
+          "min": 1015.4,
+          "max": 1035.2
+        },
+        "ttfb": {
+          "avg": 2.5,
+          "p95": 3.4,
+          "min": 2.2,
+          "max": 3.7
+        },
+        "load": {
+          "avg": 182.7,
+          "p95": 191.7,
+          "min": 174.1,
+          "max": 192.1
+        }
+      },
+      "missing": []
+    },
+    {
+      "name": "datahub-ingest",
+      "route": "/datahub/ingest",
+      "key_selector": "table.tbl tbody tr",
+      "is_key": false,
+      "ok": true,
+      "ok_runs": 5,
+      "runs": [
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 373.4,
+          "ttfb_ms": 2.3,
+          "dom_ms": 149.9,
+          "load_ms": 159.7,
+          "full_ms": 373.4,
+          "api_count": 4,
+          "api_max_ms": 76.5,
+          "api_slowest": "/api/v1/auth/me",
+          "api_errors": [],
+          "run": 1,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 386.9,
+          "ttfb_ms": 2.1,
+          "dom_ms": 158.6,
+          "load_ms": 170.2,
+          "full_ms": 386.9,
+          "api_count": 4,
+          "api_max_ms": 83.5,
+          "api_slowest": "/api/v1/auth/me",
+          "api_errors": [],
+          "run": 2,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 378.7,
+          "ttfb_ms": 1.8,
+          "dom_ms": 157.9,
+          "load_ms": 165.4,
+          "full_ms": 378.7,
+          "api_count": 4,
+          "api_max_ms": 67.0,
+          "api_slowest": "/api/v1/inspect/stats",
+          "api_errors": [],
+          "run": 3,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 317.5,
+          "ttfb_ms": 2.4,
+          "dom_ms": 182.4,
+          "load_ms": 187.5,
+          "full_ms": 317.5,
+          "api_count": 4,
+          "api_max_ms": 63.5,
+          "api_slowest": "/api/v1/inspect/stats",
+          "api_errors": [],
+          "run": 4,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 296.2,
+          "ttfb_ms": 2.2,
+          "dom_ms": 158.8,
+          "load_ms": 165.4,
+          "full_ms": 296.2,
+          "api_count": 4,
+          "api_max_ms": 81.9,
+          "api_slowest": "/api/v1/inspect/stats",
+          "api_errors": [],
+          "run": 5,
+          "attempts": 1
+        }
+      ],
+      "stats": {
+        "full": {
+          "avg": 350.5,
+          "p95": 385.3,
+          "min": 296.2,
+          "max": 386.9
+        },
+        "ttfb": {
+          "avg": 2.2,
+          "p95": 2.4,
+          "min": 1.8,
+          "max": 2.4
+        },
+        "load": {
+          "avg": 169.6,
+          "p95": 184.0,
+          "min": 159.7,
+          "max": 187.5
+        }
+      },
+      "missing": []
+    },
+    {
+      "name": "datahub-govern",
+      "route": "/datahub/govern",
+      "key_selector": "table.tbl tbody tr",
+      "is_key": false,
+      "ok": true,
+      "ok_runs": 5,
+      "runs": [
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 338.1,
+          "ttfb_ms": 2.5,
+          "dom_ms": 177.8,
+          "load_ms": 181.9,
+          "full_ms": 338.1,
+          "api_count": 4,
+          "api_max_ms": 62.5,
+          "api_slowest": "/api/v1/alarm/list",
+          "api_errors": [],
+          "run": 1,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 373.6,
+          "ttfb_ms": 1.7,
+          "dom_ms": 144.0,
+          "load_ms": 147.8,
+          "full_ms": 373.6,
+          "api_count": 4,
+          "api_max_ms": 74.4,
+          "api_slowest": "/api/v1/alarm/list",
+          "api_errors": [],
+          "run": 2,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 391.8,
+          "ttfb_ms": 2.4,
+          "dom_ms": 166.2,
+          "load_ms": 176.1,
+          "full_ms": 391.8,
+          "api_count": 4,
+          "api_max_ms": 74.9,
+          "api_slowest": "/api/v1/auth/me",
+          "api_errors": [],
+          "run": 3,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 398.9,
+          "ttfb_ms": 2.0,
+          "dom_ms": 172.1,
+          "load_ms": 178.7,
+          "full_ms": 398.9,
+          "api_count": 4,
+          "api_max_ms": 77.0,
+          "api_slowest": "/api/v1/auth/me",
+          "api_errors": [],
+          "run": 4,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 399.2,
+          "ttfb_ms": 2.4,
+          "dom_ms": 172.0,
+          "load_ms": 176.4,
+          "full_ms": 399.2,
+          "api_count": 4,
+          "api_max_ms": 76.8,
+          "api_slowest": "/api/v1/alarm/list",
+          "api_errors": [],
+          "run": 5,
+          "attempts": 1
+        }
+      ],
+      "stats": {
+        "full": {
+          "avg": 380.3,
+          "p95": 399.1,
+          "min": 338.1,
+          "max": 399.2
+        },
+        "ttfb": {
+          "avg": 2.2,
+          "p95": 2.5,
+          "min": 1.7,
+          "max": 2.5
+        },
+        "load": {
+          "avg": 172.2,
+          "p95": 181.3,
+          "min": 147.8,
+          "max": 181.9
+        }
+      },
+      "missing": []
+    },
+    {
+      "name": "datahub-service",
+      "route": "/datahub/service",
+      "key_selector": "table.tbl tbody tr",
+      "is_key": false,
+      "ok": true,
+      "ok_runs": 5,
+      "runs": [
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 383.2,
+          "ttfb_ms": 1.9,
+          "dom_ms": 157.0,
+          "load_ms": 164.2,
+          "full_ms": 383.2,
+          "api_count": 4,
+          "api_max_ms": 81.3,
+          "api_slowest": "/api/v1/auth/me",
+          "api_errors": [],
+          "run": 1,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 406.8,
+          "ttfb_ms": 2.3,
+          "dom_ms": 181.0,
+          "load_ms": 185.2,
+          "full_ms": 406.8,
+          "api_count": 4,
+          "api_max_ms": 96.8,
+          "api_slowest": "/api/v1/inspect/stats",
+          "api_errors": [],
+          "run": 2,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 315.9,
+          "ttfb_ms": 2.2,
+          "dom_ms": 169.5,
+          "load_ms": 180.5,
+          "full_ms": 315.9,
+          "api_count": 4,
+          "api_max_ms": 58.7,
+          "api_slowest": "/api/v1/auth/me",
+          "api_errors": [],
+          "run": 3,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 416.2,
+          "ttfb_ms": 3.4,
+          "dom_ms": 183.3,
+          "load_ms": 187.9,
+          "full_ms": 416.2,
+          "api_count": 4,
+          "api_max_ms": 72.9,
+          "api_slowest": "/api/v1/datahub/service",
+          "api_errors": [],
+          "run": 4,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 385.5,
+          "ttfb_ms": 2.3,
+          "dom_ms": 160.8,
+          "load_ms": 165.8,
+          "full_ms": 385.5,
+          "api_count": 4,
+          "api_max_ms": 80.1,
+          "api_slowest": "/api/v1/auth/me",
+          "api_errors": [],
+          "run": 5,
+          "attempts": 1
+        }
+      ],
+      "stats": {
+        "full": {
+          "avg": 381.5,
+          "p95": 414.3,
+          "min": 315.9,
+          "max": 416.2
+        },
+        "ttfb": {
+          "avg": 2.4,
+          "p95": 3.2,
+          "min": 1.9,
+          "max": 3.4
+        },
+        "load": {
+          "avg": 176.7,
+          "p95": 187.4,
+          "min": 164.2,
+          "max": 187.9
+        }
+      },
+      "missing": []
+    },
+    {
+      "name": "spc-chart",
+      "route": "/spc/chart",
+      "key_selector": ".chart canvas",
+      "is_key": true,
+      "ok": true,
+      "ok_runs": 5,
+      "runs": [
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 993.0,
+          "ttfb_ms": 2.2,
+          "dom_ms": 167.8,
+          "load_ms": 172.7,
+          "full_ms": 993.0,
+          "api_count": 7,
+          "api_max_ms": 234.4,
+          "api_slowest": "/api/v1/overview/kpi",
+          "api_errors": [],
+          "run": 1,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 1013.9,
+          "ttfb_ms": 2.3,
+          "dom_ms": 182.0,
+          "load_ms": 186.3,
+          "full_ms": 1013.9,
+          "api_count": 7,
+          "api_max_ms": 234.5,
+          "api_slowest": "/api/v1/overview/kpi",
+          "api_errors": [],
+          "run": 2,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 982.5,
+          "ttfb_ms": 2.3,
+          "dom_ms": 157.9,
+          "load_ms": 162.1,
+          "full_ms": 982.5,
+          "api_count": 7,
+          "api_max_ms": 232.1,
+          "api_slowest": "/api/v1/overview/kpi",
+          "api_errors": [],
+          "run": 3,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 993.2,
+          "ttfb_ms": 2.3,
+          "dom_ms": 158.6,
+          "load_ms": 162.2,
+          "full_ms": 993.2,
+          "api_count": 7,
+          "api_max_ms": 221.0,
+          "api_slowest": "/api/v1/overview/kpi",
+          "api_errors": [],
+          "run": 4,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 992.3,
+          "ttfb_ms": 2.4,
+          "dom_ms": 154.4,
+          "load_ms": 157.7,
+          "full_ms": 992.3,
+          "api_count": 7,
+          "api_max_ms": 229.1,
+          "api_slowest": "/api/v1/overview/kpi",
+          "api_errors": [],
+          "run": 5,
+          "attempts": 1
+        }
+      ],
+      "stats": {
+        "full": {
+          "avg": 995.0,
+          "p95": 1009.8,
+          "min": 982.5,
+          "max": 1013.9
+        },
+        "ttfb": {
+          "avg": 2.3,
+          "p95": 2.4,
+          "min": 2.2,
+          "max": 2.4
+        },
+        "load": {
+          "avg": 168.2,
+          "p95": 183.6,
+          "min": 157.7,
+          "max": 186.3
+        }
+      },
+      "missing": []
+    },
+    {
+      "name": "spc-alarm3",
+      "route": "/spc/alarm3",
+      "key_selector": "table.tbl tbody tr",
+      "is_key": false,
+      "ok": true,
+      "ok_runs": 5,
+      "runs": [
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 1012.8,
+          "ttfb_ms": 4.1,
+          "dom_ms": 169.8,
+          "load_ms": 180.3,
+          "full_ms": 1012.8,
+          "api_count": 7,
+          "api_max_ms": 254.3,
+          "api_slowest": "/api/v1/overview/kpi",
+          "api_errors": [],
+          "run": 1,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 986.9,
+          "ttfb_ms": 2.4,
+          "dom_ms": 143.9,
+          "load_ms": 146.3,
+          "full_ms": 986.9,
+          "api_count": 7,
+          "api_max_ms": 274.6,
+          "api_slowest": "/api/v1/overview/kpi",
+          "api_errors": [],
+          "run": 2,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 1003.0,
+          "ttfb_ms": 2.1,
+          "dom_ms": 174.6,
+          "load_ms": 181.0,
+          "full_ms": 1003.0,
+          "api_count": 7,
+          "api_max_ms": 275.6,
+          "api_slowest": "/api/v1/overview/kpi",
+          "api_errors": [],
+          "run": 3,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 1013.4,
+          "ttfb_ms": 2.4,
+          "dom_ms": 173.1,
+          "load_ms": 177.1,
+          "full_ms": 1013.4,
+          "api_count": 7,
+          "api_max_ms": 233.0,
+          "api_slowest": "/api/v1/overview/kpi",
+          "api_errors": [],
+          "run": 4,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 1138.0,
+          "ttfb_ms": 7.6,
+          "dom_ms": 297.8,
+          "load_ms": 302.6,
+          "full_ms": 1138.0,
+          "api_count": 7,
+          "api_max_ms": 305.7,
+          "api_slowest": "/api/v1/overview/kpi",
+          "api_errors": [],
+          "run": 5,
+          "attempts": 1
+        }
+      ],
+      "stats": {
+        "full": {
+          "avg": 1030.8,
+          "p95": 1113.1,
+          "min": 986.9,
+          "max": 1138.0
+        },
+        "ttfb": {
+          "avg": 3.7,
+          "p95": 6.9,
+          "min": 2.1,
+          "max": 7.6
+        },
+        "load": {
+          "avg": 197.5,
+          "p95": 278.3,
+          "min": 146.3,
+          "max": 302.6
+        }
+      },
+      "missing": []
+    },
+    {
+      "name": "spc-report",
+      "route": "/spc/report",
+      "key_selector": ".desc-box",
+      "is_key": false,
+      "ok": true,
+      "ok_runs": 5,
+      "runs": [
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 1008.1,
+          "ttfb_ms": 3.1,
+          "dom_ms": 181.5,
+          "load_ms": 188.9,
+          "full_ms": 1008.1,
+          "api_count": 7,
+          "api_max_ms": 241.7,
+          "api_slowest": "/api/v1/overview/kpi",
+          "api_errors": [],
+          "run": 1,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 1035.7,
+          "ttfb_ms": 2.4,
+          "dom_ms": 193.5,
+          "load_ms": 198.3,
+          "full_ms": 1035.7,
+          "api_count": 7,
+          "api_max_ms": 228.8,
+          "api_slowest": "/api/v1/overview/kpi",
+          "api_errors": [],
+          "run": 2,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 1018.1,
+          "ttfb_ms": 3.0,
+          "dom_ms": 183.1,
+          "load_ms": 186.2,
+          "full_ms": 1018.1,
+          "api_count": 7,
+          "api_max_ms": 274.7,
+          "api_slowest": "/api/v1/overview/kpi",
+          "api_errors": [],
+          "run": 3,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 994.4,
+          "ttfb_ms": 3.0,
+          "dom_ms": 163.5,
+          "load_ms": 166.6,
+          "full_ms": 994.4,
+          "api_count": 7,
+          "api_max_ms": 249.4,
+          "api_slowest": "/api/v1/overview/kpi",
+          "api_errors": [],
+          "run": 4,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 1005.2,
+          "ttfb_ms": 3.1,
+          "dom_ms": 176.0,
+          "load_ms": 181.8,
+          "full_ms": 1005.2,
+          "api_count": 7,
+          "api_max_ms": 264.8,
+          "api_slowest": "/api/v1/overview/kpi",
+          "api_errors": [],
+          "run": 5,
+          "attempts": 1
+        }
+      ],
+      "stats": {
+        "full": {
+          "avg": 1012.3,
+          "p95": 1032.2,
+          "min": 994.4,
+          "max": 1035.7
+        },
+        "ttfb": {
+          "avg": 2.9,
+          "p95": 3.1,
+          "min": 2.4,
+          "max": 3.1
+        },
+        "load": {
+          "avg": 184.4,
+          "p95": 196.4,
+          "min": 166.6,
+          "max": 198.3
+        }
+      },
+      "missing": []
+    },
+    {
+      "name": "tightening-realtime",
+      "route": "/tightening/realtime",
+      "key_selector": ".chart canvas",
+      "is_key": true,
+      "ok": true,
+      "ok_runs": 5,
+      "runs": [
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 543.6,
+          "ttfb_ms": 2.5,
+          "dom_ms": 166.7,
+          "load_ms": 170.3,
+          "full_ms": 543.6,
+          "api_count": 5,
+          "api_max_ms": 74.3,
+          "api_slowest": "/api/v1/alarm/list",
+          "api_errors": [],
+          "run": 1,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 553.5,
+          "ttfb_ms": 2.3,
+          "dom_ms": 198.2,
+          "load_ms": 201.9,
+          "full_ms": 553.5,
+          "api_count": 5,
+          "api_max_ms": 86.1,
+          "api_slowest": "/api/v1/inspect/stats",
+          "api_errors": [],
+          "run": 2,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 549.0,
+          "ttfb_ms": 4.1,
+          "dom_ms": 204.4,
+          "load_ms": 213.1,
+          "full_ms": 549.0,
+          "api_count": 5,
+          "api_max_ms": 69.3,
+          "api_slowest": "/api/v1/inspect/stats",
+          "api_errors": [],
+          "run": 3,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 509.4,
+          "ttfb_ms": 2.5,
+          "dom_ms": 156.8,
+          "load_ms": 160.8,
+          "full_ms": 509.4,
+          "api_count": 5,
+          "api_max_ms": 78.2,
+          "api_slowest": "/api/v1/auth/me",
+          "api_errors": [],
+          "run": 4,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 511.6,
+          "ttfb_ms": 2.5,
+          "dom_ms": 164.8,
+          "load_ms": 168.7,
+          "full_ms": 511.6,
+          "api_count": 5,
+          "api_max_ms": 74.4,
+          "api_slowest": "/api/v1/auth/me",
+          "api_errors": [],
+          "run": 5,
+          "attempts": 1
+        }
+      ],
+      "stats": {
+        "full": {
+          "avg": 533.4,
+          "p95": 552.6,
+          "min": 509.4,
+          "max": 553.5
+        },
+        "ttfb": {
+          "avg": 2.8,
+          "p95": 3.8,
+          "min": 2.3,
+          "max": 4.1
+        },
+        "load": {
+          "avg": 183.0,
+          "p95": 210.9,
+          "min": 160.8,
+          "max": 213.1
+        }
+      },
+      "missing": []
+    },
+    {
+      "name": "tightening-cpk",
+      "route": "/tightening/cpk",
+      "key_selector": ".chart canvas",
+      "is_key": true,
+      "ok": true,
+      "ok_runs": 5,
+      "runs": [
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 1046.2,
+          "ttfb_ms": 3.1,
+          "dom_ms": 193.9,
+          "load_ms": 197.7,
+          "full_ms": 1046.2,
+          "api_count": 6,
+          "api_max_ms": 115.1,
+          "api_slowest": "/api/v1/tightening/spc?serial=A6830172&metric=torque&hours=24&status=all",
+          "api_errors": [],
+          "run": 1,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 659.4,
+          "ttfb_ms": 2.6,
+          "dom_ms": 194.1,
+          "load_ms": 212.0,
+          "full_ms": 659.4,
+          "api_count": 6,
+          "api_max_ms": 99.9,
+          "api_slowest": "/api/v1/auth/me",
+          "api_errors": [],
+          "run": 2,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 572.2,
+          "ttfb_ms": 2.4,
+          "dom_ms": 175.3,
+          "load_ms": 184.6,
+          "full_ms": 572.2,
+          "api_count": 6,
+          "api_max_ms": 82.9,
+          "api_slowest": "/api/v1/auth/me",
+          "api_errors": [],
+          "run": 3,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 538.7,
+          "ttfb_ms": 2.3,
+          "dom_ms": 182.9,
+          "load_ms": 186.4,
+          "full_ms": 538.7,
+          "api_count": 6,
+          "api_max_ms": 88.2,
+          "api_slowest": "/api/v1/inspect/stats",
+          "api_errors": [],
+          "run": 4,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 534.6,
+          "ttfb_ms": 2.4,
+          "dom_ms": 154.1,
+          "load_ms": 157.0,
+          "full_ms": 534.6,
+          "api_count": 6,
+          "api_max_ms": 74.7,
+          "api_slowest": "/api/v1/auth/me",
+          "api_errors": [],
+          "run": 5,
+          "attempts": 1
+        }
+      ],
+      "stats": {
+        "full": {
+          "avg": 670.2,
+          "p95": 968.8,
+          "min": 534.6,
+          "max": 1046.2
+        },
+        "ttfb": {
+          "avg": 2.6,
+          "p95": 3.0,
+          "min": 2.3,
+          "max": 3.1
+        },
+        "load": {
+          "avg": 187.5,
+          "p95": 209.1,
+          "min": 157.0,
+          "max": 212.0
+        }
+      },
+      "missing": []
+    },
+    {
+      "name": "tightening-stats",
+      "route": "/tightening/stats",
+      "key_selector": "table.tbl tbody tr",
+      "is_key": false,
+      "ok": true,
+      "ok_runs": 5,
+      "runs": [
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 322.0,
+          "ttfb_ms": 3.4,
+          "dom_ms": 172.0,
+          "load_ms": 175.5,
+          "full_ms": 366.0,
+          "api_count": 5,
+          "api_max_ms": 80.2,
+          "api_slowest": "/api/v1/auth/me",
+          "api_errors": [],
+          "run": 1,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 299.2,
+          "ttfb_ms": 2.4,
+          "dom_ms": 161.2,
+          "load_ms": 172.6,
+          "full_ms": 326.2,
+          "api_count": 5,
+          "api_max_ms": 71.6,
+          "api_slowest": "/api/v1/alarm/list",
+          "api_errors": [],
+          "run": 2,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 319.7,
+          "ttfb_ms": 2.3,
+          "dom_ms": 169.1,
+          "load_ms": 176.7,
+          "full_ms": 354.3,
+          "api_count": 5,
+          "api_max_ms": 78.2,
+          "api_slowest": "/api/v1/auth/me",
+          "api_errors": [],
+          "run": 3,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 305.1,
+          "ttfb_ms": 3.5,
+          "dom_ms": 171.6,
+          "load_ms": 178.0,
+          "full_ms": 339.2,
+          "api_count": 5,
+          "api_max_ms": 67.5,
+          "api_slowest": "/api/v1/inspect/stats",
+          "api_errors": [],
+          "run": 4,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 315.9,
+          "ttfb_ms": 5.0,
+          "dom_ms": 175.1,
+          "load_ms": 178.8,
+          "full_ms": 347.3,
+          "api_count": 5,
+          "api_max_ms": 75.3,
+          "api_slowest": "/api/v1/inspect/stats",
+          "api_errors": [],
+          "run": 5,
+          "attempts": 1
+        }
+      ],
+      "stats": {
+        "full": {
+          "avg": 346.6,
+          "p95": 363.7,
+          "min": 326.2,
+          "max": 366.0
+        },
+        "ttfb": {
+          "avg": 3.3,
+          "p95": 4.7,
+          "min": 2.3,
+          "max": 5.0
+        },
+        "load": {
+          "avg": 176.3,
+          "p95": 178.6,
+          "min": 172.6,
+          "max": 178.8
+        }
+      },
+      "missing": []
+    },
+    {
+      "name": "tightening-detail",
+      "route": "/tightening/detail",
+      "key_selector": "table.tbl tbody tr",
+      "is_key": false,
+      "ok": true,
+      "ok_runs": 5,
+      "runs": [
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 337.6,
+          "ttfb_ms": 2.8,
+          "dom_ms": 175.2,
+          "load_ms": 179.9,
+          "full_ms": 389.8,
+          "api_count": 5,
+          "api_max_ms": 81.7,
+          "api_slowest": "/api/v1/auth/me",
+          "api_errors": [],
+          "run": 1,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 320.8,
+          "ttfb_ms": 2.0,
+          "dom_ms": 174.6,
+          "load_ms": 180.4,
+          "full_ms": 339.5,
+          "api_count": 5,
+          "api_max_ms": 68.6,
+          "api_slowest": "/api/v1/inspect/stats",
+          "api_errors": [],
+          "run": 2,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 316.9,
+          "ttfb_ms": 2.7,
+          "dom_ms": 169.4,
+          "load_ms": 173.5,
+          "full_ms": 330.0,
+          "api_count": 5,
+          "api_max_ms": 90.3,
+          "api_slowest": "/api/v1/inspect/stats",
+          "api_errors": [],
+          "run": 3,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 327.2,
+          "ttfb_ms": 2.6,
+          "dom_ms": 188.7,
+          "load_ms": 200.1,
+          "full_ms": 356.2,
+          "api_count": 5,
+          "api_max_ms": 72.2,
+          "api_slowest": "/api/v1/alarm/list",
+          "api_errors": [],
+          "run": 4,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 317.7,
+          "ttfb_ms": 2.3,
+          "dom_ms": 163.6,
+          "load_ms": 167.6,
+          "full_ms": 337.1,
+          "api_count": 5,
+          "api_max_ms": 82.5,
+          "api_slowest": "/api/v1/inspect/stats",
+          "api_errors": [],
+          "run": 5,
+          "attempts": 1
+        }
+      ],
+      "stats": {
+        "full": {
+          "avg": 350.5,
+          "p95": 383.1,
+          "min": 330.0,
+          "max": 389.8
+        },
+        "ttfb": {
+          "avg": 2.5,
+          "p95": 2.8,
+          "min": 2.0,
+          "max": 2.8
+        },
+        "load": {
+          "avg": 180.3,
+          "p95": 196.2,
+          "min": 167.6,
+          "max": 200.1
+        }
+      },
+      "missing": []
+    },
+    {
+      "name": "tightening-rootcause",
+      "route": "/tightening/rootcause",
+      "key_selector": "table.tbl tbody tr",
+      "is_key": false,
+      "ok": true,
+      "ok_runs": 5,
+      "runs": [
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 318.8,
+          "ttfb_ms": 2.6,
+          "dom_ms": 190.1,
+          "load_ms": 193.4,
+          "full_ms": 318.8,
+          "api_count": 4,
+          "api_max_ms": 71.9,
+          "api_slowest": "/api/v1/alarm/list",
+          "api_errors": [],
+          "run": 1,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 291.9,
+          "ttfb_ms": 4.1,
+          "dom_ms": 168.9,
+          "load_ms": 174.5,
+          "full_ms": 291.9,
+          "api_count": 4,
+          "api_max_ms": 68.6,
+          "api_slowest": "/api/v1/alarm/list",
+          "api_errors": [],
+          "run": 2,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 306.3,
+          "ttfb_ms": 2.5,
+          "dom_ms": 174.4,
+          "load_ms": 179.8,
+          "full_ms": 306.3,
+          "api_count": 4,
+          "api_max_ms": 79.6,
+          "api_slowest": "/api/v1/alarm/list",
+          "api_errors": [],
+          "run": 3,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 286.9,
+          "ttfb_ms": 2.4,
+          "dom_ms": 165.1,
+          "load_ms": 169.4,
+          "full_ms": 286.9,
+          "api_count": 4,
+          "api_max_ms": 73.4,
+          "api_slowest": "/api/v1/alarm/list",
+          "api_errors": [],
+          "run": 4,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 367.5,
+          "ttfb_ms": 2.4,
+          "dom_ms": 155.5,
+          "load_ms": 157.9,
+          "full_ms": 367.5,
+          "api_count": 4,
+          "api_max_ms": 130.2,
+          "api_slowest": "/api/v1/auth/me",
+          "api_errors": [],
+          "run": 5,
+          "attempts": 1
+        }
+      ],
+      "stats": {
+        "full": {
+          "avg": 314.3,
+          "p95": 357.8,
+          "min": 286.9,
+          "max": 367.5
+        },
+        "ttfb": {
+          "avg": 2.8,
+          "p95": 3.8,
+          "min": 2.4,
+          "max": 4.1
+        },
+        "load": {
+          "avg": 175.0,
+          "p95": 190.7,
+          "min": 157.9,
+          "max": 193.4
+        }
+      },
+      "missing": []
+    },
+    {
+      "name": "rootcause-engine",
+      "route": "/rootcause/engine",
+      "key_selector": ".kpi-card",
+      "is_key": true,
+      "ok": true,
+      "ok_runs": 5,
+      "runs": [
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 385.0,
+          "ttfb_ms": 3.6,
+          "dom_ms": 169.0,
+          "load_ms": 172.2,
+          "full_ms": 385.0,
+          "api_count": 5,
+          "api_max_ms": 101.3,
+          "api_slowest": "/api/v1/inspect/stats",
+          "api_errors": [],
+          "run": 1,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 386.1,
+          "ttfb_ms": 2.4,
+          "dom_ms": 155.8,
+          "load_ms": 165.1,
+          "full_ms": 386.1,
+          "api_count": 5,
+          "api_max_ms": 116.3,
+          "api_slowest": "/api/v1/auth/me",
+          "api_errors": [],
+          "run": 2,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 403.8,
+          "ttfb_ms": 2.2,
+          "dom_ms": 187.4,
+          "load_ms": 190.0,
+          "full_ms": 403.8,
+          "api_count": 5,
+          "api_max_ms": 100.0,
+          "api_slowest": "/api/v1/inspect/stats",
+          "api_errors": [],
+          "run": 3,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 378.2,
+          "ttfb_ms": 4.0,
+          "dom_ms": 153.7,
+          "load_ms": 159.9,
+          "full_ms": 378.2,
+          "api_count": 5,
+          "api_max_ms": 75.8,
+          "api_slowest": "/api/v1/auth/me",
+          "api_errors": [],
+          "run": 4,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 370.3,
+          "ttfb_ms": 2.5,
+          "dom_ms": 147.7,
+          "load_ms": 150.4,
+          "full_ms": 370.3,
+          "api_count": 5,
+          "api_max_ms": 104.3,
+          "api_slowest": "/api/v1/inspect/stats",
+          "api_errors": [],
+          "run": 5,
+          "attempts": 1
+        }
+      ],
+      "stats": {
+        "full": {
+          "avg": 384.7,
+          "p95": 400.3,
+          "min": 370.3,
+          "max": 403.8
+        },
+        "ttfb": {
+          "avg": 2.9,
+          "p95": 3.9,
+          "min": 2.2,
+          "max": 4.0
+        },
+        "load": {
+          "avg": 167.5,
+          "p95": 186.4,
+          "min": 150.4,
+          "max": 190.0
+        }
+      },
+      "missing": []
+    },
+    {
+      "name": "rootcause-suggest",
+      "route": "/rootcause/suggest",
+      "key_selector": ".desc-box",
+      "is_key": false,
+      "ok": true,
+      "ok_runs": 5,
+      "runs": [
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 389.9,
+          "ttfb_ms": 2.5,
+          "dom_ms": 169.6,
+          "load_ms": 178.2,
+          "full_ms": 389.9,
+          "api_count": 5,
+          "api_max_ms": 71.7,
+          "api_slowest": "/api/v1/knowledge/package",
+          "api_errors": [],
+          "run": 1,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 1008.0,
+          "ttfb_ms": 2.3,
+          "dom_ms": 169.5,
+          "load_ms": 173.0,
+          "full_ms": 1008.0,
+          "api_count": 5,
+          "api_max_ms": 309.7,
+          "api_slowest": "/api/v1/alarm/list",
+          "api_errors": [],
+          "run": 2,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 384.4,
+          "ttfb_ms": 2.1,
+          "dom_ms": 169.0,
+          "load_ms": 172.6,
+          "full_ms": 384.4,
+          "api_count": 5,
+          "api_max_ms": 75.2,
+          "api_slowest": "/api/v1/auth/me",
+          "api_errors": [],
+          "run": 3,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 391.9,
+          "ttfb_ms": 1.9,
+          "dom_ms": 174.8,
+          "load_ms": 177.9,
+          "full_ms": 391.9,
+          "api_count": 5,
+          "api_max_ms": 121.3,
+          "api_slowest": "/api/v1/inspect/stats",
+          "api_errors": [],
+          "run": 4,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 397.9,
+          "ttfb_ms": 2.0,
+          "dom_ms": 175.0,
+          "load_ms": 183.2,
+          "full_ms": 397.9,
+          "api_count": 5,
+          "api_max_ms": 67.6,
+          "api_slowest": "/api/v1/knowledge/package",
+          "api_errors": [],
+          "run": 5,
+          "attempts": 1
+        }
+      ],
+      "stats": {
+        "full": {
+          "avg": 514.4,
+          "p95": 886.0,
+          "min": 384.4,
+          "max": 1008.0
+        },
+        "ttfb": {
+          "avg": 2.2,
+          "p95": 2.5,
+          "min": 1.9,
+          "max": 2.5
+        },
+        "load": {
+          "avg": 177.0,
+          "p95": 182.2,
+          "min": 172.6,
+          "max": 183.2
+        }
+      },
+      "missing": []
+    },
+    {
+      "name": "trace-backward",
+      "route": "/trace/backward",
+      "key_selector": ".chain-step",
+      "is_key": false,
+      "ok": true,
+      "ok_runs": 5,
+      "runs": [
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 977.2,
+          "ttfb_ms": 2.0,
+          "dom_ms": 152.0,
+          "load_ms": 155.4,
+          "full_ms": 1066.9,
+          "api_count": 6,
+          "api_max_ms": 441.1,
+          "api_slowest": "/api/v1/trace/package",
+          "api_errors": [],
+          "run": 1,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 1024.2,
+          "ttfb_ms": 2.2,
+          "dom_ms": 179.8,
+          "load_ms": 184.1,
+          "full_ms": 1052.4,
+          "api_count": 6,
+          "api_max_ms": 463.1,
+          "api_slowest": "/api/v1/trace/lot/LOT-ED-2608-A",
+          "api_errors": [],
+          "run": 2,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 990.5,
+          "ttfb_ms": 2.4,
+          "dom_ms": 168.8,
+          "load_ms": 173.1,
+          "full_ms": 1045.3,
+          "api_count": 6,
+          "api_max_ms": 466.9,
+          "api_slowest": "/api/v1/trace/lot/LOT-ED-2608-A",
+          "api_errors": [],
+          "run": 3,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 1005.3,
+          "ttfb_ms": 3.8,
+          "dom_ms": 160.4,
+          "load_ms": 176.2,
+          "full_ms": 1084.2,
+          "api_count": 6,
+          "api_max_ms": 459.9,
+          "api_slowest": "/api/v1/trace/lot/LOT-ED-2608-A",
+          "api_errors": [],
+          "run": 4,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 1019.5,
+          "ttfb_ms": 2.3,
+          "dom_ms": 182.7,
+          "load_ms": 185.8,
+          "full_ms": 1035.9,
+          "api_count": 6,
+          "api_max_ms": 374.0,
+          "api_slowest": "/api/v1/trace/package",
+          "api_errors": [],
+          "run": 5,
+          "attempts": 1
+        }
+      ],
+      "stats": {
+        "full": {
+          "avg": 1056.9,
+          "p95": 1080.7,
+          "min": 1035.9,
+          "max": 1084.2
+        },
+        "ttfb": {
+          "avg": 2.5,
+          "p95": 3.5,
+          "min": 2.0,
+          "max": 3.8
+        },
+        "load": {
+          "avg": 174.9,
+          "p95": 185.5,
+          "min": 155.4,
+          "max": 185.8
+        }
+      },
+      "missing": []
+    },
+    {
+      "name": "trace-forward",
+      "route": "/trace/forward",
+      "key_selector": "table.tbl tbody tr",
+      "is_key": true,
+      "ok": true,
+      "ok_runs": 5,
+      "runs": [
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 1522.9,
+          "ttfb_ms": 2.3,
+          "dom_ms": 179.9,
+          "load_ms": 196.9,
+          "full_ms": 1522.9,
+          "api_count": 6,
+          "api_max_ms": 482.1,
+          "api_slowest": "/api/v1/trace/lot/LOT-ED-2608-A",
+          "api_errors": [],
+          "run": 1,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 1521.1,
+          "ttfb_ms": 2.6,
+          "dom_ms": 176.5,
+          "load_ms": 182.1,
+          "full_ms": 1521.1,
+          "api_count": 6,
+          "api_max_ms": 419.4,
+          "api_slowest": "/api/v1/trace/lot/LOT-ED-2608-A",
+          "api_errors": [],
+          "run": 2,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 1487.2,
+          "ttfb_ms": 2.4,
+          "dom_ms": 150.9,
+          "load_ms": 158.9,
+          "full_ms": 1487.2,
+          "api_count": 6,
+          "api_max_ms": 448.1,
+          "api_slowest": "/api/v1/trace/lot/LOT-ED-2608-A",
+          "api_errors": [],
+          "run": 3,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 1068.2,
+          "ttfb_ms": 2.0,
+          "dom_ms": 169.2,
+          "load_ms": 173.2,
+          "full_ms": 1068.2,
+          "api_count": 6,
+          "api_max_ms": 376.0,
+          "api_slowest": "/api/v1/trace/lot/LOT-ED-2608-A",
+          "api_errors": [],
+          "run": 4,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 1497.1,
+          "ttfb_ms": 2.2,
+          "dom_ms": 163.7,
+          "load_ms": 166.5,
+          "full_ms": 1497.1,
+          "api_count": 6,
+          "api_max_ms": 485.8,
+          "api_slowest": "/api/v1/trace/lot/LOT-ED-2608-A",
+          "api_errors": [],
+          "run": 5,
+          "attempts": 1
+        }
+      ],
+      "stats": {
+        "full": {
+          "avg": 1419.3,
+          "p95": 1522.5,
+          "min": 1068.2,
+          "max": 1522.9
+        },
+        "ttfb": {
+          "avg": 2.3,
+          "p95": 2.6,
+          "min": 2.0,
+          "max": 2.6
+        },
+        "load": {
+          "avg": 175.5,
+          "p95": 193.9,
+          "min": 158.9,
+          "max": 196.9
+        }
+      },
+      "missing": []
+    },
+    {
+      "name": "trace-chain",
+      "route": "/trace/chain",
+      "key_selector": "table.tbl tbody tr",
+      "is_key": false,
+      "ok": true,
+      "ok_runs": 5,
+      "runs": [
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 1007.3,
+          "ttfb_ms": 2.4,
+          "dom_ms": 165.4,
+          "load_ms": 168.8,
+          "full_ms": 1015.8,
+          "api_count": 9,
+          "api_max_ms": 432.5,
+          "api_slowest": "/api/v1/trace/lot/LOT-ED-2608-A",
+          "api_errors": [],
+          "run": 1,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 1003.7,
+          "ttfb_ms": 2.2,
+          "dom_ms": 162.5,
+          "load_ms": 166.4,
+          "full_ms": 1128.8,
+          "api_count": 9,
+          "api_max_ms": 550.5,
+          "api_slowest": "/api/v1/trace/lot/LOT-ED-2608-A",
+          "api_errors": [],
+          "run": 2,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 1016.8,
+          "ttfb_ms": 2.2,
+          "dom_ms": 181.8,
+          "load_ms": 184.9,
+          "full_ms": 1156.8,
+          "api_count": 9,
+          "api_max_ms": 445.4,
+          "api_slowest": "/api/v1/trace/lot/LOT-ED-2608-A",
+          "api_errors": [],
+          "run": 3,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 1000.8,
+          "ttfb_ms": 2.1,
+          "dom_ms": 171.2,
+          "load_ms": 174.8,
+          "full_ms": 1139.5,
+          "api_count": 9,
+          "api_max_ms": 435.3,
+          "api_slowest": "/api/v1/trace/package",
+          "api_errors": [],
+          "run": 4,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 987.4,
+          "ttfb_ms": 2.3,
+          "dom_ms": 158.4,
+          "load_ms": 164.1,
+          "full_ms": 1003.5,
+          "api_count": 9,
+          "api_max_ms": 436.8,
+          "api_slowest": "/api/v1/trace/lot/LOT-ED-2608-A",
+          "api_errors": [],
+          "run": 5,
+          "attempts": 1
+        }
+      ],
+      "stats": {
+        "full": {
+          "avg": 1088.9,
+          "p95": 1153.3,
+          "min": 1003.5,
+          "max": 1156.8
+        },
+        "ttfb": {
+          "avg": 2.2,
+          "p95": 2.4,
+          "min": 2.1,
+          "max": 2.4
+        },
+        "load": {
+          "avg": 171.8,
+          "p95": 182.9,
+          "min": 164.1,
+          "max": 184.9
+        }
+      },
+      "missing": []
+    },
+    {
+      "name": "blockchain",
+      "route": "/blockchain",
+      "key_selector": ".evidence-ledger .kpi-card",
+      "is_key": true,
+      "ok": true,
+      "ok_runs": 5,
+      "runs": [
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 527.2,
+          "ttfb_ms": 2.7,
+          "dom_ms": 181.0,
+          "load_ms": 184.4,
+          "full_ms": 527.2,
+          "api_count": 6,
+          "api_max_ms": 124.2,
+          "api_slowest": "/api/v1/evidence/stats?days=7",
+          "api_errors": [],
+          "run": 1,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 528.8,
+          "ttfb_ms": 2.5,
+          "dom_ms": 198.2,
+          "load_ms": 203.5,
+          "full_ms": 528.8,
+          "api_count": 6,
+          "api_max_ms": 144.7,
+          "api_slowest": "/api/v1/evidence/stats?days=7",
+          "api_errors": [],
+          "run": 2,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 507.1,
+          "ttfb_ms": 2.5,
+          "dom_ms": 169.4,
+          "load_ms": 183.7,
+          "full_ms": 507.1,
+          "api_count": 6,
+          "api_max_ms": 127.2,
+          "api_slowest": "/api/v1/evidence/stats?days=7",
+          "api_errors": [],
+          "run": 3,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 524.6,
+          "ttfb_ms": 2.1,
+          "dom_ms": 171.4,
+          "load_ms": 174.6,
+          "full_ms": 524.6,
+          "api_count": 6,
+          "api_max_ms": 147.8,
+          "api_slowest": "/api/v1/evidence/stats?days=7",
+          "api_errors": [],
+          "run": 4,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 499.6,
+          "ttfb_ms": 2.0,
+          "dom_ms": 169.6,
+          "load_ms": 173.1,
+          "full_ms": 499.6,
+          "api_count": 6,
+          "api_max_ms": 140.7,
+          "api_slowest": "/api/v1/evidence/stats?days=7",
+          "api_errors": [],
+          "run": 5,
+          "attempts": 1
+        }
+      ],
+      "stats": {
+        "full": {
+          "avg": 517.5,
+          "p95": 528.5,
+          "min": 499.6,
+          "max": 528.8
+        },
+        "ttfb": {
+          "avg": 2.4,
+          "p95": 2.7,
+          "min": 2.0,
+          "max": 2.7
+        },
+        "load": {
+          "avg": 183.9,
+          "p95": 199.7,
+          "min": 173.1,
+          "max": 203.5
+        }
+      },
+      "missing": []
+    },
+    {
+      "name": "supplier-baolong",
+      "route": "/supplier/baolong",
+      "key_selector": ".bl-report",
+      "is_key": true,
+      "ok": true,
+      "ok_runs": 5,
+      "runs": [
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 408.8,
+          "ttfb_ms": 2.5,
+          "dom_ms": 169.4,
+          "load_ms": 172.8,
+          "full_ms": 408.8,
+          "api_count": 3,
+          "api_max_ms": 81.4,
+          "api_slowest": "/api/v1/auth/me",
+          "api_errors": [],
+          "run": 1,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 396.7,
+          "ttfb_ms": 2.3,
+          "dom_ms": 171.2,
+          "load_ms": 176.5,
+          "full_ms": 396.7,
+          "api_count": 3,
+          "api_max_ms": 76.4,
+          "api_slowest": "/api/v1/alarm/list",
+          "api_errors": [],
+          "run": 2,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 356.0,
+          "ttfb_ms": 2.2,
+          "dom_ms": 157.8,
+          "load_ms": 163.0,
+          "full_ms": 356.0,
+          "api_count": 3,
+          "api_max_ms": 61.8,
+          "api_slowest": "/api/v1/auth/me",
+          "api_errors": [],
+          "run": 3,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 388.5,
+          "ttfb_ms": 2.1,
+          "dom_ms": 161.9,
+          "load_ms": 166.2,
+          "full_ms": 388.5,
+          "api_count": 3,
+          "api_max_ms": 72.0,
+          "api_slowest": "/api/v1/alarm/list",
+          "api_errors": [],
+          "run": 4,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 384.0,
+          "ttfb_ms": 4.6,
+          "dom_ms": 153.7,
+          "load_ms": 158.1,
+          "full_ms": 384.0,
+          "api_count": 3,
+          "api_max_ms": 76.9,
+          "api_slowest": "/api/v1/auth/me",
+          "api_errors": [],
+          "run": 5,
+          "attempts": 1
+        }
+      ],
+      "stats": {
+        "full": {
+          "avg": 386.8,
+          "p95": 406.4,
+          "min": 356.0,
+          "max": 408.8
+        },
+        "ttfb": {
+          "avg": 2.7,
+          "p95": 4.2,
+          "min": 2.1,
+          "max": 4.6
+        },
+        "load": {
+          "avg": 167.3,
+          "p95": 175.8,
+          "min": 158.1,
+          "max": 176.5
+        }
+      },
+      "missing": []
+    },
+    {
+      "name": "maintenance-workshop",
+      "route": "/maintenance/workshop",
+      "key_selector": ".pdm-risk-table tbody tr",
+      "is_key": true,
+      "ok": true,
+      "ok_runs": 5,
+      "runs": [
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 1053.5,
+          "ttfb_ms": 2.3,
+          "dom_ms": 211.2,
+          "load_ms": 217.0,
+          "full_ms": 3138.1,
+          "api_count": 6,
+          "api_max_ms": 2670.6,
+          "api_slowest": "/api/v1/equipment/pdm/ts-summary?hours=24&anchor=data_end&methods=limit&run_state=1&top=10&mode=live",
+          "api_errors": [],
+          "run": 1,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 543.8,
+          "ttfb_ms": 1.9,
+          "dom_ms": 162.0,
+          "load_ms": 166.1,
+          "full_ms": 543.8,
+          "api_count": 6,
+          "api_max_ms": 71.6,
+          "api_slowest": "/api/v1/equipment/pdm/ts-summary?hours=24&anchor=data_end&methods=limit&run_state=1&top=10&mode=snapshot",
+          "api_errors": [],
+          "run": 2,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 561.8,
+          "ttfb_ms": 2.1,
+          "dom_ms": 153.4,
+          "load_ms": 158.9,
+          "full_ms": 561.8,
+          "api_count": 6,
+          "api_max_ms": 79.6,
+          "api_slowest": "/api/v1/auth/me",
+          "api_errors": [],
+          "run": 3,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 562.7,
+          "ttfb_ms": 2.4,
+          "dom_ms": 164.9,
+          "load_ms": 168.2,
+          "full_ms": 562.7,
+          "api_count": 6,
+          "api_max_ms": 71.6,
+          "api_slowest": "/api/v1/alarm/list",
+          "api_errors": [],
+          "run": 4,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 567.3,
+          "ttfb_ms": 2.2,
+          "dom_ms": 182.7,
+          "load_ms": 186.8,
+          "full_ms": 567.3,
+          "api_count": 6,
+          "api_max_ms": 77.8,
+          "api_slowest": "/api/v1/alarm/list",
+          "api_errors": [],
+          "run": 5,
+          "attempts": 1
+        }
+      ],
+      "stats": {
+        "full": {
+          "avg": 1074.7,
+          "p95": 2623.9,
+          "min": 543.8,
+          "max": 3138.1
+        },
+        "ttfb": {
+          "avg": 2.2,
+          "p95": 2.4,
+          "min": 1.9,
+          "max": 2.4
+        },
+        "load": {
+          "avg": 179.4,
+          "p95": 211.0,
+          "min": 158.9,
+          "max": 217.0
+        }
+      },
+      "missing": []
+    },
+    {
+      "name": "maintenance-health",
+      "route": "/maintenance/health",
+      "key_selector": ".hs-kpi",
+      "is_key": true,
+      "ok": true,
+      "ok_runs": 5,
+      "runs": [
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 995.5,
+          "ttfb_ms": 2.2,
+          "dom_ms": 162.3,
+          "load_ms": 166.8,
+          "full_ms": 995.5,
+          "api_count": 4,
+          "api_max_ms": 241.8,
+          "api_slowest": "/api/v1/equipment/health",
+          "api_errors": [],
+          "run": 1,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 1011.6,
+          "ttfb_ms": 4.3,
+          "dom_ms": 166.4,
+          "load_ms": 172.7,
+          "full_ms": 1011.6,
+          "api_count": 4,
+          "api_max_ms": 201.1,
+          "api_slowest": "/api/v1/equipment/health",
+          "api_errors": [],
+          "run": 2,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 1006.7,
+          "ttfb_ms": 2.3,
+          "dom_ms": 167.2,
+          "load_ms": 171.6,
+          "full_ms": 1006.7,
+          "api_count": 4,
+          "api_max_ms": 239.3,
+          "api_slowest": "/api/v1/equipment/health",
+          "api_errors": [],
+          "run": 3,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 1029.7,
+          "ttfb_ms": 2.4,
+          "dom_ms": 198.3,
+          "load_ms": 204.0,
+          "full_ms": 1029.7,
+          "api_count": 4,
+          "api_max_ms": 202.8,
+          "api_slowest": "/api/v1/equipment/health",
+          "api_errors": [],
+          "run": 4,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 1033.0,
+          "ttfb_ms": 2.5,
+          "dom_ms": 171.6,
+          "load_ms": 185.6,
+          "full_ms": 1033.0,
+          "api_count": 4,
+          "api_max_ms": 217.3,
+          "api_slowest": "/api/v1/equipment/health",
+          "api_errors": [],
+          "run": 5,
+          "attempts": 1
+        }
+      ],
+      "stats": {
+        "full": {
+          "avg": 1015.3,
+          "p95": 1032.3,
+          "min": 995.5,
+          "max": 1033.0
+        },
+        "ttfb": {
+          "avg": 2.7,
+          "p95": 3.9,
+          "min": 2.2,
+          "max": 4.3
+        },
+        "load": {
+          "avg": 180.1,
+          "p95": 200.3,
+          "min": 166.8,
+          "max": 204.0
+        }
+      },
+      "missing": []
+    },
+    {
+      "name": "maintenance-tsanomaly",
+      "route": "/maintenance/tsanomaly",
+      "key_selector": ".tsa-scope__canvas canvas",
+      "is_key": false,
+      "ok": true,
+      "ok_runs": 5,
+      "runs": [
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 3081.2,
+          "ttfb_ms": 2.2,
+          "dom_ms": 185.6,
+          "load_ms": 189.7,
+          "full_ms": 4544.9,
+          "api_count": 17,
+          "api_max_ms": 2260.2,
+          "api_slowest": "/api/v1/ts/anomalies?entity=d_spmt02_eau102fan061_ma1&param=bearing_temp_c&days=7&run_state=1&methods=limit%2Cjitter%2Cajit%2Coutlier%2Cdrift%2Cstuck&include_samples=0&mode=auto",
+          "api_errors": [],
+          "run": 1,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 3062.8,
+          "ttfb_ms": 2.3,
+          "dom_ms": 173.4,
+          "load_ms": 178.3,
+          "full_ms": 4550.4,
+          "api_count": 17,
+          "api_max_ms": 1701.4,
+          "api_slowest": "/api/v1/ts/live/scan?window_minutes=60&baseline_hours=2&methods=limit%2Coutlier%2Cjitter%2Cajit%2Cstuck&include_series=1&max_series=800&max_findings=200&anchor=data_end&cursor=2026-08-13+22%3A29%3A00",
+          "api_errors": [],
+          "run": 2,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 2698.7,
+          "ttfb_ms": 2.2,
+          "dom_ms": 178.4,
+          "load_ms": 182.2,
+          "full_ms": 4540.5,
+          "api_count": 17,
+          "api_max_ms": 1683.6,
+          "api_slowest": "/api/v1/ts/live/scan?window_minutes=60&baseline_hours=2&methods=limit%2Coutlier%2Cjitter%2Cajit%2Cstuck&include_series=1&max_series=800&max_findings=200&anchor=data_end&cursor=2026-08-13+22%3A29%3A00",
+          "api_errors": [],
+          "run": 3,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 3125.4,
+          "ttfb_ms": 3.9,
+          "dom_ms": 186.4,
+          "load_ms": 189.4,
+          "full_ms": 4557.4,
+          "api_count": 17,
+          "api_max_ms": 1740.9,
+          "api_slowest": "/api/v1/ts/live/scan?window_minutes=60&baseline_hours=2&methods=limit%2Coutlier%2Cjitter%2Cajit%2Cstuck&include_series=1&max_series=800&max_findings=200&anchor=data_end&cursor=2026-08-13+22%3A29%3A00",
+          "api_errors": [],
+          "run": 4,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 3087.1,
+          "ttfb_ms": 2.0,
+          "dom_ms": 174.3,
+          "load_ms": 181.6,
+          "full_ms": 4513.5,
+          "api_count": 17,
+          "api_max_ms": 1733.5,
+          "api_slowest": "/api/v1/ts/live/scan?window_minutes=60&baseline_hours=2&methods=limit%2Coutlier%2Cjitter%2Cajit%2Cstuck&include_series=1&max_series=800&max_findings=200&anchor=data_end&cursor=2026-08-13+22%3A29%3A00",
+          "api_errors": [],
+          "run": 5,
+          "attempts": 1
+        }
+      ],
+      "stats": {
+        "full": {
+          "avg": 4541.3,
+          "p95": 4556.0,
+          "min": 4513.5,
+          "max": 4557.4
+        },
+        "ttfb": {
+          "avg": 2.5,
+          "p95": 3.6,
+          "min": 2.0,
+          "max": 3.9
+        },
+        "load": {
+          "avg": 184.2,
+          "p95": 189.6,
+          "min": 178.3,
+          "max": 189.7
+        }
+      },
+      "missing": []
+    },
+    {
+      "name": "maintenance-foundation",
+      "route": "/maintenance/foundation",
+      "key_selector": ".df-group-head",
+      "is_key": false,
+      "ok": true,
+      "ok_runs": 5,
+      "runs": [
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 1192.7,
+          "ttfb_ms": 8.8,
+          "dom_ms": 210.8,
+          "load_ms": 214.7,
+          "full_ms": 1192.7,
+          "api_count": 5,
+          "api_max_ms": 99.7,
+          "api_slowest": "/api/v1/ts/points?source=equip",
+          "api_errors": [],
+          "run": 1,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 1015.7,
+          "ttfb_ms": 2.8,
+          "dom_ms": 182.3,
+          "load_ms": 187.4,
+          "full_ms": 1015.7,
+          "api_count": 5,
+          "api_max_ms": 131.6,
+          "api_slowest": "/api/v1/ts/points?source=equip",
+          "api_errors": [],
+          "run": 2,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 1016.4,
+          "ttfb_ms": 2.8,
+          "dom_ms": 176.2,
+          "load_ms": 181.9,
+          "full_ms": 1016.4,
+          "api_count": 5,
+          "api_max_ms": 94.8,
+          "api_slowest": "/api/v1/ts/points?source=equip",
+          "api_errors": [],
+          "run": 3,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 1010.3,
+          "ttfb_ms": 2.4,
+          "dom_ms": 183.4,
+          "load_ms": 187.2,
+          "full_ms": 1010.3,
+          "api_count": 5,
+          "api_max_ms": 133.0,
+          "api_slowest": "/api/v1/ts/points?source=equip",
+          "api_errors": [],
+          "run": 4,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 1005.5,
+          "ttfb_ms": 2.5,
+          "dom_ms": 165.7,
+          "load_ms": 169.6,
+          "full_ms": 1005.5,
+          "api_count": 5,
+          "api_max_ms": 132.8,
+          "api_slowest": "/api/v1/ts/points?source=equip",
+          "api_errors": [],
+          "run": 5,
+          "attempts": 1
+        }
+      ],
+      "stats": {
+        "full": {
+          "avg": 1048.1,
+          "p95": 1157.4,
+          "min": 1005.5,
+          "max": 1192.7
+        },
+        "ttfb": {
+          "avg": 3.9,
+          "p95": 7.6,
+          "min": 2.4,
+          "max": 8.8
+        },
+        "load": {
+          "avg": 188.2,
+          "p95": 209.2,
+          "min": 169.6,
+          "max": 214.7
+        }
+      },
+      "missing": []
+    },
+    {
+      "name": "maintenance-qa",
+      "route": "/maintenance/qa",
+      "key_selector": ".ask-composer",
+      "is_key": false,
+      "ok": true,
+      "ok_runs": 5,
+      "runs": [
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 506.4,
+          "ttfb_ms": 2.4,
+          "dom_ms": 163.8,
+          "load_ms": 166.5,
+          "full_ms": 576.4,
+          "api_count": 7,
+          "api_max_ms": 152.4,
+          "api_slowest": "/api/v1/conversations?page_size=50&page=1",
+          "api_errors": [],
+          "run": 1,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 481.2,
+          "ttfb_ms": 2.4,
+          "dom_ms": 159.7,
+          "load_ms": 162.6,
+          "full_ms": 565.1,
+          "api_count": 7,
+          "api_max_ms": 142.4,
+          "api_slowest": "/api/v1/conversations?page_size=50&page=1",
+          "api_errors": [],
+          "run": 2,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 507.6,
+          "ttfb_ms": 2.3,
+          "dom_ms": 185.6,
+          "load_ms": 192.2,
+          "full_ms": 587.9,
+          "api_count": 7,
+          "api_max_ms": 152.4,
+          "api_slowest": "/api/v1/conversations?page_size=50&page=1",
+          "api_errors": [],
+          "run": 3,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 592.2,
+          "ttfb_ms": 2.1,
+          "dom_ms": 172.5,
+          "load_ms": 175.9,
+          "full_ms": 592.2,
+          "api_count": 7,
+          "api_max_ms": 138.8,
+          "api_slowest": "/api/v1/conversations?page_size=50&page=1",
+          "api_errors": [],
+          "run": 4,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 499.8,
+          "ttfb_ms": 2.5,
+          "dom_ms": 180.2,
+          "load_ms": 184.7,
+          "full_ms": 568.4,
+          "api_count": 7,
+          "api_max_ms": 126.9,
+          "api_slowest": "/api/v1/conversations?page_size=50&page=1",
+          "api_errors": [],
+          "run": 5,
+          "attempts": 1
+        }
+      ],
+      "stats": {
+        "full": {
+          "avg": 578.0,
+          "p95": 591.3,
+          "min": 565.1,
+          "max": 592.2
+        },
+        "ttfb": {
+          "avg": 2.3,
+          "p95": 2.5,
+          "min": 2.1,
+          "max": 2.5
+        },
+        "load": {
+          "avg": 176.4,
+          "p95": 190.7,
+          "min": 162.6,
+          "max": 192.2
+        }
+      },
+      "missing": []
+    },
+    {
+      "name": "rectify",
+      "route": "/rectify",
+      "key_selector": ".kpi-card",
+      "is_key": true,
+      "ok": true,
+      "ok_runs": 5,
+      "runs": [
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 411.2,
+          "ttfb_ms": 3.6,
+          "dom_ms": 182.5,
+          "load_ms": 185.7,
+          "full_ms": 411.2,
+          "api_count": 4,
+          "api_max_ms": 73.8,
+          "api_slowest": "/api/v1/alarm/list",
+          "api_errors": [],
+          "run": 1,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 382.6,
+          "ttfb_ms": 2.7,
+          "dom_ms": 167.2,
+          "load_ms": 169.5,
+          "full_ms": 382.6,
+          "api_count": 4,
+          "api_max_ms": 79.7,
+          "api_slowest": "/api/v1/inspect/stats",
+          "api_errors": [],
+          "run": 2,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 325.9,
+          "ttfb_ms": 2.8,
+          "dom_ms": 169.9,
+          "load_ms": 174.3,
+          "full_ms": 325.9,
+          "api_count": 4,
+          "api_max_ms": 80.6,
+          "api_slowest": "/api/v1/inspect/stats",
+          "api_errors": [],
+          "run": 3,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 383.8,
+          "ttfb_ms": 2.7,
+          "dom_ms": 151.6,
+          "load_ms": 154.8,
+          "full_ms": 383.8,
+          "api_count": 4,
+          "api_max_ms": 71.5,
+          "api_slowest": "/api/v1/auth/me",
+          "api_errors": [],
+          "run": 4,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 387.1,
+          "ttfb_ms": 3.2,
+          "dom_ms": 173.6,
+          "load_ms": 178.8,
+          "full_ms": 387.1,
+          "api_count": 4,
+          "api_max_ms": 101.9,
+          "api_slowest": "/api/v1/auth/me",
+          "api_errors": [],
+          "run": 5,
+          "attempts": 1
+        }
+      ],
+      "stats": {
+        "full": {
+          "avg": 378.1,
+          "p95": 406.4,
+          "min": 325.9,
+          "max": 411.2
+        },
+        "ttfb": {
+          "avg": 3.0,
+          "p95": 3.5,
+          "min": 2.7,
+          "max": 3.6
+        },
+        "load": {
+          "avg": 172.6,
+          "p95": 184.3,
+          "min": 154.8,
+          "max": 185.7
+        }
+      },
+      "missing": []
+    },
+    {
+      "name": "inspect-plan",
+      "route": "/inspect/plan",
+      "key_selector": "table.tbl tbody tr",
+      "is_key": false,
+      "ok": true,
+      "ok_runs": 5,
+      "runs": [
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 483.3,
+          "ttfb_ms": 2.3,
+          "dom_ms": 164.4,
+          "load_ms": 168.7,
+          "full_ms": 483.3,
+          "api_count": 7,
+          "api_max_ms": 142.6,
+          "api_slowest": "/api/v1/inspect/plans",
+          "api_errors": [],
+          "run": 1,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 509.2,
+          "ttfb_ms": 2.7,
+          "dom_ms": 151.3,
+          "load_ms": 154.4,
+          "full_ms": 509.2,
+          "api_count": 7,
+          "api_max_ms": 154.1,
+          "api_slowest": "/api/v1/inspect/overview",
+          "api_errors": [],
+          "run": 2,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 525.4,
+          "ttfb_ms": 2.8,
+          "dom_ms": 186.1,
+          "load_ms": 191.0,
+          "full_ms": 525.4,
+          "api_count": 7,
+          "api_max_ms": 154.7,
+          "api_slowest": "/api/v1/inspect/overview",
+          "api_errors": [],
+          "run": 3,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 497.3,
+          "ttfb_ms": 2.7,
+          "dom_ms": 163.2,
+          "load_ms": 172.3,
+          "full_ms": 497.3,
+          "api_count": 7,
+          "api_max_ms": 137.1,
+          "api_slowest": "/api/v1/inspect/stats",
+          "api_errors": [],
+          "run": 4,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 502.0,
+          "ttfb_ms": 2.5,
+          "dom_ms": 173.4,
+          "load_ms": 180.2,
+          "full_ms": 502.0,
+          "api_count": 7,
+          "api_max_ms": 153.9,
+          "api_slowest": "/api/v1/inspect/overview",
+          "api_errors": [],
+          "run": 5,
+          "attempts": 1
+        }
+      ],
+      "stats": {
+        "full": {
+          "avg": 503.4,
+          "p95": 522.2,
+          "min": 483.3,
+          "max": 525.4
+        },
+        "ttfb": {
+          "avg": 2.6,
+          "p95": 2.8,
+          "min": 2.3,
+          "max": 2.8
+        },
+        "load": {
+          "avg": 173.3,
+          "p95": 188.8,
+          "min": 154.4,
+          "max": 191.0
+        }
+      },
+      "missing": []
+    },
+    {
+      "name": "inspect-run",
+      "route": "/inspect/run",
+      "key_selector": "table.tbl tbody tr",
+      "is_key": false,
+      "ok": true,
+      "ok_runs": 5,
+      "runs": [
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 515.9,
+          "ttfb_ms": 2.5,
+          "dom_ms": 160.2,
+          "load_ms": 164.9,
+          "full_ms": 515.9,
+          "api_count": 8,
+          "api_max_ms": 122.7,
+          "api_slowest": "/api/v1/inspect/stats",
+          "api_errors": [],
+          "run": 1,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 540.7,
+          "ttfb_ms": 2.5,
+          "dom_ms": 196.6,
+          "load_ms": 201.3,
+          "full_ms": 540.7,
+          "api_count": 8,
+          "api_max_ms": 141.6,
+          "api_slowest": "/api/v1/inspect/plans",
+          "api_errors": [],
+          "run": 2,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 509.0,
+          "ttfb_ms": 2.5,
+          "dom_ms": 171.0,
+          "load_ms": 176.2,
+          "full_ms": 509.0,
+          "api_count": 8,
+          "api_max_ms": 151.9,
+          "api_slowest": "/api/v1/inspect/overview",
+          "api_errors": [],
+          "run": 3,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 530.3,
+          "ttfb_ms": 2.4,
+          "dom_ms": 165.3,
+          "load_ms": 168.6,
+          "full_ms": 530.3,
+          "api_count": 8,
+          "api_max_ms": 167.4,
+          "api_slowest": "/api/v1/inspect/stats",
+          "api_errors": [],
+          "run": 4,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 531.7,
+          "ttfb_ms": 2.2,
+          "dom_ms": 168.5,
+          "load_ms": 179.0,
+          "full_ms": 531.7,
+          "api_count": 8,
+          "api_max_ms": 148.6,
+          "api_slowest": "/api/v1/inspect/plans",
+          "api_errors": [],
+          "run": 5,
+          "attempts": 1
+        }
+      ],
+      "stats": {
+        "full": {
+          "avg": 525.5,
+          "p95": 538.9,
+          "min": 509.0,
+          "max": 540.7
+        },
+        "ttfb": {
+          "avg": 2.4,
+          "p95": 2.5,
+          "min": 2.2,
+          "max": 2.5
+        },
+        "load": {
+          "avg": 178.0,
+          "p95": 196.8,
+          "min": 164.9,
+          "max": 201.3
+        }
+      },
+      "missing": []
+    },
+    {
+      "name": "inspect-result",
+      "route": "/inspect/result",
+      "key_selector": ".kpi-card",
+      "is_key": true,
+      "ok": true,
+      "ok_runs": 5,
+      "runs": [
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 345.9,
+          "ttfb_ms": 2.5,
+          "dom_ms": 178.6,
+          "load_ms": 182.9,
+          "full_ms": 533.8,
+          "api_count": 8,
+          "api_max_ms": 164.9,
+          "api_slowest": "/api/v1/inspect/overview",
+          "api_errors": [],
+          "run": 1,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 316.1,
+          "ttfb_ms": 2.4,
+          "dom_ms": 154.0,
+          "load_ms": 157.3,
+          "full_ms": 465.1,
+          "api_count": 8,
+          "api_max_ms": 137.0,
+          "api_slowest": "/api/v1/inspect/stats",
+          "api_errors": [],
+          "run": 2,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 324.2,
+          "ttfb_ms": 2.5,
+          "dom_ms": 184.4,
+          "load_ms": 188.4,
+          "full_ms": 510.1,
+          "api_count": 8,
+          "api_max_ms": 151.3,
+          "api_slowest": "/api/v1/inspect/plans",
+          "api_errors": [],
+          "run": 3,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 336.0,
+          "ttfb_ms": 2.3,
+          "dom_ms": 195.1,
+          "load_ms": 200.2,
+          "full_ms": 516.4,
+          "api_count": 8,
+          "api_max_ms": 177.1,
+          "api_slowest": "/api/v1/inspect/overview",
+          "api_errors": [],
+          "run": 4,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 319.4,
+          "ttfb_ms": 2.5,
+          "dom_ms": 176.7,
+          "load_ms": 181.4,
+          "full_ms": 492.8,
+          "api_count": 8,
+          "api_max_ms": 133.6,
+          "api_slowest": "/api/v1/inspect/overview",
+          "api_errors": [],
+          "run": 5,
+          "attempts": 1
+        }
+      ],
+      "stats": {
+        "full": {
+          "avg": 503.6,
+          "p95": 530.3,
+          "min": 465.1,
+          "max": 533.8
+        },
+        "ttfb": {
+          "avg": 2.4,
+          "p95": 2.5,
+          "min": 2.3,
+          "max": 2.5
+        },
+        "load": {
+          "avg": 182.0,
+          "p95": 197.8,
+          "min": 157.3,
+          "max": 200.2
+        }
+      },
+      "missing": []
+    },
+    {
+      "name": "knowledge-graph",
+      "route": "/knowledge/graph",
+      "key_selector": ".chart canvas",
+      "is_key": true,
+      "ok": true,
+      "ok_runs": 5,
+      "runs": [
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 1324.1,
+          "ttfb_ms": 1.9,
+          "dom_ms": 360.0,
+          "load_ms": 374.9,
+          "full_ms": 1324.1,
+          "api_count": 4,
+          "api_max_ms": 157.6,
+          "api_slowest": "/api/v1/inspect/stats",
+          "api_errors": [],
+          "run": 1,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 664.0,
+          "ttfb_ms": 2.7,
+          "dom_ms": 201.2,
+          "load_ms": 208.5,
+          "full_ms": 664.0,
+          "api_count": 4,
+          "api_max_ms": 75.8,
+          "api_slowest": "/api/v1/alarm/list",
+          "api_errors": [],
+          "run": 2,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 600.9,
+          "ttfb_ms": 3.7,
+          "dom_ms": 171.2,
+          "load_ms": 174.3,
+          "full_ms": 600.9,
+          "api_count": 4,
+          "api_max_ms": 64.5,
+          "api_slowest": "/api/v1/alarm/list",
+          "api_errors": [],
+          "run": 3,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 675.9,
+          "ttfb_ms": 2.3,
+          "dom_ms": 153.9,
+          "load_ms": 158.6,
+          "full_ms": 675.9,
+          "api_count": 4,
+          "api_max_ms": 88.3,
+          "api_slowest": "/api/v1/alarm/list",
+          "api_errors": [],
+          "run": 4,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 601.7,
+          "ttfb_ms": 2.2,
+          "dom_ms": 152.3,
+          "load_ms": 156.5,
+          "full_ms": 601.7,
+          "api_count": 4,
+          "api_max_ms": 76.4,
+          "api_slowest": "/api/v1/auth/me",
+          "api_errors": [],
+          "run": 5,
+          "attempts": 1
+        }
+      ],
+      "stats": {
+        "full": {
+          "avg": 773.3,
+          "p95": 1194.5,
+          "min": 600.9,
+          "max": 1324.1
+        },
+        "ttfb": {
+          "avg": 2.6,
+          "p95": 3.5,
+          "min": 1.9,
+          "max": 3.7
+        },
+        "load": {
+          "avg": 214.6,
+          "p95": 341.6,
+          "min": 156.5,
+          "max": 374.9
+        }
+      },
+      "missing": []
+    },
+    {
+      "name": "knowledge-fmea",
+      "route": "/knowledge/fmea",
+      "key_selector": "table.tbl tbody tr",
+      "is_key": false,
+      "ok": true,
+      "ok_runs": 5,
+      "runs": [
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 1022.3,
+          "ttfb_ms": 2.6,
+          "dom_ms": 164.8,
+          "load_ms": 168.5,
+          "full_ms": 1022.3,
+          "api_count": 8,
+          "api_max_ms": 182.3,
+          "api_slowest": "/api/v1/kb/documents?page_size=100",
+          "api_errors": [],
+          "run": 1,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 1025.1,
+          "ttfb_ms": 2.3,
+          "dom_ms": 181.4,
+          "load_ms": 189.5,
+          "full_ms": 1025.1,
+          "api_count": 8,
+          "api_max_ms": 300.0,
+          "api_slowest": "/api/v1/fmea/list?page=1&page_size=20",
+          "api_errors": [],
+          "run": 2,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 1054.2,
+          "ttfb_ms": 2.3,
+          "dom_ms": 178.1,
+          "load_ms": 183.9,
+          "full_ms": 1054.2,
+          "api_count": 8,
+          "api_max_ms": 166.2,
+          "api_slowest": "/api/v1/fmea/list?page=1&page_size=20",
+          "api_errors": [],
+          "run": 3,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 1005.9,
+          "ttfb_ms": 2.2,
+          "dom_ms": 159.4,
+          "load_ms": 165.7,
+          "full_ms": 1005.9,
+          "api_count": 8,
+          "api_max_ms": 151.5,
+          "api_slowest": "/api/v1/fmea/list?page=1&page_size=20",
+          "api_errors": [],
+          "run": 4,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 1020.2,
+          "ttfb_ms": 3.8,
+          "dom_ms": 174.2,
+          "load_ms": 183.0,
+          "full_ms": 1020.2,
+          "api_count": 8,
+          "api_max_ms": 174.7,
+          "api_slowest": "/api/v1/fmea/list?page=1&page_size=20",
+          "api_errors": [],
+          "run": 5,
+          "attempts": 1
+        }
+      ],
+      "stats": {
+        "full": {
+          "avg": 1025.5,
+          "p95": 1048.4,
+          "min": 1005.9,
+          "max": 1054.2
+        },
+        "ttfb": {
+          "avg": 2.6,
+          "p95": 3.6,
+          "min": 2.2,
+          "max": 3.8
+        },
+        "load": {
+          "avg": 178.1,
+          "p95": 188.4,
+          "min": 165.7,
+          "max": 189.5
+        }
+      },
+      "missing": []
+    },
+    {
+      "name": "vision-detect",
+      "route": "/vision/detect",
+      "key_selector": ".vision-page table.tbl",
+      "is_key": false,
+      "ok": true,
+      "ok_runs": 5,
+      "runs": [
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 402.0,
+          "ttfb_ms": 2.1,
+          "dom_ms": 168.5,
+          "load_ms": 173.2,
+          "full_ms": 402.0,
+          "api_count": 5,
+          "api_max_ms": 79.0,
+          "api_slowest": "/api/v1/auth/me",
+          "api_errors": [],
+          "run": 1,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 417.4,
+          "ttfb_ms": 3.6,
+          "dom_ms": 182.0,
+          "load_ms": 187.9,
+          "full_ms": 417.4,
+          "api_count": 5,
+          "api_max_ms": 80.6,
+          "api_slowest": "/api/v1/auth/me",
+          "api_errors": [],
+          "run": 2,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 392.1,
+          "ttfb_ms": 1.9,
+          "dom_ms": 152.5,
+          "load_ms": 156.5,
+          "full_ms": 392.1,
+          "api_count": 5,
+          "api_max_ms": 73.2,
+          "api_slowest": "/api/v1/alarm/list",
+          "api_errors": [],
+          "run": 3,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 488.4,
+          "ttfb_ms": 2.0,
+          "dom_ms": 164.5,
+          "load_ms": 169.2,
+          "full_ms": 488.4,
+          "api_count": 5,
+          "api_max_ms": 78.3,
+          "api_slowest": "/api/v1/alarm/list",
+          "api_errors": [],
+          "run": 4,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 406.0,
+          "ttfb_ms": 2.4,
+          "dom_ms": 178.0,
+          "load_ms": 182.3,
+          "full_ms": 406.0,
+          "api_count": 5,
+          "api_max_ms": 65.6,
+          "api_slowest": "/api/v1/inspect/stats",
+          "api_errors": [],
+          "run": 5,
+          "attempts": 1
+        }
+      ],
+      "stats": {
+        "full": {
+          "avg": 421.2,
+          "p95": 474.2,
+          "min": 392.1,
+          "max": 488.4
+        },
+        "ttfb": {
+          "avg": 2.4,
+          "p95": 3.4,
+          "min": 1.9,
+          "max": 3.6
+        },
+        "load": {
+          "avg": 173.8,
+          "p95": 186.8,
+          "min": 156.5,
+          "max": 187.9
+        }
+      },
+      "missing": []
+    },
+    {
+      "name": "vision-samples",
+      "route": "/vision/samples",
+      "key_selector": ".vision-page .vision-head",
+      "is_key": false,
+      "ok": true,
+      "ok_runs": 5,
+      "runs": [
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 348.7,
+          "ttfb_ms": 2.0,
+          "dom_ms": 162.6,
+          "load_ms": 186.4,
+          "full_ms": 386.0,
+          "api_count": 5,
+          "api_max_ms": 93.2,
+          "api_slowest": "/api/v1/auth/me",
+          "api_errors": [],
+          "run": 1,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 307.1,
+          "ttfb_ms": 2.6,
+          "dom_ms": 171.1,
+          "load_ms": 174.7,
+          "full_ms": 345.0,
+          "api_count": 5,
+          "api_max_ms": 64.1,
+          "api_slowest": "/api/v1/auth/me",
+          "api_errors": [],
+          "run": 2,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 322.7,
+          "ttfb_ms": 2.6,
+          "dom_ms": 177.0,
+          "load_ms": 180.6,
+          "full_ms": 358.7,
+          "api_count": 5,
+          "api_max_ms": 70.1,
+          "api_slowest": "/api/v1/inspect/stats",
+          "api_errors": [],
+          "run": 3,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 385.9,
+          "ttfb_ms": 2.3,
+          "dom_ms": 167.3,
+          "load_ms": 170.9,
+          "full_ms": 385.9,
+          "api_count": 5,
+          "api_max_ms": 92.3,
+          "api_slowest": "/api/v1/alarm/list",
+          "api_errors": [],
+          "run": 4,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 326.3,
+          "ttfb_ms": 2.3,
+          "dom_ms": 161.1,
+          "load_ms": 164.1,
+          "full_ms": 357.2,
+          "api_count": 5,
+          "api_max_ms": 92.4,
+          "api_slowest": "/api/v1/auth/me",
+          "api_errors": [],
+          "run": 5,
+          "attempts": 1
+        }
+      ],
+      "stats": {
+        "full": {
+          "avg": 366.6,
+          "p95": 386.0,
+          "min": 345.0,
+          "max": 386.0
+        },
+        "ttfb": {
+          "avg": 2.4,
+          "p95": 2.6,
+          "min": 2.0,
+          "max": 2.6
+        },
+        "load": {
+          "avg": 175.3,
+          "p95": 185.2,
+          "min": 164.1,
+          "max": 186.4
+        }
+      },
+      "missing": []
+    },
+    {
+      "name": "qa",
+      "route": "/qa",
+      "key_selector": ".ask-welcome__card",
+      "is_key": true,
+      "ok": true,
+      "ok_runs": 5,
+      "runs": [
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 527.2,
+          "ttfb_ms": 2.3,
+          "dom_ms": 198.3,
+          "load_ms": 202.6,
+          "full_ms": 636.5,
+          "api_count": 7,
+          "api_max_ms": 426.4,
+          "api_slowest": "/api/v1/alarm/list",
+          "api_errors": [],
+          "run": 1,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 491.0,
+          "ttfb_ms": 2.7,
+          "dom_ms": 176.0,
+          "load_ms": 181.3,
+          "full_ms": 568.7,
+          "api_count": 7,
+          "api_max_ms": 130.3,
+          "api_slowest": "/api/v1/conversations?page_size=50&page=1",
+          "api_errors": [],
+          "run": 2,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 469.3,
+          "ttfb_ms": 2.5,
+          "dom_ms": 161.0,
+          "load_ms": 169.8,
+          "full_ms": 570.7,
+          "api_count": 7,
+          "api_max_ms": 147.0,
+          "api_slowest": "/api/v1/conversations?page_size=50&page=1",
+          "api_errors": [],
+          "run": 3,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 432.6,
+          "ttfb_ms": 2.0,
+          "dom_ms": 165.0,
+          "load_ms": 168.8,
+          "full_ms": 544.5,
+          "api_count": 7,
+          "api_max_ms": 151.8,
+          "api_slowest": "/api/v1/conversations?page_size=50&page=1",
+          "api_errors": [],
+          "run": 4,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 504.4,
+          "ttfb_ms": 2.2,
+          "dom_ms": 167.7,
+          "load_ms": 171.3,
+          "full_ms": 581.2,
+          "api_count": 7,
+          "api_max_ms": 129.0,
+          "api_slowest": "/api/v1/conversations?page_size=50&page=1",
+          "api_errors": [],
+          "run": 5,
+          "attempts": 1
+        }
+      ],
+      "stats": {
+        "full": {
+          "avg": 580.3,
+          "p95": 625.4,
+          "min": 544.5,
+          "max": 636.5
+        },
+        "ttfb": {
+          "avg": 2.3,
+          "p95": 2.7,
+          "min": 2.0,
+          "max": 2.7
+        },
+        "load": {
+          "avg": 178.8,
+          "p95": 198.3,
+          "min": 168.8,
+          "max": 202.6
+        }
+      },
+      "missing": []
+    },
+    {
+      "name": "alarm",
+      "route": "/alarm",
+      "key_selector": ".alarm-item",
+      "is_key": true,
+      "ok": true,
+      "ok_runs": 5,
+      "runs": [
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 592.3,
+          "ttfb_ms": 2.6,
+          "dom_ms": 265.9,
+          "load_ms": 273.6,
+          "full_ms": 592.3,
+          "api_count": 5,
+          "api_max_ms": 146.8,
+          "api_slowest": "/api/v1/inspect/stats",
+          "api_errors": [],
+          "run": 1,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 397.9,
+          "ttfb_ms": 3.4,
+          "dom_ms": 181.2,
+          "load_ms": 184.3,
+          "full_ms": 397.9,
+          "api_count": 5,
+          "api_max_ms": 80.7,
+          "api_slowest": "/api/v1/auth/me",
+          "api_errors": [],
+          "run": 2,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 397.8,
+          "ttfb_ms": 2.0,
+          "dom_ms": 170.7,
+          "load_ms": 177.0,
+          "full_ms": 397.8,
+          "api_count": 5,
+          "api_max_ms": 106.3,
+          "api_slowest": "/api/v1/inspect/stats",
+          "api_errors": [],
+          "run": 3,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 389.2,
+          "ttfb_ms": 2.2,
+          "dom_ms": 162.2,
+          "load_ms": 166.8,
+          "full_ms": 389.2,
+          "api_count": 5,
+          "api_max_ms": 78.7,
+          "api_slowest": "/api/v1/inspect/stats",
+          "api_errors": [],
+          "run": 4,
+          "attempts": 1
+        },
+        {
+          "url": "CHANGE_ME_URL",
+          "ok": true,
+          "missing": [],
+          "selector_ms": 393.5,
+          "ttfb_ms": 2.2,
+          "dom_ms": 172.1,
+          "load_ms": 177.4,
+          "full_ms": 393.5,
+          "api_count": 5,
+          "api_max_ms": 71.4,
+          "api_slowest": "/api/v1/inspect/stats",
+          "api_errors": [],
+          "run": 5,
+          "attempts": 1
+        }
+      ],
+      "stats": {
+        "full": {
+          "avg": 434.1,
+          "p95": 553.4,
+          "min": 389.2,
+          "max": 592.3
+        },
+        "ttfb": {
+          "avg": 2.5,
+          "p95": 3.2,
+          "min": 2.0,
+          "max": 3.4
+        },
+        "load": {
+          "avg": 195.8,
+          "p95": 255.7,
+          "min": 166.8,
+          "max": 273.6
+        }
+      },
+      "missing": []
+    }
+  ],
+  "summary": {
+    "all_pages": {
+      "pages": 34,
+      "mean_of_page_avg_ms": 780.2,
+      "max_page_avg_ms": 4541.3,
+      "pooled_avg_ms": 780.2,
+      "pooled_p95_ms": 1492.6
+    },
+    "key_pages": {
+      "pages": 15,
+      "mean_of_page_avg_ms": 712.6,
+      "max_page_avg_ms": 1419.3,
+      "pooled_avg_ms": 712.6,
+      "pooled_p95_ms": 1490.2
+    },
+    "unique_routes": 34,
+    "failed_pages": [],
+    "thresholds_ms": {
+      "key_page_avg": 3000,
+      "all_page_avg": 5000
+    }
+  },
+  "browser": {
+    "name": "chromium",
+    "version": "148.0.7778.96"
+  },
+  "finished_at": "2026-12-17T13:30:28"
+}

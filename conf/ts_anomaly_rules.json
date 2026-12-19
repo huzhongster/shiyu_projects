@@ -1,0 +1,597 @@
+{
+  "_meta": {
+    "kind": "ts_anomaly_rules",
+    "version": "1.0.1",
+    "source": "《江淮涂装车间设备与工序技术标准及指标规范手册》第14章 + 建议值",
+    "reviewed": false,
+    "nature": "建议",
+    "sampling_note": "演示库为 60 s 采样；手册中的 5/10/30 s 短窗阈值已按 60 s 重标为 3~5 min 短窗。",
+    "doc": "设备时序异常检测阈值。未经标定的【建议】值只能作为预警初值，不得直接作为停机判据。",
+    "tuning_note": "2026-12-03 用 7 天演示库做误报回归：jitter JI 2.0→3.0、SPD persist 3→15、outlier robust_z 3.5→4.5；注入异常（EAU103 VIB、ASU603 SPD、EAU101 VIB 单点）仍可检出。"
+  },
+  "metric_columns": {
+    "TMP": "temp_c",
+    "CUR": "current_a",
+    "SPD": "speed_rpm",
+    "VIB": "vib_mm_s",
+    "UNB": "unbalance_um",
+    "BRG": "bearing_temp_c",
+    "BRG_INDEX": "bearing_index"
+  },
+  "column_metrics": {
+    "temp_c": "TMP",
+    "current_a": "CUR",
+    "speed_rpm": "SPD",
+    "vib_mm_s": "VIB",
+    "unbalance_um": "UNB",
+    "bearing_temp_c": "BRG",
+    "bearing_index": "BRG_INDEX"
+  },
+  "defaults": {
+    "TMP": {
+      "unit": "℃",
+      "baseline_points": 1440,
+      "min_samples": 30,
+      "transient_exclude_min": 15,
+      "limit": {
+        "mode": "absolute",
+        "high": 75,
+        "stop": 130,
+        "low": null,
+        "stop_low": null,
+        "dwell_min": 5,
+        "high_level": "红灯",
+        "low_level": "红灯"
+      },
+      "jitter": {
+        "window_points": 10,
+        "rsts_abs": 0.8,
+        "ji": 3.0,
+        "fr": 0.45,
+        "persist_points": 30,
+        "level": "预警"
+      },
+      "ajit": {
+        "short_points": 3,
+        "long_points": 1440,
+        "a_min": 0.5,
+        "k_aji": 4.0,
+        "min_windows": 5,
+        "level": "判异"
+      },
+      "outlier": {
+        "robust_z": 4.5,
+        "hampel_k": 3.0,
+        "hampel_points": 7,
+        "abs_jump": 5.0,
+        "level": "预警"
+      },
+      "drift": {
+        "window_points": 1440,
+        "slope_per_hour": 0.5,
+        "min_r2": 0.6,
+        "level": "判异"
+      },
+      "stuck": {
+        "spread": 0.05,
+        "points": 30,
+        "level": "预警"
+      },
+      "missing": {
+        "gap_factor": 3.0,
+        "max_missing_pct": 10.0,
+        "level": "预警"
+      }
+    },
+    "CUR": {
+      "unit": "A",
+      "baseline_points": 1440,
+      "min_samples": 30,
+      "transient_exclude_min": 10,
+      "limit": {
+        "mode": "relative",
+        "high": 1.1,
+        "stop": 1.15,
+        "low": 0.3,
+        "stop_low": 0.2,
+        "dwell_min": 10,
+        "high_level": "红灯",
+        "low_level": "红灯"
+      },
+      "jitter": {
+        "window_points": 5,
+        "rsts_rel": 0.05,
+        "ji": 3.0,
+        "fr": 0.35,
+        "persist_points": 15,
+        "level": "预警"
+      },
+      "ajit": {
+        "short_points": 3,
+        "long_points": 1440,
+        "a_min_rel": 0.02,
+        "k_aji": 3.0,
+        "min_windows": 3,
+        "level": "判异"
+      },
+      "outlier": {
+        "robust_z": 4.5,
+        "hampel_k": 3.0,
+        "hampel_points": 7,
+        "abs_jump_rel": 0.2,
+        "level": "预警"
+      },
+      "drift": {
+        "window_points": 1440,
+        "slope_per_hour": 0.5,
+        "min_r2": 0.6,
+        "level": "判异"
+      },
+      "stuck": {
+        "spread": 0.01,
+        "points": 30,
+        "level": "预警"
+      },
+      "missing": {
+        "gap_factor": 3.0,
+        "max_missing_pct": 10.0,
+        "level": "预警"
+      }
+    },
+    "SPD": {
+      "unit": "rpm",
+      "baseline_points": 1440,
+      "min_samples": 30,
+      "transient_exclude_min": 10,
+      "limit": {
+        "mode": "relative",
+        "high": 1.05,
+        "stop": 1.1,
+        "low": 0.95,
+        "stop_low": 0.9,
+        "dwell_min": 5,
+        "high_level": "红灯",
+        "low_level": "判异"
+      },
+      "jitter": {
+        "window_points": 5,
+        "rsts_rel": 0.01,
+        "ji": 3.0,
+        "fr": 0.3,
+        "persist_points": 15,
+        "level": "预警"
+      },
+      "ajit": {
+        "short_points": 3,
+        "long_points": 1440,
+        "a_min_rel": 0.01,
+        "k_aji": 3.0,
+        "min_windows": 3,
+        "level": "判异"
+      },
+      "outlier": {
+        "robust_z": 4.5,
+        "hampel_k": 3.0,
+        "hampel_points": 7,
+        "abs_jump_rel": 0.1,
+        "level": "预警"
+      },
+      "drift": {
+        "window_points": 1440,
+        "slope_per_hour": 5.0,
+        "min_r2": 0.6,
+        "level": "判异"
+      },
+      "stuck": {
+        "spread": 0.1,
+        "points": 30,
+        "level": "预警"
+      },
+      "missing": {
+        "gap_factor": 3.0,
+        "max_missing_pct": 10.0,
+        "level": "预警"
+      }
+    },
+    "VIB": {
+      "unit": "mm/s",
+      "baseline_points": 1440,
+      "min_samples": 30,
+      "transient_exclude_min": 15,
+      "limit": {
+        "mode": "absolute",
+        "high": 4.5,
+        "stop": 7.1,
+        "low": 0.0,
+        "stop_low": null,
+        "dwell_min": 3,
+        "high_level": "红灯",
+        "low_level": "预警"
+      },
+      "jitter": {
+        "window_points": 5,
+        "rsts_abs": 1.0,
+        "ji": 3.0,
+        "fr": 0.35,
+        "persist_points": 15,
+        "level": "判异"
+      },
+      "ajit": {
+        "short_points": 3,
+        "long_points": 1440,
+        "a_min": 0.5,
+        "k_aji": 3.0,
+        "min_windows": 5,
+        "level": "判异"
+      },
+      "outlier": {
+        "robust_z": 4.5,
+        "hampel_k": 3.0,
+        "hampel_points": 7,
+        "abs_jump": 1.5,
+        "level": "预警"
+      },
+      "drift": {
+        "window_points": 10080,
+        "slope_per_hour": 0.00833,
+        "min_r2": 0.6,
+        "level": "判异"
+      },
+      "stuck": {
+        "spread": 0.05,
+        "points": 30,
+        "level": "预警"
+      },
+      "missing": {
+        "gap_factor": 3.0,
+        "max_missing_pct": 10.0,
+        "level": "预警"
+      }
+    },
+    "UNB": {
+      "unit": "μm",
+      "baseline_points": 1440,
+      "min_samples": 30,
+      "transient_exclude_min": 15,
+      "limit": {
+        "mode": "relative",
+        "high": 2.0,
+        "stop": 3.0,
+        "low": 0.0,
+        "stop_low": null,
+        "dwell_min": 60,
+        "high_level": "判异",
+        "low_level": "预警"
+      },
+      "jitter": {
+        "enabled": false
+      },
+      "ajit": {
+        "enabled": false,
+        "min_windows": 3
+      },
+      "outlier": {
+        "robust_z": 4.5,
+        "hampel_k": 3.0,
+        "hampel_points": 7,
+        "abs_jump_rel": 0.5,
+        "level": "预警"
+      },
+      "drift": {
+        "window_points": 1440,
+        "slope_per_hour": 0.2,
+        "min_r2": 0.6,
+        "level": "判异"
+      },
+      "stuck": {
+        "spread": 0.05,
+        "points": 60,
+        "level": "预警"
+      },
+      "missing": {
+        "gap_factor": 3.0,
+        "max_missing_pct": 10.0,
+        "level": "预警"
+      }
+    },
+    "BRG": {
+      "unit": "℃",
+      "baseline_points": 1440,
+      "min_samples": 30,
+      "transient_exclude_min": 15,
+      "limit": {
+        "mode": "absolute",
+        "high": 70,
+        "stop": 80,
+        "stop2": 90,
+        "low": null,
+        "dwell_min": 5,
+        "high_level": "判异",
+        "stop_level": "红灯"
+      },
+      "jitter": {
+        "window_points": 30,
+        "rsts_abs": 2.0,
+        "ji": 3.0,
+        "fr": 0.45,
+        "persist_points": 30,
+        "level": "判异"
+      },
+      "ajit": {
+        "short_points": 30,
+        "long_points": 1440,
+        "a_min": 1.0,
+        "k_aji": 3.0,
+        "min_windows": 5,
+        "level": "判异"
+      },
+      "outlier": {
+        "robust_z": 4.5,
+        "hampel_k": 3.0,
+        "hampel_points": 7,
+        "abs_jump": 5.0,
+        "level": "预警"
+      },
+      "drift": {
+        "window_points": 1440,
+        "slope_per_hour": 0.1,
+        "min_r2": 0.6,
+        "level": "判异"
+      },
+      "stuck": {
+        "spread": 0.1,
+        "points": 60,
+        "level": "预警"
+      },
+      "missing": {
+        "gap_factor": 3.0,
+        "max_missing_pct": 10.0,
+        "level": "预警"
+      }
+    },
+    "BRG_INDEX": {
+      "unit": "",
+      "baseline_points": 1440,
+      "min_samples": 30,
+      "transient_exclude_min": 15,
+      "limit": {
+        "enabled": false
+      },
+      "jitter": {
+        "enabled": false
+      },
+      "ajit": {
+        "enabled": false
+      },
+      "outlier": {
+        "robust_z": 4.5,
+        "hampel_k": 3.0,
+        "hampel_points": 7,
+        "abs_jump": 0.5,
+        "level": "预警"
+      },
+      "drift": {
+        "window_points": 1440,
+        "slope_per_hour": 0.02,
+        "min_r2": 0.6,
+        "level": "判异"
+      },
+      "stuck": {
+        "spread": 0.005,
+        "points": 60,
+        "level": "预警"
+      },
+      "missing": {
+        "gap_factor": 3.0,
+        "max_missing_pct": 10.0,
+        "level": "预警"
+      }
+    }
+  },
+  "system_kind_overrides": {
+    "OVEN": {
+      "TMP": {
+        "limit": {
+          "mode": "absolute",
+          "high": 160,
+          "stop": 175,
+          "low": 120,
+          "stop_low": 100,
+          "dwell_min": 5,
+          "high_level": "红灯",
+          "low_level": "判异"
+        },
+        "jitter": {
+          "window_points": 10,
+          "rsts_abs": 2.0,
+          "ji": 3.0,
+          "fr": 0.45,
+          "persist_points": 30,
+          "level": "预警"
+        },
+        "ajit": {
+          "short_points": 3,
+          "long_points": 1440,
+          "a_min": 1.0,
+          "k_aji": 4.0,
+          "min_windows": 5,
+          "level": "判异"
+        },
+        "outlier": {
+          "robust_z": 4.5,
+          "hampel_k": 3.0,
+          "hampel_points": 7,
+          "abs_jump": 10.0,
+          "level": "预警"
+        },
+        "drift": {
+          "window_points": 1440,
+          "slope_per_hour": 3.0,
+          "min_r2": 0.6,
+          "level": "判异"
+        }
+      },
+      "BRG": {
+        "limit": {
+          "mode": "absolute",
+          "high": 85,
+          "stop": 95,
+          "stop2": 105,
+          "low": null,
+          "dwell_min": 5,
+          "high_level": "判异",
+          "stop_level": "红灯"
+        },
+        "drift": {
+          "window_points": 1440,
+          "slope_per_hour": 0.15,
+          "min_r2": 0.6,
+          "level": "判异"
+        }
+      }
+    },
+    "PRETREAT": {
+      "TMP": {
+        "limit": {
+          "mode": "absolute",
+          "high": 60,
+          "stop": 70,
+          "low": 20,
+          "stop_low": 10,
+          "dwell_min": 5,
+          "high_level": "红灯",
+          "low_level": "判异"
+        },
+        "jitter": {
+          "window_points": 10,
+          "rsts_abs": 1.0,
+          "ji": 3.0,
+          "fr": 0.45,
+          "persist_points": 30,
+          "level": "预警"
+        },
+        "ajit": {
+          "short_points": 3,
+          "long_points": 1440,
+          "a_min": 0.5,
+          "k_aji": 4.0,
+          "min_windows": 5,
+          "level": "判异"
+        },
+        "outlier": {
+          "robust_z": 4.5,
+          "hampel_k": 3.0,
+          "hampel_points": 7,
+          "abs_jump": 3.0,
+          "level": "预警"
+        }
+      }
+    },
+    "TREAT": {
+      "TMP": {
+        "limit": {
+          "mode": "absolute",
+          "high": 90,
+          "stop": 110,
+          "low": 30,
+          "stop_low": 20,
+          "dwell_min": 5,
+          "high_level": "红灯",
+          "low_level": "判异"
+        },
+        "jitter": {
+          "window_points": 10,
+          "rsts_abs": 1.5,
+          "ji": 3.0,
+          "fr": 0.45,
+          "persist_points": 30,
+          "level": "预警"
+        },
+        "outlier": {
+          "robust_z": 4.5,
+          "hampel_k": 3.0,
+          "hampel_points": 7,
+          "abs_jump": 5.0,
+          "level": "预警"
+        }
+      }
+    }
+  },
+  "device_overrides": {
+    "SPMT02/SPMT02-RCP01-VSE01/EAU102FAN061_MA1": {
+      "BRG": {
+        "drift": {
+          "window_points": 1440,
+          "slope_per_hour": 0.08,
+          "min_r2": 0.5,
+          "level": "判异"
+        }
+      }
+    },
+    "HFZ01/HFZ01-RCP02-VSE02/EW101FAN001_MA1": {
+      "BRG": {
+        "limit": {
+          "mode": "absolute",
+          "high": 85,
+          "stop": 95,
+          "stop2": 105,
+          "low": null,
+          "dwell_min": 3,
+          "high_level": "判异",
+          "stop_level": "红灯"
+        }
+      }
+    }
+  },
+  "joint_grading": {
+    "pairs": [
+      {
+        "metrics": [
+          "VIB",
+          "UNB"
+        ],
+        "direction": "high",
+        "meaning": "不平衡类（积漆/配重）"
+      },
+      {
+        "metrics": [
+          "VIB",
+          "BRG"
+        ],
+        "direction": "high",
+        "meaning": "轴承类"
+      },
+      {
+        "metrics": [
+          "CUR",
+          "TMP"
+        ],
+        "direction": "high",
+        "meaning": "过载类"
+      },
+      {
+        "metrics": [
+          "CUR",
+          "SPD"
+        ],
+        "direction": "low",
+        "meaning": "空转/打滑类"
+      }
+    ],
+    "levels": {
+      "1": "预警",
+      "2": "判异",
+      "3": "红灯"
+    }
+  },
+  "levels": {
+    "limit_high": "红灯",
+    "limit_low": "判异",
+    "jitter": "预警",
+    "abnormal_jitter": "判异",
+    "outlier": "预警",
+    "drift": "判异",
+    "stuck": "预警",
+    "missing": "预警"
+  }
+}

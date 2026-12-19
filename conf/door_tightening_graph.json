@@ -1,0 +1,1072 @@
+{
+  "domain": "door_tightening",
+  "version": "1.0.0",
+  "categories": [
+    "工序",
+    "工位",
+    "拧紧点",
+    "拧紧枪",
+    "拧紧程序",
+    "工艺参数",
+    "失效模式",
+    "控制措施"
+  ],
+  "nodes": [
+    {
+      "id": "工序:DT-P1",
+      "name": "前门铰链拧紧",
+      "category": "工序",
+      "symbolSize": 20,
+      "key": "DT-P1",
+      "code": "DT-P1"
+    },
+    {
+      "id": "工序:DT-P2",
+      "name": "后门铰链拧紧",
+      "category": "工序",
+      "symbolSize": 20,
+      "key": "DT-P2",
+      "code": "DT-P2"
+    },
+    {
+      "id": "工序:DT-P3",
+      "name": "门锁锁扣拧紧",
+      "category": "工序",
+      "symbolSize": 20,
+      "key": "DT-P3",
+      "code": "DT-P3"
+    },
+    {
+      "id": "工序:DT-P4",
+      "name": "前门限位器拧紧",
+      "category": "工序",
+      "symbolSize": 20,
+      "key": "DT-P4",
+      "code": "DT-P4"
+    },
+    {
+      "id": "工序:DT-P5",
+      "name": "后门限位器拧紧",
+      "category": "工序",
+      "symbolSize": 20,
+      "key": "DT-P5",
+      "code": "DT-P5"
+    },
+    {
+      "id": "工序:DT-P6",
+      "name": "车门终检复紧",
+      "category": "工序",
+      "symbolSize": 20,
+      "key": "DT-P6",
+      "code": "DT-P6"
+    },
+    {
+      "id": "工位:DS-01",
+      "name": "前门分装工位",
+      "category": "工位",
+      "symbolSize": 16,
+      "key": "DS-01",
+      "code": "DS-01",
+      "process": "DT-P1"
+    },
+    {
+      "id": "工位:DS-02",
+      "name": "后门分装工位",
+      "category": "工位",
+      "symbolSize": 16,
+      "key": "DS-02",
+      "code": "DS-02",
+      "process": "DT-P2"
+    },
+    {
+      "id": "工位:DS-03",
+      "name": "门锁装配工位",
+      "category": "工位",
+      "symbolSize": 16,
+      "key": "DS-03",
+      "code": "DS-03",
+      "process": "DT-P3"
+    },
+    {
+      "id": "工位:DS-04",
+      "name": "前门限位器装配工位",
+      "category": "工位",
+      "symbolSize": 16,
+      "key": "DS-04",
+      "code": "DS-04",
+      "process": "DT-P4"
+    },
+    {
+      "id": "工位:DS-05",
+      "name": "后门限位器装配工位",
+      "category": "工位",
+      "symbolSize": 16,
+      "key": "DS-05",
+      "code": "DS-05",
+      "process": "DT-P5"
+    },
+    {
+      "id": "工位:DS-06",
+      "name": "车门终检工位",
+      "category": "工位",
+      "symbolSize": 16,
+      "key": "DS-06",
+      "code": "DS-06",
+      "process": "DT-P6"
+    },
+    {
+      "id": "拧紧枪:A6830172",
+      "name": "A6830172 · 铰链拧紧枪",
+      "category": "拧紧枪",
+      "symbolSize": 26,
+      "key": "A6830172",
+      "serial": "A6830172",
+      "model": "ETV STB64",
+      "maxTorque": 70
+    },
+    {
+      "id": "拧紧枪:A7391531",
+      "name": "A7391531 · 锁扣拧紧枪",
+      "category": "拧紧枪",
+      "symbolSize": 26,
+      "key": "A7391531",
+      "serial": "A7391531",
+      "model": "ETV STB34",
+      "maxTorque": 50
+    },
+    {
+      "id": "拧紧枪:A6800193",
+      "name": "A6800193 · 限位器拧紧枪",
+      "category": "拧紧枪",
+      "symbolSize": 26,
+      "key": "A6800193",
+      "serial": "A6800193",
+      "model": "ETV STB34",
+      "maxTorque": 30
+    },
+    {
+      "id": "拧紧程序:PRG-DH-25",
+      "name": "铰链终拧程序（25±3Nm）",
+      "category": "拧紧程序",
+      "symbolSize": 18,
+      "key": "PRG-DH-25",
+      "code": "PRG-DH-25",
+      "tool": "A6830172",
+      "strategy": "twoStage"
+    },
+    {
+      "id": "拧紧程序:PRG-DL-20",
+      "name": "锁扣终拧程序（20±2Nm）",
+      "category": "拧紧程序",
+      "symbolSize": 18,
+      "key": "PRG-DL-20",
+      "code": "PRG-DL-20",
+      "tool": "A7391531",
+      "strategy": "twoStage"
+    },
+    {
+      "id": "拧紧程序:PRG-DC-10",
+      "name": "限位器终拧程序（10±1Nm）",
+      "category": "拧紧程序",
+      "symbolSize": 18,
+      "key": "PRG-DC-10",
+      "code": "PRG-DC-10",
+      "tool": "A6800193",
+      "strategy": "twoStage"
+    },
+    {
+      "id": "拧紧程序:PRG-DH-ANG",
+      "name": "铰链角度监控程序（45±10°）",
+      "category": "拧紧程序",
+      "symbolSize": 18,
+      "key": "PRG-DH-ANG",
+      "code": "PRG-DH-ANG",
+      "tool": "A6830172",
+      "strategy": "twoStage"
+    },
+    {
+      "id": "拧紧程序:PRG-DL-ANG",
+      "name": "锁扣角度监控程序（30±8°）",
+      "category": "拧紧程序",
+      "symbolSize": 18,
+      "key": "PRG-DL-ANG",
+      "code": "PRG-DL-ANG",
+      "tool": "A7391531",
+      "strategy": "twoStage"
+    },
+    {
+      "id": "拧紧程序:PRG-DC-ANG",
+      "name": "限位器角度监控程序（60±12°）",
+      "category": "拧紧程序",
+      "symbolSize": 18,
+      "key": "PRG-DC-ANG",
+      "code": "PRG-DC-ANG",
+      "tool": "A6800193",
+      "strategy": "twoStage"
+    },
+    {
+      "id": "工艺参数:终拧扭矩",
+      "name": "终拧扭矩",
+      "category": "工艺参数",
+      "symbolSize": 14,
+      "key": "终拧扭矩",
+      "unit": "Nm"
+    },
+    {
+      "id": "工艺参数:终拧角度",
+      "name": "终拧角度",
+      "category": "工艺参数",
+      "symbolSize": 14,
+      "key": "终拧角度",
+      "unit": "°"
+    },
+    {
+      "id": "工艺参数:拧入角度",
+      "name": "拧入角度",
+      "category": "工艺参数",
+      "symbolSize": 14,
+      "key": "拧入角度",
+      "unit": "°"
+    },
+    {
+      "id": "工艺参数:贴合角",
+      "name": "贴合角",
+      "category": "工艺参数",
+      "symbolSize": 14,
+      "key": "贴合角",
+      "unit": "°"
+    },
+    {
+      "id": "工艺参数:监控转速",
+      "name": "监控转速",
+      "category": "工艺参数",
+      "symbolSize": 14,
+      "key": "监控转速",
+      "unit": "rpm"
+    },
+    {
+      "id": "工艺参数:拧紧策略",
+      "name": "拧紧策略",
+      "category": "工艺参数",
+      "symbolSize": 14,
+      "key": "拧紧策略",
+      "unit": "—"
+    },
+    {
+      "id": "拧紧点:DT-FH-01",
+      "name": "前门铰链上螺栓",
+      "category": "拧紧点",
+      "symbolSize": 18,
+      "key": "DT-FH-01",
+      "code": "DT-FH-01",
+      "tool": "A6830172"
+    },
+    {
+      "id": "拧紧点:DT-FH-02",
+      "name": "前门铰链下螺栓",
+      "category": "拧紧点",
+      "symbolSize": 18,
+      "key": "DT-FH-02",
+      "code": "DT-FH-02",
+      "tool": "A6830172"
+    },
+    {
+      "id": "拧紧点:DT-RH-01",
+      "name": "后门铰链上螺栓",
+      "category": "拧紧点",
+      "symbolSize": 18,
+      "key": "DT-RH-01",
+      "code": "DT-RH-01",
+      "tool": "A6830172"
+    },
+    {
+      "id": "拧紧点:DT-RH-02",
+      "name": "后门铰链下螺栓",
+      "category": "拧紧点",
+      "symbolSize": 18,
+      "key": "DT-RH-02",
+      "code": "DT-RH-02",
+      "tool": "A6830172"
+    },
+    {
+      "id": "拧紧点:DT-FL-01",
+      "name": "前门锁扣螺栓",
+      "category": "拧紧点",
+      "symbolSize": 18,
+      "key": "DT-FL-01",
+      "code": "DT-FL-01",
+      "tool": "A7391531"
+    },
+    {
+      "id": "拧紧点:DT-RL-01",
+      "name": "后门锁扣螺栓",
+      "category": "拧紧点",
+      "symbolSize": 18,
+      "key": "DT-RL-01",
+      "code": "DT-RL-01",
+      "tool": "A7391531"
+    },
+    {
+      "id": "拧紧点:DT-FC-01",
+      "name": "前门限位器螺栓",
+      "category": "拧紧点",
+      "symbolSize": 18,
+      "key": "DT-FC-01",
+      "code": "DT-FC-01",
+      "tool": "A6800193"
+    },
+    {
+      "id": "拧紧点:DT-RC-01",
+      "name": "后门限位器螺栓",
+      "category": "拧紧点",
+      "symbolSize": 18,
+      "key": "DT-RC-01",
+      "code": "DT-RC-01",
+      "tool": "A6800193"
+    },
+    {
+      "id": "失效模式:FM-001",
+      "name": "前门铰链螺栓欠拧（扭矩低于下限）",
+      "category": "失效模式",
+      "symbolSize": 22,
+      "key": "FM-001",
+      "dim": "参数层",
+      "rpn": 224
+    },
+    {
+      "id": "控制措施:FM-001",
+      "name": "锁定工艺程序限值、枪标定与首件确认",
+      "category": "控制措施",
+      "symbolSize": 14,
+      "key": "FM-001"
+    },
+    {
+      "id": "失效模式:FM-002",
+      "name": "前门铰链螺栓过拧/滑牙",
+      "category": "失效模式",
+      "symbolSize": 22,
+      "key": "FM-002",
+      "dim": "硬件层",
+      "rpn": 200
+    },
+    {
+      "id": "控制措施:FM-002",
+      "name": "套筒寿命点检、转速上限监控",
+      "category": "控制措施",
+      "symbolSize": 14,
+      "key": "FM-002"
+    },
+    {
+      "id": "失效模式:FM-003",
+      "name": "后门铰链螺栓漏拧",
+      "category": "失效模式",
+      "symbolSize": 22,
+      "key": "FM-003",
+      "dim": "运维层",
+      "rpn": 216
+    },
+    {
+      "id": "控制措施:FM-003",
+      "name": "枪-工位互锁、漏拧防错与首件确认",
+      "category": "控制措施",
+      "symbolSize": 14,
+      "key": "FM-003"
+    },
+    {
+      "id": "失效模式:FM-004",
+      "name": "门锁锁扣螺栓扭矩超差",
+      "category": "失效模式",
+      "symbolSize": 18,
+      "key": "FM-004",
+      "dim": "工况层",
+      "rpn": 168
+    },
+    {
+      "id": "控制措施:FM-004",
+      "name": "支架来料毛刺检查、夹具定位复核",
+      "category": "控制措施",
+      "symbolSize": 14,
+      "key": "FM-004"
+    },
+    {
+      "id": "失效模式:FM-005",
+      "name": "锁扣螺栓假拧紧/浮高",
+      "category": "失效模式",
+      "symbolSize": 22,
+      "key": "FM-005",
+      "dim": "工况层",
+      "rpn": 200
+    },
+    {
+      "id": "控制措施:FM-005",
+      "name": "螺纹孔清洁吹扫、浮高检测与扭矩复核",
+      "category": "控制措施",
+      "symbolSize": 14,
+      "key": "FM-005"
+    },
+    {
+      "id": "失效模式:FM-006",
+      "name": "前门限位器螺栓扭矩不合格",
+      "category": "失效模式",
+      "symbolSize": 18,
+      "key": "FM-006",
+      "dim": "参数层",
+      "rpn": 168
+    },
+    {
+      "id": "控制措施:FM-006",
+      "name": "扭矩/角度窗口监控、支架来料检验",
+      "category": "控制措施",
+      "symbolSize": 14,
+      "key": "FM-006"
+    },
+    {
+      "id": "失效模式:FM-007",
+      "name": "后门限位器螺栓漏拧",
+      "category": "失效模式",
+      "symbolSize": 22,
+      "key": "FM-007",
+      "dim": "运维层",
+      "rpn": 216
+    },
+    {
+      "id": "控制措施:FM-007",
+      "name": "防错流程锁定、首件与巡检确认",
+      "category": "控制措施",
+      "symbolSize": 14,
+      "key": "FM-007"
+    },
+    {
+      "id": "失效模式:FM-008",
+      "name": "返修螺栓重复拧紧未记录",
+      "category": "失效模式",
+      "symbolSize": 18,
+      "key": "FM-008",
+      "dim": "运维层",
+      "rpn": 120
+    },
+    {
+      "id": "控制措施:FM-008",
+      "name": "返修标识、二次拧紧策略与记录复核",
+      "category": "控制措施",
+      "symbolSize": 14,
+      "key": "FM-008"
+    },
+    {
+      "id": "失效模式:FM-009",
+      "name": "拧紧枪标定漂移",
+      "category": "失效模式",
+      "symbolSize": 18,
+      "key": "FM-009",
+      "dim": "硬件层",
+      "rpn": 128
+    },
+    {
+      "id": "控制措施:FM-009",
+      "name": "标定周期管理、异常枪隔离",
+      "category": "控制措施",
+      "symbolSize": 14,
+      "key": "FM-009"
+    },
+    {
+      "id": "失效模式:FM-010",
+      "name": "套筒磨损/打滑",
+      "category": "失效模式",
+      "symbolSize": 18,
+      "key": "FM-010",
+      "dim": "硬件层",
+      "rpn": 105
+    },
+    {
+      "id": "控制措施:FM-010",
+      "name": "套筒寿命台账、型号防错与点检更换",
+      "category": "控制措施",
+      "symbolSize": 14,
+      "key": "FM-010"
+    },
+    {
+      "id": "失效模式:FM-011",
+      "name": "拧紧程序选错/枪程序不匹配",
+      "category": "失效模式",
+      "symbolSize": 18,
+      "key": "FM-011",
+      "dim": "工况层",
+      "rpn": 180
+    },
+    {
+      "id": "控制措施:FM-011",
+      "name": "配方防错、扫码切换与权限管控",
+      "category": "控制措施",
+      "symbolSize": 14,
+      "key": "FM-011"
+    },
+    {
+      "id": "失效模式:FM-012",
+      "name": "螺栓偏斜/假扭矩",
+      "category": "失效模式",
+      "symbolSize": 18,
+      "key": "FM-012",
+      "dim": "工况层",
+      "rpn": 160
+    },
+    {
+      "id": "控制措施:FM-012",
+      "name": "定位销点检更换、夹具重复定位验证",
+      "category": "控制措施",
+      "symbolSize": 14,
+      "key": "FM-012"
+    }
+  ],
+  "links": [
+    {
+      "source": "工序:DT-P1",
+      "target": "工位:DS-01",
+      "type": "HAS_STATION"
+    },
+    {
+      "source": "工序:DT-P2",
+      "target": "工位:DS-02",
+      "type": "HAS_STATION"
+    },
+    {
+      "source": "工序:DT-P3",
+      "target": "工位:DS-03",
+      "type": "HAS_STATION"
+    },
+    {
+      "source": "工序:DT-P4",
+      "target": "工位:DS-04",
+      "type": "HAS_STATION"
+    },
+    {
+      "source": "工序:DT-P5",
+      "target": "工位:DS-05",
+      "type": "HAS_STATION"
+    },
+    {
+      "source": "工序:DT-P6",
+      "target": "工位:DS-06",
+      "type": "HAS_STATION"
+    },
+    {
+      "source": "拧紧枪:A6830172",
+      "target": "拧紧程序:PRG-DH-25",
+      "type": "OWNS_PROGRAM"
+    },
+    {
+      "source": "拧紧枪:A7391531",
+      "target": "拧紧程序:PRG-DL-20",
+      "type": "OWNS_PROGRAM"
+    },
+    {
+      "source": "拧紧枪:A6800193",
+      "target": "拧紧程序:PRG-DC-10",
+      "type": "OWNS_PROGRAM"
+    },
+    {
+      "source": "拧紧枪:A6830172",
+      "target": "拧紧程序:PRG-DH-ANG",
+      "type": "OWNS_PROGRAM"
+    },
+    {
+      "source": "拧紧枪:A7391531",
+      "target": "拧紧程序:PRG-DL-ANG",
+      "type": "OWNS_PROGRAM"
+    },
+    {
+      "source": "拧紧枪:A6800193",
+      "target": "拧紧程序:PRG-DC-ANG",
+      "type": "OWNS_PROGRAM"
+    },
+    {
+      "source": "拧紧程序:PRG-DH-25",
+      "target": "工艺参数:终拧扭矩",
+      "type": "CONTROLS_PARAM"
+    },
+    {
+      "source": "拧紧程序:PRG-DH-25",
+      "target": "工艺参数:拧入角度",
+      "type": "CONTROLS_PARAM"
+    },
+    {
+      "source": "拧紧程序:PRG-DH-25",
+      "target": "工艺参数:监控转速",
+      "type": "CONTROLS_PARAM"
+    },
+    {
+      "source": "拧紧程序:PRG-DH-25",
+      "target": "工艺参数:拧紧策略",
+      "type": "CONTROLS_PARAM"
+    },
+    {
+      "source": "拧紧程序:PRG-DL-20",
+      "target": "工艺参数:终拧扭矩",
+      "type": "CONTROLS_PARAM"
+    },
+    {
+      "source": "拧紧程序:PRG-DL-20",
+      "target": "工艺参数:拧入角度",
+      "type": "CONTROLS_PARAM"
+    },
+    {
+      "source": "拧紧程序:PRG-DL-20",
+      "target": "工艺参数:监控转速",
+      "type": "CONTROLS_PARAM"
+    },
+    {
+      "source": "拧紧程序:PRG-DL-20",
+      "target": "工艺参数:拧紧策略",
+      "type": "CONTROLS_PARAM"
+    },
+    {
+      "source": "拧紧程序:PRG-DC-10",
+      "target": "工艺参数:终拧扭矩",
+      "type": "CONTROLS_PARAM"
+    },
+    {
+      "source": "拧紧程序:PRG-DC-10",
+      "target": "工艺参数:拧入角度",
+      "type": "CONTROLS_PARAM"
+    },
+    {
+      "source": "拧紧程序:PRG-DC-10",
+      "target": "工艺参数:监控转速",
+      "type": "CONTROLS_PARAM"
+    },
+    {
+      "source": "拧紧程序:PRG-DC-10",
+      "target": "工艺参数:拧紧策略",
+      "type": "CONTROLS_PARAM"
+    },
+    {
+      "source": "拧紧程序:PRG-DH-ANG",
+      "target": "工艺参数:终拧角度",
+      "type": "CONTROLS_PARAM"
+    },
+    {
+      "source": "拧紧程序:PRG-DH-ANG",
+      "target": "工艺参数:贴合角",
+      "type": "CONTROLS_PARAM"
+    },
+    {
+      "source": "拧紧程序:PRG-DH-ANG",
+      "target": "工艺参数:监控转速",
+      "type": "CONTROLS_PARAM"
+    },
+    {
+      "source": "拧紧程序:PRG-DH-ANG",
+      "target": "工艺参数:拧紧策略",
+      "type": "CONTROLS_PARAM"
+    },
+    {
+      "source": "拧紧程序:PRG-DL-ANG",
+      "target": "工艺参数:终拧角度",
+      "type": "CONTROLS_PARAM"
+    },
+    {
+      "source": "拧紧程序:PRG-DL-ANG",
+      "target": "工艺参数:贴合角",
+      "type": "CONTROLS_PARAM"
+    },
+    {
+      "source": "拧紧程序:PRG-DL-ANG",
+      "target": "工艺参数:监控转速",
+      "type": "CONTROLS_PARAM"
+    },
+    {
+      "source": "拧紧程序:PRG-DL-ANG",
+      "target": "工艺参数:拧紧策略",
+      "type": "CONTROLS_PARAM"
+    },
+    {
+      "source": "拧紧程序:PRG-DC-ANG",
+      "target": "工艺参数:终拧角度",
+      "type": "CONTROLS_PARAM"
+    },
+    {
+      "source": "拧紧程序:PRG-DC-ANG",
+      "target": "工艺参数:贴合角",
+      "type": "CONTROLS_PARAM"
+    },
+    {
+      "source": "拧紧程序:PRG-DC-ANG",
+      "target": "工艺参数:监控转速",
+      "type": "CONTROLS_PARAM"
+    },
+    {
+      "source": "拧紧程序:PRG-DC-ANG",
+      "target": "工艺参数:拧紧策略",
+      "type": "CONTROLS_PARAM"
+    },
+    {
+      "source": "工位:DS-01",
+      "target": "拧紧点:DT-FH-01",
+      "type": "HAS_POINT"
+    },
+    {
+      "source": "拧紧点:DT-FH-01",
+      "target": "拧紧枪:A6830172",
+      "type": "USES_TOOL"
+    },
+    {
+      "source": "拧紧点:DT-FH-01",
+      "target": "拧紧程序:PRG-DH-25",
+      "type": "USES_PROGRAM"
+    },
+    {
+      "source": "拧紧点:DT-FH-01",
+      "target": "拧紧程序:PRG-DH-ANG",
+      "type": "USES_PROGRAM"
+    },
+    {
+      "source": "工位:DS-01",
+      "target": "拧紧点:DT-FH-02",
+      "type": "HAS_POINT"
+    },
+    {
+      "source": "拧紧点:DT-FH-02",
+      "target": "拧紧枪:A6830172",
+      "type": "USES_TOOL"
+    },
+    {
+      "source": "拧紧点:DT-FH-02",
+      "target": "拧紧程序:PRG-DH-25",
+      "type": "USES_PROGRAM"
+    },
+    {
+      "source": "拧紧点:DT-FH-02",
+      "target": "拧紧程序:PRG-DH-ANG",
+      "type": "USES_PROGRAM"
+    },
+    {
+      "source": "工位:DS-02",
+      "target": "拧紧点:DT-RH-01",
+      "type": "HAS_POINT"
+    },
+    {
+      "source": "拧紧点:DT-RH-01",
+      "target": "拧紧枪:A6830172",
+      "type": "USES_TOOL"
+    },
+    {
+      "source": "拧紧点:DT-RH-01",
+      "target": "拧紧程序:PRG-DH-25",
+      "type": "USES_PROGRAM"
+    },
+    {
+      "source": "拧紧点:DT-RH-01",
+      "target": "拧紧程序:PRG-DH-ANG",
+      "type": "USES_PROGRAM"
+    },
+    {
+      "source": "工位:DS-02",
+      "target": "拧紧点:DT-RH-02",
+      "type": "HAS_POINT"
+    },
+    {
+      "source": "拧紧点:DT-RH-02",
+      "target": "拧紧枪:A6830172",
+      "type": "USES_TOOL"
+    },
+    {
+      "source": "拧紧点:DT-RH-02",
+      "target": "拧紧程序:PRG-DH-25",
+      "type": "USES_PROGRAM"
+    },
+    {
+      "source": "拧紧点:DT-RH-02",
+      "target": "拧紧程序:PRG-DH-ANG",
+      "type": "USES_PROGRAM"
+    },
+    {
+      "source": "工位:DS-03",
+      "target": "拧紧点:DT-FL-01",
+      "type": "HAS_POINT"
+    },
+    {
+      "source": "拧紧点:DT-FL-01",
+      "target": "拧紧枪:A7391531",
+      "type": "USES_TOOL"
+    },
+    {
+      "source": "拧紧点:DT-FL-01",
+      "target": "拧紧程序:PRG-DL-20",
+      "type": "USES_PROGRAM"
+    },
+    {
+      "source": "拧紧点:DT-FL-01",
+      "target": "拧紧程序:PRG-DL-ANG",
+      "type": "USES_PROGRAM"
+    },
+    {
+      "source": "工位:DS-03",
+      "target": "拧紧点:DT-RL-01",
+      "type": "HAS_POINT"
+    },
+    {
+      "source": "拧紧点:DT-RL-01",
+      "target": "拧紧枪:A7391531",
+      "type": "USES_TOOL"
+    },
+    {
+      "source": "拧紧点:DT-RL-01",
+      "target": "拧紧程序:PRG-DL-20",
+      "type": "USES_PROGRAM"
+    },
+    {
+      "source": "拧紧点:DT-RL-01",
+      "target": "拧紧程序:PRG-DL-ANG",
+      "type": "USES_PROGRAM"
+    },
+    {
+      "source": "工位:DS-04",
+      "target": "拧紧点:DT-FC-01",
+      "type": "HAS_POINT"
+    },
+    {
+      "source": "拧紧点:DT-FC-01",
+      "target": "拧紧枪:A6800193",
+      "type": "USES_TOOL"
+    },
+    {
+      "source": "拧紧点:DT-FC-01",
+      "target": "拧紧程序:PRG-DC-10",
+      "type": "USES_PROGRAM"
+    },
+    {
+      "source": "拧紧点:DT-FC-01",
+      "target": "拧紧程序:PRG-DC-ANG",
+      "type": "USES_PROGRAM"
+    },
+    {
+      "source": "工位:DS-05",
+      "target": "拧紧点:DT-RC-01",
+      "type": "HAS_POINT"
+    },
+    {
+      "source": "拧紧点:DT-RC-01",
+      "target": "拧紧枪:A6800193",
+      "type": "USES_TOOL"
+    },
+    {
+      "source": "拧紧点:DT-RC-01",
+      "target": "拧紧程序:PRG-DC-10",
+      "type": "USES_PROGRAM"
+    },
+    {
+      "source": "拧紧点:DT-RC-01",
+      "target": "拧紧程序:PRG-DC-ANG",
+      "type": "USES_PROGRAM"
+    },
+    {
+      "source": "工位:DS-01",
+      "target": "拧紧枪:A6830172",
+      "type": "EQUIPPED_WITH"
+    },
+    {
+      "source": "工位:DS-02",
+      "target": "拧紧枪:A6830172",
+      "type": "EQUIPPED_WITH"
+    },
+    {
+      "source": "工位:DS-03",
+      "target": "拧紧枪:A7391531",
+      "type": "EQUIPPED_WITH"
+    },
+    {
+      "source": "工位:DS-04",
+      "target": "拧紧枪:A6800193",
+      "type": "EQUIPPED_WITH"
+    },
+    {
+      "source": "工位:DS-05",
+      "target": "拧紧枪:A6800193",
+      "type": "EQUIPPED_WITH"
+    },
+    {
+      "source": "工位:DS-06",
+      "target": "拧紧枪:A6830172",
+      "type": "EQUIPPED_WITH"
+    },
+    {
+      "source": "失效模式:FM-001",
+      "target": "拧紧枪:A6830172",
+      "type": "AFFECTS"
+    },
+    {
+      "source": "失效模式:FM-001",
+      "target": "工序:DT-P1",
+      "type": "OCCURS_IN"
+    },
+    {
+      "source": "失效模式:FM-001",
+      "target": "控制措施:FM-001",
+      "type": "MITIGATED_BY"
+    },
+    {
+      "source": "失效模式:FM-002",
+      "target": "拧紧枪:A6830172",
+      "type": "AFFECTS"
+    },
+    {
+      "source": "失效模式:FM-002",
+      "target": "工序:DT-P1",
+      "type": "OCCURS_IN"
+    },
+    {
+      "source": "失效模式:FM-002",
+      "target": "控制措施:FM-002",
+      "type": "MITIGATED_BY"
+    },
+    {
+      "source": "失效模式:FM-003",
+      "target": "拧紧枪:A6830172",
+      "type": "AFFECTS"
+    },
+    {
+      "source": "失效模式:FM-003",
+      "target": "工序:DT-P2",
+      "type": "OCCURS_IN"
+    },
+    {
+      "source": "失效模式:FM-003",
+      "target": "控制措施:FM-003",
+      "type": "MITIGATED_BY"
+    },
+    {
+      "source": "失效模式:FM-004",
+      "target": "拧紧枪:A7391531",
+      "type": "AFFECTS"
+    },
+    {
+      "source": "失效模式:FM-004",
+      "target": "工序:DT-P3",
+      "type": "OCCURS_IN"
+    },
+    {
+      "source": "失效模式:FM-004",
+      "target": "控制措施:FM-004",
+      "type": "MITIGATED_BY"
+    },
+    {
+      "source": "失效模式:FM-005",
+      "target": "拧紧枪:A7391531",
+      "type": "AFFECTS"
+    },
+    {
+      "source": "失效模式:FM-005",
+      "target": "工序:DT-P3",
+      "type": "OCCURS_IN"
+    },
+    {
+      "source": "失效模式:FM-005",
+      "target": "控制措施:FM-005",
+      "type": "MITIGATED_BY"
+    },
+    {
+      "source": "失效模式:FM-006",
+      "target": "拧紧枪:A6800193",
+      "type": "AFFECTS"
+    },
+    {
+      "source": "失效模式:FM-006",
+      "target": "工序:DT-P4",
+      "type": "OCCURS_IN"
+    },
+    {
+      "source": "失效模式:FM-006",
+      "target": "控制措施:FM-006",
+      "type": "MITIGATED_BY"
+    },
+    {
+      "source": "失效模式:FM-007",
+      "target": "拧紧枪:A6800193",
+      "type": "AFFECTS"
+    },
+    {
+      "source": "失效模式:FM-007",
+      "target": "工序:DT-P5",
+      "type": "OCCURS_IN"
+    },
+    {
+      "source": "失效模式:FM-007",
+      "target": "控制措施:FM-007",
+      "type": "MITIGATED_BY"
+    },
+    {
+      "source": "失效模式:FM-008",
+      "target": "拧紧枪:A6830172",
+      "type": "AFFECTS"
+    },
+    {
+      "source": "失效模式:FM-008",
+      "target": "工序:DT-P6",
+      "type": "OCCURS_IN"
+    },
+    {
+      "source": "失效模式:FM-008",
+      "target": "控制措施:FM-008",
+      "type": "MITIGATED_BY"
+    },
+    {
+      "source": "失效模式:FM-009",
+      "target": "拧紧枪:A6830172",
+      "type": "AFFECTS"
+    },
+    {
+      "source": "失效模式:FM-009",
+      "target": "工序:DT-P1",
+      "type": "OCCURS_IN"
+    },
+    {
+      "source": "失效模式:FM-009",
+      "target": "控制措施:FM-009",
+      "type": "MITIGATED_BY"
+    },
+    {
+      "source": "失效模式:FM-010",
+      "target": "拧紧枪:A6800193",
+      "type": "AFFECTS"
+    },
+    {
+      "source": "失效模式:FM-010",
+      "target": "工序:DT-P6",
+      "type": "OCCURS_IN"
+    },
+    {
+      "source": "失效模式:FM-010",
+      "target": "控制措施:FM-010",
+      "type": "MITIGATED_BY"
+    },
+    {
+      "source": "失效模式:FM-011",
+      "target": "拧紧枪:A7391531",
+      "type": "AFFECTS"
+    },
+    {
+      "source": "失效模式:FM-011",
+      "target": "工序:DT-P2",
+      "type": "OCCURS_IN"
+    },
+    {
+      "source": "失效模式:FM-011",
+      "target": "控制措施:FM-011",
+      "type": "MITIGATED_BY"
+    },
+    {
+      "source": "失效模式:FM-012",
+      "target": "拧紧枪:A7391531",
+      "type": "AFFECTS"
+    },
+    {
+      "source": "失效模式:FM-012",
+      "target": "工序:DT-P3",
+      "type": "OCCURS_IN"
+    },
+    {
+      "source": "失效模式:FM-012",
+      "target": "控制措施:FM-012",
+      "type": "MITIGATED_BY"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+# ─────────────────────────────────────────────────────────────
+# 麒麟 V10 / ARM64 生产部署编排（单容器：nginx + uvicorn）
+#
+#   docker compose --env-file .env.prod up -d
+#
+# 数据库 / 时序库 / 图库 / 大模型全部是远程第三方服务，本编排**不含任何 DB 容器**。
+# 镜像用 `docker load` 导入，pull_policy: never 保证 compose 不会尝试联网拉取。
+# ─────────────────────────────────────────────────────────────
+name: jac-paint
+
+services:
+  app:
+    image: ${JAC_IMAGE:-jac-paint:1.0.0}
+    container_name: jac-paint
+    # 现场离线环境：绝不允许 compose 去 registry 找镜像
+    pull_policy: never
+    # 用 tini 做 1 号进程，避免 bash 脚本收不到 SIGTERM 导致 stop 要等 10s 超时
+    init: true
+
+    env_file:
+      - .env.prod
+    environment:
+      JAC_ENV: prod
+      TZ: Asia/Shanghai
+    # 应用代码、配置和静态资源均为只读；只有运行目录与临时目录可写
+    read_only: true
+    tmpfs:
+      - /tmp:mode=1777,nosuid,nodev
+      - /run:mode=755,nosuid,nodev
+      - /var/cache/nginx:mode=755,nosuid,nodev
+      - /var/log/nginx:mode=750,nosuid,nodev
+      - /etc/nginx/conf.d:mode=755,nosuid,nodev
+    security_opt:
+      - no-new-privileges:true
+
+    ports:
+      # 宿主 5176 → 容器 nginx 8080（后端 8012 只在容器内可见）
+      # 访问方式：浏览器打开 http://<本机IP>:5176/
+      - "${APP_PORT:-5176}:8080"
+
+    volumes:
+      # 唯一可写持久化目录：运行日志（上传文件与报告正文已全部存数据库）
+      - ./runtime:/var/lib/jac
+      # 防篡改安全审计日志独立卷（不在应用/Web/数据卷内）
+      - ./audit-logs:/var/log/jac-audit
+      # 现场若要临时改业务阈值而不重建镜像，只读挂载 conf/
+      # - ./conf:/app/conf:ro
+      # 现场若要覆盖 prod 的 JSON 配置模板，只读挂载环境目录
+      # - ./config/env/prod:/app/config/env/prod:ro
+
+    restart: unless-stopped
+    stop_grace_period: 30s
+
+    # 请求进程资源最小/最大配额：reservation 保底，limit/cpus/pids 封顶
+    mem_limit: ${APP_MEM_LIMIT:-4g}
+    mem_reservation: ${APP_MEM_RESERVATION:-1g}
+    cpus: ${APP_CPUS:-2}
+    cpu_shares: ${APP_CPU_SHARES:-512}
+    pids_limit: ${APP_PIDS_LIMIT:-512}
+
+    healthcheck:
+      # 与镜像内 HEALTHCHECK 一致：/health 轻量、永不 500
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 180s
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "50m"
+        max-file: "5"
+
+    ulimits:
+      nofile:
+        soft: 65535
+        hard: 65535
