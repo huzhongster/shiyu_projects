@@ -1,0 +1,66 @@
+# ─────────────────────────────────────────────────────────────
+# 江淮 S800 multi-agent 依赖
+#
+# 全部使用 >= 而不钉版本：本服务跑在共享的 conda 环境
+# /root/anaconda3/envs/shiyu（Python 3.12）里，钉死版本会降级同机
+# 其他项目已安装的包。右侧注释是本机实测通过的版本。
+#
+# 安装：/root/anaconda3/envs/shiyu/bin/pip install -r requirements.txt
+# ─────────────────────────────────────────────────────────────
+
+# ── Web 服务 ──
+fastapi>=0.115.6            # 实测 0.115.6
+uvicorn[standard]>=0.34.0   # 实测 0.34.0
+pydantic>=2.10.4            # 实测 2.10.4
+python-multipart>=0.0.20
+aiofiles>=24.1.0
+httpx>=0.28.0
+brotli>=1.1.0               # br 解码：1.0.x 的 process() 不认 output_buffer_limit，会让 LLM 流时报 TypeError
+
+# ── Agent 框架 ──
+deepagents>=0.6.7           # 实测 0.6.7
+langchain>=1.3.2            # 实测 1.3.2
+langchain-core>=1.4.0       # 实测 1.4.0
+langchain-openai>=1.2.2
+langgraph>=1.2.2
+
+# ── 数据源 ──
+pymysql>=1.1.0              # MySQL（MES 事实库 + Agent 归档库）
+psycopg2-binary>=2.9        # GaussDB（M 兼容）走 psycopg2，见 core/db_driver.py
+# TDengine 走 6041 端口的 REST /rest/sql，只用 httpx，无需官方客户端
+neo4j>=5.0                  # 实测 6.4.1（Neo4j 5.26 服务端）
+
+# ── 实时链路（poc_demo_data/mqtt_to_tdengine.py）──
+# 只有实时订阅需要；该脚本的 --replay 回放模式纯标准库即可跑。
+paho-mqtt>=2.0              # 实测 2.1.0（1.x 由 PAHO_V2 探测自动兼容）
+
+# ── 分析 / 报告 ──
+numpy>=1.26
+pandas>=2.1.4               # 实测 2.1.4（docker/requirements.docker.txt 钉同一版本）
+scipy>=1.11
+markdown2>=2.5.0            # 实测 2.5.5（报告 md → html）
+
+# ── 定时任务 / 技能元数据 ──
+# 缺 APScheduler：core/scheduler.py 静默降级「巡检退化为手动触发」
+# 缺 PyYAML：core/skill_bridge.py 解析 SKILL.md frontmatter 失败，技能全部不可用
+APScheduler>=3.10           # 实测 3.11.3
+PyYAML>=6.0                 # 实测 6.0.1
+
+# ── 问答附件解析（core/doc_parse.py）──
+python-docx>=1.2.0          # 实测 1.2.0（.docx 段落 + 表格 + 内嵌图片计数）
+openpyxl>=3.0.10            # 实测 3.0.10（.xlsx 只读模式取表头与行数）
+pypdf>=5.0                  # 实测 7.1.1（.pdf 文本层；扫描件会提示需 OCR）
+
+# ── 认证安全（设备签名验签 / 栅格化验证码）──
+cryptography>=42.0
+Pillow>=10.0
+
+# ── 测试 ──
+pytest>=7.4
+
+# ── MSSQL 只读通道：拧紧质量分析（skills/_shared/toolsnet_db.py）+ 本地测试库灌数（tools/mssql_seed.py）──
+# 优先在 mssql-linux 容器内跑（镜像自带 msodbcsql18，只需 pip install pyodbc）；
+# 宿主机跑则还需自备 unixODBC + msodbcsql18 驱动：
+#   curl https://packages.microsoft.com/config/ubuntu/22.04/prod.list | tee /etc/apt/sources.list.d/mssql-release.list
+#   apt-get update && ACCEPT_EULA=Y apt-get install -y msodbcsql18 unixodbc-dev
+pyodbc>=5.0                 # 实测 5.3.0（fast_executemany 批量插入）

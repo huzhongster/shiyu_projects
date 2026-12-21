@@ -1,0 +1,533 @@
+{
+  "name": "4.7 个人信息保护",
+  "generated_at": "2026-12-17 13:49:42",
+  "base": "http://127.0.0.1:8012",
+  "meta": {
+    "generated_by": "tools/security/pii_check.py",
+    "toolchain": "DB information_schema 扫描 + 接口响应扫描 + 前端源码静态审查 + Playwright Chromium",
+    "not_applicable": [
+      "端到端截屏/录屏防护（纯 Web 应用无可靠阻断能力，需终端 DLP 配合）",
+      "第三方合规评估/个人信息保护影响评估（PIA）签批材料：______"
+    ],
+    "db_schema": {
+      "archive_tables": 42,
+      "archive_columns": 670,
+      "archive_pii_candidates": [
+        {
+          "table": "jac_alarm_ack",
+          "column": "operator",
+          "type": "varchar"
+        },
+        {
+          "table": "jac_fmea_extract_job",
+          "column": "operator",
+          "type": "varchar"
+        },
+        {
+          "table": "jac_rectify_ticket",
+          "column": "resp_person",
+          "type": "varchar"
+        },
+        {
+          "table": "jac_supplier_alert",
+          "column": "target_person",
+          "type": "varchar"
+        },
+        {
+          "table": "jac_user",
+          "column": "username",
+          "type": "varchar"
+        },
+        {
+          "table": "jac_user",
+          "column": "username_norm",
+          "type": "varchar"
+        },
+        {
+          "table": "jac_user",
+          "column": "display_name",
+          "type": "varchar"
+        },
+        {
+          "table": "jac_vision_task",
+          "column": "operator",
+          "type": "varchar"
+        }
+      ],
+      "archive_personal_tables": {
+        "jac_user": [
+          "username",
+          "username_norm",
+          "display_name"
+        ],
+        "jac_rectify_ticket": [
+          "resp_person"
+        ],
+        "jac_supplier_alert": [
+          "target_person"
+        ],
+        "jac_alarm_ack": [
+          "operator"
+        ],
+        "jac_fmea_extract_job": [
+          "operator"
+        ],
+        "jac_vision_task": [
+          "operator"
+        ]
+      },
+      "mes_tables": 24,
+      "mes_columns": 331,
+      "mes_pii_candidates": [
+        {
+          "table": "mes_iqc_inspection",
+          "column": "inspector",
+          "type": "varchar"
+        },
+        {
+          "table": "mes_paint_param_result",
+          "column": "operator_id",
+          "type": "varchar"
+        },
+        {
+          "table": "mes_rectify_order",
+          "column": "resp_person",
+          "type": "varchar"
+        },
+        {
+          "table": "mes_supplier",
+          "column": "contact",
+          "type": "varchar"
+        },
+        {
+          "table": "mes_supplier",
+          "column": "contact_phone",
+          "type": "varchar"
+        },
+        {
+          "table": "mes_supplier",
+          "column": "buyer",
+          "type": "varchar"
+        },
+        {
+          "table": "mes_supplier",
+          "column": "sqe",
+          "type": "varchar"
+        },
+        {
+          "table": "mes_supplier_process_sample",
+          "column": "operator",
+          "type": "varchar"
+        }
+      ],
+      "mes_personal_tables": {
+        "mes_supplier": [
+          "contact",
+          "contact_phone",
+          "buyer",
+          "sqe"
+        ],
+        "mes_iqc_inspection": [
+          "inspector"
+        ],
+        "mes_rectify_order": [
+          "resp_person"
+        ],
+        "mes_supplier_process_sample": [
+          "operator"
+        ],
+        "mes_paint_param_result": [
+          "operator_id"
+        ]
+      },
+      "mes_error": "",
+      "mes_supplier_samples_masked": [
+        {
+          "supplier": "安徽华彩电泳漆（模拟）",
+          "contact": "张经理",
+          "contact_phone_masked": "138****0001",
+          "buyer": "刘采购",
+          "sqe": "张SQE"
+        },
+        {
+          "supplier": "合肥科涂新材料（模拟）",
+          "contact": "李经理",
+          "contact_phone_masked": "138****0002",
+          "buyer": "刘采购",
+          "sqe": "张SQE"
+        },
+        {
+          "supplier": "芜湖雅涂工业涂料（模拟）",
+          "contact": "王经理",
+          "contact_phone_masked": "138****0003",
+          "buyer": "刘采购",
+          "sqe": "王SQE"
+        }
+      ],
+      "strong_identifier_columns": [
+        {
+          "table": "mes_supplier",
+          "column": "contact_phone",
+          "type": "varchar"
+        }
+      ]
+    },
+    "api_exposure": {
+      "results": [
+        {
+          "path": "/api/v1/auth/me",
+          "http": 200,
+          "len": 324,
+          "pii_keys": [
+            "displayName",
+            "username"
+          ],
+          "raw_phone_count": 0,
+          "masked_phone_count": 0,
+          "idcard_count": 0,
+          "email_count": 0,
+          "sample_phone_masked": ""
+        },
+        {
+          "path": "/api/v1/supplier/list?page_size=3",
+          "http": 200,
+          "len": 1646,
+          "pii_keys": [
+            "buyer",
+            "sqe"
+          ],
+          "raw_phone_count": 0,
+          "masked_phone_count": 0,
+          "idcard_count": 0,
+          "email_count": 0,
+          "sample_phone_masked": ""
+        },
+        {
+          "path": "/api/v1/supplier/profile",
+          "http": 200,
+          "len": 9727,
+          "pii_keys": [],
+          "raw_phone_count": 0,
+          "masked_phone_count": 0,
+          "idcard_count": 0,
+          "email_count": 0,
+          "sample_phone_masked": ""
+        },
+        {
+          "path": "/api/v1/supplier/alerts",
+          "http": 200,
+          "len": 4538,
+          "pii_keys": [
+            "targetPerson"
+          ],
+          "raw_phone_count": 0,
+          "masked_phone_count": 0,
+          "idcard_count": 0,
+          "email_count": 0,
+          "sample_phone_masked": ""
+        },
+        {
+          "path": "/api/v1/supplier/scorecards?page_size=3",
+          "http": 200,
+          "len": 2720,
+          "pii_keys": [],
+          "raw_phone_count": 0,
+          "masked_phone_count": 0,
+          "idcard_count": 0,
+          "email_count": 0,
+          "sample_phone_masked": ""
+        },
+        {
+          "path": "/api/v1/rectify/list",
+          "http": 200,
+          "len": 6633,
+          "pii_keys": [
+            "person"
+          ],
+          "raw_phone_count": 0,
+          "masked_phone_count": 0,
+          "idcard_count": 0,
+          "email_count": 0,
+          "sample_phone_masked": ""
+        },
+        {
+          "path": "/api/v1/alarm/list",
+          "http": 200,
+          "len": 13135,
+          "pii_keys": [
+            "person"
+          ],
+          "raw_phone_count": 0,
+          "masked_phone_count": 0,
+          "idcard_count": 0,
+          "email_count": 0,
+          "sample_phone_masked": ""
+        },
+        {
+          "path": "/api/v1/inspect/alarms",
+          "http": 200,
+          "len": 26512,
+          "pii_keys": [
+            "person"
+          ],
+          "raw_phone_count": 0,
+          "masked_phone_count": 0,
+          "idcard_count": 0,
+          "email_count": 0,
+          "sample_phone_masked": ""
+        },
+        {
+          "path": "/api/v1/fmea/list",
+          "http": 200,
+          "len": 9753,
+          "pii_keys": [],
+          "raw_phone_count": 0,
+          "masked_phone_count": 0,
+          "idcard_count": 0,
+          "email_count": 0,
+          "sample_phone_masked": ""
+        },
+        {
+          "path": "/api/v1/kb/documents",
+          "http": 200,
+          "len": 212,
+          "pii_keys": [],
+          "raw_phone_count": 0,
+          "masked_phone_count": 0,
+          "idcard_count": 0,
+          "email_count": 0,
+          "sample_phone_masked": ""
+        },
+        {
+          "path": "/api/v1/overview/kpi",
+          "http": 200,
+          "len": 3077,
+          "pii_keys": [],
+          "raw_phone_count": 0,
+          "masked_phone_count": 0,
+          "idcard_count": 0,
+          "email_count": 0,
+          "sample_phone_masked": ""
+        }
+      ],
+      "pii_keys_union": [
+        "buyer",
+        "displayName",
+        "person",
+        "sqe",
+        "targetPerson",
+        "username"
+      ],
+      "raw_phone_total": 0,
+      "masked_phone_total": 0,
+      "idcard_total": 0
+    },
+    "frontend_static": {
+      "pii_render_hits": [
+        {
+          "file": "views/Rectify.vue",
+          "line": 30,
+          "snippet": "<td>{{ r.dept }} · {{ r.person }}</td><td>{{ r.create }}</td>"
+        },
+        {
+          "file": "views/Inspect.vue",
+          "line": 296,
+          "snippet": "<div class=\"k\">{{ t('操作人') }}</div><div class=\"v\">{{ actForm.operator }}</div>"
+        },
+        {
+          "file": "components/vision/VisionDetect.vue",
+          "line": 162,
+          "snippet": "<td>{{ row.operator || '-' }}</td>"
+        }
+      ],
+      "watermark_text_expression": "const watermarkText = computed(() => {\n  const role = currentDisplayName() || t('topbar.admin');\n  const page = props.title || t('app.name');\n  const stamp = new Date().toISOString().slice(0, 10);\n  return `${role} · ${page} · ${stamp}`;\n});",
+      "watermark_has_time_to_seconds": false,
+      "watermark_has_date_day": true,
+      "flush_hides_watermark": true,
+      "qa_route_uses_flush": true,
+      "watermark_has_print_rule": false,
+      "watermark_pointer_events_none": true,
+      "watermark_user_select_none": true,
+      "page_text_selection_disabled": false,
+      "global_copy_blocked": false,
+      "any_print_rules_outside_watermark": false
+    },
+    "logging_mask": {
+      "sample": "password/token/buyer/phone 测试串",
+      "result": "password=*** token=*** buyer=周采购 phone=13805510001",
+      "secret_masked": true,
+      "pii_masked": false
+    },
+    "browser_watermark": {
+      "url": "http://127.0.0.1:42523/",
+      "dist": "fronted/jac_poc_web/dist",
+      "checks": {
+        "overview": {
+          "watermark_present": true,
+          "span_count": 20,
+          "text": "安全测试员 · 总览驾驶舱 · 2026-12-17",
+          "unique_texts": [
+            "安全测试员 · 总览驾驶舱 · 2026-12-17"
+          ],
+          "opacity": "0.1",
+          "color": "rgb(153, 153, 153)",
+          "user_select": "none",
+          "pointer_events": "none",
+          "position": "fixed",
+          "z_index": "1",
+          "body_user_select": "auto",
+          "screenshot": "docs/准入测试/证据/4.7_水印_主界面.png"
+        },
+        "print_media": {
+          "present": true,
+          "display": "block",
+          "visibility": "visible",
+          "opacity": "0.1",
+          "text": "安全测试员 · 总览驾驶舱 · 2026-12-17"
+        },
+        "qa_page": {
+          "hash": "#/qa",
+          "watermark_present": false,
+          "watermark_spans": 0,
+          "body_text_len": 3247,
+          "body_user_select": "auto",
+          "screenshot": "docs/准入测试/证据/4.7_水印_QA页面.png"
+        }
+      },
+      "text_analysis": {
+        "contains_display_name": true,
+        "contains_app_name": false,
+        "contains_date": true,
+        "contains_time_hms": false,
+        "sample": "安全测试员 · 总览驾驶舱 · 2026-12-17"
+      }
+    }
+  },
+  "counts": {
+    "INFO": 2,
+    "WARN": 9,
+    "PASS": 1
+  },
+  "items": [
+    {
+      "id": "PII-DB-SCAN",
+      "title": "数据库个人信息字段清查（归档库 + MES 库）",
+      "method": "数据库元数据扫描（information_schema.columns）+ 脱敏抽样",
+      "target": "归档库 jac_paint_agent、MES 只读库",
+      "status": "INFO",
+      "detail": "归档库 42 表/670 列，个人信息候选列 8 个，涉及人员字段表：{'jac_user': ['username', 'username_norm', 'display_name'], 'jac_rectify_ticket': ['resp_person'], 'jac_supplier_alert': ['target_person'], 'jac_alarm_ack': ['operator'], 'jac_fmea_extract_job': ['operator'], 'jac_vision_task': ['operator']}；MES 库 24 表/331 列，个人信息候选列 8 个，涉人员表：{'mes_supplier': ['contact', 'contact_phone', 'buyer', 'sqe'], 'mes_iqc_inspection': ['inspector'], 'mes_rectify_order': ['resp_person'], 'mes_supplier_process_sample': ['operator'], 'mes_paint_param_result': ['operator_id']}；强标识列（phone/mobile/idcard/email）共 1 个：['mes_supplier.contact_phone']。 未发现身份证号/邮箱/微信/住址类字段。",
+      "category": "字段清查",
+      "severity": ""
+    },
+    {
+      "id": "PII-DB-STRONG",
+      "title": "强标识个人信息字段（手机号/证件号/邮箱）清查",
+      "method": "字段名规则匹配",
+      "target": "归档库 + MES 库",
+      "status": "WARN",
+      "detail": "发现 1 个强标识列：['mes_supplier.contact_phone']；其中 mes_supplier.contact_phone 实测为真实格式手机号（样例已脱敏：138****0001）；未见身份证号、邮箱、住址、银行卡字段。",
+      "category": "字段清查",
+      "severity": "MEDIUM"
+    },
+    {
+      "id": "PII-API-NAMES",
+      "title": "接口批量返回个人姓名字段（未去标识化）",
+      "method": "接口响应字段扫描（临时账号，全量列表接口）",
+      "target": "/api/v1/auth/me、/api/v1/supplier/list?page_size=3、/api/v1/supplier/profile、/api/v1/supplier/alerts、/api/v1/supplier/scorecards?page_size=3、/api/v1/rectify/list、/api/v1/alarm/list、/api/v1/inspect/alarms、/api/v1/fmea/list、/api/v1/kb/documents、/api/v1/overview/kpi",
+      "status": "WARN",
+      "detail": "共探测 11 个接口，检出人员字段键：['buyer', 'displayName', 'person', 'sqe', 'targetPerson', 'username']；其中 /api/v1/supplier/list 批量返回 buyer（采购员）、sqe（SQE）真实姓名且未作掩码/去标识化（如 buyer 样例、sqe 样例见证据），/api/v1/supplier/alerts 返回 targetPerson，/api/v1/rectify/list 返回 person，/api/v1/auth/me 返回当前用户 username/displayName。归档库 jac_user 的 username/displayName 为账号自身信息，属必要展示。",
+      "category": "接口暴露",
+      "severity": "MEDIUM"
+    },
+    {
+      "id": "PII-API-PHONE",
+      "title": "接口返回手机号/证件号原文（未掩码）",
+      "method": "接口响应正则扫描（11 位手机号 / 18 位身份证号）",
+      "target": "/api/v1/auth/me、/api/v1/supplier/list?page_size=3、/api/v1/supplier/profile、/api/v1/supplier/alerts、/api/v1/supplier/scorecards?page_size=3、/api/v1/rectify/list、/api/v1/alarm/list、/api/v1/inspect/alarms、/api/v1/fmea/list、/api/v1/kb/documents、/api/v1/overview/kpi",
+      "status": "PASS",
+      "detail": "响应中检出未掩码手机号 0 处、掩码手机号 0 处、身份证号 0 处；contact_phone 未通过任何被测接口返回（仅存于 MES 库 mes_supplier.contact_phone，供应商页面不展示）。",
+      "category": "接口暴露",
+      "severity": ""
+    },
+    {
+      "id": "PII-FE-RENDER",
+      "title": "前端个人信息字段渲染面审查",
+      "method": "前端源码静态检索",
+      "target": "fronted/jac_poc_web/src",
+      "status": "INFO",
+      "detail": "前端在业务页面渲染的人员字段：[{'file': 'views/Rectify.vue', 'line': 30, 'snippet': '<td>{{ r.dept }} · {{ r.person }}</td><td>{{ r.create }}</td>'}, {'file': 'views/Inspect.vue', 'line': 296, 'snippet': '<div class=\"k\">{{ t(\\'操作人\\') }}</div><div class=\"v\">{{ actForm.operator }}</div>'}, {'file': 'components/vision/VisionDetect.vue', 'line': 162, 'snippet': \"<td>{{ row.operator || '-' }}</td>\"}]；Rectify.vue 展示整改责任人 person；Supplier 页面未展示 buyer/sqe/contactPhone；登录用户显示名称用于顶栏与水印。",
+      "category": "前端展示",
+      "severity": ""
+    },
+    {
+      "id": "PII-WM-STATIC",
+      "title": "水印要素静态核对（主体标识 / 访问时间粒度）",
+      "method": "源码静态审查（AppShell.vue / Watermark.vue）",
+      "target": "AppShell.vue、Watermark.vue、App.vue",
+      "status": "WARN",
+      "detail": "水印文本表达式：currentDisplayName() + 页面标题 + new Date().toISOString().slice(0,10)；包含访问主体标识（登录用户 displayName/username）与日期，但不含时分秒（时间仅到「日」）：has_seconds=False。样式：20 个 span 平铺、opacity=0.10、pointer-events:none、user-select:none，CSS 叠加可被开发者工具删除。",
+      "category": "水印",
+      "severity": "LOW"
+    },
+    {
+      "id": "PII-WM-FLUSH",
+      "title": "水印覆盖范围（flush 页面）静态核对",
+      "method": "源码静态审查",
+      "target": "AppShell.vue:22、App.vue:10/50",
+      "status": "WARN",
+      "detail": "AppShell.vue 使用 <Watermark v-if=\"!flush\" .../>；App.vue 对 QA 路由（/qa/:threadId?、/maintenance/qa/:threadId?）传 :flush=\"isQa\"，即问答/维护问答页面不渲染水印；问答结果可能包含人员姓名/根因文本，属敏感展示缺口。",
+      "category": "水印",
+      "severity": "MEDIUM"
+    },
+    {
+      "id": "PII-WM-PROTECT",
+      "title": "复制 / 打印 / 截屏限制静态核对",
+      "method": "源码静态审查（@media print / 复制拦截 / user-select）",
+      "target": "fronted/jac_poc_web/src",
+      "status": "WARN",
+      "detail": "页面正文未禁用文本选中/复制（user-select 禁用=False、全局 copy 拦截=False）；Watermark.vue 无 @media print 规则（打印时水印仍在，但正文可被打印）；除 BaolongReport.vue 有局部 @media print 外，无全局禁止打印；截屏无法在纯 Web 层限制（浏览器能力边界），前端未提供此类控制。",
+      "category": "防泄密",
+      "severity": "MEDIUM"
+    },
+    {
+      "id": "PII-LOG-MASK",
+      "title": "日志输出脱敏规则覆盖范围",
+      "method": "脱敏函数调用测试（core.logging_setup.mask_text）",
+      "target": "core/logging_setup.py",
+      "status": "WARN",
+      "detail": "mask_text 对口令/token/API Key/Bearer 有效脱敏（secret_masked=True），但对个人姓名/手机号不脱敏（pii_masked=False），样例输出：password=*** token=*** buyer=周采购 phone=13805510001；建议避免在日志中记录个人信息，或扩展 MaskingFormatter 增加手机号/姓名掩码规则。",
+      "category": "日志",
+      "severity": "LOW"
+    },
+    {
+      "id": "PII-WM-BROWSER",
+      "title": "浏览器实测：主界面水印主体标识与时间要素",
+      "method": "Playwright（Chromium headless）+ 本地静态代理",
+      "target": "/#/overview",
+      "status": "WARN",
+      "detail": "水印存在=True，span 数=20，文本样例='安全测试员 · 总览驾驶舱 · 2026-12-17'；含访问主体标识（安全测试员）=True，含应用名=False，含日期=True，含时分秒=False；样式 opacity=0.1、pointer-events=none、user-select=none、position=fixed；截图：docs/准入测试/证据/4.7_水印_主界面.png。",
+      "category": "水印",
+      "severity": "LOW"
+    },
+    {
+      "id": "PII-WM-PRINT",
+      "title": "浏览器实测：打印媒体下页面内容可选中与打印拦截",
+      "method": "Playwright emulate_media('print')",
+      "target": "/#/overview",
+      "status": "WARN",
+      "detail": "打印媒体模拟下水印仍存在=True（display=block）；页面正文计算样式 body user-select=auto（默认可选中/可复制）；未实现禁止复制/禁止打印的全局控制；截屏无法在 Web 层阻断。",
+      "category": "防泄密",
+      "severity": "MEDIUM"
+    },
+    {
+      "id": "PII-WM-QA",
+      "title": "浏览器实测：QA 页面（flush 模式）水印缺失",
+      "method": "Playwright 导航 #/qa",
+      "target": "/#/qa",
+      "status": "WARN",
+      "detail": "QA 页面 hash=#/qa，水印存在=False，watermark span=0，正文长度=3247，截图：docs/准入测试/证据/4.7_水印_QA页面.png；结论：App.vue 对 QA 路由传 :flush=isQa，导致问答页面完全无水印（与静态审查一致）。",
+      "category": "水印",
+      "severity": "MEDIUM"
+    }
+  ]
+}

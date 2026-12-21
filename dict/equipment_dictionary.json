@@ -1,0 +1,6096 @@
+{
+  "_meta": {
+    "kind": "equipment_dictionary",
+    "scope": "equipment_predictive_maintenance",
+    "scope_note": "设备预测性维护（PdM）专用字典：含涂装车间设备时序元信息，仅用于 /api/v1/equipment/pdm/* 与 /api/v1/ts/*；车门拧紧知识库/图谱/PFMEA 使用 dict/point_dictionary.json 与 dict/graph_dictionary.json。",
+    "engine": "tdengine",
+    "probe_version": "2",
+    "probed_at": "2026-12-03 14:54:36",
+    "source": "poc_demo_data/docs/江淮涂装车间工艺设备传感器时序数据设备元信息.md",
+    "source_sha256": "2dc2e07dfcbff3cdb724c87fd806a41b76502fda2fecbf8c4e985684fbb3d3c8",
+    "md_objectresult_lines": 792,
+    "unique_paths": 540,
+    "classes": {
+      "OK": 477,
+      "D1": 2,
+      "D3": 12,
+      "D2": 48,
+      "D4": 1
+    },
+    "physical_instances": 100,
+    "device_codes": 73,
+    "duplicate_codes": 16,
+    "duplicate_instances": 27,
+    "by_area": {
+      "SPMT02": 14,
+      "SPTS02": 12,
+      "SPZT02": 9,
+      "ED01": 8,
+      "SPGM04": 8,
+      "HFMQS01": 6,
+      "HFTS01": 6,
+      "SPGM02": 6,
+      "HFZ01": 5,
+      "SPGM01": 5,
+      "HFM01": 4,
+      "HFT01": 4,
+      "SPMT01": 4,
+      "SPZT01": 3,
+      "WQT01": 3,
+      "SPTQ01": 2,
+      "SPTS01": 1
+    },
+    "by_system_kind": {
+      "EXHAUST": 49,
+      "OVEN": 25,
+      "SUPPLY": 13,
+      "PRETREAT": 8,
+      "TREAT": 3,
+      "PAINT": 2
+    },
+    "by_device_class": {
+      "EAU": 32,
+      "ASU": 27,
+      "EA": 9,
+      "ARU": 8,
+      "OTHER": 8,
+      "PE": 6,
+      "OE": 4,
+      "EW": 3,
+      "M12": 2,
+      "M16": 1
+    },
+    "by_device_type": {
+      "FAN": 92,
+      "PUMP": 8
+    },
+    "by_src_level": {
+      "2": 90,
+      "0": 5,
+      "1": 5
+    },
+    "metric_pairs": 537,
+    "by_metric": {
+      "温度": 87,
+      "轴承": 93,
+      "转速": 89,
+      "振动": 91,
+      "不平衡": 91,
+      "电流": 86
+    },
+    "bearing_temp_columns": 100,
+    "quarantine": [
+      {
+        "path": "江淮涂装车间/1#工位排风/SPGM02-RCP01-VSE01/ASU105FAN061_MA1/不平衡/振动/objectresult",
+        "param": "不平衡/振动",
+        "reason": "D1 测点自嵌套，会与同名单测点撞列"
+      },
+      {
+        "path": "江淮涂装车间/中涂喷房排风/SPZT02-RCP01-VSE01-VSE02/EAU103FAN061_MA1/轴承/温度/objectresult",
+        "param": "轴承/温度",
+        "reason": "D1 测点自嵌套，会与同名单测点撞列"
+      }
+    ],
+    "rejects": [
+      {
+        "path": "江淮涂装车间/温度/objectresult",
+        "reason": "D4 工段缺失或不在 17 工段白名单"
+      }
+    ],
+    "warnings": [
+      "system 编码未通过正则: 江淮涂装车间/1#工位排风/SPGM02-MCP-VSE01/ASU106FAN061_MA1/不平衡/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/1#工位排风/SPGM02-MCP-VSE01/ASU106FAN061_MA1/振动/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/1#工位排风/SPGM02-MCP-VSE01/ASU106FAN061_MA1/温度/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/1#工位排风/SPGM02-MCP-VSE01/ASU106FAN061_MA1/电流/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/1#工位排风/SPGM02-MCP-VSE01/ASU106FAN061_MA1/转速/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/1#工位排风/SPGM02-MCP-VSE01/ASU106FAN061_MA1/轴承/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/1#工位排风/SPGM02-MCP-VSE01/EA103FAN061_MA1/不平衡/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/1#工位排风/SPGM02-MCP-VSE01/EA103FAN061_MA1/振动/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/1#工位排风/SPGM02-MCP-VSE01/EA103FAN061_MA1/温度/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/1#工位排风/SPGM02-MCP-VSE01/EA103FAN061_MA1/电流/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/1#工位排风/SPGM02-MCP-VSE01/EA103FAN061_MA1/转速/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/1#工位排风/SPGM02-MCP-VSE01/EA103FAN061_MA1/轴承/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/1#工位排风/SPGM02-MCP-VSE01/EA104FAN061_MA1/不平衡/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/1#工位排风/SPGM02-MCP-VSE01/EA104FAN061_MA1/振动/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/1#工位排风/SPGM02-MCP-VSE01/EA104FAN061_MA1/温度/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/1#工位排风/SPGM02-MCP-VSE01/EA104FAN061_MA1/电流/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/1#工位排风/SPGM02-MCP-VSE01/EA104FAN061_MA1/转速/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/1#工位排风/SPGM02-MCP-VSE01/EA104FAN061_MA1/轴承/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/1#工位送风/SPGM01-MCP-VSE01/ASU605FAN061_MA1/振动/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/1#工位送风/SPGM01-MCP-VSE01/ASU605FAN061_MA1/温度/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/1#工位送风/SPGM01-MCP-VSE01/ASU605FAN061_MA1/电流/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/1#工位送风/SPGM01-MCP-VSE01/ASU605FAN061_MA1/转速/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/1#工位送风/SPGM01-MCP-VSE01/ASU605FAN061_MA1/轴承/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/2#工位排风/SPGM04-MCP-VSE01/ASU103FAN061_MA1/不平衡/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/2#工位排风/SPGM04-MCP-VSE01/ASU103FAN061_MA1/振动/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/2#工位排风/SPGM04-MCP-VSE01/ASU103FAN061_MA1/温度/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/2#工位排风/SPGM04-MCP-VSE01/ASU103FAN061_MA1/电流/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/2#工位排风/SPGM04-MCP-VSE01/ASU103FAN061_MA1/轴承/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/2#工位排风/SPGM04-MCP-VSE01/EAU101FAN061_MA1/振动/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/2#工位排风/SPGM04-MCP-VSE01/EAU101FAN061_MA1/转速/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/2#工位排风/SPGM04-MCP-VSE01/EAU101FAN061_MA1/轴承/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/套色喷房送风/SPTS01-MCP-VSE01/ASU603FAN061_MA1/不平衡/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/套色喷房送风/SPTS01-MCP-VSE01/ASU603FAN061_MA1/振动/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/套色喷房送风/SPTS01-MCP-VSE01/ASU603FAN061_MA1/温度/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/套色喷房送风/SPTS01-MCP-VSE01/ASU603FAN061_MA1/电流/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/套色喷房送风/SPTS01-MCP-VSE01/ASU603FAN061_MA1/转速/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/套色喷房送风/SPTS01-MCP-VSE01/ASU603FAN061_MA1/轴承/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/套色烘房/HFT01-MCP-VSE01/ARU107FAN001_MA1/不平衡/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/套色烘房/HFT01-MCP-VSE01/ARU107FAN001_MA1/振动/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/套色烘房/HFT01-MCP-VSE01/ARU107FAN001_MA1/温度/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/套色烘房/HFT01-MCP-VSE01/ARU107FAN001_MA1/电流/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/套色烘房/HFT01-MCP-VSE01/ARU107FAN001_MA1/转速/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/套色烘房/HFT01-MCP-VSE01/ARU107FAN001_MA1/轴承/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/套色预烘干/HFTS01-MCP-VSE01/ASU645FAN062_MA1/不平衡/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/套色预烘干/HFTS01-MCP-VSE01/ASU645FAN062_MA1/振动/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/套色预烘干/HFTS01-MCP-VSE01/ASU645FAN062_MA1/温度/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/套色预烘干/HFTS01-MCP-VSE01/ASU645FAN062_MA1/电流/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/套色预烘干/HFTS01-MCP-VSE01/ASU645FAN062_MA1/转速/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/套色预烘干/HFTS01-MCP-VSE01/ASU645FAN062_MA1/轴承/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/套色预烘干/HFTS01-MCP-VSE01/ASU651FAN061_MA1/不平衡/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/套色预烘干/HFTS01-MCP-VSE01/ASU651FAN061_MA1/振动/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/套色预烘干/HFTS01-MCP-VSE01/ASU651FAN061_MA1/温度/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/套色预烘干/HFTS01-MCP-VSE01/ASU651FAN061_MA1/电流/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/套色预烘干/HFTS01-MCP-VSE01/ASU651FAN061_MA1/转速/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/套色预烘干/HFTS01-MCP-VSE01/ASU651FAN061_MA1/轴承/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/套色预烘干/HFTS01-MCP-VSE01/EA101FAN001_MA1/不平衡/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/套色预烘干/HFTS01-MCP-VSE01/EA101FAN001_MA1/振动/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/套色预烘干/HFTS01-MCP-VSE01/EA101FAN001_MA1/温度/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/套色预烘干/HFTS01-MCP-VSE01/EA101FAN001_MA1/电流/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/套色预烘干/HFTS01-MCP-VSE01/EA101FAN001_MA1/转速/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/套色预烘干/HFTS01-MCP-VSE01/EA101FAN001_MA1/轴承/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/套色预烘干/HFTS01-MCP-VSE01/HFTS01-MCP-VSE02/ASU645FAN061_MA1/不平衡/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/套色预烘干/HFTS01-MCP-VSE01/HFTS01-MCP-VSE02/ASU645FAN061_MA1/振动/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/套色预烘干/HFTS01-MCP-VSE01/HFTS01-MCP-VSE02/ASU645FAN061_MA1/温度/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/套色预烘干/HFTS01-MCP-VSE01/HFTS01-MCP-VSE02/ASU645FAN061_MA1/电流/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/套色预烘干/HFTS01-MCP-VSE01/HFTS01-MCP-VSE02/ASU645FAN061_MA1/转速/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/套色预烘干/HFTS01-MCP-VSE01/HFTS01-MCP-VSE02/ASU645FAN061_MA1/轴承/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/套色预烘干/HFTS01-MCP-VSE01/OE101FAN001_MA1/不平衡/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/套色预烘干/HFTS01-MCP-VSE01/OE101FAN001_MA1/振动/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/套色预烘干/HFTS01-MCP-VSE01/OE101FAN001_MA1/温度/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/套色预烘干/HFTS01-MCP-VSE01/OE101FAN001_MA1/电流/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/套色预烘干/HFTS01-MCP-VSE01/OE101FAN001_MA1/转速/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/套色预烘干/HFTS01-MCP-VSE01/OE101FAN001_MA1/轴承/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/套色预烘干/HFTS01-MCP-VSE01/OE102FAN001_MA1/不平衡/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/套色预烘干/HFTS01-MCP-VSE01/OE102FAN001_MA1/振动/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/套色预烘干/HFTS01-MCP-VSE01/OE102FAN001_MA1/温度/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/套色预烘干/HFTS01-MCP-VSE01/OE102FAN001_MA1/电流/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/套色预烘干/HFTS01-MCP-VSE01/OE102FAN001_MA1/转速/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/套色预烘干/HFTS01-MCP-VSE01/OE102FAN001_MA1/轴承/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/调漆间送风/SPTQ01-MCP-VSE01/ASU608FAN061_MA1/不平衡/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/调漆间送风/SPTQ01-MCP-VSE01/ASU608FAN061_MA1/振动/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/调漆间送风/SPTQ01-MCP-VSE01/ASU608FAN061_MA1/温度/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/调漆间送风/SPTQ01-MCP-VSE01/ASU608FAN061_MA1/电流/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/调漆间送风/SPTQ01-MCP-VSE01/ASU608FAN061_MA1/转速/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/调漆间送风/SPTQ01-MCP-VSE01/ASU608FAN061_MA1/轴承/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/调漆间送风/SPTQ01-MCP-VSE01/EA101FAN061_MA1/不平衡/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/调漆间送风/SPTQ01-MCP-VSE01/EA101FAN061_MA1/振动/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/调漆间送风/SPTQ01-MCP-VSE01/EA101FAN061_MA1/温度/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/调漆间送风/SPTQ01-MCP-VSE01/EA101FAN061_MA1/电流/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/调漆间送风/SPTQ01-MCP-VSE01/EA101FAN061_MA1/转速/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/调漆间送风/SPTQ01-MCP-VSE01/EA101FAN061_MA1/轴承/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/面漆烘房/HFM01-MCP-VSE01/ARU107FAN001_MA1/不平衡/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/面漆烘房/HFM01-MCP-VSE01/ARU107FAN001_MA1/振动/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/面漆烘房/HFM01-MCP-VSE01/ARU107FAN001_MA1/温度/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/面漆烘房/HFM01-MCP-VSE01/ARU107FAN001_MA1/电流/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/面漆烘房/HFM01-MCP-VSE01/ARU107FAN001_MA1/转速/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/面漆烘房/HFM01-MCP-VSE01/ARU107FAN001_MA1/轴承/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/面漆烘房/HFM01-MCP-VSE01/HFM01-RCP02-VSE01/EW101FAN001_MA1/不平衡/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/面漆烘房/HFM01-MCP-VSE01/HFM01-RCP02-VSE01/EW101FAN001_MA1/振动/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/面漆烘房/HFM01-MCP-VSE01/HFM01-RCP02-VSE01/EW101FAN001_MA1/温度/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/面漆烘房/HFM01-MCP-VSE01/HFM01-RCP02-VSE01/EW101FAN001_MA1/电流/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/面漆烘房/HFM01-MCP-VSE01/HFM01-RCP02-VSE01/EW101FAN001_MA1/转速/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/面漆烘房/HFM01-MCP-VSE01/HFM01-RCP02-VSE01/EW101FAN001_MA1/轴承/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/面漆预烘干/HFMQS01-MCP-VSE01/EA101FAN001_MA1/不平衡/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/面漆预烘干/HFMQS01-MCP-VSE01/EA101FAN001_MA1/振动/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/面漆预烘干/HFMQS01-MCP-VSE01/EA101FAN001_MA1/温度/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/面漆预烘干/HFMQS01-MCP-VSE01/EA101FAN001_MA1/电流/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/面漆预烘干/HFMQS01-MCP-VSE01/EA101FAN001_MA1/转速/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/面漆预烘干/HFMQS01-MCP-VSE01/EA101FAN001_MA1/轴承/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/面漆预烘干/HFMQS01-MCP-VSE01/HFMQS01-MCP-VSE02/ASU640FAN061_MA1/不平衡/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/面漆预烘干/HFMQS01-MCP-VSE01/HFMQS01-MCP-VSE02/ASU640FAN061_MA1/振动/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/面漆预烘干/HFMQS01-MCP-VSE01/HFMQS01-MCP-VSE02/ASU640FAN061_MA1/温度/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/面漆预烘干/HFMQS01-MCP-VSE01/HFMQS01-MCP-VSE02/ASU640FAN061_MA1/电流/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/面漆预烘干/HFMQS01-MCP-VSE01/HFMQS01-MCP-VSE02/ASU640FAN061_MA1/转速/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/面漆预烘干/HFMQS01-MCP-VSE01/HFMQS01-MCP-VSE02/ASU640FAN061_MA1/轴承/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/面漆预烘干/HFMQS01-MCP-VSE01/HFMQS01-MCP-VSE02/ASU640FAN062_MA1/不平衡/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/面漆预烘干/HFMQS01-MCP-VSE01/HFMQS01-MCP-VSE02/ASU640FAN062_MA1/振动/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/面漆预烘干/HFMQS01-MCP-VSE01/HFMQS01-MCP-VSE02/ASU640FAN062_MA1/温度/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/面漆预烘干/HFMQS01-MCP-VSE01/HFMQS01-MCP-VSE02/ASU640FAN062_MA1/电流/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/面漆预烘干/HFMQS01-MCP-VSE01/HFMQS01-MCP-VSE02/ASU640FAN062_MA1/转速/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/面漆预烘干/HFMQS01-MCP-VSE01/HFMQS01-MCP-VSE02/ASU640FAN062_MA1/轴承/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/面漆预烘干/HFMQS01-MCP-VSE01/HFMQS01-MCP-VSE02/ASU650FAN061_MA1/不平衡/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/面漆预烘干/HFMQS01-MCP-VSE01/HFMQS01-MCP-VSE02/ASU650FAN061_MA1/振动/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/面漆预烘干/HFMQS01-MCP-VSE01/HFMQS01-MCP-VSE02/ASU650FAN061_MA1/温度/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/面漆预烘干/HFMQS01-MCP-VSE01/HFMQS01-MCP-VSE02/ASU650FAN061_MA1/电流/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/面漆预烘干/HFMQS01-MCP-VSE01/HFMQS01-MCP-VSE02/ASU650FAN061_MA1/转速/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/面漆预烘干/HFMQS01-MCP-VSE01/HFMQS01-MCP-VSE02/ASU650FAN061_MA1/轴承/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/面漆预烘干/HFMQS01-MCP-VSE01/OE101FAN001_MA1/不平衡/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/面漆预烘干/HFMQS01-MCP-VSE01/OE101FAN001_MA1/振动/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/面漆预烘干/HFMQS01-MCP-VSE01/OE101FAN001_MA1/温度/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/面漆预烘干/HFMQS01-MCP-VSE01/OE101FAN001_MA1/电流/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/面漆预烘干/HFMQS01-MCP-VSE01/OE101FAN001_MA1/转速/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/面漆预烘干/HFMQS01-MCP-VSE01/OE101FAN001_MA1/轴承/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/面漆预烘干/HFMQS01-MCP-VSE01/OE102FAN001_MA1/不平衡/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/面漆预烘干/HFMQS01-MCP-VSE01/OE102FAN001_MA1/振动/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/面漆预烘干/HFMQS01-MCP-VSE01/OE102FAN001_MA1/温度/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/面漆预烘干/HFMQS01-MCP-VSE01/OE102FAN001_MA1/电流/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/面漆预烘干/HFMQS01-MCP-VSE01/OE102FAN001_MA1/转速/objectresult",
+      "system 编码未通过正则: 江淮涂装车间/面漆预烘干/HFMQS01-MCP-VSE01/OE102FAN001_MA1/轴承/objectresult"
+    ]
+  },
+  "_doc": "本文件是 MySQL 注册表 mes_ts_point 的**离线投影**，在建表之前就存在。键是 TDengine 子表名 d_<area>_<device>（小写），值是 9 个 tag 的取值 + 该设备实际有的列。",
+  "_doc_device_code": "**device_code 不唯一**：100 个物理实例只有 73 个编码（含哨兵 @SYSTEM）。12 个实例级编码 / 4 个跨工段编码被复用，典型如 EAU104FAN061_MA1 出现在 4 个工段。所以：① 任何按设备的聚合都必须 GROUP BY tbname，不能 GROUP BY device_code；② 主键只能是 (area_code, system_code, device_code) 三元组，见 duplicate_codes / by_area 明细。",
+  "_doc_device_name": "device_name 在源清单里**不存在**（OPC UA 只有层级名），落地时必须由设备台账补；这里统一置 null，不要用编码冒充中文名。tags 数组里第 6 位暂用编码占位，生成 DDL 时请替换。",
+  "_doc_columns": "columns 列该设备可用的测点列；``synthetic_columns`` 是本项目为异常检测补充的列（当前仅 FAN/PUMP 的 bearing_temp_c），源元信息里没有对应 sourcePath。不含 ts/run_state/quality/voltage_v。wide 表写入时缺的列写 NULL，不要补 0——0 和 NULL 在 AVG 里是两回事。",
+  "items": {
+    "d_ed01_pe201pp101": {
+      "subtable_name": "d_ed01_pe201pp101",
+      "physical_key": "ED01|ED01-RCP02-VSE01|PE201PP101",
+      "area_code": "ED01",
+      "area_name": "前处理电泳",
+      "system_code": "ED01-RCP02-VSE01",
+      "system_kind": "PRETREAT",
+      "device_code": "PE201PP101",
+      "device_name": null,
+      "device_type": "PUMP",
+      "device_class": "PE",
+      "src_level": 2,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "vib_mm_s",
+        "unbalance_um",
+        "current_a"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "温度": "℃",
+        "电流": "A",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "温度",
+        "电流",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/前处理电泳/ED01-RCP02-VSE01/PE201PP101/不平衡/objectresult",
+        "江淮涂装车间/前处理电泳/ED01-RCP02-VSE01/PE201PP101/振动/objectresult",
+        "江淮涂装车间/前处理电泳/ED01-RCP02-VSE01/PE201PP101/温度/objectresult",
+        "江淮涂装车间/前处理电泳/ED01-RCP02-VSE01/PE201PP101/电流/objectresult",
+        "江淮涂装车间/前处理电泳/ED01-RCP02-VSE01/PE201PP101/转速/objectresult",
+        "江淮涂装车间/前处理电泳/ED01-RCP02-VSE01/PE201PP101/轴承/objectresult"
+      ],
+      "tags": [
+        "ED01",
+        "前处理电泳",
+        "ED01-RCP02-VSE01",
+        "PRETREAT",
+        "PE201PP101",
+        "PE201PP101",
+        "PUMP",
+        "PE",
+        2
+      ]
+    },
+    "d_ed01_pe201pp102": {
+      "subtable_name": "d_ed01_pe201pp102",
+      "physical_key": "ED01|ED01-RCP02-VSE01|PE201PP102",
+      "area_code": "ED01",
+      "area_name": "前处理电泳",
+      "system_code": "ED01-RCP02-VSE01",
+      "system_kind": "PRETREAT",
+      "device_code": "PE201PP102",
+      "device_name": null,
+      "device_type": "PUMP",
+      "device_class": "PE",
+      "src_level": 2,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "vib_mm_s",
+        "unbalance_um",
+        "current_a"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "温度": "℃",
+        "电流": "A",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "温度",
+        "电流",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/前处理电泳/ED01-RCP02-VSE01/PE201PP102/不平衡/objectresult",
+        "江淮涂装车间/前处理电泳/ED01-RCP02-VSE01/PE201PP102/振动/objectresult",
+        "江淮涂装车间/前处理电泳/ED01-RCP02-VSE01/PE201PP102/温度/objectresult",
+        "江淮涂装车间/前处理电泳/ED01-RCP02-VSE01/PE201PP102/电流/objectresult",
+        "江淮涂装车间/前处理电泳/ED01-RCP02-VSE01/PE201PP102/转速/objectresult",
+        "江淮涂装车间/前处理电泳/ED01-RCP02-VSE01/PE201PP102/轴承/objectresult"
+      ],
+      "tags": [
+        "ED01",
+        "前处理电泳",
+        "ED01-RCP02-VSE01",
+        "PRETREAT",
+        "PE201PP102",
+        "PE201PP102",
+        "PUMP",
+        "PE",
+        2
+      ]
+    },
+    "d_ed01_pe201pp103": {
+      "subtable_name": "d_ed01_pe201pp103",
+      "physical_key": "ED01|ED01-RCP02-VSE01|PE201PP103",
+      "area_code": "ED01",
+      "area_name": "前处理电泳",
+      "system_code": "ED01-RCP02-VSE01",
+      "system_kind": "PRETREAT",
+      "device_code": "PE201PP103",
+      "device_name": null,
+      "device_type": "PUMP",
+      "device_class": "PE",
+      "src_level": 2,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "vib_mm_s",
+        "unbalance_um",
+        "current_a"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "温度": "℃",
+        "电流": "A",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "温度",
+        "电流",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/前处理电泳/ED01-RCP02-VSE01/PE201PP103/不平衡/objectresult",
+        "江淮涂装车间/前处理电泳/ED01-RCP02-VSE01/PE201PP103/振动/objectresult",
+        "江淮涂装车间/前处理电泳/ED01-RCP02-VSE01/PE201PP103/温度/objectresult",
+        "江淮涂装车间/前处理电泳/ED01-RCP02-VSE01/PE201PP103/电流/objectresult",
+        "江淮涂装车间/前处理电泳/ED01-RCP02-VSE01/PE201PP103/转速/objectresult",
+        "江淮涂装车间/前处理电泳/ED01-RCP02-VSE01/PE201PP103/轴承/objectresult"
+      ],
+      "tags": [
+        "ED01",
+        "前处理电泳",
+        "ED01-RCP02-VSE01",
+        "PRETREAT",
+        "PE201PP103",
+        "PE201PP103",
+        "PUMP",
+        "PE",
+        2
+      ]
+    },
+    "d_ed01_pe201pp104": {
+      "subtable_name": "d_ed01_pe201pp104",
+      "physical_key": "ED01|ED01-RCP02-VSE01|PE201PP104",
+      "area_code": "ED01",
+      "area_name": "前处理电泳",
+      "system_code": "ED01-RCP02-VSE01",
+      "system_kind": "PRETREAT",
+      "device_code": "PE201PP104",
+      "device_name": null,
+      "device_type": "PUMP",
+      "device_class": "PE",
+      "src_level": 2,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "vib_mm_s",
+        "unbalance_um",
+        "current_a"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "温度": "℃",
+        "电流": "A",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "温度",
+        "电流",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/前处理电泳/ED01-RCP02-VSE01/PE201PP104/不平衡/objectresult",
+        "江淮涂装车间/前处理电泳/ED01-RCP02-VSE01/PE201PP104/振动/objectresult",
+        "江淮涂装车间/前处理电泳/ED01-RCP02-VSE01/PE201PP104/温度/objectresult",
+        "江淮涂装车间/前处理电泳/ED01-RCP02-VSE01/PE201PP104/电流/objectresult",
+        "江淮涂装车间/前处理电泳/ED01-RCP02-VSE01/PE201PP104/转速/objectresult",
+        "江淮涂装车间/前处理电泳/ED01-RCP02-VSE01/PE201PP104/轴承/objectresult"
+      ],
+      "tags": [
+        "ED01",
+        "前处理电泳",
+        "ED01-RCP02-VSE01",
+        "PRETREAT",
+        "PE201PP104",
+        "PE201PP104",
+        "PUMP",
+        "PE",
+        2
+      ]
+    },
+    "d_ed01_pe201pp105": {
+      "subtable_name": "d_ed01_pe201pp105",
+      "physical_key": "ED01|ED01-RCP02-VSE01|PE201PP105",
+      "area_code": "ED01",
+      "area_name": "前处理电泳",
+      "system_code": "ED01-RCP02-VSE01",
+      "system_kind": "PRETREAT",
+      "device_code": "PE201PP105",
+      "device_name": null,
+      "device_type": "PUMP",
+      "device_class": "PE",
+      "src_level": 2,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "vib_mm_s",
+        "unbalance_um",
+        "current_a"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "温度": "℃",
+        "电流": "A",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "温度",
+        "电流",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/前处理电泳/ED01-RCP02-VSE01/PE201PP105/不平衡/objectresult",
+        "江淮涂装车间/前处理电泳/ED01-RCP02-VSE01/PE201PP105/振动/objectresult",
+        "江淮涂装车间/前处理电泳/ED01-RCP02-VSE01/PE201PP105/温度/objectresult",
+        "江淮涂装车间/前处理电泳/ED01-RCP02-VSE01/PE201PP105/电流/objectresult",
+        "江淮涂装车间/前处理电泳/ED01-RCP02-VSE01/PE201PP105/转速/objectresult",
+        "江淮涂装车间/前处理电泳/ED01-RCP02-VSE01/PE201PP105/轴承/objectresult"
+      ],
+      "tags": [
+        "ED01",
+        "前处理电泳",
+        "ED01-RCP02-VSE01",
+        "PRETREAT",
+        "PE201PP105",
+        "PE201PP105",
+        "PUMP",
+        "PE",
+        2
+      ]
+    },
+    "p_08f93212": {
+      "subtable_name": "p_08f93212",
+      "physical_key": "ED01|ED01-RCP02-VSE01|超滤循环泵2",
+      "area_code": "ED01",
+      "area_name": "前处理电泳",
+      "system_code": "ED01-RCP02-VSE01",
+      "system_kind": "PRETREAT",
+      "device_code": "超滤循环泵2",
+      "device_name": "超滤循环泵2",
+      "device_type": "PUMP",
+      "device_class": "OTHER",
+      "src_level": 2,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "vib_mm_s",
+        "unbalance_um",
+        "current_a"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "温度": "℃",
+        "电流": "A",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "温度",
+        "电流",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/前处理电泳/ED01-RCP02-VSE01/超滤循环泵2/不平衡/objectresult",
+        "江淮涂装车间/前处理电泳/ED01-RCP02-VSE01/超滤循环泵2/振动/objectresult",
+        "江淮涂装车间/前处理电泳/ED01-RCP02-VSE01/超滤循环泵2/温度/objectresult",
+        "江淮涂装车间/前处理电泳/ED01-RCP02-VSE01/超滤循环泵2/电流/objectresult",
+        "江淮涂装车间/前处理电泳/ED01-RCP02-VSE01/超滤循环泵2/转速/objectresult",
+        "江淮涂装车间/前处理电泳/ED01-RCP02-VSE01/超滤循环泵2/轴承/objectresult"
+      ],
+      "tags": [
+        "ED01",
+        "前处理电泳",
+        "ED01-RCP02-VSE01",
+        "PRETREAT",
+        "超滤循环泵2",
+        "超滤循环泵2",
+        "PUMP",
+        "OTHER",
+        2
+      ]
+    },
+    "d_ed01_pe201pp106": {
+      "subtable_name": "d_ed01_pe201pp106",
+      "physical_key": "ED01|ED01-RCP02-VSE02|PE201PP106",
+      "area_code": "ED01",
+      "area_name": "前处理电泳",
+      "system_code": "ED01-RCP02-VSE02",
+      "system_kind": "PRETREAT",
+      "device_code": "PE201PP106",
+      "device_name": null,
+      "device_type": "PUMP",
+      "device_class": "PE",
+      "src_level": 2,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "vib_mm_s",
+        "unbalance_um",
+        "current_a"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "温度": "℃",
+        "电流": "A",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "温度",
+        "电流",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/前处理电泳/ED01-RCP02-VSE02/PE201PP106/不平衡/objectresult",
+        "江淮涂装车间/前处理电泳/ED01-RCP02-VSE02/PE201PP106/振动/objectresult",
+        "江淮涂装车间/前处理电泳/ED01-RCP02-VSE02/PE201PP106/温度/objectresult",
+        "江淮涂装车间/前处理电泳/ED01-RCP02-VSE02/PE201PP106/电流/objectresult",
+        "江淮涂装车间/前处理电泳/ED01-RCP02-VSE02/PE201PP106/转速/objectresult",
+        "江淮涂装车间/前处理电泳/ED01-RCP02-VSE02/PE201PP106/轴承/objectresult"
+      ],
+      "tags": [
+        "ED01",
+        "前处理电泳",
+        "ED01-RCP02-VSE02",
+        "PRETREAT",
+        "PE201PP106",
+        "PE201PP106",
+        "PUMP",
+        "PE",
+        2
+      ]
+    },
+    "p_91f063a8": {
+      "subtable_name": "p_91f063a8",
+      "physical_key": "ED01|ED01-RCP02-VSE03|超滤循环泵1",
+      "area_code": "ED01",
+      "area_name": "前处理电泳",
+      "system_code": "ED01-RCP02-VSE03",
+      "system_kind": "PRETREAT",
+      "device_code": "超滤循环泵1",
+      "device_name": "超滤循环泵1",
+      "device_type": "PUMP",
+      "device_class": "OTHER",
+      "src_level": 2,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "vib_mm_s",
+        "unbalance_um",
+        "current_a"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "温度": "℃",
+        "电流": "A",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "温度",
+        "电流",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/前处理电泳/ED01-RCP02-VSE03/超滤循环泵1/不平衡/objectresult",
+        "江淮涂装车间/前处理电泳/ED01-RCP02-VSE03/超滤循环泵1/振动/objectresult",
+        "江淮涂装车间/前处理电泳/ED01-RCP02-VSE03/超滤循环泵1/温度/objectresult",
+        "江淮涂装车间/前处理电泳/ED01-RCP02-VSE03/超滤循环泵1/电流/objectresult",
+        "江淮涂装车间/前处理电泳/ED01-RCP02-VSE03/超滤循环泵1/转速/objectresult",
+        "江淮涂装车间/前处理电泳/ED01-RCP02-VSE03/超滤循环泵1/轴承/objectresult"
+      ],
+      "tags": [
+        "ED01",
+        "前处理电泳",
+        "ED01-RCP02-VSE03",
+        "PRETREAT",
+        "超滤循环泵1",
+        "超滤循环泵1",
+        "PUMP",
+        "OTHER",
+        2
+      ]
+    },
+    "d_hfm01_aru107fan001_ma1": {
+      "subtable_name": "d_hfm01_aru107fan001_ma1",
+      "physical_key": "HFM01|HFM01-MCP-VSE01|ARU107FAN001_MA1",
+      "area_code": "HFM01",
+      "area_name": "面漆烘房",
+      "system_code": "HFM01-MCP-VSE01",
+      "system_kind": "OVEN",
+      "device_code": "ARU107FAN001_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "ARU",
+      "src_level": 2,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "vib_mm_s",
+        "unbalance_um",
+        "current_a"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "温度": "℃",
+        "电流": "A",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "温度",
+        "电流",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/面漆烘房/HFM01-MCP-VSE01/ARU107FAN001_MA1/不平衡/objectresult",
+        "江淮涂装车间/面漆烘房/HFM01-MCP-VSE01/ARU107FAN001_MA1/振动/objectresult",
+        "江淮涂装车间/面漆烘房/HFM01-MCP-VSE01/ARU107FAN001_MA1/温度/objectresult",
+        "江淮涂装车间/面漆烘房/HFM01-MCP-VSE01/ARU107FAN001_MA1/电流/objectresult",
+        "江淮涂装车间/面漆烘房/HFM01-MCP-VSE01/ARU107FAN001_MA1/转速/objectresult",
+        "江淮涂装车间/面漆烘房/HFM01-MCP-VSE01/ARU107FAN001_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "HFM01",
+        "面漆烘房",
+        "HFM01-MCP-VSE01",
+        "OVEN",
+        "ARU107FAN001_MA1",
+        "ARU107FAN001_MA1",
+        "FAN",
+        "ARU",
+        2
+      ]
+    },
+    "d_hfm01_ew101fan001_ma1": {
+      "subtable_name": "d_hfm01_ew101fan001_ma1",
+      "physical_key": "HFM01|HFM01-MCP-VSE01/HFM01-RCP02-VSE01|EW101FAN001_MA1",
+      "area_code": "HFM01",
+      "area_name": "面漆烘房",
+      "system_code": "HFM01-MCP-VSE01/HFM01-RCP02-VSE01",
+      "system_kind": "OVEN",
+      "device_code": "EW101FAN001_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "EW",
+      "src_level": 1,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "vib_mm_s",
+        "unbalance_um",
+        "current_a"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "温度": "℃",
+        "电流": "A",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "温度",
+        "电流",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/面漆烘房/HFM01-MCP-VSE01/HFM01-RCP02-VSE01/EW101FAN001_MA1/不平衡/objectresult",
+        "江淮涂装车间/面漆烘房/HFM01-MCP-VSE01/HFM01-RCP02-VSE01/EW101FAN001_MA1/振动/objectresult",
+        "江淮涂装车间/面漆烘房/HFM01-MCP-VSE01/HFM01-RCP02-VSE01/EW101FAN001_MA1/温度/objectresult",
+        "江淮涂装车间/面漆烘房/HFM01-MCP-VSE01/HFM01-RCP02-VSE01/EW101FAN001_MA1/电流/objectresult",
+        "江淮涂装车间/面漆烘房/HFM01-MCP-VSE01/HFM01-RCP02-VSE01/EW101FAN001_MA1/转速/objectresult",
+        "江淮涂装车间/面漆烘房/HFM01-MCP-VSE01/HFM01-RCP02-VSE01/EW101FAN001_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "HFM01",
+        "面漆烘房",
+        "HFM01-MCP-VSE01/HFM01-RCP02-VSE01",
+        "OVEN",
+        "EW101FAN001_MA1",
+        "EW101FAN001_MA1",
+        "FAN",
+        "EW",
+        1
+      ]
+    },
+    "d_hfm01_asu643fan061_ma1": {
+      "subtable_name": "d_hfm01_asu643fan061_ma1",
+      "physical_key": "HFM01|HFM01-RCP02-VSE01|ASU643FAN061_MA1",
+      "area_code": "HFM01",
+      "area_name": "面漆烘房",
+      "system_code": "HFM01-RCP02-VSE01",
+      "system_kind": "OVEN",
+      "device_code": "ASU643FAN061_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "ASU",
+      "src_level": 2,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "vib_mm_s",
+        "unbalance_um",
+        "current_a"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "温度": "℃",
+        "电流": "A",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "温度",
+        "电流",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/面漆烘房/HFM01-RCP02-VSE01/ASU643FAN061_MA1/不平衡/objectresult",
+        "江淮涂装车间/面漆烘房/HFM01-RCP02-VSE01/ASU643FAN061_MA1/振动/objectresult",
+        "江淮涂装车间/面漆烘房/HFM01-RCP02-VSE01/ASU643FAN061_MA1/温度/objectresult",
+        "江淮涂装车间/面漆烘房/HFM01-RCP02-VSE01/ASU643FAN061_MA1/电流/objectresult",
+        "江淮涂装车间/面漆烘房/HFM01-RCP02-VSE01/ASU643FAN061_MA1/转速/objectresult",
+        "江淮涂装车间/面漆烘房/HFM01-RCP02-VSE01/ASU643FAN061_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "HFM01",
+        "面漆烘房",
+        "HFM01-RCP02-VSE01",
+        "OVEN",
+        "ASU643FAN061_MA1",
+        "ASU643FAN061_MA1",
+        "FAN",
+        "ASU",
+        2
+      ]
+    },
+    "d_hfm01_asu643fan062_ma1": {
+      "subtable_name": "d_hfm01_asu643fan062_ma1",
+      "physical_key": "HFM01|HFM01-RCP02-VSE01|ASU643FAN062_MA1",
+      "area_code": "HFM01",
+      "area_name": "面漆烘房",
+      "system_code": "HFM01-RCP02-VSE01",
+      "system_kind": "OVEN",
+      "device_code": "ASU643FAN062_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "ASU",
+      "src_level": 2,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "vib_mm_s",
+        "unbalance_um",
+        "current_a"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "温度": "℃",
+        "电流": "A",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "温度",
+        "电流",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/面漆烘房/HFM01-RCP02-VSE01/ASU643FAN062_MA1/不平衡/objectresult",
+        "江淮涂装车间/面漆烘房/HFM01-RCP02-VSE01/ASU643FAN062_MA1/振动/objectresult",
+        "江淮涂装车间/面漆烘房/HFM01-RCP02-VSE01/ASU643FAN062_MA1/温度/objectresult",
+        "江淮涂装车间/面漆烘房/HFM01-RCP02-VSE01/ASU643FAN062_MA1/电流/objectresult",
+        "江淮涂装车间/面漆烘房/HFM01-RCP02-VSE01/ASU643FAN062_MA1/转速/objectresult",
+        "江淮涂装车间/面漆烘房/HFM01-RCP02-VSE01/ASU643FAN062_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "HFM01",
+        "面漆烘房",
+        "HFM01-RCP02-VSE01",
+        "OVEN",
+        "ASU643FAN062_MA1",
+        "ASU643FAN062_MA1",
+        "FAN",
+        "ASU",
+        2
+      ]
+    },
+    "d_hfmqs01_ea101fan001_ma1": {
+      "subtable_name": "d_hfmqs01_ea101fan001_ma1",
+      "physical_key": "HFMQS01|HFMQS01-MCP-VSE01|EA101FAN001_MA1",
+      "area_code": "HFMQS01",
+      "area_name": "面漆预烘干",
+      "system_code": "HFMQS01-MCP-VSE01",
+      "system_kind": "OVEN",
+      "device_code": "EA101FAN001_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "EA",
+      "src_level": 2,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "vib_mm_s",
+        "unbalance_um",
+        "current_a"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "温度": "℃",
+        "电流": "A",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "温度",
+        "电流",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/面漆预烘干/HFMQS01-MCP-VSE01/EA101FAN001_MA1/不平衡/objectresult",
+        "江淮涂装车间/面漆预烘干/HFMQS01-MCP-VSE01/EA101FAN001_MA1/振动/objectresult",
+        "江淮涂装车间/面漆预烘干/HFMQS01-MCP-VSE01/EA101FAN001_MA1/温度/objectresult",
+        "江淮涂装车间/面漆预烘干/HFMQS01-MCP-VSE01/EA101FAN001_MA1/电流/objectresult",
+        "江淮涂装车间/面漆预烘干/HFMQS01-MCP-VSE01/EA101FAN001_MA1/转速/objectresult",
+        "江淮涂装车间/面漆预烘干/HFMQS01-MCP-VSE01/EA101FAN001_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "HFMQS01",
+        "面漆预烘干",
+        "HFMQS01-MCP-VSE01",
+        "OVEN",
+        "EA101FAN001_MA1",
+        "EA101FAN001_MA1",
+        "FAN",
+        "EA",
+        2
+      ]
+    },
+    "d_hfmqs01_oe101fan001_ma1": {
+      "subtable_name": "d_hfmqs01_oe101fan001_ma1",
+      "physical_key": "HFMQS01|HFMQS01-MCP-VSE01|OE101FAN001_MA1",
+      "area_code": "HFMQS01",
+      "area_name": "面漆预烘干",
+      "system_code": "HFMQS01-MCP-VSE01",
+      "system_kind": "OVEN",
+      "device_code": "OE101FAN001_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "OE",
+      "src_level": 2,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "vib_mm_s",
+        "unbalance_um",
+        "current_a"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "温度": "℃",
+        "电流": "A",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "温度",
+        "电流",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/面漆预烘干/HFMQS01-MCP-VSE01/OE101FAN001_MA1/不平衡/objectresult",
+        "江淮涂装车间/面漆预烘干/HFMQS01-MCP-VSE01/OE101FAN001_MA1/振动/objectresult",
+        "江淮涂装车间/面漆预烘干/HFMQS01-MCP-VSE01/OE101FAN001_MA1/温度/objectresult",
+        "江淮涂装车间/面漆预烘干/HFMQS01-MCP-VSE01/OE101FAN001_MA1/电流/objectresult",
+        "江淮涂装车间/面漆预烘干/HFMQS01-MCP-VSE01/OE101FAN001_MA1/转速/objectresult",
+        "江淮涂装车间/面漆预烘干/HFMQS01-MCP-VSE01/OE101FAN001_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "HFMQS01",
+        "面漆预烘干",
+        "HFMQS01-MCP-VSE01",
+        "OVEN",
+        "OE101FAN001_MA1",
+        "OE101FAN001_MA1",
+        "FAN",
+        "OE",
+        2
+      ]
+    },
+    "d_hfmqs01_oe102fan001_ma1": {
+      "subtable_name": "d_hfmqs01_oe102fan001_ma1",
+      "physical_key": "HFMQS01|HFMQS01-MCP-VSE01|OE102FAN001_MA1",
+      "area_code": "HFMQS01",
+      "area_name": "面漆预烘干",
+      "system_code": "HFMQS01-MCP-VSE01",
+      "system_kind": "OVEN",
+      "device_code": "OE102FAN001_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "OE",
+      "src_level": 2,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "vib_mm_s",
+        "unbalance_um",
+        "current_a"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "温度": "℃",
+        "电流": "A",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "温度",
+        "电流",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/面漆预烘干/HFMQS01-MCP-VSE01/OE102FAN001_MA1/不平衡/objectresult",
+        "江淮涂装车间/面漆预烘干/HFMQS01-MCP-VSE01/OE102FAN001_MA1/振动/objectresult",
+        "江淮涂装车间/面漆预烘干/HFMQS01-MCP-VSE01/OE102FAN001_MA1/温度/objectresult",
+        "江淮涂装车间/面漆预烘干/HFMQS01-MCP-VSE01/OE102FAN001_MA1/电流/objectresult",
+        "江淮涂装车间/面漆预烘干/HFMQS01-MCP-VSE01/OE102FAN001_MA1/转速/objectresult",
+        "江淮涂装车间/面漆预烘干/HFMQS01-MCP-VSE01/OE102FAN001_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "HFMQS01",
+        "面漆预烘干",
+        "HFMQS01-MCP-VSE01",
+        "OVEN",
+        "OE102FAN001_MA1",
+        "OE102FAN001_MA1",
+        "FAN",
+        "OE",
+        2
+      ]
+    },
+    "d_hfmqs01_asu640fan061_ma1": {
+      "subtable_name": "d_hfmqs01_asu640fan061_ma1",
+      "physical_key": "HFMQS01|HFMQS01-MCP-VSE01/HFMQS01-MCP-VSE02|ASU640FAN061_MA1",
+      "area_code": "HFMQS01",
+      "area_name": "面漆预烘干",
+      "system_code": "HFMQS01-MCP-VSE01/HFMQS01-MCP-VSE02",
+      "system_kind": "OVEN",
+      "device_code": "ASU640FAN061_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "ASU",
+      "src_level": 1,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "vib_mm_s",
+        "unbalance_um",
+        "current_a"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "温度": "℃",
+        "电流": "A",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "温度",
+        "电流",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/面漆预烘干/HFMQS01-MCP-VSE01/HFMQS01-MCP-VSE02/ASU640FAN061_MA1/不平衡/objectresult",
+        "江淮涂装车间/面漆预烘干/HFMQS01-MCP-VSE01/HFMQS01-MCP-VSE02/ASU640FAN061_MA1/振动/objectresult",
+        "江淮涂装车间/面漆预烘干/HFMQS01-MCP-VSE01/HFMQS01-MCP-VSE02/ASU640FAN061_MA1/温度/objectresult",
+        "江淮涂装车间/面漆预烘干/HFMQS01-MCP-VSE01/HFMQS01-MCP-VSE02/ASU640FAN061_MA1/电流/objectresult",
+        "江淮涂装车间/面漆预烘干/HFMQS01-MCP-VSE01/HFMQS01-MCP-VSE02/ASU640FAN061_MA1/转速/objectresult",
+        "江淮涂装车间/面漆预烘干/HFMQS01-MCP-VSE01/HFMQS01-MCP-VSE02/ASU640FAN061_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "HFMQS01",
+        "面漆预烘干",
+        "HFMQS01-MCP-VSE01/HFMQS01-MCP-VSE02",
+        "OVEN",
+        "ASU640FAN061_MA1",
+        "ASU640FAN061_MA1",
+        "FAN",
+        "ASU",
+        1
+      ]
+    },
+    "d_hfmqs01_asu640fan062_ma1": {
+      "subtable_name": "d_hfmqs01_asu640fan062_ma1",
+      "physical_key": "HFMQS01|HFMQS01-MCP-VSE01/HFMQS01-MCP-VSE02|ASU640FAN062_MA1",
+      "area_code": "HFMQS01",
+      "area_name": "面漆预烘干",
+      "system_code": "HFMQS01-MCP-VSE01/HFMQS01-MCP-VSE02",
+      "system_kind": "OVEN",
+      "device_code": "ASU640FAN062_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "ASU",
+      "src_level": 1,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "vib_mm_s",
+        "unbalance_um",
+        "current_a"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "温度": "℃",
+        "电流": "A",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "温度",
+        "电流",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/面漆预烘干/HFMQS01-MCP-VSE01/HFMQS01-MCP-VSE02/ASU640FAN062_MA1/不平衡/objectresult",
+        "江淮涂装车间/面漆预烘干/HFMQS01-MCP-VSE01/HFMQS01-MCP-VSE02/ASU640FAN062_MA1/振动/objectresult",
+        "江淮涂装车间/面漆预烘干/HFMQS01-MCP-VSE01/HFMQS01-MCP-VSE02/ASU640FAN062_MA1/温度/objectresult",
+        "江淮涂装车间/面漆预烘干/HFMQS01-MCP-VSE01/HFMQS01-MCP-VSE02/ASU640FAN062_MA1/电流/objectresult",
+        "江淮涂装车间/面漆预烘干/HFMQS01-MCP-VSE01/HFMQS01-MCP-VSE02/ASU640FAN062_MA1/转速/objectresult",
+        "江淮涂装车间/面漆预烘干/HFMQS01-MCP-VSE01/HFMQS01-MCP-VSE02/ASU640FAN062_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "HFMQS01",
+        "面漆预烘干",
+        "HFMQS01-MCP-VSE01/HFMQS01-MCP-VSE02",
+        "OVEN",
+        "ASU640FAN062_MA1",
+        "ASU640FAN062_MA1",
+        "FAN",
+        "ASU",
+        1
+      ]
+    },
+    "d_hfmqs01_asu650fan061_ma1": {
+      "subtable_name": "d_hfmqs01_asu650fan061_ma1",
+      "physical_key": "HFMQS01|HFMQS01-MCP-VSE01/HFMQS01-MCP-VSE02|ASU650FAN061_MA1",
+      "area_code": "HFMQS01",
+      "area_name": "面漆预烘干",
+      "system_code": "HFMQS01-MCP-VSE01/HFMQS01-MCP-VSE02",
+      "system_kind": "OVEN",
+      "device_code": "ASU650FAN061_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "ASU",
+      "src_level": 1,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "vib_mm_s",
+        "unbalance_um",
+        "current_a"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "温度": "℃",
+        "电流": "A",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "温度",
+        "电流",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/面漆预烘干/HFMQS01-MCP-VSE01/HFMQS01-MCP-VSE02/ASU650FAN061_MA1/不平衡/objectresult",
+        "江淮涂装车间/面漆预烘干/HFMQS01-MCP-VSE01/HFMQS01-MCP-VSE02/ASU650FAN061_MA1/振动/objectresult",
+        "江淮涂装车间/面漆预烘干/HFMQS01-MCP-VSE01/HFMQS01-MCP-VSE02/ASU650FAN061_MA1/温度/objectresult",
+        "江淮涂装车间/面漆预烘干/HFMQS01-MCP-VSE01/HFMQS01-MCP-VSE02/ASU650FAN061_MA1/电流/objectresult",
+        "江淮涂装车间/面漆预烘干/HFMQS01-MCP-VSE01/HFMQS01-MCP-VSE02/ASU650FAN061_MA1/转速/objectresult",
+        "江淮涂装车间/面漆预烘干/HFMQS01-MCP-VSE01/HFMQS01-MCP-VSE02/ASU650FAN061_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "HFMQS01",
+        "面漆预烘干",
+        "HFMQS01-MCP-VSE01/HFMQS01-MCP-VSE02",
+        "OVEN",
+        "ASU650FAN061_MA1",
+        "ASU650FAN061_MA1",
+        "FAN",
+        "ASU",
+        1
+      ]
+    },
+    "d_hft01_aru107fan001_ma1": {
+      "subtable_name": "d_hft01_aru107fan001_ma1",
+      "physical_key": "HFT01|HFT01-MCP-VSE01|ARU107FAN001_MA1",
+      "area_code": "HFT01",
+      "area_name": "套色烘房",
+      "system_code": "HFT01-MCP-VSE01",
+      "system_kind": "OVEN",
+      "device_code": "ARU107FAN001_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "ARU",
+      "src_level": 2,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "vib_mm_s",
+        "unbalance_um",
+        "current_a"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "温度": "℃",
+        "电流": "A",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "温度",
+        "电流",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/套色烘房/HFT01-MCP-VSE01/ARU107FAN001_MA1/不平衡/objectresult",
+        "江淮涂装车间/套色烘房/HFT01-MCP-VSE01/ARU107FAN001_MA1/振动/objectresult",
+        "江淮涂装车间/套色烘房/HFT01-MCP-VSE01/ARU107FAN001_MA1/温度/objectresult",
+        "江淮涂装车间/套色烘房/HFT01-MCP-VSE01/ARU107FAN001_MA1/电流/objectresult",
+        "江淮涂装车间/套色烘房/HFT01-MCP-VSE01/ARU107FAN001_MA1/转速/objectresult",
+        "江淮涂装车间/套色烘房/HFT01-MCP-VSE01/ARU107FAN001_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "HFT01",
+        "套色烘房",
+        "HFT01-MCP-VSE01",
+        "OVEN",
+        "ARU107FAN001_MA1",
+        "ARU107FAN001_MA1",
+        "FAN",
+        "ARU",
+        2
+      ]
+    },
+    "d_hft01_asu644fan061_ma1": {
+      "subtable_name": "d_hft01_asu644fan061_ma1",
+      "physical_key": "HFT01|HFT01-RCP02-VSE02|ASU644FAN061_MA1",
+      "area_code": "HFT01",
+      "area_name": "套色烘房",
+      "system_code": "HFT01-RCP02-VSE02",
+      "system_kind": "OVEN",
+      "device_code": "ASU644FAN061_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "ASU",
+      "src_level": 2,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "vib_mm_s",
+        "unbalance_um",
+        "current_a"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "温度": "℃",
+        "电流": "A",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "温度",
+        "电流",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/套色烘房/HFT01-RCP02-VSE02/HFT01-RCP02-VSE02/ASU644FAN061_MA1/不平衡/objectresult",
+        "江淮涂装车间/套色烘房/HFT01-RCP02-VSE02/HFT01-RCP02-VSE02/ASU644FAN061_MA1/振动/objectresult",
+        "江淮涂装车间/套色烘房/HFT01-RCP02-VSE02/HFT01-RCP02-VSE02/ASU644FAN061_MA1/温度/objectresult",
+        "江淮涂装车间/套色烘房/HFT01-RCP02-VSE02/HFT01-RCP02-VSE02/ASU644FAN061_MA1/电流/objectresult",
+        "江淮涂装车间/套色烘房/HFT01-RCP02-VSE02/HFT01-RCP02-VSE02/ASU644FAN061_MA1/转速/objectresult",
+        "江淮涂装车间/套色烘房/HFT01-RCP02-VSE02/HFT01-RCP02-VSE02/ASU644FAN061_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "HFT01",
+        "套色烘房",
+        "HFT01-RCP02-VSE02",
+        "OVEN",
+        "ASU644FAN061_MA1",
+        "ASU644FAN061_MA1",
+        "FAN",
+        "ASU",
+        2
+      ]
+    },
+    "d_hft01_asu644fan062_ma1": {
+      "subtable_name": "d_hft01_asu644fan062_ma1",
+      "physical_key": "HFT01|HFT01-RCP02-VSE02|ASU644FAN062_MA1",
+      "area_code": "HFT01",
+      "area_name": "套色烘房",
+      "system_code": "HFT01-RCP02-VSE02",
+      "system_kind": "OVEN",
+      "device_code": "ASU644FAN062_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "ASU",
+      "src_level": 2,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "vib_mm_s",
+        "unbalance_um",
+        "current_a"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "温度": "℃",
+        "电流": "A",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "温度",
+        "电流",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/套色烘房/HFT01-RCP02-VSE02/HFT01-RCP02-VSE02/ASU644FAN062_MA1/不平衡/objectresult",
+        "江淮涂装车间/套色烘房/HFT01-RCP02-VSE02/HFT01-RCP02-VSE02/ASU644FAN062_MA1/振动/objectresult",
+        "江淮涂装车间/套色烘房/HFT01-RCP02-VSE02/HFT01-RCP02-VSE02/ASU644FAN062_MA1/温度/objectresult",
+        "江淮涂装车间/套色烘房/HFT01-RCP02-VSE02/HFT01-RCP02-VSE02/ASU644FAN062_MA1/电流/objectresult",
+        "江淮涂装车间/套色烘房/HFT01-RCP02-VSE02/HFT01-RCP02-VSE02/ASU644FAN062_MA1/转速/objectresult",
+        "江淮涂装车间/套色烘房/HFT01-RCP02-VSE02/HFT01-RCP02-VSE02/ASU644FAN062_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "HFT01",
+        "套色烘房",
+        "HFT01-RCP02-VSE02",
+        "OVEN",
+        "ASU644FAN062_MA1",
+        "ASU644FAN062_MA1",
+        "FAN",
+        "ASU",
+        2
+      ]
+    },
+    "d_hft01_ew101fan001_ma1": {
+      "subtable_name": "d_hft01_ew101fan001_ma1",
+      "physical_key": "HFT01|HFT01-RCP02-VSE02|EW101FAN001_MA1",
+      "area_code": "HFT01",
+      "area_name": "套色烘房",
+      "system_code": "HFT01-RCP02-VSE02",
+      "system_kind": "OVEN",
+      "device_code": "EW101FAN001_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "EW",
+      "src_level": 2,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "vib_mm_s",
+        "unbalance_um",
+        "current_a"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "温度": "℃",
+        "电流": "A",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "温度",
+        "电流",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/套色烘房/HFT01-RCP02-VSE02/HFT01-RCP02-VSE02/EW101FAN001_MA1/不平衡/objectresult",
+        "江淮涂装车间/套色烘房/HFT01-RCP02-VSE02/HFT01-RCP02-VSE02/EW101FAN001_MA1/振动/objectresult",
+        "江淮涂装车间/套色烘房/HFT01-RCP02-VSE02/HFT01-RCP02-VSE02/EW101FAN001_MA1/温度/objectresult",
+        "江淮涂装车间/套色烘房/HFT01-RCP02-VSE02/HFT01-RCP02-VSE02/EW101FAN001_MA1/电流/objectresult",
+        "江淮涂装车间/套色烘房/HFT01-RCP02-VSE02/HFT01-RCP02-VSE02/EW101FAN001_MA1/转速/objectresult",
+        "江淮涂装车间/套色烘房/HFT01-RCP02-VSE02/HFT01-RCP02-VSE02/EW101FAN001_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "HFT01",
+        "套色烘房",
+        "HFT01-RCP02-VSE02",
+        "OVEN",
+        "EW101FAN001_MA1",
+        "EW101FAN001_MA1",
+        "FAN",
+        "EW",
+        2
+      ]
+    },
+    "d_hfts01_asu645fan062_ma1": {
+      "subtable_name": "d_hfts01_asu645fan062_ma1",
+      "physical_key": "HFTS01|HFTS01-MCP-VSE01|ASU645FAN062_MA1",
+      "area_code": "HFTS01",
+      "area_name": "套色预烘干",
+      "system_code": "HFTS01-MCP-VSE01",
+      "system_kind": "OVEN",
+      "device_code": "ASU645FAN062_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "ASU",
+      "src_level": 2,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "vib_mm_s",
+        "unbalance_um",
+        "current_a"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "温度": "℃",
+        "电流": "A",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "温度",
+        "电流",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/套色预烘干/HFTS01-MCP-VSE01/ASU645FAN062_MA1/不平衡/objectresult",
+        "江淮涂装车间/套色预烘干/HFTS01-MCP-VSE01/ASU645FAN062_MA1/振动/objectresult",
+        "江淮涂装车间/套色预烘干/HFTS01-MCP-VSE01/ASU645FAN062_MA1/温度/objectresult",
+        "江淮涂装车间/套色预烘干/HFTS01-MCP-VSE01/ASU645FAN062_MA1/电流/objectresult",
+        "江淮涂装车间/套色预烘干/HFTS01-MCP-VSE01/ASU645FAN062_MA1/转速/objectresult",
+        "江淮涂装车间/套色预烘干/HFTS01-MCP-VSE01/ASU645FAN062_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "HFTS01",
+        "套色预烘干",
+        "HFTS01-MCP-VSE01",
+        "OVEN",
+        "ASU645FAN062_MA1",
+        "ASU645FAN062_MA1",
+        "FAN",
+        "ASU",
+        2
+      ]
+    },
+    "d_hfts01_asu651fan061_ma1": {
+      "subtable_name": "d_hfts01_asu651fan061_ma1",
+      "physical_key": "HFTS01|HFTS01-MCP-VSE01|ASU651FAN061_MA1",
+      "area_code": "HFTS01",
+      "area_name": "套色预烘干",
+      "system_code": "HFTS01-MCP-VSE01",
+      "system_kind": "OVEN",
+      "device_code": "ASU651FAN061_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "ASU",
+      "src_level": 2,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "vib_mm_s",
+        "unbalance_um",
+        "current_a"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "温度": "℃",
+        "电流": "A",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "温度",
+        "电流",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/套色预烘干/HFTS01-MCP-VSE01/ASU651FAN061_MA1/不平衡/objectresult",
+        "江淮涂装车间/套色预烘干/HFTS01-MCP-VSE01/ASU651FAN061_MA1/振动/objectresult",
+        "江淮涂装车间/套色预烘干/HFTS01-MCP-VSE01/ASU651FAN061_MA1/温度/objectresult",
+        "江淮涂装车间/套色预烘干/HFTS01-MCP-VSE01/ASU651FAN061_MA1/电流/objectresult",
+        "江淮涂装车间/套色预烘干/HFTS01-MCP-VSE01/ASU651FAN061_MA1/转速/objectresult",
+        "江淮涂装车间/套色预烘干/HFTS01-MCP-VSE01/ASU651FAN061_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "HFTS01",
+        "套色预烘干",
+        "HFTS01-MCP-VSE01",
+        "OVEN",
+        "ASU651FAN061_MA1",
+        "ASU651FAN061_MA1",
+        "FAN",
+        "ASU",
+        2
+      ]
+    },
+    "d_hfts01_ea101fan001_ma1": {
+      "subtable_name": "d_hfts01_ea101fan001_ma1",
+      "physical_key": "HFTS01|HFTS01-MCP-VSE01|EA101FAN001_MA1",
+      "area_code": "HFTS01",
+      "area_name": "套色预烘干",
+      "system_code": "HFTS01-MCP-VSE01",
+      "system_kind": "OVEN",
+      "device_code": "EA101FAN001_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "EA",
+      "src_level": 2,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "vib_mm_s",
+        "unbalance_um",
+        "current_a"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "温度": "℃",
+        "电流": "A",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "温度",
+        "电流",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/套色预烘干/HFTS01-MCP-VSE01/EA101FAN001_MA1/不平衡/objectresult",
+        "江淮涂装车间/套色预烘干/HFTS01-MCP-VSE01/EA101FAN001_MA1/振动/objectresult",
+        "江淮涂装车间/套色预烘干/HFTS01-MCP-VSE01/EA101FAN001_MA1/温度/objectresult",
+        "江淮涂装车间/套色预烘干/HFTS01-MCP-VSE01/EA101FAN001_MA1/电流/objectresult",
+        "江淮涂装车间/套色预烘干/HFTS01-MCP-VSE01/EA101FAN001_MA1/转速/objectresult",
+        "江淮涂装车间/套色预烘干/HFTS01-MCP-VSE01/EA101FAN001_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "HFTS01",
+        "套色预烘干",
+        "HFTS01-MCP-VSE01",
+        "OVEN",
+        "EA101FAN001_MA1",
+        "EA101FAN001_MA1",
+        "FAN",
+        "EA",
+        2
+      ]
+    },
+    "d_hfts01_oe101fan001_ma1": {
+      "subtable_name": "d_hfts01_oe101fan001_ma1",
+      "physical_key": "HFTS01|HFTS01-MCP-VSE01|OE101FAN001_MA1",
+      "area_code": "HFTS01",
+      "area_name": "套色预烘干",
+      "system_code": "HFTS01-MCP-VSE01",
+      "system_kind": "OVEN",
+      "device_code": "OE101FAN001_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "OE",
+      "src_level": 2,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "vib_mm_s",
+        "unbalance_um",
+        "current_a"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "温度": "℃",
+        "电流": "A",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "温度",
+        "电流",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/套色预烘干/HFTS01-MCP-VSE01/OE101FAN001_MA1/不平衡/objectresult",
+        "江淮涂装车间/套色预烘干/HFTS01-MCP-VSE01/OE101FAN001_MA1/振动/objectresult",
+        "江淮涂装车间/套色预烘干/HFTS01-MCP-VSE01/OE101FAN001_MA1/温度/objectresult",
+        "江淮涂装车间/套色预烘干/HFTS01-MCP-VSE01/OE101FAN001_MA1/电流/objectresult",
+        "江淮涂装车间/套色预烘干/HFTS01-MCP-VSE01/OE101FAN001_MA1/转速/objectresult",
+        "江淮涂装车间/套色预烘干/HFTS01-MCP-VSE01/OE101FAN001_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "HFTS01",
+        "套色预烘干",
+        "HFTS01-MCP-VSE01",
+        "OVEN",
+        "OE101FAN001_MA1",
+        "OE101FAN001_MA1",
+        "FAN",
+        "OE",
+        2
+      ]
+    },
+    "d_hfts01_oe102fan001_ma1": {
+      "subtable_name": "d_hfts01_oe102fan001_ma1",
+      "physical_key": "HFTS01|HFTS01-MCP-VSE01|OE102FAN001_MA1",
+      "area_code": "HFTS01",
+      "area_name": "套色预烘干",
+      "system_code": "HFTS01-MCP-VSE01",
+      "system_kind": "OVEN",
+      "device_code": "OE102FAN001_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "OE",
+      "src_level": 2,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "vib_mm_s",
+        "unbalance_um",
+        "current_a"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "温度": "℃",
+        "电流": "A",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "温度",
+        "电流",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/套色预烘干/HFTS01-MCP-VSE01/OE102FAN001_MA1/不平衡/objectresult",
+        "江淮涂装车间/套色预烘干/HFTS01-MCP-VSE01/OE102FAN001_MA1/振动/objectresult",
+        "江淮涂装车间/套色预烘干/HFTS01-MCP-VSE01/OE102FAN001_MA1/温度/objectresult",
+        "江淮涂装车间/套色预烘干/HFTS01-MCP-VSE01/OE102FAN001_MA1/电流/objectresult",
+        "江淮涂装车间/套色预烘干/HFTS01-MCP-VSE01/OE102FAN001_MA1/转速/objectresult",
+        "江淮涂装车间/套色预烘干/HFTS01-MCP-VSE01/OE102FAN001_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "HFTS01",
+        "套色预烘干",
+        "HFTS01-MCP-VSE01",
+        "OVEN",
+        "OE102FAN001_MA1",
+        "OE102FAN001_MA1",
+        "FAN",
+        "OE",
+        2
+      ]
+    },
+    "d_hfts01_asu645fan061_ma1": {
+      "subtable_name": "d_hfts01_asu645fan061_ma1",
+      "physical_key": "HFTS01|HFTS01-MCP-VSE01/HFTS01-MCP-VSE02|ASU645FAN061_MA1",
+      "area_code": "HFTS01",
+      "area_name": "套色预烘干",
+      "system_code": "HFTS01-MCP-VSE01/HFTS01-MCP-VSE02",
+      "system_kind": "OVEN",
+      "device_code": "ASU645FAN061_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "ASU",
+      "src_level": 1,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "vib_mm_s",
+        "unbalance_um",
+        "current_a"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "温度": "℃",
+        "电流": "A",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "温度",
+        "电流",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/套色预烘干/HFTS01-MCP-VSE01/HFTS01-MCP-VSE02/ASU645FAN061_MA1/不平衡/objectresult",
+        "江淮涂装车间/套色预烘干/HFTS01-MCP-VSE01/HFTS01-MCP-VSE02/ASU645FAN061_MA1/振动/objectresult",
+        "江淮涂装车间/套色预烘干/HFTS01-MCP-VSE01/HFTS01-MCP-VSE02/ASU645FAN061_MA1/温度/objectresult",
+        "江淮涂装车间/套色预烘干/HFTS01-MCP-VSE01/HFTS01-MCP-VSE02/ASU645FAN061_MA1/电流/objectresult",
+        "江淮涂装车间/套色预烘干/HFTS01-MCP-VSE01/HFTS01-MCP-VSE02/ASU645FAN061_MA1/转速/objectresult",
+        "江淮涂装车间/套色预烘干/HFTS01-MCP-VSE01/HFTS01-MCP-VSE02/ASU645FAN061_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "HFTS01",
+        "套色预烘干",
+        "HFTS01-MCP-VSE01/HFTS01-MCP-VSE02",
+        "OVEN",
+        "ASU645FAN061_MA1",
+        "ASU645FAN061_MA1",
+        "FAN",
+        "ASU",
+        1
+      ]
+    },
+    "d_hfz01_aru107fan001_ma1": {
+      "subtable_name": "d_hfz01_aru107fan001_ma1",
+      "physical_key": "HFZ01|HFZ01-RCP02-VSE01|ARU107FAN001_MA1",
+      "area_code": "HFZ01",
+      "area_name": "中涂烘房",
+      "system_code": "HFZ01-RCP02-VSE01",
+      "system_kind": "OVEN",
+      "device_code": "ARU107FAN001_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "ARU",
+      "src_level": 2,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "vib_mm_s",
+        "unbalance_um",
+        "current_a"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "温度": "℃",
+        "电流": "A",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "温度",
+        "电流",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/中涂烘房/HFZ01-RCP02-VSE01/ARU107FAN001_MA1/不平衡/objectresult",
+        "江淮涂装车间/中涂烘房/HFZ01-RCP02-VSE01/ARU107FAN001_MA1/振动/objectresult",
+        "江淮涂装车间/中涂烘房/HFZ01-RCP02-VSE01/ARU107FAN001_MA1/温度/objectresult",
+        "江淮涂装车间/中涂烘房/HFZ01-RCP02-VSE01/ARU107FAN001_MA1/电流/objectresult",
+        "江淮涂装车间/中涂烘房/HFZ01-RCP02-VSE01/ARU107FAN001_MA1/转速/objectresult",
+        "江淮涂装车间/中涂烘房/HFZ01-RCP02-VSE01/ARU107FAN001_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "HFZ01",
+        "中涂烘房",
+        "HFZ01-RCP02-VSE01",
+        "OVEN",
+        "ARU107FAN001_MA1",
+        "ARU107FAN001_MA1",
+        "FAN",
+        "ARU",
+        2
+      ]
+    },
+    "d_hfz01_asu642fan061_ma1": {
+      "subtable_name": "d_hfz01_asu642fan061_ma1",
+      "physical_key": "HFZ01|HFZ01-RCP02-VSE01|ASU642FAN061_MA1",
+      "area_code": "HFZ01",
+      "area_name": "中涂烘房",
+      "system_code": "HFZ01-RCP02-VSE01",
+      "system_kind": "OVEN",
+      "device_code": "ASU642FAN061_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "ASU",
+      "src_level": 2,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "vib_mm_s",
+        "unbalance_um",
+        "current_a"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "温度": "℃",
+        "电流": "A",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "温度",
+        "电流",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/中涂烘房/HFZ01-RCP02-VSE01/ASU642FAN061_MA1/不平衡/objectresult",
+        "江淮涂装车间/中涂烘房/HFZ01-RCP02-VSE01/ASU642FAN061_MA1/振动/objectresult",
+        "江淮涂装车间/中涂烘房/HFZ01-RCP02-VSE01/ASU642FAN061_MA1/温度/objectresult",
+        "江淮涂装车间/中涂烘房/HFZ01-RCP02-VSE01/ASU642FAN061_MA1/电流/objectresult",
+        "江淮涂装车间/中涂烘房/HFZ01-RCP02-VSE01/ASU642FAN061_MA1/转速/objectresult",
+        "江淮涂装车间/中涂烘房/HFZ01-RCP02-VSE01/ASU642FAN061_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "HFZ01",
+        "中涂烘房",
+        "HFZ01-RCP02-VSE01",
+        "OVEN",
+        "ASU642FAN061_MA1",
+        "ASU642FAN061_MA1",
+        "FAN",
+        "ASU",
+        2
+      ]
+    },
+    "d_hfz01_asu642fan062_ma1": {
+      "subtable_name": "d_hfz01_asu642fan062_ma1",
+      "physical_key": "HFZ01|HFZ01-RCP02-VSE01|ASU642FAN062_MA1",
+      "area_code": "HFZ01",
+      "area_name": "中涂烘房",
+      "system_code": "HFZ01-RCP02-VSE01",
+      "system_kind": "OVEN",
+      "device_code": "ASU642FAN062_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "ASU",
+      "src_level": 2,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "vib_mm_s",
+        "unbalance_um",
+        "current_a"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "温度": "℃",
+        "电流": "A",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "温度",
+        "电流",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/中涂烘房/HFZ01-RCP02-VSE01/ASU642FAN062_MA1/不平衡/objectresult",
+        "江淮涂装车间/中涂烘房/HFZ01-RCP02-VSE01/ASU642FAN062_MA1/振动/objectresult",
+        "江淮涂装车间/中涂烘房/HFZ01-RCP02-VSE01/ASU642FAN062_MA1/温度/objectresult",
+        "江淮涂装车间/中涂烘房/HFZ01-RCP02-VSE01/ASU642FAN062_MA1/电流/objectresult",
+        "江淮涂装车间/中涂烘房/HFZ01-RCP02-VSE01/ASU642FAN062_MA1/转速/objectresult",
+        "江淮涂装车间/中涂烘房/HFZ01-RCP02-VSE01/ASU642FAN062_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "HFZ01",
+        "中涂烘房",
+        "HFZ01-RCP02-VSE01",
+        "OVEN",
+        "ASU642FAN062_MA1",
+        "ASU642FAN062_MA1",
+        "FAN",
+        "ASU",
+        2
+      ]
+    },
+    "d_hfz01_ea101fan001_ma1": {
+      "subtable_name": "d_hfz01_ea101fan001_ma1",
+      "physical_key": "HFZ01|HFZ01-RCP02-VSE01|EA101FAN001_MA1",
+      "area_code": "HFZ01",
+      "area_name": "中涂烘房",
+      "system_code": "HFZ01-RCP02-VSE01",
+      "system_kind": "OVEN",
+      "device_code": "EA101FAN001_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "EA",
+      "src_level": 2,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "vib_mm_s",
+        "unbalance_um",
+        "current_a"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "温度": "℃",
+        "电流": "A",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "温度",
+        "电流",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/中涂烘房/HFZ01-RCP02-VSE01/EA101FAN001_MA1/不平衡/objectresult",
+        "江淮涂装车间/中涂烘房/HFZ01-RCP02-VSE01/EA101FAN001_MA1/振动/objectresult",
+        "江淮涂装车间/中涂烘房/HFZ01-RCP02-VSE01/EA101FAN001_MA1/温度/objectresult",
+        "江淮涂装车间/中涂烘房/HFZ01-RCP02-VSE01/EA101FAN001_MA1/电流/objectresult",
+        "江淮涂装车间/中涂烘房/HFZ01-RCP02-VSE01/EA101FAN001_MA1/转速/objectresult",
+        "江淮涂装车间/中涂烘房/HFZ01-RCP02-VSE01/EA101FAN001_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "HFZ01",
+        "中涂烘房",
+        "HFZ01-RCP02-VSE01",
+        "OVEN",
+        "EA101FAN001_MA1",
+        "EA101FAN001_MA1",
+        "FAN",
+        "EA",
+        2
+      ]
+    },
+    "d_hfz01_ew101fan001_ma1": {
+      "subtable_name": "d_hfz01_ew101fan001_ma1",
+      "physical_key": "HFZ01|HFZ01-RCP02-VSE02|EW101FAN001_MA1",
+      "area_code": "HFZ01",
+      "area_name": "中涂烘房",
+      "system_code": "HFZ01-RCP02-VSE02",
+      "system_kind": "OVEN",
+      "device_code": "EW101FAN001_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "EW",
+      "src_level": 2,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "vib_mm_s",
+        "unbalance_um",
+        "current_a"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "温度": "℃",
+        "电流": "A",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "温度",
+        "电流",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/中涂烘房/HFZ01-RCP02-VSE02/EW101FAN001_MA1/不平衡/objectresult",
+        "江淮涂装车间/中涂烘房/HFZ01-RCP02-VSE02/EW101FAN001_MA1/振动/objectresult",
+        "江淮涂装车间/中涂烘房/HFZ01-RCP02-VSE02/EW101FAN001_MA1/温度/objectresult",
+        "江淮涂装车间/中涂烘房/HFZ01-RCP02-VSE02/EW101FAN001_MA1/电流/objectresult",
+        "江淮涂装车间/中涂烘房/HFZ01-RCP02-VSE02/EW101FAN001_MA1/转速/objectresult",
+        "江淮涂装车间/中涂烘房/HFZ01-RCP02-VSE02/EW101FAN001_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "HFZ01",
+        "中涂烘房",
+        "HFZ01-RCP02-VSE02",
+        "OVEN",
+        "EW101FAN001_MA1",
+        "EW101FAN001_MA1",
+        "FAN",
+        "EW",
+        2
+      ]
+    },
+    "d_spgm01_asu605fan061_ma1": {
+      "subtable_name": "d_spgm01_asu605fan061_ma1",
+      "physical_key": "SPGM01|SPGM01-MCP-VSE01|ASU605FAN061_MA1",
+      "area_code": "SPGM01",
+      "area_name": "1#工位送风",
+      "system_code": "SPGM01-MCP-VSE01",
+      "system_kind": "SUPPLY",
+      "device_code": "ASU605FAN061_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "ASU",
+      "src_level": 2,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "vib_mm_s",
+        "current_a"
+      ],
+      "unit_map": {
+        "振动": "mm/s",
+        "温度": "℃",
+        "电流": "A",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "振动",
+        "温度",
+        "电流",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/1#工位送风/SPGM01-MCP-VSE01/ASU605FAN061_MA1/振动/objectresult",
+        "江淮涂装车间/1#工位送风/SPGM01-MCP-VSE01/ASU605FAN061_MA1/温度/objectresult",
+        "江淮涂装车间/1#工位送风/SPGM01-MCP-VSE01/ASU605FAN061_MA1/电流/objectresult",
+        "江淮涂装车间/1#工位送风/SPGM01-MCP-VSE01/ASU605FAN061_MA1/转速/objectresult",
+        "江淮涂装车间/1#工位送风/SPGM01-MCP-VSE01/ASU605FAN061_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "SPGM01",
+        "1#工位送风",
+        "SPGM01-MCP-VSE01",
+        "SUPPLY",
+        "ASU605FAN061_MA1",
+        "ASU605FAN061_MA1",
+        "FAN",
+        "ASU",
+        2
+      ]
+    },
+    "d_spgm01_asu605fan061_ma1_2": {
+      "subtable_name": "d_spgm01_asu605fan061_ma1_2",
+      "physical_key": "SPGM01|SPGM01-RCP01-VSE01|ASU605FAN061_MA1",
+      "area_code": "SPGM01",
+      "area_name": "1#工位送风",
+      "system_code": "SPGM01-RCP01-VSE01",
+      "system_kind": "SUPPLY",
+      "device_code": "ASU605FAN061_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "ASU",
+      "src_level": 2,
+      "columns": [
+        "bearing_temp_c",
+        "unbalance_um"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡"
+      ],
+      "src_paths": [
+        "江淮涂装车间/1#工位送风/SPGM01-RCP01-VSE01/ASU605FAN061_MA1/不平衡/objectresult"
+      ],
+      "tags": [
+        "SPGM01",
+        "1#工位送风",
+        "SPGM01-RCP01-VSE01",
+        "SUPPLY",
+        "ASU605FAN061_MA1",
+        "ASU605FAN061_MA1",
+        "FAN",
+        "ASU",
+        2
+      ]
+    },
+    "d_spgm01_asu605fan062_ma1": {
+      "subtable_name": "d_spgm01_asu605fan062_ma1",
+      "physical_key": "SPGM01|SPGM01-RCP01-VSE01|ASU605FAN062_MA1",
+      "area_code": "SPGM01",
+      "area_name": "1#工位送风",
+      "system_code": "SPGM01-RCP01-VSE01",
+      "system_kind": "SUPPLY",
+      "device_code": "ASU605FAN062_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "ASU",
+      "src_level": 2,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "vib_mm_s",
+        "unbalance_um",
+        "current_a"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "温度": "℃",
+        "电流": "A",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "温度",
+        "电流",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/1#工位送风/SPGM01-RCP01-VSE01/ASU605FAN062_MA1/不平衡/objectresult",
+        "江淮涂装车间/1#工位送风/SPGM01-RCP01-VSE01/ASU605FAN062_MA1/振动/objectresult",
+        "江淮涂装车间/1#工位送风/SPGM01-RCP01-VSE01/ASU605FAN062_MA1/温度/objectresult",
+        "江淮涂装车间/1#工位送风/SPGM01-RCP01-VSE01/ASU605FAN062_MA1/电流/objectresult",
+        "江淮涂装车间/1#工位送风/SPGM01-RCP01-VSE01/ASU605FAN062_MA1/转速/objectresult",
+        "江淮涂装车间/1#工位送风/SPGM01-RCP01-VSE01/ASU605FAN062_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "SPGM01",
+        "1#工位送风",
+        "SPGM01-RCP01-VSE01",
+        "SUPPLY",
+        "ASU605FAN062_MA1",
+        "ASU605FAN062_MA1",
+        "FAN",
+        "ASU",
+        2
+      ]
+    },
+    "d_spgm01_asu606fan061_ma1": {
+      "subtable_name": "d_spgm01_asu606fan061_ma1",
+      "physical_key": "SPGM01|SPGM01-RCP01-VSE01|ASU606FAN061_MA1",
+      "area_code": "SPGM01",
+      "area_name": "1#工位送风",
+      "system_code": "SPGM01-RCP01-VSE01",
+      "system_kind": "SUPPLY",
+      "device_code": "ASU606FAN061_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "ASU",
+      "src_level": 2,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "vib_mm_s",
+        "unbalance_um",
+        "current_a"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "温度": "℃",
+        "电流": "A",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "温度",
+        "电流",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/1#工位送风/SPGM01-RCP01-VSE01/ASU606FAN061_MA1/不平衡/objectresult",
+        "江淮涂装车间/1#工位送风/SPGM01-RCP01-VSE01/ASU606FAN061_MA1/振动/objectresult",
+        "江淮涂装车间/1#工位送风/SPGM01-RCP01-VSE01/ASU606FAN061_MA1/温度/objectresult",
+        "江淮涂装车间/1#工位送风/SPGM01-RCP01-VSE01/ASU606FAN061_MA1/电流/objectresult",
+        "江淮涂装车间/1#工位送风/SPGM01-RCP01-VSE01/ASU606FAN061_MA1/转速/objectresult",
+        "江淮涂装车间/1#工位送风/SPGM01-RCP01-VSE01/ASU606FAN061_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "SPGM01",
+        "1#工位送风",
+        "SPGM01-RCP01-VSE01",
+        "SUPPLY",
+        "ASU606FAN061_MA1",
+        "ASU606FAN061_MA1",
+        "FAN",
+        "ASU",
+        2
+      ]
+    },
+    "d_spgm01_asu606fan062_ma1": {
+      "subtable_name": "d_spgm01_asu606fan062_ma1",
+      "physical_key": "SPGM01|SPGM01-RCP01-VSE01|ASU606FAN062_MA1",
+      "area_code": "SPGM01",
+      "area_name": "1#工位送风",
+      "system_code": "SPGM01-RCP01-VSE01",
+      "system_kind": "SUPPLY",
+      "device_code": "ASU606FAN062_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "ASU",
+      "src_level": 2,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "vib_mm_s",
+        "unbalance_um",
+        "current_a"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "温度": "℃",
+        "电流": "A",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "温度",
+        "电流",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/1#工位送风/SPGM01-RCP01-VSE01/ASU606FAN062_MA1/不平衡/objectresult",
+        "江淮涂装车间/1#工位送风/SPGM01-RCP01-VSE01/ASU606FAN062_MA1/振动/objectresult",
+        "江淮涂装车间/1#工位送风/SPGM01-RCP01-VSE01/ASU606FAN062_MA1/温度/objectresult",
+        "江淮涂装车间/1#工位送风/SPGM01-RCP01-VSE01/ASU606FAN062_MA1/电流/objectresult",
+        "江淮涂装车间/1#工位送风/SPGM01-RCP01-VSE01/ASU606FAN062_MA1/转速/objectresult",
+        "江淮涂装车间/1#工位送风/SPGM01-RCP01-VSE01/ASU606FAN062_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "SPGM01",
+        "1#工位送风",
+        "SPGM01-RCP01-VSE01",
+        "SUPPLY",
+        "ASU606FAN062_MA1",
+        "ASU606FAN062_MA1",
+        "FAN",
+        "ASU",
+        2
+      ]
+    },
+    "d_spgm02_asu106fan061_ma1": {
+      "subtable_name": "d_spgm02_asu106fan061_ma1",
+      "physical_key": "SPGM02|SPGM02-MCP-VSE01|ASU106FAN061_MA1",
+      "area_code": "SPGM02",
+      "area_name": "1#工位排风",
+      "system_code": "SPGM02-MCP-VSE01",
+      "system_kind": "EXHAUST",
+      "device_code": "ASU106FAN061_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "ASU",
+      "src_level": 2,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "vib_mm_s",
+        "unbalance_um",
+        "current_a"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "温度": "℃",
+        "电流": "A",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "温度",
+        "电流",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/1#工位排风/SPGM02-MCP-VSE01/ASU106FAN061_MA1/不平衡/objectresult",
+        "江淮涂装车间/1#工位排风/SPGM02-MCP-VSE01/ASU106FAN061_MA1/振动/objectresult",
+        "江淮涂装车间/1#工位排风/SPGM02-MCP-VSE01/ASU106FAN061_MA1/温度/objectresult",
+        "江淮涂装车间/1#工位排风/SPGM02-MCP-VSE01/ASU106FAN061_MA1/电流/objectresult",
+        "江淮涂装车间/1#工位排风/SPGM02-MCP-VSE01/ASU106FAN061_MA1/转速/objectresult",
+        "江淮涂装车间/1#工位排风/SPGM02-MCP-VSE01/ASU106FAN061_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "SPGM02",
+        "1#工位排风",
+        "SPGM02-MCP-VSE01",
+        "EXHAUST",
+        "ASU106FAN061_MA1",
+        "ASU106FAN061_MA1",
+        "FAN",
+        "ASU",
+        2
+      ]
+    },
+    "d_spgm02_ea103fan061_ma1": {
+      "subtable_name": "d_spgm02_ea103fan061_ma1",
+      "physical_key": "SPGM02|SPGM02-MCP-VSE01|EA103FAN061_MA1",
+      "area_code": "SPGM02",
+      "area_name": "1#工位排风",
+      "system_code": "SPGM02-MCP-VSE01",
+      "system_kind": "EXHAUST",
+      "device_code": "EA103FAN061_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "EA",
+      "src_level": 2,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "vib_mm_s",
+        "unbalance_um",
+        "current_a"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "温度": "℃",
+        "电流": "A",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "温度",
+        "电流",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/1#工位排风/SPGM02-MCP-VSE01/EA103FAN061_MA1/不平衡/objectresult",
+        "江淮涂装车间/1#工位排风/SPGM02-MCP-VSE01/EA103FAN061_MA1/振动/objectresult",
+        "江淮涂装车间/1#工位排风/SPGM02-MCP-VSE01/EA103FAN061_MA1/温度/objectresult",
+        "江淮涂装车间/1#工位排风/SPGM02-MCP-VSE01/EA103FAN061_MA1/电流/objectresult",
+        "江淮涂装车间/1#工位排风/SPGM02-MCP-VSE01/EA103FAN061_MA1/转速/objectresult",
+        "江淮涂装车间/1#工位排风/SPGM02-MCP-VSE01/EA103FAN061_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "SPGM02",
+        "1#工位排风",
+        "SPGM02-MCP-VSE01",
+        "EXHAUST",
+        "EA103FAN061_MA1",
+        "EA103FAN061_MA1",
+        "FAN",
+        "EA",
+        2
+      ]
+    },
+    "d_spgm02_ea104fan061_ma1": {
+      "subtable_name": "d_spgm02_ea104fan061_ma1",
+      "physical_key": "SPGM02|SPGM02-MCP-VSE01|EA104FAN061_MA1",
+      "area_code": "SPGM02",
+      "area_name": "1#工位排风",
+      "system_code": "SPGM02-MCP-VSE01",
+      "system_kind": "EXHAUST",
+      "device_code": "EA104FAN061_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "EA",
+      "src_level": 2,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "vib_mm_s",
+        "unbalance_um",
+        "current_a"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "温度": "℃",
+        "电流": "A",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "温度",
+        "电流",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/1#工位排风/SPGM02-MCP-VSE01/EA104FAN061_MA1/不平衡/objectresult",
+        "江淮涂装车间/1#工位排风/SPGM02-MCP-VSE01/EA104FAN061_MA1/振动/objectresult",
+        "江淮涂装车间/1#工位排风/SPGM02-MCP-VSE01/EA104FAN061_MA1/温度/objectresult",
+        "江淮涂装车间/1#工位排风/SPGM02-MCP-VSE01/EA104FAN061_MA1/电流/objectresult",
+        "江淮涂装车间/1#工位排风/SPGM02-MCP-VSE01/EA104FAN061_MA1/转速/objectresult",
+        "江淮涂装车间/1#工位排风/SPGM02-MCP-VSE01/EA104FAN061_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "SPGM02",
+        "1#工位排风",
+        "SPGM02-MCP-VSE01",
+        "EXHAUST",
+        "EA104FAN061_MA1",
+        "EA104FAN061_MA1",
+        "FAN",
+        "EA",
+        2
+      ]
+    },
+    "d_spgm02_aru104fan061_ma1": {
+      "subtable_name": "d_spgm02_aru104fan061_ma1",
+      "physical_key": "SPGM02|SPGM02-RCP01-VSE01|ARU104FAN061_MA1",
+      "area_code": "SPGM02",
+      "area_name": "1#工位排风",
+      "system_code": "SPGM02-RCP01-VSE01",
+      "system_kind": "EXHAUST",
+      "device_code": "ARU104FAN061_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "ARU",
+      "src_level": 2,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "vib_mm_s",
+        "unbalance_um",
+        "current_a"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "温度": "℃",
+        "电流": "A",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "温度",
+        "电流",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/1#工位排风/SPGM02-RCP01-VSE01/ARU104FAN061_MA1/不平衡/objectresult",
+        "江淮涂装车间/1#工位排风/SPGM02-RCP01-VSE01/ARU104FAN061_MA1/振动/objectresult",
+        "江淮涂装车间/1#工位排风/SPGM02-RCP01-VSE01/ARU104FAN061_MA1/温度/objectresult",
+        "江淮涂装车间/1#工位排风/SPGM02-RCP01-VSE01/ARU104FAN061_MA1/电流/objectresult",
+        "江淮涂装车间/1#工位排风/SPGM02-RCP01-VSE01/ARU104FAN061_MA1/转速/objectresult",
+        "江淮涂装车间/1#工位排风/SPGM02-RCP01-VSE01/ARU104FAN061_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "SPGM02",
+        "1#工位排风",
+        "SPGM02-RCP01-VSE01",
+        "EXHAUST",
+        "ARU104FAN061_MA1",
+        "ARU104FAN061_MA1",
+        "FAN",
+        "ARU",
+        2
+      ]
+    },
+    "d_spgm02_asu105fan061_ma1": {
+      "subtable_name": "d_spgm02_asu105fan061_ma1",
+      "physical_key": "SPGM02|SPGM02-RCP01-VSE01|ASU105FAN061_MA1",
+      "area_code": "SPGM02",
+      "area_name": "1#工位排风",
+      "system_code": "SPGM02-RCP01-VSE01",
+      "system_kind": "EXHAUST",
+      "device_code": "ASU105FAN061_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "ASU",
+      "src_level": 2,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "unbalance_um",
+        "current_a"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "温度": "℃",
+        "电流": "A",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "温度",
+        "电流",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/1#工位排风/SPGM02-RCP01-VSE01/ASU105FAN061_MA1/不平衡/objectresult",
+        "江淮涂装车间/1#工位排风/SPGM02-RCP01-VSE01/ASU105FAN061_MA1/温度/objectresult",
+        "江淮涂装车间/1#工位排风/SPGM02-RCP01-VSE01/ASU105FAN061_MA1/电流/objectresult",
+        "江淮涂装车间/1#工位排风/SPGM02-RCP01-VSE01/ASU105FAN061_MA1/转速/objectresult",
+        "江淮涂装车间/1#工位排风/SPGM02-RCP01-VSE01/ASU105FAN061_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "SPGM02",
+        "1#工位排风",
+        "SPGM02-RCP01-VSE01",
+        "EXHAUST",
+        "ASU105FAN061_MA1",
+        "ASU105FAN061_MA1",
+        "FAN",
+        "ASU",
+        2
+      ]
+    },
+    "d_spgm02_ea102fan061_ma1": {
+      "subtable_name": "d_spgm02_ea102fan061_ma1",
+      "physical_key": "SPGM02|SPGM02-RCP05-VSE01|EA102FAN061_MA1",
+      "area_code": "SPGM02",
+      "area_name": "1#工位排风",
+      "system_code": "SPGM02-RCP05-VSE01",
+      "system_kind": "EXHAUST",
+      "device_code": "EA102FAN061_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "EA",
+      "src_level": 2,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "vib_mm_s",
+        "unbalance_um",
+        "current_a"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "温度": "℃",
+        "电流": "A",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "温度",
+        "电流",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/1#工位排风/SPGM02-RCP05-VSE01/EA102FAN061_MA1/不平衡/objectresult",
+        "江淮涂装车间/1#工位排风/SPGM02-RCP05-VSE01/EA102FAN061_MA1/振动/objectresult",
+        "江淮涂装车间/1#工位排风/SPGM02-RCP05-VSE01/EA102FAN061_MA1/温度/objectresult",
+        "江淮涂装车间/1#工位排风/SPGM02-RCP05-VSE01/EA102FAN061_MA1/电流/objectresult",
+        "江淮涂装车间/1#工位排风/SPGM02-RCP05-VSE01/EA102FAN061_MA1/转速/objectresult",
+        "江淮涂装车间/1#工位排风/SPGM02-RCP05-VSE01/EA102FAN061_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "SPGM02",
+        "1#工位排风",
+        "SPGM02-RCP05-VSE01",
+        "EXHAUST",
+        "EA102FAN061_MA1",
+        "EA102FAN061_MA1",
+        "FAN",
+        "EA",
+        2
+      ]
+    },
+    "d_spgm04_asu103fan061_ma1": {
+      "subtable_name": "d_spgm04_asu103fan061_ma1",
+      "physical_key": "SPGM04|SPGM04-MCP-VSE01|ASU103FAN061_MA1",
+      "area_code": "SPGM04",
+      "area_name": "2#工位排风",
+      "system_code": "SPGM04-MCP-VSE01",
+      "system_kind": "EXHAUST",
+      "device_code": "ASU103FAN061_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "ASU",
+      "src_level": 2,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "vib_mm_s",
+        "unbalance_um",
+        "current_a"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "温度": "℃",
+        "电流": "A",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "温度",
+        "电流",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/2#工位排风/SPGM04-MCP-VSE01/ASU103FAN061_MA1/不平衡/objectresult",
+        "江淮涂装车间/2#工位排风/SPGM04-MCP-VSE01/ASU103FAN061_MA1/振动/objectresult",
+        "江淮涂装车间/2#工位排风/SPGM04-MCP-VSE01/ASU103FAN061_MA1/温度/objectresult",
+        "江淮涂装车间/2#工位排风/SPGM04-MCP-VSE01/ASU103FAN061_MA1/电流/objectresult",
+        "江淮涂装车间/2#工位排风/SPGM04-MCP-VSE01/ASU103FAN061_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "SPGM04",
+        "2#工位排风",
+        "SPGM04-MCP-VSE01",
+        "EXHAUST",
+        "ASU103FAN061_MA1",
+        "ASU103FAN061_MA1",
+        "FAN",
+        "ASU",
+        2
+      ]
+    },
+    "d_spgm04_eau101fan061_ma1": {
+      "subtable_name": "d_spgm04_eau101fan061_ma1",
+      "physical_key": "SPGM04|SPGM04-MCP-VSE01|EAU101FAN061_MA1",
+      "area_code": "SPGM04",
+      "area_name": "2#工位排风",
+      "system_code": "SPGM04-MCP-VSE01",
+      "system_kind": "EXHAUST",
+      "device_code": "EAU101FAN061_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "EAU",
+      "src_level": 2,
+      "columns": [
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "vib_mm_s"
+      ],
+      "unit_map": {
+        "振动": "mm/s",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "振动",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/2#工位排风/SPGM04-MCP-VSE01/EAU101FAN061_MA1/振动/objectresult",
+        "江淮涂装车间/2#工位排风/SPGM04-MCP-VSE01/EAU101FAN061_MA1/转速/objectresult",
+        "江淮涂装车间/2#工位排风/SPGM04-MCP-VSE01/EAU101FAN061_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "SPGM04",
+        "2#工位排风",
+        "SPGM04-MCP-VSE01",
+        "EXHAUST",
+        "EAU101FAN061_MA1",
+        "EAU101FAN061_MA1",
+        "FAN",
+        "EAU",
+        2
+      ]
+    },
+    "d_spgm04_system": {
+      "subtable_name": "d_spgm04_system",
+      "physical_key": "SPGM04|SPGM04-RCP01-VSE01|@SYSTEM",
+      "area_code": "SPGM04",
+      "area_name": "2#工位排风",
+      "system_code": "SPGM04-RCP01-VSE01",
+      "system_kind": "EXHAUST",
+      "device_code": "@SYSTEM",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "OTHER",
+      "src_level": 0,
+      "columns": [
+        "bearing_temp_c",
+        "speed_rpm",
+        "current_a"
+      ],
+      "unit_map": {
+        "电流": "A",
+        "转速": "rpm",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "电流",
+        "转速"
+      ],
+      "src_paths": [
+        "江淮涂装车间/2#工位排风/SPGM04-RCP01-VSE01/电流/objectresult",
+        "江淮涂装车间/2#工位排风/SPGM04-RCP01-VSE01/转速/objectresult"
+      ],
+      "tags": [
+        "SPGM04",
+        "2#工位排风",
+        "SPGM04-RCP01-VSE01",
+        "EXHAUST",
+        "@SYSTEM",
+        "@SYSTEM",
+        "FAN",
+        "OTHER",
+        0
+      ]
+    },
+    "d_spgm04_asu101fan061_ma1": {
+      "subtable_name": "d_spgm04_asu101fan061_ma1",
+      "physical_key": "SPGM04|SPGM04-RCP01-VSE01|ASU101FAN061_MA1",
+      "area_code": "SPGM04",
+      "area_name": "2#工位排风",
+      "system_code": "SPGM04-RCP01-VSE01",
+      "system_kind": "EXHAUST",
+      "device_code": "ASU101FAN061_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "ASU",
+      "src_level": 2,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "vib_mm_s",
+        "unbalance_um",
+        "current_a"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "温度": "℃",
+        "电流": "A",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "温度",
+        "电流",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/2#工位排风/SPGM04-RCP01-VSE01/ASU101FAN061_MA1/不平衡/objectresult",
+        "江淮涂装车间/2#工位排风/SPGM04-RCP01-VSE01/ASU101FAN061_MA1/振动/objectresult",
+        "江淮涂装车间/2#工位排风/SPGM04-RCP01-VSE01/ASU101FAN061_MA1/温度/objectresult",
+        "江淮涂装车间/2#工位排风/SPGM04-RCP01-VSE01/ASU101FAN061_MA1/电流/objectresult",
+        "江淮涂装车间/2#工位排风/SPGM04-RCP01-VSE01/ASU101FAN061_MA1/转速/objectresult",
+        "江淮涂装车间/2#工位排风/SPGM04-RCP01-VSE01/ASU101FAN061_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "SPGM04",
+        "2#工位排风",
+        "SPGM04-RCP01-VSE01",
+        "EXHAUST",
+        "ASU101FAN061_MA1",
+        "ASU101FAN061_MA1",
+        "FAN",
+        "ASU",
+        2
+      ]
+    },
+    "d_spgm04_bwd124fan061_ma1": {
+      "subtable_name": "d_spgm04_bwd124fan061_ma1",
+      "physical_key": "SPGM04|SPGM04-RCP01-VSE01|BWD124FAN061_MA1",
+      "area_code": "SPGM04",
+      "area_name": "2#工位排风",
+      "system_code": "SPGM04-RCP01-VSE01",
+      "system_kind": "EXHAUST",
+      "device_code": "BWD124FAN061_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "OTHER",
+      "src_level": 2,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "vib_mm_s",
+        "unbalance_um",
+        "current_a"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "温度": "℃",
+        "电流": "A",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "温度",
+        "电流",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/2#工位排风/SPGM04-RCP01-VSE01/BWD124FAN061_MA1/不平衡/objectresult",
+        "江淮涂装车间/2#工位排风/SPGM04-RCP01-VSE01/BWD124FAN061_MA1/振动/objectresult",
+        "江淮涂装车间/2#工位排风/SPGM04-RCP01-VSE01/BWD124FAN061_MA1/温度/objectresult",
+        "江淮涂装车间/2#工位排风/SPGM04-RCP01-VSE01/BWD124FAN061_MA1/电流/objectresult",
+        "江淮涂装车间/2#工位排风/SPGM04-RCP01-VSE01/BWD124FAN061_MA1/转速/objectresult",
+        "江淮涂装车间/2#工位排风/SPGM04-RCP01-VSE01/BWD124FAN061_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "SPGM04",
+        "2#工位排风",
+        "SPGM04-RCP01-VSE01",
+        "EXHAUST",
+        "BWD124FAN061_MA1",
+        "BWD124FAN061_MA1",
+        "FAN",
+        "OTHER",
+        2
+      ]
+    },
+    "d_spgm04_ea105fan061_ma1": {
+      "subtable_name": "d_spgm04_ea105fan061_ma1",
+      "physical_key": "SPGM04|SPGM04-RCP01-VSE01|EA105FAN061_MA1",
+      "area_code": "SPGM04",
+      "area_name": "2#工位排风",
+      "system_code": "SPGM04-RCP01-VSE01",
+      "system_kind": "EXHAUST",
+      "device_code": "EA105FAN061_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "EA",
+      "src_level": 2,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "vib_mm_s",
+        "unbalance_um",
+        "current_a"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "温度": "℃",
+        "电流": "A",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "温度",
+        "电流",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/2#工位排风/SPGM04-RCP01-VSE01/EA105FAN061_MA1/不平衡/objectresult",
+        "江淮涂装车间/2#工位排风/SPGM04-RCP01-VSE01/EA105FAN061_MA1/振动/objectresult",
+        "江淮涂装车间/2#工位排风/SPGM04-RCP01-VSE01/EA105FAN061_MA1/温度/objectresult",
+        "江淮涂装车间/2#工位排风/SPGM04-RCP01-VSE01/EA105FAN061_MA1/电流/objectresult",
+        "江淮涂装车间/2#工位排风/SPGM04-RCP01-VSE01/EA105FAN061_MA1/转速/objectresult",
+        "江淮涂装车间/2#工位排风/SPGM04-RCP01-VSE01/EA105FAN061_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "SPGM04",
+        "2#工位排风",
+        "SPGM04-RCP01-VSE01",
+        "EXHAUST",
+        "EA105FAN061_MA1",
+        "EA105FAN061_MA1",
+        "FAN",
+        "EA",
+        2
+      ]
+    },
+    "d_spgm04_asu102fan061_ma1": {
+      "subtable_name": "d_spgm04_asu102fan061_ma1",
+      "physical_key": "SPGM04|SPGM04-RCP03-VSE01|ASU102FAN061_MA1",
+      "area_code": "SPGM04",
+      "area_name": "2#工位排风",
+      "system_code": "SPGM04-RCP03-VSE01",
+      "system_kind": "EXHAUST",
+      "device_code": "ASU102FAN061_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "ASU",
+      "src_level": 2,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "vib_mm_s",
+        "unbalance_um"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "温度": "℃",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "温度",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/2#工位排风/SPGM04-RCP03-VSE01/ASU102FAN061_MA1/不平衡/objectresult",
+        "江淮涂装车间/2#工位排风/SPGM04-RCP03-VSE01/ASU102FAN061_MA1/振动/objectresult",
+        "江淮涂装车间/2#工位排风/SPGM04-RCP03-VSE01/ASU102FAN061_MA1/温度/objectresult",
+        "江淮涂装车间/2#工位排风/SPGM04-RCP03-VSE01/ASU102FAN061_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "SPGM04",
+        "2#工位排风",
+        "SPGM04-RCP03-VSE01",
+        "EXHAUST",
+        "ASU102FAN061_MA1",
+        "ASU102FAN061_MA1",
+        "FAN",
+        "ASU",
+        2
+      ]
+    },
+    "d_spgm04_ea107fan061_ma1": {
+      "subtable_name": "d_spgm04_ea107fan061_ma1",
+      "physical_key": "SPGM04|SPGM04-RCP03-VSE01|EA107FAN061_MA1",
+      "area_code": "SPGM04",
+      "area_name": "2#工位排风",
+      "system_code": "SPGM04-RCP03-VSE01",
+      "system_kind": "EXHAUST",
+      "device_code": "EA107FAN061_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "EA",
+      "src_level": 2,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "vib_mm_s",
+        "unbalance_um",
+        "current_a"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "温度": "℃",
+        "电流": "A",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "温度",
+        "电流",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/2#工位排风/SPGM04-RCP03-VSE01/EA107FAN061_MA1/不平衡/objectresult",
+        "江淮涂装车间/2#工位排风/SPGM04-RCP03-VSE01/EA107FAN061_MA1/振动/objectresult",
+        "江淮涂装车间/2#工位排风/SPGM04-RCP03-VSE01/EA107FAN061_MA1/温度/objectresult",
+        "江淮涂装车间/2#工位排风/SPGM04-RCP03-VSE01/EA107FAN061_MA1/电流/objectresult",
+        "江淮涂装车间/2#工位排风/SPGM04-RCP03-VSE01/EA107FAN061_MA1/转速/objectresult",
+        "江淮涂装车间/2#工位排风/SPGM04-RCP03-VSE01/EA107FAN061_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "SPGM04",
+        "2#工位排风",
+        "SPGM04-RCP03-VSE01",
+        "EXHAUST",
+        "EA107FAN061_MA1",
+        "EA107FAN061_MA1",
+        "FAN",
+        "EA",
+        2
+      ]
+    },
+    "d_spmt01_aru623fan061_ma1": {
+      "subtable_name": "d_spmt01_aru623fan061_ma1",
+      "physical_key": "SPMT01|SPMT01-RCP01-VSE01|ARU623FAN061_MA1",
+      "area_code": "SPMT01",
+      "area_name": "面漆喷房送风",
+      "system_code": "SPMT01-RCP01-VSE01",
+      "system_kind": "SUPPLY",
+      "device_code": "ARU623FAN061_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "ARU",
+      "src_level": 2,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "vib_mm_s",
+        "unbalance_um"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "温度": "℃",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "温度",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/面漆喷房送风/SPMT01-RCP01-VSE01/ARU623FAN061_MA1/不平衡/objectresult",
+        "江淮涂装车间/面漆喷房送风/SPMT01-RCP01-VSE01/ARU623FAN061_MA1/振动/objectresult",
+        "江淮涂装车间/面漆喷房送风/SPMT01-RCP01-VSE01/ARU623FAN061_MA1/温度/objectresult",
+        "江淮涂装车间/面漆喷房送风/SPMT01-RCP01-VSE01/ARU623FAN061_MA1/转速/objectresult",
+        "江淮涂装车间/面漆喷房送风/SPMT01-RCP01-VSE01/ARU623FAN061_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "SPMT01",
+        "面漆喷房送风",
+        "SPMT01-RCP01-VSE01",
+        "SUPPLY",
+        "ARU623FAN061_MA1",
+        "ARU623FAN061_MA1",
+        "FAN",
+        "ARU",
+        2
+      ]
+    },
+    "d_spmt01_aru626fan061_ma1": {
+      "subtable_name": "d_spmt01_aru626fan061_ma1",
+      "physical_key": "SPMT01|SPMT01-RCP01-VSE01|ARU626FAN061_MA1",
+      "area_code": "SPMT01",
+      "area_name": "面漆喷房送风",
+      "system_code": "SPMT01-RCP01-VSE01",
+      "system_kind": "SUPPLY",
+      "device_code": "ARU626FAN061_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "ARU",
+      "src_level": 2,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "vib_mm_s",
+        "unbalance_um",
+        "current_a"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "温度": "℃",
+        "电流": "A",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "温度",
+        "电流",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/面漆喷房送风/SPMT01-RCP01-VSE01/ARU626FAN061_MA1/不平衡/objectresult",
+        "江淮涂装车间/面漆喷房送风/SPMT01-RCP01-VSE01/ARU626FAN061_MA1/振动/objectresult",
+        "江淮涂装车间/面漆喷房送风/SPMT01-RCP01-VSE01/ARU626FAN061_MA1/温度/objectresult",
+        "江淮涂装车间/面漆喷房送风/SPMT01-RCP01-VSE01/ARU626FAN061_MA1/电流/objectresult",
+        "江淮涂装车间/面漆喷房送风/SPMT01-RCP01-VSE01/ARU626FAN061_MA1/转速/objectresult",
+        "江淮涂装车间/面漆喷房送风/SPMT01-RCP01-VSE01/ARU626FAN061_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "SPMT01",
+        "面漆喷房送风",
+        "SPMT01-RCP01-VSE01",
+        "SUPPLY",
+        "ARU626FAN061_MA1",
+        "ARU626FAN061_MA1",
+        "FAN",
+        "ARU",
+        2
+      ]
+    },
+    "d_spmt01_aru624fan061_ma1": {
+      "subtable_name": "d_spmt01_aru624fan061_ma1",
+      "physical_key": "SPMT01|SPMT01-RCP03-VSE01|ARU624FAN061_MA1",
+      "area_code": "SPMT01",
+      "area_name": "面漆喷房送风",
+      "system_code": "SPMT01-RCP03-VSE01",
+      "system_kind": "SUPPLY",
+      "device_code": "ARU624FAN061_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "ARU",
+      "src_level": 2,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "vib_mm_s",
+        "unbalance_um",
+        "current_a"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "温度": "℃",
+        "电流": "A",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "温度",
+        "电流",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/面漆喷房送风/SPMT01-RCP03-VSE01/ARU624FAN061_MA1/不平衡/objectresult",
+        "江淮涂装车间/面漆喷房送风/SPMT01-RCP03-VSE01/ARU624FAN061_MA1/振动/objectresult",
+        "江淮涂装车间/面漆喷房送风/SPMT01-RCP03-VSE01/ARU624FAN061_MA1/温度/objectresult",
+        "江淮涂装车间/面漆喷房送风/SPMT01-RCP03-VSE01/ARU624FAN061_MA1/电流/objectresult",
+        "江淮涂装车间/面漆喷房送风/SPMT01-RCP03-VSE01/ARU624FAN061_MA1/转速/objectresult",
+        "江淮涂装车间/面漆喷房送风/SPMT01-RCP03-VSE01/ARU624FAN061_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "SPMT01",
+        "面漆喷房送风",
+        "SPMT01-RCP03-VSE01",
+        "SUPPLY",
+        "ARU624FAN061_MA1",
+        "ARU624FAN061_MA1",
+        "FAN",
+        "ARU",
+        2
+      ]
+    },
+    "d_spmt01_aru625fan061_ma1": {
+      "subtable_name": "d_spmt01_aru625fan061_ma1",
+      "physical_key": "SPMT01|SPMT01-RCP03-VSE01|ARU625FAN061_MA1",
+      "area_code": "SPMT01",
+      "area_name": "面漆喷房送风",
+      "system_code": "SPMT01-RCP03-VSE01",
+      "system_kind": "SUPPLY",
+      "device_code": "ARU625FAN061_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "ARU",
+      "src_level": 2,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "vib_mm_s",
+        "unbalance_um",
+        "current_a"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "温度": "℃",
+        "电流": "A",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "温度",
+        "电流",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/面漆喷房送风/SPMT01-RCP03-VSE01/ARU625FAN061_MA1/不平衡/objectresult",
+        "江淮涂装车间/面漆喷房送风/SPMT01-RCP03-VSE01/ARU625FAN061_MA1/振动/objectresult",
+        "江淮涂装车间/面漆喷房送风/SPMT01-RCP03-VSE01/ARU625FAN061_MA1/温度/objectresult",
+        "江淮涂装车间/面漆喷房送风/SPMT01-RCP03-VSE01/ARU625FAN061_MA1/电流/objectresult",
+        "江淮涂装车间/面漆喷房送风/SPMT01-RCP03-VSE01/ARU625FAN061_MA1/转速/objectresult",
+        "江淮涂装车间/面漆喷房送风/SPMT01-RCP03-VSE01/ARU625FAN061_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "SPMT01",
+        "面漆喷房送风",
+        "SPMT01-RCP03-VSE01",
+        "SUPPLY",
+        "ARU625FAN061_MA1",
+        "ARU625FAN061_MA1",
+        "FAN",
+        "ARU",
+        2
+      ]
+    },
+    "d_spmt02_eau101fan061_ma1": {
+      "subtable_name": "d_spmt02_eau101fan061_ma1",
+      "physical_key": "SPMT02|SPMT02-RCP01-VSE01|EAU101FAN061_MA1",
+      "area_code": "SPMT02",
+      "area_name": "面漆喷房排风",
+      "system_code": "SPMT02-RCP01-VSE01",
+      "system_kind": "EXHAUST",
+      "device_code": "EAU101FAN061_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "EAU",
+      "src_level": 2,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "vib_mm_s",
+        "unbalance_um",
+        "current_a"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "温度": "℃",
+        "电流": "A",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "温度",
+        "电流",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/面漆喷房排风/SPMT02-RCP01-VSE01/EAU101FAN061_MA1/不平衡/objectresult",
+        "江淮涂装车间/面漆喷房排风/SPMT02-RCP01-VSE01/EAU101FAN061_MA1/振动/objectresult",
+        "江淮涂装车间/面漆喷房排风/SPMT02-RCP01-VSE01/EAU101FAN061_MA1/温度/objectresult",
+        "江淮涂装车间/面漆喷房排风/SPMT02-RCP01-VSE01/EAU101FAN061_MA1/电流/objectresult",
+        "江淮涂装车间/面漆喷房排风/SPMT02-RCP01-VSE01/EAU101FAN061_MA1/转速/objectresult",
+        "江淮涂装车间/面漆喷房排风/SPMT02-RCP01-VSE01/EAU101FAN061_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "SPMT02",
+        "面漆喷房排风",
+        "SPMT02-RCP01-VSE01",
+        "EXHAUST",
+        "EAU101FAN061_MA1",
+        "EAU101FAN061_MA1",
+        "FAN",
+        "EAU",
+        2
+      ]
+    },
+    "d_spmt02_eau102fan061_ma1": {
+      "subtable_name": "d_spmt02_eau102fan061_ma1",
+      "physical_key": "SPMT02|SPMT02-RCP01-VSE01|EAU102FAN061_MA1",
+      "area_code": "SPMT02",
+      "area_name": "面漆喷房排风",
+      "system_code": "SPMT02-RCP01-VSE01",
+      "system_kind": "EXHAUST",
+      "device_code": "EAU102FAN061_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "EAU",
+      "src_level": 2,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "vib_mm_s",
+        "unbalance_um",
+        "current_a"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "温度": "℃",
+        "电流": "A",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "温度",
+        "电流",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/面漆喷房排风/SPMT02-RCP01-VSE01/EAU102FAN061_MA1/不平衡/objectresult",
+        "江淮涂装车间/面漆喷房排风/SPMT02-RCP01-VSE01/EAU102FAN061_MA1/振动/objectresult",
+        "江淮涂装车间/面漆喷房排风/SPMT02-RCP01-VSE01/EAU102FAN061_MA1/温度/objectresult",
+        "江淮涂装车间/面漆喷房排风/SPMT02-RCP01-VSE01/EAU102FAN061_MA1/电流/objectresult",
+        "江淮涂装车间/面漆喷房排风/SPMT02-RCP01-VSE01/EAU102FAN061_MA1/转速/objectresult",
+        "江淮涂装车间/面漆喷房排风/SPMT02-RCP01-VSE01/EAU102FAN061_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "SPMT02",
+        "面漆喷房排风",
+        "SPMT02-RCP01-VSE01",
+        "EXHAUST",
+        "EAU102FAN061_MA1",
+        "EAU102FAN061_MA1",
+        "FAN",
+        "EAU",
+        2
+      ]
+    },
+    "d_spmt02_eau103fan061_ma1": {
+      "subtable_name": "d_spmt02_eau103fan061_ma1",
+      "physical_key": "SPMT02|SPMT02-RCP01-VSE01|EAU103FAN061_MA1",
+      "area_code": "SPMT02",
+      "area_name": "面漆喷房排风",
+      "system_code": "SPMT02-RCP01-VSE01",
+      "system_kind": "EXHAUST",
+      "device_code": "EAU103FAN061_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "EAU",
+      "src_level": 2,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "vib_mm_s",
+        "unbalance_um"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "温度": "℃",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "温度",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/面漆喷房排风/SPMT02-RCP01-VSE01/EAU103FAN061_MA1/不平衡/objectresult",
+        "江淮涂装车间/面漆喷房排风/SPMT02-RCP01-VSE01/EAU103FAN061_MA1/振动/objectresult",
+        "江淮涂装车间/面漆喷房排风/SPMT02-RCP01-VSE01/EAU103FAN061_MA1/温度/objectresult",
+        "江淮涂装车间/面漆喷房排风/SPMT02-RCP01-VSE01/EAU103FAN061_MA1/转速/objectresult",
+        "江淮涂装车间/面漆喷房排风/SPMT02-RCP01-VSE01/EAU103FAN061_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "SPMT02",
+        "面漆喷房排风",
+        "SPMT02-RCP01-VSE01",
+        "EXHAUST",
+        "EAU103FAN061_MA1",
+        "EAU103FAN061_MA1",
+        "FAN",
+        "EAU",
+        2
+      ]
+    },
+    "d_spmt02_eau104fan061_ma1": {
+      "subtable_name": "d_spmt02_eau104fan061_ma1",
+      "physical_key": "SPMT02|SPMT02-RCP01-VSE02|EAU104FAN061_MA1",
+      "area_code": "SPMT02",
+      "area_name": "面漆喷房排风",
+      "system_code": "SPMT02-RCP01-VSE02",
+      "system_kind": "EXHAUST",
+      "device_code": "EAU104FAN061_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "EAU",
+      "src_level": 2,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "vib_mm_s",
+        "unbalance_um",
+        "current_a"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "温度": "℃",
+        "电流": "A",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "温度",
+        "电流",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/面漆喷房排风/SPMT02-RCP01-VSE02/EAU104FAN061_MA1/不平衡/objectresult",
+        "江淮涂装车间/面漆喷房排风/SPMT02-RCP01-VSE02/EAU104FAN061_MA1/振动/objectresult",
+        "江淮涂装车间/面漆喷房排风/SPMT02-RCP01-VSE02/EAU104FAN061_MA1/温度/objectresult",
+        "江淮涂装车间/面漆喷房排风/SPMT02-RCP01-VSE02/EAU104FAN061_MA1/电流/objectresult",
+        "江淮涂装车间/面漆喷房排风/SPMT02-RCP01-VSE02/EAU104FAN061_MA1/转速/objectresult",
+        "江淮涂装车间/面漆喷房排风/SPMT02-RCP01-VSE02/EAU104FAN061_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "SPMT02",
+        "面漆喷房排风",
+        "SPMT02-RCP01-VSE02",
+        "EXHAUST",
+        "EAU104FAN061_MA1",
+        "EAU104FAN061_MA1",
+        "FAN",
+        "EAU",
+        2
+      ]
+    },
+    "d_spmt02_eau105fan061_ma1": {
+      "subtable_name": "d_spmt02_eau105fan061_ma1",
+      "physical_key": "SPMT02|SPMT02-RCP01-VSE02|EAU105FAN061_MA1",
+      "area_code": "SPMT02",
+      "area_name": "面漆喷房排风",
+      "system_code": "SPMT02-RCP01-VSE02",
+      "system_kind": "EXHAUST",
+      "device_code": "EAU105FAN061_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "EAU",
+      "src_level": 2,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "vib_mm_s",
+        "unbalance_um",
+        "current_a"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "温度": "℃",
+        "电流": "A",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "温度",
+        "电流",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/面漆喷房排风/SPMT02-RCP01-VSE02/EAU105FAN061_MA1/不平衡/objectresult",
+        "江淮涂装车间/面漆喷房排风/SPMT02-RCP01-VSE02/EAU105FAN061_MA1/振动/objectresult",
+        "江淮涂装车间/面漆喷房排风/SPMT02-RCP01-VSE02/EAU105FAN061_MA1/温度/objectresult",
+        "江淮涂装车间/面漆喷房排风/SPMT02-RCP01-VSE02/EAU105FAN061_MA1/电流/objectresult",
+        "江淮涂装车间/面漆喷房排风/SPMT02-RCP01-VSE02/EAU105FAN061_MA1/转速/objectresult",
+        "江淮涂装车间/面漆喷房排风/SPMT02-RCP01-VSE02/EAU105FAN061_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "SPMT02",
+        "面漆喷房排风",
+        "SPMT02-RCP01-VSE02",
+        "EXHAUST",
+        "EAU105FAN061_MA1",
+        "EAU105FAN061_MA1",
+        "FAN",
+        "EAU",
+        2
+      ]
+    },
+    "d_spmt02_eau106fan061_ma1": {
+      "subtable_name": "d_spmt02_eau106fan061_ma1",
+      "physical_key": "SPMT02|SPMT02-RCP01-VSE02|EAU106FAN061_MA1",
+      "area_code": "SPMT02",
+      "area_name": "面漆喷房排风",
+      "system_code": "SPMT02-RCP01-VSE02",
+      "system_kind": "EXHAUST",
+      "device_code": "EAU106FAN061_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "EAU",
+      "src_level": 2,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "vib_mm_s",
+        "unbalance_um",
+        "current_a"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "温度": "℃",
+        "电流": "A",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "温度",
+        "电流",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/面漆喷房排风/SPMT02-RCP01-VSE02/EAU106FAN061_MA1/不平衡/objectresult",
+        "江淮涂装车间/面漆喷房排风/SPMT02-RCP01-VSE02/EAU106FAN061_MA1/振动/objectresult",
+        "江淮涂装车间/面漆喷房排风/SPMT02-RCP01-VSE02/EAU106FAN061_MA1/温度/objectresult",
+        "江淮涂装车间/面漆喷房排风/SPMT02-RCP01-VSE02/EAU106FAN061_MA1/电流/objectresult",
+        "江淮涂装车间/面漆喷房排风/SPMT02-RCP01-VSE02/EAU106FAN061_MA1/转速/objectresult",
+        "江淮涂装车间/面漆喷房排风/SPMT02-RCP01-VSE02/EAU106FAN061_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "SPMT02",
+        "面漆喷房排风",
+        "SPMT02-RCP01-VSE02",
+        "EXHAUST",
+        "EAU106FAN061_MA1",
+        "EAU106FAN061_MA1",
+        "FAN",
+        "EAU",
+        2
+      ]
+    },
+    "d_spmt02_system": {
+      "subtable_name": "d_spmt02_system",
+      "physical_key": "SPMT02|SPMT02-RCP02-VSE01|@SYSTEM",
+      "area_code": "SPMT02",
+      "area_name": "面漆喷房排风",
+      "system_code": "SPMT02-RCP02-VSE01",
+      "system_kind": "EXHAUST",
+      "device_code": "@SYSTEM",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "OTHER",
+      "src_level": 0,
+      "columns": [
+        "bearing_temp_c",
+        "speed_rpm",
+        "current_a"
+      ],
+      "unit_map": {
+        "电流": "A",
+        "转速": "rpm",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "电流",
+        "转速"
+      ],
+      "src_paths": [
+        "江淮涂装车间/面漆喷房排风/SPMT02-RCP02-VSE01/电流/objectresult",
+        "江淮涂装车间/面漆喷房排风/SPMT02-RCP02-VSE01/转速/objectresult"
+      ],
+      "tags": [
+        "SPMT02",
+        "面漆喷房排风",
+        "SPMT02-RCP02-VSE01",
+        "EXHAUST",
+        "@SYSTEM",
+        "@SYSTEM",
+        "FAN",
+        "OTHER",
+        0
+      ]
+    },
+    "d_spmt02_eau107fan061_ma1": {
+      "subtable_name": "d_spmt02_eau107fan061_ma1",
+      "physical_key": "SPMT02|SPMT02-RCP02-VSE01|EAU107FAN061_MA1",
+      "area_code": "SPMT02",
+      "area_name": "面漆喷房排风",
+      "system_code": "SPMT02-RCP02-VSE01",
+      "system_kind": "EXHAUST",
+      "device_code": "EAU107FAN061_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "EAU",
+      "src_level": 2,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "vib_mm_s",
+        "unbalance_um"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "温度": "℃",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "温度",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/面漆喷房排风/SPMT02-RCP02-VSE01/EAU107FAN061_MA1/不平衡/objectresult",
+        "江淮涂装车间/面漆喷房排风/SPMT02-RCP02-VSE01/EAU107FAN061_MA1/振动/objectresult",
+        "江淮涂装车间/面漆喷房排风/SPMT02-RCP02-VSE01/EAU107FAN061_MA1/温度/objectresult",
+        "江淮涂装车间/面漆喷房排风/SPMT02-RCP02-VSE01/EAU107FAN061_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "SPMT02",
+        "面漆喷房排风",
+        "SPMT02-RCP02-VSE01",
+        "EXHAUST",
+        "EAU107FAN061_MA1",
+        "EAU107FAN061_MA1",
+        "FAN",
+        "EAU",
+        2
+      ]
+    },
+    "d_spmt02_eau108fan061_ma1": {
+      "subtable_name": "d_spmt02_eau108fan061_ma1",
+      "physical_key": "SPMT02|SPMT02-RCP02-VSE01|EAU108FAN061_MA1",
+      "area_code": "SPMT02",
+      "area_name": "面漆喷房排风",
+      "system_code": "SPMT02-RCP02-VSE01",
+      "system_kind": "EXHAUST",
+      "device_code": "EAU108FAN061_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "EAU",
+      "src_level": 2,
+      "columns": [
+        "bearing_temp_c",
+        "unbalance_um"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡"
+      ],
+      "src_paths": [
+        "江淮涂装车间/面漆喷房排风/SPMT02-RCP02-VSE01/EAU108FAN061_MA1/不平衡/objectresult"
+      ],
+      "tags": [
+        "SPMT02",
+        "面漆喷房排风",
+        "SPMT02-RCP02-VSE01",
+        "EXHAUST",
+        "EAU108FAN061_MA1",
+        "EAU108FAN061_MA1",
+        "FAN",
+        "EAU",
+        2
+      ]
+    },
+    "d_spmt02_eau113fan061_ma1": {
+      "subtable_name": "d_spmt02_eau113fan061_ma1",
+      "physical_key": "SPMT02|SPMT02-RCP04-VSE01|EAU113FAN061_MA1",
+      "area_code": "SPMT02",
+      "area_name": "面漆喷房排风",
+      "system_code": "SPMT02-RCP04-VSE01",
+      "system_kind": "EXHAUST",
+      "device_code": "EAU113FAN061_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "EAU",
+      "src_level": 2,
+      "columns": [
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm"
+      ],
+      "unit_map": {
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/面漆喷房排风/SPMT02-RCP04-VSE01/EAU113FAN061_MA1/转速/objectresult",
+        "江淮涂装车间/面漆喷房排风/SPMT02-RCP04-VSE01/EAU113FAN061_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "SPMT02",
+        "面漆喷房排风",
+        "SPMT02-RCP04-VSE01",
+        "EXHAUST",
+        "EAU113FAN061_MA1",
+        "EAU113FAN061_MA1",
+        "FAN",
+        "EAU",
+        2
+      ]
+    },
+    "d_spmt02_system_2": {
+      "subtable_name": "d_spmt02_system_2",
+      "physical_key": "SPMT02|SPMT02-RCP04-VSE02|@SYSTEM",
+      "area_code": "SPMT02",
+      "area_name": "面漆喷房排风",
+      "system_code": "SPMT02-RCP04-VSE02",
+      "system_kind": "EXHAUST",
+      "device_code": "@SYSTEM",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "OTHER",
+      "src_level": 0,
+      "columns": [
+        "temp_c",
+        "bearing_temp_c",
+        "speed_rpm",
+        "current_a"
+      ],
+      "unit_map": {
+        "温度": "℃",
+        "电流": "A",
+        "转速": "rpm",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "温度",
+        "电流",
+        "转速"
+      ],
+      "src_paths": [
+        "江淮涂装车间/面漆喷房排风/SPMT02-RCP04-VSE02/温度/objectresult",
+        "江淮涂装车间/面漆喷房排风/SPMT02-RCP04-VSE02/电流/objectresult",
+        "江淮涂装车间/面漆喷房排风/SPMT02-RCP04-VSE02/转速/objectresult"
+      ],
+      "tags": [
+        "SPMT02",
+        "面漆喷房排风",
+        "SPMT02-RCP04-VSE02",
+        "EXHAUST",
+        "@SYSTEM",
+        "@SYSTEM",
+        "FAN",
+        "OTHER",
+        0
+      ]
+    },
+    "d_spmt02_eau114fan061_ma1": {
+      "subtable_name": "d_spmt02_eau114fan061_ma1",
+      "physical_key": "SPMT02|SPMT02-RCP04-VSE02|EAU114FAN061_MA1",
+      "area_code": "SPMT02",
+      "area_name": "面漆喷房排风",
+      "system_code": "SPMT02-RCP04-VSE02",
+      "system_kind": "EXHAUST",
+      "device_code": "EAU114FAN061_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "EAU",
+      "src_level": 2,
+      "columns": [
+        "bearing_index",
+        "bearing_temp_c",
+        "vib_mm_s",
+        "unbalance_um"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/面漆喷房排风/SPMT02-RCP04-VSE02/EAU114FAN061_MA1/不平衡/objectresult",
+        "江淮涂装车间/面漆喷房排风/SPMT02-RCP04-VSE02/EAU114FAN061_MA1/振动/objectresult",
+        "江淮涂装车间/面漆喷房排风/SPMT02-RCP04-VSE02/EAU114FAN061_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "SPMT02",
+        "面漆喷房排风",
+        "SPMT02-RCP04-VSE02",
+        "EXHAUST",
+        "EAU114FAN061_MA1",
+        "EAU114FAN061_MA1",
+        "FAN",
+        "EAU",
+        2
+      ]
+    },
+    "d_spmt02_eau115fan061_ma1": {
+      "subtable_name": "d_spmt02_eau115fan061_ma1",
+      "physical_key": "SPMT02|SPMT02-RCP04-VSE02|EAU115FAN061_MA1",
+      "area_code": "SPMT02",
+      "area_name": "面漆喷房排风",
+      "system_code": "SPMT02-RCP04-VSE02",
+      "system_kind": "EXHAUST",
+      "device_code": "EAU115FAN061_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "EAU",
+      "src_level": 2,
+      "columns": [
+        "bearing_index",
+        "bearing_temp_c",
+        "vib_mm_s",
+        "unbalance_um"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/面漆喷房排风/SPMT02-RCP04-VSE02/EAU115FAN061_MA1/不平衡/objectresult",
+        "江淮涂装车间/面漆喷房排风/SPMT02-RCP04-VSE02/EAU115FAN061_MA1/振动/objectresult",
+        "江淮涂装车间/面漆喷房排风/SPMT02-RCP04-VSE02/EAU115FAN061_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "SPMT02",
+        "面漆喷房排风",
+        "SPMT02-RCP04-VSE02",
+        "EXHAUST",
+        "EAU115FAN061_MA1",
+        "EAU115FAN061_MA1",
+        "FAN",
+        "EAU",
+        2
+      ]
+    },
+    "d_spmt02_eau116fan061_ma1": {
+      "subtable_name": "d_spmt02_eau116fan061_ma1",
+      "physical_key": "SPMT02|SPMT02-RCP04-VSE02|EAU116FAN061_MA1",
+      "area_code": "SPMT02",
+      "area_name": "面漆喷房排风",
+      "system_code": "SPMT02-RCP04-VSE02",
+      "system_kind": "EXHAUST",
+      "device_code": "EAU116FAN061_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "EAU",
+      "src_level": 2,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "vib_mm_s",
+        "unbalance_um",
+        "current_a"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "温度": "℃",
+        "电流": "A",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "温度",
+        "电流",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/面漆喷房排风/SPMT02-RCP04-VSE02/EAU116FAN061_MA1/不平衡/objectresult",
+        "江淮涂装车间/面漆喷房排风/SPMT02-RCP04-VSE02/EAU116FAN061_MA1/振动/objectresult",
+        "江淮涂装车间/面漆喷房排风/SPMT02-RCP04-VSE02/EAU116FAN061_MA1/温度/objectresult",
+        "江淮涂装车间/面漆喷房排风/SPMT02-RCP04-VSE02/EAU116FAN061_MA1/电流/objectresult",
+        "江淮涂装车间/面漆喷房排风/SPMT02-RCP04-VSE02/EAU116FAN061_MA1/转速/objectresult",
+        "江淮涂装车间/面漆喷房排风/SPMT02-RCP04-VSE02/EAU116FAN061_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "SPMT02",
+        "面漆喷房排风",
+        "SPMT02-RCP04-VSE02",
+        "EXHAUST",
+        "EAU116FAN061_MA1",
+        "EAU116FAN061_MA1",
+        "FAN",
+        "EAU",
+        2
+      ]
+    },
+    "d_sptq01_asu608fan061_ma1": {
+      "subtable_name": "d_sptq01_asu608fan061_ma1",
+      "physical_key": "SPTQ01|SPTQ01-MCP-VSE01|ASU608FAN061_MA1",
+      "area_code": "SPTQ01",
+      "area_name": "调漆间送风",
+      "system_code": "SPTQ01-MCP-VSE01",
+      "system_kind": "PAINT",
+      "device_code": "ASU608FAN061_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "ASU",
+      "src_level": 2,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "vib_mm_s",
+        "unbalance_um",
+        "current_a"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "温度": "℃",
+        "电流": "A",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "温度",
+        "电流",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/调漆间送风/SPTQ01-MCP-VSE01/ASU608FAN061_MA1/不平衡/objectresult",
+        "江淮涂装车间/调漆间送风/SPTQ01-MCP-VSE01/ASU608FAN061_MA1/振动/objectresult",
+        "江淮涂装车间/调漆间送风/SPTQ01-MCP-VSE01/ASU608FAN061_MA1/温度/objectresult",
+        "江淮涂装车间/调漆间送风/SPTQ01-MCP-VSE01/ASU608FAN061_MA1/电流/objectresult",
+        "江淮涂装车间/调漆间送风/SPTQ01-MCP-VSE01/ASU608FAN061_MA1/转速/objectresult",
+        "江淮涂装车间/调漆间送风/SPTQ01-MCP-VSE01/ASU608FAN061_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "SPTQ01",
+        "调漆间送风",
+        "SPTQ01-MCP-VSE01",
+        "PAINT",
+        "ASU608FAN061_MA1",
+        "ASU608FAN061_MA1",
+        "FAN",
+        "ASU",
+        2
+      ]
+    },
+    "d_sptq01_ea101fan061_ma1": {
+      "subtable_name": "d_sptq01_ea101fan061_ma1",
+      "physical_key": "SPTQ01|SPTQ01-MCP-VSE01|EA101FAN061_MA1",
+      "area_code": "SPTQ01",
+      "area_name": "调漆间送风",
+      "system_code": "SPTQ01-MCP-VSE01",
+      "system_kind": "PAINT",
+      "device_code": "EA101FAN061_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "EA",
+      "src_level": 2,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "vib_mm_s",
+        "unbalance_um",
+        "current_a"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "温度": "℃",
+        "电流": "A",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "温度",
+        "电流",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/调漆间送风/SPTQ01-MCP-VSE01/EA101FAN061_MA1/不平衡/objectresult",
+        "江淮涂装车间/调漆间送风/SPTQ01-MCP-VSE01/EA101FAN061_MA1/振动/objectresult",
+        "江淮涂装车间/调漆间送风/SPTQ01-MCP-VSE01/EA101FAN061_MA1/温度/objectresult",
+        "江淮涂装车间/调漆间送风/SPTQ01-MCP-VSE01/EA101FAN061_MA1/电流/objectresult",
+        "江淮涂装车间/调漆间送风/SPTQ01-MCP-VSE01/EA101FAN061_MA1/转速/objectresult",
+        "江淮涂装车间/调漆间送风/SPTQ01-MCP-VSE01/EA101FAN061_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "SPTQ01",
+        "调漆间送风",
+        "SPTQ01-MCP-VSE01",
+        "PAINT",
+        "EA101FAN061_MA1",
+        "EA101FAN061_MA1",
+        "FAN",
+        "EA",
+        2
+      ]
+    },
+    "d_spts01_asu603fan061_ma1": {
+      "subtable_name": "d_spts01_asu603fan061_ma1",
+      "physical_key": "SPTS01|SPTS01-MCP-VSE01|ASU603FAN061_MA1",
+      "area_code": "SPTS01",
+      "area_name": "套色喷房送风",
+      "system_code": "SPTS01-MCP-VSE01",
+      "system_kind": "SUPPLY",
+      "device_code": "ASU603FAN061_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "ASU",
+      "src_level": 2,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "vib_mm_s",
+        "unbalance_um",
+        "current_a"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "温度": "℃",
+        "电流": "A",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "温度",
+        "电流",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/套色喷房送风/SPTS01-MCP-VSE01/ASU603FAN061_MA1/不平衡/objectresult",
+        "江淮涂装车间/套色喷房送风/SPTS01-MCP-VSE01/ASU603FAN061_MA1/振动/objectresult",
+        "江淮涂装车间/套色喷房送风/SPTS01-MCP-VSE01/ASU603FAN061_MA1/温度/objectresult",
+        "江淮涂装车间/套色喷房送风/SPTS01-MCP-VSE01/ASU603FAN061_MA1/电流/objectresult",
+        "江淮涂装车间/套色喷房送风/SPTS01-MCP-VSE01/ASU603FAN061_MA1/转速/objectresult",
+        "江淮涂装车间/套色喷房送风/SPTS01-MCP-VSE01/ASU603FAN061_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "SPTS01",
+        "套色喷房送风",
+        "SPTS01-MCP-VSE01",
+        "SUPPLY",
+        "ASU603FAN061_MA1",
+        "ASU603FAN061_MA1",
+        "FAN",
+        "ASU",
+        2
+      ]
+    },
+    "d_spts02_eau101fan061_ma1": {
+      "subtable_name": "d_spts02_eau101fan061_ma1",
+      "physical_key": "SPTS02|SPTS02-RCP01-VSE01|EAU101FAN061_MA1",
+      "area_code": "SPTS02",
+      "area_name": "套色喷房排风",
+      "system_code": "SPTS02-RCP01-VSE01",
+      "system_kind": "EXHAUST",
+      "device_code": "EAU101FAN061_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "EAU",
+      "src_level": 2,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "vib_mm_s",
+        "unbalance_um",
+        "current_a"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "温度": "℃",
+        "电流": "A",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "温度",
+        "电流",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/套色喷房排风/SPTS02-RCP01-VSE01/EAU101FAN061_MA1/不平衡/objectresult",
+        "江淮涂装车间/套色喷房排风/SPTS02-RCP01-VSE01/EAU101FAN061_MA1/振动/objectresult",
+        "江淮涂装车间/套色喷房排风/SPTS02-RCP01-VSE01/EAU101FAN061_MA1/温度/objectresult",
+        "江淮涂装车间/套色喷房排风/SPTS02-RCP01-VSE01/EAU101FAN061_MA1/电流/objectresult",
+        "江淮涂装车间/套色喷房排风/SPTS02-RCP01-VSE01/EAU101FAN061_MA1/转速/objectresult",
+        "江淮涂装车间/套色喷房排风/SPTS02-RCP01-VSE01/EAU101FAN061_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "SPTS02",
+        "套色喷房排风",
+        "SPTS02-RCP01-VSE01",
+        "EXHAUST",
+        "EAU101FAN061_MA1",
+        "EAU101FAN061_MA1",
+        "FAN",
+        "EAU",
+        2
+      ]
+    },
+    "d_spts02_eau105fan061_ma1": {
+      "subtable_name": "d_spts02_eau105fan061_ma1",
+      "physical_key": "SPTS02|SPTS02-RCP01-VSE01|EAU105FAN061_MA1",
+      "area_code": "SPTS02",
+      "area_name": "套色喷房排风",
+      "system_code": "SPTS02-RCP01-VSE01",
+      "system_kind": "EXHAUST",
+      "device_code": "EAU105FAN061_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "EAU",
+      "src_level": 2,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "vib_mm_s",
+        "unbalance_um",
+        "current_a"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "温度": "℃",
+        "电流": "A",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "温度",
+        "电流",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/套色喷房排风/SPTS02-RCP01-VSE01/EAU105FAN061_MA1/不平衡/objectresult",
+        "江淮涂装车间/套色喷房排风/SPTS02-RCP01-VSE01/EAU105FAN061_MA1/振动/objectresult",
+        "江淮涂装车间/套色喷房排风/SPTS02-RCP01-VSE01/EAU105FAN061_MA1/温度/objectresult",
+        "江淮涂装车间/套色喷房排风/SPTS02-RCP01-VSE01/EAU105FAN061_MA1/电流/objectresult",
+        "江淮涂装车间/套色喷房排风/SPTS02-RCP01-VSE01/EAU105FAN061_MA1/转速/objectresult",
+        "江淮涂装车间/套色喷房排风/SPTS02-RCP01-VSE01/EAU105FAN061_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "SPTS02",
+        "套色喷房排风",
+        "SPTS02-RCP01-VSE01",
+        "EXHAUST",
+        "EAU105FAN061_MA1",
+        "EAU105FAN061_MA1",
+        "FAN",
+        "EAU",
+        2
+      ]
+    },
+    "d_spts02_eau106fan061_ma1": {
+      "subtable_name": "d_spts02_eau106fan061_ma1",
+      "physical_key": "SPTS02|SPTS02-RCP01-VSE01|EAU106FAN061_MA1",
+      "area_code": "SPTS02",
+      "area_name": "套色喷房排风",
+      "system_code": "SPTS02-RCP01-VSE01",
+      "system_kind": "EXHAUST",
+      "device_code": "EAU106FAN061_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "EAU",
+      "src_level": 2,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "vib_mm_s",
+        "unbalance_um",
+        "current_a"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "温度": "℃",
+        "电流": "A",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "温度",
+        "电流",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/套色喷房排风/SPTS02-RCP01-VSE01/EAU106FAN061_MA1/不平衡/objectresult",
+        "江淮涂装车间/套色喷房排风/SPTS02-RCP01-VSE01/EAU106FAN061_MA1/振动/objectresult",
+        "江淮涂装车间/套色喷房排风/SPTS02-RCP01-VSE01/EAU106FAN061_MA1/温度/objectresult",
+        "江淮涂装车间/套色喷房排风/SPTS02-RCP01-VSE01/EAU106FAN061_MA1/电流/objectresult",
+        "江淮涂装车间/套色喷房排风/SPTS02-RCP01-VSE01/EAU106FAN061_MA1/转速/objectresult",
+        "江淮涂装车间/套色喷房排风/SPTS02-RCP01-VSE01/EAU106FAN061_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "SPTS02",
+        "套色喷房排风",
+        "SPTS02-RCP01-VSE01",
+        "EXHAUST",
+        "EAU106FAN061_MA1",
+        "EAU106FAN061_MA1",
+        "FAN",
+        "EAU",
+        2
+      ]
+    },
+    "d_spts02_eau104fan061_ma1": {
+      "subtable_name": "d_spts02_eau104fan061_ma1",
+      "physical_key": "SPTS02|SPTS02-RCP01-VSE01-VSE02|EAU104FAN061_MA1",
+      "area_code": "SPTS02",
+      "area_name": "套色喷房排风",
+      "system_code": "SPTS02-RCP01-VSE01-VSE02",
+      "system_kind": "EXHAUST",
+      "device_code": "EAU104FAN061_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "EAU",
+      "src_level": 2,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "vib_mm_s"
+      ],
+      "unit_map": {
+        "振动": "mm/s",
+        "温度": "℃",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "振动",
+        "温度",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/套色喷房排风/SPTS02-RCP01-VSE01-VSE02/EAU104FAN061_MA1/振动/objectresult",
+        "江淮涂装车间/套色喷房排风/SPTS02-RCP01-VSE01-VSE02/EAU104FAN061_MA1/温度/objectresult",
+        "江淮涂装车间/套色喷房排风/SPTS02-RCP01-VSE01-VSE02/EAU104FAN061_MA1/转速/objectresult",
+        "江淮涂装车间/套色喷房排风/SPTS02-RCP01-VSE01-VSE02/EAU104FAN061_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "SPTS02",
+        "套色喷房排风",
+        "SPTS02-RCP01-VSE01-VSE02",
+        "EXHAUST",
+        "EAU104FAN061_MA1",
+        "EAU104FAN061_MA1",
+        "FAN",
+        "EAU",
+        2
+      ]
+    },
+    "d_spts02_system": {
+      "subtable_name": "d_spts02_system",
+      "physical_key": "SPTS02|SPTS02-RCP01-VSE02|@SYSTEM",
+      "area_code": "SPTS02",
+      "area_name": "套色喷房排风",
+      "system_code": "SPTS02-RCP01-VSE02",
+      "system_kind": "EXHAUST",
+      "device_code": "@SYSTEM",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "OTHER",
+      "src_level": 0,
+      "columns": [
+        "bearing_temp_c",
+        "speed_rpm",
+        "current_a"
+      ],
+      "unit_map": {
+        "电流": "A",
+        "转速": "rpm",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "电流",
+        "转速"
+      ],
+      "src_paths": [
+        "江淮涂装车间/套色喷房排风/SPTS02-RCP01-VSE02/电流/objectresult",
+        "江淮涂装车间/套色喷房排风/SPTS02-RCP01-VSE02/转速/objectresult"
+      ],
+      "tags": [
+        "SPTS02",
+        "套色喷房排风",
+        "SPTS02-RCP01-VSE02",
+        "EXHAUST",
+        "@SYSTEM",
+        "@SYSTEM",
+        "FAN",
+        "OTHER",
+        0
+      ]
+    },
+    "d_spts02_eau102fan061_ma1": {
+      "subtable_name": "d_spts02_eau102fan061_ma1",
+      "physical_key": "SPTS02|SPTS02-RCP01-VSE02|EAU102FAN061_MA1",
+      "area_code": "SPTS02",
+      "area_name": "套色喷房排风",
+      "system_code": "SPTS02-RCP01-VSE02",
+      "system_kind": "EXHAUST",
+      "device_code": "EAU102FAN061_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "EAU",
+      "src_level": 2,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "vib_mm_s",
+        "unbalance_um"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "温度": "℃",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "温度",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/套色喷房排风/SPTS02-RCP01-VSE02/EAU102FAN061_MA1/不平衡/objectresult",
+        "江淮涂装车间/套色喷房排风/SPTS02-RCP01-VSE02/EAU102FAN061_MA1/振动/objectresult",
+        "江淮涂装车间/套色喷房排风/SPTS02-RCP01-VSE02/EAU102FAN061_MA1/温度/objectresult",
+        "江淮涂装车间/套色喷房排风/SPTS02-RCP01-VSE02/EAU102FAN061_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "SPTS02",
+        "套色喷房排风",
+        "SPTS02-RCP01-VSE02",
+        "EXHAUST",
+        "EAU102FAN061_MA1",
+        "EAU102FAN061_MA1",
+        "FAN",
+        "EAU",
+        2
+      ]
+    },
+    "d_spts02_eau103fan061_ma1": {
+      "subtable_name": "d_spts02_eau103fan061_ma1",
+      "physical_key": "SPTS02|SPTS02-RCP01-VSE02|EAU103FAN061_MA1",
+      "area_code": "SPTS02",
+      "area_name": "套色喷房排风",
+      "system_code": "SPTS02-RCP01-VSE02",
+      "system_kind": "EXHAUST",
+      "device_code": "EAU103FAN061_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "EAU",
+      "src_level": 2,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "vib_mm_s",
+        "unbalance_um",
+        "current_a"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "温度": "℃",
+        "电流": "A",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "温度",
+        "电流",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/套色喷房排风/SPTS02-RCP01-VSE02/EAU103FAN061_MA1/不平衡/objectresult",
+        "江淮涂装车间/套色喷房排风/SPTS02-RCP01-VSE02/EAU103FAN061_MA1/振动/objectresult",
+        "江淮涂装车间/套色喷房排风/SPTS02-RCP01-VSE02/EAU103FAN061_MA1/温度/objectresult",
+        "江淮涂装车间/套色喷房排风/SPTS02-RCP01-VSE02/EAU103FAN061_MA1/电流/objectresult",
+        "江淮涂装车间/套色喷房排风/SPTS02-RCP01-VSE02/EAU103FAN061_MA1/转速/objectresult",
+        "江淮涂装车间/套色喷房排风/SPTS02-RCP01-VSE02/EAU103FAN061_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "SPTS02",
+        "套色喷房排风",
+        "SPTS02-RCP01-VSE02",
+        "EXHAUST",
+        "EAU103FAN061_MA1",
+        "EAU103FAN061_MA1",
+        "FAN",
+        "EAU",
+        2
+      ]
+    },
+    "d_spts02_eau104fan061_ma1_2": {
+      "subtable_name": "d_spts02_eau104fan061_ma1_2",
+      "physical_key": "SPTS02|SPTS02-RCP01-VSE02|EAU104FAN061_MA1",
+      "area_code": "SPTS02",
+      "area_name": "套色喷房排风",
+      "system_code": "SPTS02-RCP01-VSE02",
+      "system_kind": "EXHAUST",
+      "device_code": "EAU104FAN061_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "EAU",
+      "src_level": 2,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "vib_mm_s",
+        "unbalance_um",
+        "current_a"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "温度": "℃",
+        "电流": "A",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "温度",
+        "电流",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/套色喷房排风/SPTS02-RCP01-VSE02/EAU104FAN061_MA1/不平衡/objectresult",
+        "江淮涂装车间/套色喷房排风/SPTS02-RCP01-VSE02/EAU104FAN061_MA1/振动/objectresult",
+        "江淮涂装车间/套色喷房排风/SPTS02-RCP01-VSE02/EAU104FAN061_MA1/温度/objectresult",
+        "江淮涂装车间/套色喷房排风/SPTS02-RCP01-VSE02/EAU104FAN061_MA1/电流/objectresult",
+        "江淮涂装车间/套色喷房排风/SPTS02-RCP01-VSE02/EAU104FAN061_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "SPTS02",
+        "套色喷房排风",
+        "SPTS02-RCP01-VSE02",
+        "EXHAUST",
+        "EAU104FAN061_MA1",
+        "EAU104FAN061_MA1",
+        "FAN",
+        "EAU",
+        2
+      ]
+    },
+    "d_spts02_system_2": {
+      "subtable_name": "d_spts02_system_2",
+      "physical_key": "SPTS02|SPTS02-RCP02-VSE01|@SYSTEM",
+      "area_code": "SPTS02",
+      "area_name": "套色喷房排风",
+      "system_code": "SPTS02-RCP02-VSE01",
+      "system_kind": "EXHAUST",
+      "device_code": "@SYSTEM",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "OTHER",
+      "src_level": 0,
+      "columns": [
+        "temp_c",
+        "bearing_temp_c",
+        "speed_rpm",
+        "current_a"
+      ],
+      "unit_map": {
+        "温度": "℃",
+        "电流": "A",
+        "转速": "rpm",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "温度",
+        "电流",
+        "转速"
+      ],
+      "src_paths": [
+        "江淮涂装车间/套色喷房排风/SPTS02-RCP02-VSE01/温度/objectresult",
+        "江淮涂装车间/套色喷房排风/SPTS02-RCP02-VSE01/电流/objectresult",
+        "江淮涂装车间/套色喷房排风/SPTS02-RCP02-VSE01/转速/objectresult"
+      ],
+      "tags": [
+        "SPTS02",
+        "套色喷房排风",
+        "SPTS02-RCP02-VSE01",
+        "EXHAUST",
+        "@SYSTEM",
+        "@SYSTEM",
+        "FAN",
+        "OTHER",
+        0
+      ]
+    },
+    "d_spts02_eau107fan061_ma1": {
+      "subtable_name": "d_spts02_eau107fan061_ma1",
+      "physical_key": "SPTS02|SPTS02-RCP02-VSE01|EAU107FAN061_MA1",
+      "area_code": "SPTS02",
+      "area_name": "套色喷房排风",
+      "system_code": "SPTS02-RCP02-VSE01",
+      "system_kind": "EXHAUST",
+      "device_code": "EAU107FAN061_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "EAU",
+      "src_level": 2,
+      "columns": [
+        "bearing_index",
+        "bearing_temp_c",
+        "vib_mm_s",
+        "unbalance_um"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/套色喷房排风/SPTS02-RCP02-VSE01/EAU107FAN061_MA1/不平衡/objectresult",
+        "江淮涂装车间/套色喷房排风/SPTS02-RCP02-VSE01/EAU107FAN061_MA1/振动/objectresult",
+        "江淮涂装车间/套色喷房排风/SPTS02-RCP02-VSE01/EAU107FAN061_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "SPTS02",
+        "套色喷房排风",
+        "SPTS02-RCP02-VSE01",
+        "EXHAUST",
+        "EAU107FAN061_MA1",
+        "EAU107FAN061_MA1",
+        "FAN",
+        "EAU",
+        2
+      ]
+    },
+    "d_spts02_eau108fan06_ma1": {
+      "subtable_name": "d_spts02_eau108fan06_ma1",
+      "physical_key": "SPTS02|SPTS02-RCP02-VSE01|EAU108FAN06_MA1",
+      "area_code": "SPTS02",
+      "area_name": "套色喷房排风",
+      "system_code": "SPTS02-RCP02-VSE01",
+      "system_kind": "EXHAUST",
+      "device_code": "EAU108FAN06_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "EAU",
+      "src_level": 2,
+      "columns": [
+        "bearing_index",
+        "bearing_temp_c",
+        "vib_mm_s",
+        "unbalance_um"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/套色喷房排风/SPTS02-RCP02-VSE01/EAU108FAN06_MA1/不平衡/objectresult",
+        "江淮涂装车间/套色喷房排风/SPTS02-RCP02-VSE01/EAU108FAN06_MA1/振动/objectresult",
+        "江淮涂装车间/套色喷房排风/SPTS02-RCP02-VSE01/EAU108FAN06_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "SPTS02",
+        "套色喷房排风",
+        "SPTS02-RCP02-VSE01",
+        "EXHAUST",
+        "EAU108FAN06_MA1",
+        "EAU108FAN06_MA1",
+        "FAN",
+        "EAU",
+        2
+      ]
+    },
+    "d_spts02_eau109fan061_ma1": {
+      "subtable_name": "d_spts02_eau109fan061_ma1",
+      "physical_key": "SPTS02|SPTS02-RCP02-VSE01|EAU109FAN061_MA1",
+      "area_code": "SPTS02",
+      "area_name": "套色喷房排风",
+      "system_code": "SPTS02-RCP02-VSE01",
+      "system_kind": "EXHAUST",
+      "device_code": "EAU109FAN061_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "EAU",
+      "src_level": 2,
+      "columns": [
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "vib_mm_s",
+        "unbalance_um",
+        "current_a"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "电流": "A",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "电流",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/套色喷房排风/SPTS02-RCP02-VSE01/EAU109FAN061_MA1/不平衡/objectresult",
+        "江淮涂装车间/套色喷房排风/SPTS02-RCP02-VSE01/EAU109FAN061_MA1/振动/objectresult",
+        "江淮涂装车间/套色喷房排风/SPTS02-RCP02-VSE01/EAU109FAN061_MA1/电流/objectresult",
+        "江淮涂装车间/套色喷房排风/SPTS02-RCP02-VSE01/EAU109FAN061_MA1/转速/objectresult",
+        "江淮涂装车间/套色喷房排风/SPTS02-RCP02-VSE01/EAU109FAN061_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "SPTS02",
+        "套色喷房排风",
+        "SPTS02-RCP02-VSE01",
+        "EXHAUST",
+        "EAU109FAN061_MA1",
+        "EAU109FAN061_MA1",
+        "FAN",
+        "EAU",
+        2
+      ]
+    },
+    "d_spzt01_asu601fan001_ma1": {
+      "subtable_name": "d_spzt01_asu601fan001_ma1",
+      "physical_key": "SPZT01|SPZT01-RCP01-VSE01|ASU601FAN001_MA1",
+      "area_code": "SPZT01",
+      "area_name": "中涂喷房送风",
+      "system_code": "SPZT01-RCP01-VSE01",
+      "system_kind": "SUPPLY",
+      "device_code": "ASU601FAN001_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "ASU",
+      "src_level": 2,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "vib_mm_s",
+        "unbalance_um",
+        "current_a"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "温度": "℃",
+        "电流": "A",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "温度",
+        "电流",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/中涂喷房送风/SPZT01-RCP01-VSE01/ASU601FAN001_MA1/不平衡/objectresult",
+        "江淮涂装车间/中涂喷房送风/SPZT01-RCP01-VSE01/ASU601FAN001_MA1/振动/objectresult",
+        "江淮涂装车间/中涂喷房送风/SPZT01-RCP01-VSE01/ASU601FAN001_MA1/温度/objectresult",
+        "江淮涂装车间/中涂喷房送风/SPZT01-RCP01-VSE01/ASU601FAN001_MA1/电流/objectresult",
+        "江淮涂装车间/中涂喷房送风/SPZT01-RCP01-VSE01/ASU601FAN001_MA1/转速/objectresult",
+        "江淮涂装车间/中涂喷房送风/SPZT01-RCP01-VSE01/ASU601FAN001_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "SPZT01",
+        "中涂喷房送风",
+        "SPZT01-RCP01-VSE01",
+        "SUPPLY",
+        "ASU601FAN001_MA1",
+        "ASU601FAN001_MA1",
+        "FAN",
+        "ASU",
+        2
+      ]
+    },
+    "d_spzt01_asu621fan001_ma1": {
+      "subtable_name": "d_spzt01_asu621fan001_ma1",
+      "physical_key": "SPZT01|SPZT01-RCP01-VSE01|ASU621FAN001_MA1",
+      "area_code": "SPZT01",
+      "area_name": "中涂喷房送风",
+      "system_code": "SPZT01-RCP01-VSE01",
+      "system_kind": "SUPPLY",
+      "device_code": "ASU621FAN001_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "ASU",
+      "src_level": 2,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "vib_mm_s",
+        "unbalance_um",
+        "current_a"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "温度": "℃",
+        "电流": "A",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "温度",
+        "电流",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/中涂喷房送风/SPZT01-RCP01-VSE01/ASU621FAN001_MA1/不平衡/objectresult",
+        "江淮涂装车间/中涂喷房送风/SPZT01-RCP01-VSE01/ASU621FAN001_MA1/振动/objectresult",
+        "江淮涂装车间/中涂喷房送风/SPZT01-RCP01-VSE01/ASU621FAN001_MA1/温度/objectresult",
+        "江淮涂装车间/中涂喷房送风/SPZT01-RCP01-VSE01/ASU621FAN001_MA1/电流/objectresult",
+        "江淮涂装车间/中涂喷房送风/SPZT01-RCP01-VSE01/ASU621FAN001_MA1/转速/objectresult",
+        "江淮涂装车间/中涂喷房送风/SPZT01-RCP01-VSE01/ASU621FAN001_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "SPZT01",
+        "中涂喷房送风",
+        "SPZT01-RCP01-VSE01",
+        "SUPPLY",
+        "ASU621FAN001_MA1",
+        "ASU621FAN001_MA1",
+        "FAN",
+        "ASU",
+        2
+      ]
+    },
+    "d_spzt01_asu622fan001_ma1": {
+      "subtable_name": "d_spzt01_asu622fan001_ma1",
+      "physical_key": "SPZT01|SPZT01-RCP01-VSE01|ASU622FAN001_MA1",
+      "area_code": "SPZT01",
+      "area_name": "中涂喷房送风",
+      "system_code": "SPZT01-RCP01-VSE01",
+      "system_kind": "SUPPLY",
+      "device_code": "ASU622FAN001_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "ASU",
+      "src_level": 2,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "vib_mm_s",
+        "unbalance_um",
+        "current_a"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "温度": "℃",
+        "电流": "A",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "温度",
+        "电流",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/中涂喷房送风/SPZT01-RCP01-VSE01/ASU622FAN001_MA1/不平衡/objectresult",
+        "江淮涂装车间/中涂喷房送风/SPZT01-RCP01-VSE01/ASU622FAN001_MA1/振动/objectresult",
+        "江淮涂装车间/中涂喷房送风/SPZT01-RCP01-VSE01/ASU622FAN001_MA1/温度/objectresult",
+        "江淮涂装车间/中涂喷房送风/SPZT01-RCP01-VSE01/ASU622FAN001_MA1/电流/objectresult",
+        "江淮涂装车间/中涂喷房送风/SPZT01-RCP01-VSE01/ASU622FAN001_MA1/转速/objectresult",
+        "江淮涂装车间/中涂喷房送风/SPZT01-RCP01-VSE01/ASU622FAN001_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "SPZT01",
+        "中涂喷房送风",
+        "SPZT01-RCP01-VSE01",
+        "SUPPLY",
+        "ASU622FAN001_MA1",
+        "ASU622FAN001_MA1",
+        "FAN",
+        "ASU",
+        2
+      ]
+    },
+    "d_spzt02_eau102fan062_ma1": {
+      "subtable_name": "d_spzt02_eau102fan062_ma1",
+      "physical_key": "SPZT02|SPZT02-RCP01-VSE01|EAU102FAN062_MA1",
+      "area_code": "SPZT02",
+      "area_name": "中涂喷房排风",
+      "system_code": "SPZT02-RCP01-VSE01",
+      "system_kind": "EXHAUST",
+      "device_code": "EAU102FAN062_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "EAU",
+      "src_level": 2,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "vib_mm_s",
+        "unbalance_um",
+        "current_a"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "温度": "℃",
+        "电流": "A",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "温度",
+        "电流",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/中涂喷房排风/SPZT02-RCP01-VSE01/EAU102FAN062_MA1/不平衡/objectresult",
+        "江淮涂装车间/中涂喷房排风/SPZT02-RCP01-VSE01/EAU102FAN062_MA1/振动/objectresult",
+        "江淮涂装车间/中涂喷房排风/SPZT02-RCP01-VSE01/EAU102FAN062_MA1/温度/objectresult",
+        "江淮涂装车间/中涂喷房排风/SPZT02-RCP01-VSE01/EAU102FAN062_MA1/电流/objectresult",
+        "江淮涂装车间/中涂喷房排风/SPZT02-RCP01-VSE01/EAU102FAN062_MA1/转速/objectresult",
+        "江淮涂装车间/中涂喷房排风/SPZT02-RCP01-VSE01/EAU102FAN062_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "SPZT02",
+        "中涂喷房排风",
+        "SPZT02-RCP01-VSE01",
+        "EXHAUST",
+        "EAU102FAN062_MA1",
+        "EAU102FAN062_MA1",
+        "FAN",
+        "EAU",
+        2
+      ]
+    },
+    "d_spzt02_eau105fan062_ma1": {
+      "subtable_name": "d_spzt02_eau105fan062_ma1",
+      "physical_key": "SPZT02|SPZT02-RCP01-VSE01|EAU105FAN062_MA1",
+      "area_code": "SPZT02",
+      "area_name": "中涂喷房排风",
+      "system_code": "SPZT02-RCP01-VSE01",
+      "system_kind": "EXHAUST",
+      "device_code": "EAU105FAN062_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "EAU",
+      "src_level": 2,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "vib_mm_s",
+        "unbalance_um",
+        "current_a"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "温度": "℃",
+        "电流": "A",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "温度",
+        "电流",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/中涂喷房排风/SPZT02-RCP01-VSE01/EAU105FAN062_MA1/不平衡/objectresult",
+        "江淮涂装车间/中涂喷房排风/SPZT02-RCP01-VSE01/EAU105FAN062_MA1/振动/objectresult",
+        "江淮涂装车间/中涂喷房排风/SPZT02-RCP01-VSE01/EAU105FAN062_MA1/温度/objectresult",
+        "江淮涂装车间/中涂喷房排风/SPZT02-RCP01-VSE01/EAU105FAN062_MA1/电流/objectresult",
+        "江淮涂装车间/中涂喷房排风/SPZT02-RCP01-VSE01/EAU105FAN062_MA1/转速/objectresult",
+        "江淮涂装车间/中涂喷房排风/SPZT02-RCP01-VSE01/EAU105FAN062_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "SPZT02",
+        "中涂喷房排风",
+        "SPZT02-RCP01-VSE01",
+        "EXHAUST",
+        "EAU105FAN062_MA1",
+        "EAU105FAN062_MA1",
+        "FAN",
+        "EAU",
+        2
+      ]
+    },
+    "d_spzt02_eau110fan062_ma1": {
+      "subtable_name": "d_spzt02_eau110fan062_ma1",
+      "physical_key": "SPZT02|SPZT02-RCP01-VSE01|EAU110FAN062_MA1",
+      "area_code": "SPZT02",
+      "area_name": "中涂喷房排风",
+      "system_code": "SPZT02-RCP01-VSE01",
+      "system_kind": "EXHAUST",
+      "device_code": "EAU110FAN062_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "EAU",
+      "src_level": 2,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "vib_mm_s",
+        "unbalance_um",
+        "current_a"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "温度": "℃",
+        "电流": "A",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "温度",
+        "电流",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/中涂喷房排风/SPZT02-RCP01-VSE01/EAU110FAN062_MA1/不平衡/objectresult",
+        "江淮涂装车间/中涂喷房排风/SPZT02-RCP01-VSE01/EAU110FAN062_MA1/振动/objectresult",
+        "江淮涂装车间/中涂喷房排风/SPZT02-RCP01-VSE01/EAU110FAN062_MA1/温度/objectresult",
+        "江淮涂装车间/中涂喷房排风/SPZT02-RCP01-VSE01/EAU110FAN062_MA1/电流/objectresult",
+        "江淮涂装车间/中涂喷房排风/SPZT02-RCP01-VSE01/EAU110FAN062_MA1/转速/objectresult",
+        "江淮涂装车间/中涂喷房排风/SPZT02-RCP01-VSE01/EAU110FAN062_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "SPZT02",
+        "中涂喷房排风",
+        "SPZT02-RCP01-VSE01",
+        "EXHAUST",
+        "EAU110FAN062_MA1",
+        "EAU110FAN062_MA1",
+        "FAN",
+        "EAU",
+        2
+      ]
+    },
+    "d_spzt02_eau103fan061_ma1": {
+      "subtable_name": "d_spzt02_eau103fan061_ma1",
+      "physical_key": "SPZT02|SPZT02-RCP01-VSE01-VSE02|EAU103FAN061_MA1",
+      "area_code": "SPZT02",
+      "area_name": "中涂喷房排风",
+      "system_code": "SPZT02-RCP01-VSE01-VSE02",
+      "system_kind": "EXHAUST",
+      "device_code": "EAU103FAN061_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "EAU",
+      "src_level": 2,
+      "columns": [
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "vib_mm_s",
+        "unbalance_um",
+        "current_a"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "电流": "A",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "电流",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/中涂喷房排风/SPZT02-RCP01-VSE01-VSE02/EAU103FAN061_MA1/不平衡/objectresult",
+        "江淮涂装车间/中涂喷房排风/SPZT02-RCP01-VSE01-VSE02/EAU103FAN061_MA1/振动/objectresult",
+        "江淮涂装车间/中涂喷房排风/SPZT02-RCP01-VSE01-VSE02/EAU103FAN061_MA1/电流/objectresult",
+        "江淮涂装车间/中涂喷房排风/SPZT02-RCP01-VSE01-VSE02/EAU103FAN061_MA1/转速/objectresult",
+        "江淮涂装车间/中涂喷房排风/SPZT02-RCP01-VSE01-VSE02/EAU103FAN061_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "SPZT02",
+        "中涂喷房排风",
+        "SPZT02-RCP01-VSE01-VSE02",
+        "EXHAUST",
+        "EAU103FAN061_MA1",
+        "EAU103FAN061_MA1",
+        "FAN",
+        "EAU",
+        2
+      ]
+    },
+    "d_spzt02_eau104fan061_ma1": {
+      "subtable_name": "d_spzt02_eau104fan061_ma1",
+      "physical_key": "SPZT02|SPZT02-RCP01-VSE01-VSE02|EAU104FAN061_MA1",
+      "area_code": "SPZT02",
+      "area_name": "中涂喷房排风",
+      "system_code": "SPZT02-RCP01-VSE01-VSE02",
+      "system_kind": "EXHAUST",
+      "device_code": "EAU104FAN061_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "EAU",
+      "src_level": 2,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "vib_mm_s",
+        "unbalance_um",
+        "current_a"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "温度": "℃",
+        "电流": "A",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "温度",
+        "电流",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/中涂喷房排风/SPZT02-RCP01-VSE01-VSE02/EAU104FAN061_MA1/不平衡/objectresult",
+        "江淮涂装车间/中涂喷房排风/SPZT02-RCP01-VSE01-VSE02/EAU104FAN061_MA1/振动/objectresult",
+        "江淮涂装车间/中涂喷房排风/SPZT02-RCP01-VSE01-VSE02/EAU104FAN061_MA1/温度/objectresult",
+        "江淮涂装车间/中涂喷房排风/SPZT02-RCP01-VSE01-VSE02/EAU104FAN061_MA1/电流/objectresult",
+        "江淮涂装车间/中涂喷房排风/SPZT02-RCP01-VSE01-VSE02/EAU104FAN061_MA1/转速/objectresult",
+        "江淮涂装车间/中涂喷房排风/SPZT02-RCP01-VSE01-VSE02/EAU104FAN061_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "SPZT02",
+        "中涂喷房排风",
+        "SPZT02-RCP01-VSE01-VSE02",
+        "EXHAUST",
+        "EAU104FAN061_MA1",
+        "EAU104FAN061_MA1",
+        "FAN",
+        "EAU",
+        2
+      ]
+    },
+    "d_spzt02_eau106fan061_ma1": {
+      "subtable_name": "d_spzt02_eau106fan061_ma1",
+      "physical_key": "SPZT02|SPZT02-RCP01-VSE01-VSE02|EAU106FAN061_MA1",
+      "area_code": "SPZT02",
+      "area_name": "中涂喷房排风",
+      "system_code": "SPZT02-RCP01-VSE01-VSE02",
+      "system_kind": "EXHAUST",
+      "device_code": "EAU106FAN061_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "EAU",
+      "src_level": 2,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "vib_mm_s",
+        "unbalance_um",
+        "current_a"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "温度": "℃",
+        "电流": "A",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "温度",
+        "电流",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/中涂喷房排风/SPZT02-RCP01-VSE01-VSE02/EAU106FAN061_MA1/不平衡/objectresult",
+        "江淮涂装车间/中涂喷房排风/SPZT02-RCP01-VSE01-VSE02/EAU106FAN061_MA1/振动/objectresult",
+        "江淮涂装车间/中涂喷房排风/SPZT02-RCP01-VSE01-VSE02/EAU106FAN061_MA1/温度/objectresult",
+        "江淮涂装车间/中涂喷房排风/SPZT02-RCP01-VSE01-VSE02/EAU106FAN061_MA1/电流/objectresult",
+        "江淮涂装车间/中涂喷房排风/SPZT02-RCP01-VSE01-VSE02/EAU106FAN061_MA1/转速/objectresult",
+        "江淮涂装车间/中涂喷房排风/SPZT02-RCP01-VSE01-VSE02/EAU106FAN061_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "SPZT02",
+        "中涂喷房排风",
+        "SPZT02-RCP01-VSE01-VSE02",
+        "EXHAUST",
+        "EAU106FAN061_MA1",
+        "EAU106FAN061_MA1",
+        "FAN",
+        "EAU",
+        2
+      ]
+    },
+    "d_spzt02_eau107fan062_ma1": {
+      "subtable_name": "d_spzt02_eau107fan062_ma1",
+      "physical_key": "SPZT02|SPZT02-RCP02-VSE01|EAU107FAN062_MA1",
+      "area_code": "SPZT02",
+      "area_name": "中涂喷房排风",
+      "system_code": "SPZT02-RCP02-VSE01",
+      "system_kind": "EXHAUST",
+      "device_code": "EAU107FAN062_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "EAU",
+      "src_level": 2,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "vib_mm_s",
+        "unbalance_um",
+        "current_a"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "温度": "℃",
+        "电流": "A",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "温度",
+        "电流",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/中涂喷房排风/SPZT02-RCP02-VSE01/EAU107FAN062_MA1/不平衡/objectresult",
+        "江淮涂装车间/中涂喷房排风/SPZT02-RCP02-VSE01/EAU107FAN062_MA1/振动/objectresult",
+        "江淮涂装车间/中涂喷房排风/SPZT02-RCP02-VSE01/EAU107FAN062_MA1/温度/objectresult",
+        "江淮涂装车间/中涂喷房排风/SPZT02-RCP02-VSE01/EAU107FAN062_MA1/电流/objectresult",
+        "江淮涂装车间/中涂喷房排风/SPZT02-RCP02-VSE01/EAU107FAN062_MA1/转速/objectresult",
+        "江淮涂装车间/中涂喷房排风/SPZT02-RCP02-VSE01/EAU107FAN062_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "SPZT02",
+        "中涂喷房排风",
+        "SPZT02-RCP02-VSE01",
+        "EXHAUST",
+        "EAU107FAN062_MA1",
+        "EAU107FAN062_MA1",
+        "FAN",
+        "EAU",
+        2
+      ]
+    },
+    "d_spzt02_eau108fan061_ma1": {
+      "subtable_name": "d_spzt02_eau108fan061_ma1",
+      "physical_key": "SPZT02|SPZT02-RCP02-VSE01|EAU108FAN061_MA1",
+      "area_code": "SPZT02",
+      "area_name": "中涂喷房排风",
+      "system_code": "SPZT02-RCP02-VSE01",
+      "system_kind": "EXHAUST",
+      "device_code": "EAU108FAN061_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "EAU",
+      "src_level": 2,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "vib_mm_s",
+        "unbalance_um",
+        "current_a"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "温度": "℃",
+        "电流": "A",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "温度",
+        "电流",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/中涂喷房排风/SPZT02-RCP02-VSE01/EAU108FAN061_MA1/不平衡/objectresult",
+        "江淮涂装车间/中涂喷房排风/SPZT02-RCP02-VSE01/EAU108FAN061_MA1/振动/objectresult",
+        "江淮涂装车间/中涂喷房排风/SPZT02-RCP02-VSE01/EAU108FAN061_MA1/温度/objectresult",
+        "江淮涂装车间/中涂喷房排风/SPZT02-RCP02-VSE01/EAU108FAN061_MA1/电流/objectresult",
+        "江淮涂装车间/中涂喷房排风/SPZT02-RCP02-VSE01/EAU108FAN061_MA1/转速/objectresult",
+        "江淮涂装车间/中涂喷房排风/SPZT02-RCP02-VSE01/EAU108FAN061_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "SPZT02",
+        "中涂喷房排风",
+        "SPZT02-RCP02-VSE01",
+        "EXHAUST",
+        "EAU108FAN061_MA1",
+        "EAU108FAN061_MA1",
+        "FAN",
+        "EAU",
+        2
+      ]
+    },
+    "d_spzt02_eau109fan061_ma1": {
+      "subtable_name": "d_spzt02_eau109fan061_ma1",
+      "physical_key": "SPZT02|SPZT02-RCP02-VSE01|EAU109FAN061_MA1",
+      "area_code": "SPZT02",
+      "area_name": "中涂喷房排风",
+      "system_code": "SPZT02-RCP02-VSE01",
+      "system_kind": "EXHAUST",
+      "device_code": "EAU109FAN061_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "EAU",
+      "src_level": 2,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "vib_mm_s",
+        "unbalance_um",
+        "current_a"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "温度": "℃",
+        "电流": "A",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "温度",
+        "电流",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/中涂喷房排风/SPZT02-RCP02-VSE01/EAU109FAN061_MA1/不平衡/objectresult",
+        "江淮涂装车间/中涂喷房排风/SPZT02-RCP02-VSE01/EAU109FAN061_MA1/振动/objectresult",
+        "江淮涂装车间/中涂喷房排风/SPZT02-RCP02-VSE01/EAU109FAN061_MA1/温度/objectresult",
+        "江淮涂装车间/中涂喷房排风/SPZT02-RCP02-VSE01/EAU109FAN061_MA1/电流/objectresult",
+        "江淮涂装车间/中涂喷房排风/SPZT02-RCP02-VSE01/EAU109FAN061_MA1/转速/objectresult",
+        "江淮涂装车间/中涂喷房排风/SPZT02-RCP02-VSE01/EAU109FAN061_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "SPZT02",
+        "中涂喷房排风",
+        "SPZT02-RCP02-VSE01",
+        "EXHAUST",
+        "EAU109FAN061_MA1",
+        "EAU109FAN061_MA1",
+        "FAN",
+        "EAU",
+        2
+      ]
+    },
+    "d_wqt01_m12fan101_ma1": {
+      "subtable_name": "d_wqt01_m12fan101_ma1",
+      "physical_key": "WQT01|WQT01-RCP01-VSE01|M12FAN101_MA1",
+      "area_code": "WQT01",
+      "area_name": "喷漆室废气处理",
+      "system_code": "WQT01-RCP01-VSE01",
+      "system_kind": "TREAT",
+      "device_code": "M12FAN101_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "M12",
+      "src_level": 2,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "vib_mm_s",
+        "unbalance_um",
+        "current_a"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "温度": "℃",
+        "电流": "A",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "温度",
+        "电流",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/喷漆室废气处理/WQT01-RCP01-VSE01/M12FAN101_MA1/不平衡/objectresult",
+        "江淮涂装车间/喷漆室废气处理/WQT01-RCP01-VSE01/M12FAN101_MA1/振动/objectresult",
+        "江淮涂装车间/喷漆室废气处理/WQT01-RCP01-VSE01/M12FAN101_MA1/温度/objectresult",
+        "江淮涂装车间/喷漆室废气处理/WQT01-RCP01-VSE01/M12FAN101_MA1/电流/objectresult",
+        "江淮涂装车间/喷漆室废气处理/WQT01-RCP01-VSE01/M12FAN101_MA1/转速/objectresult",
+        "江淮涂装车间/喷漆室废气处理/WQT01-RCP01-VSE01/M12FAN101_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "WQT01",
+        "喷漆室废气处理",
+        "WQT01-RCP01-VSE01",
+        "TREAT",
+        "M12FAN101_MA1",
+        "M12FAN101_MA1",
+        "FAN",
+        "M12",
+        2
+      ]
+    },
+    "d_wqt01_m12fan201_ma1": {
+      "subtable_name": "d_wqt01_m12fan201_ma1",
+      "physical_key": "WQT01|WQT01-RCP01-VSE01|M12FAN201_MA1",
+      "area_code": "WQT01",
+      "area_name": "喷漆室废气处理",
+      "system_code": "WQT01-RCP01-VSE01",
+      "system_kind": "TREAT",
+      "device_code": "M12FAN201_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "M12",
+      "src_level": 2,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "vib_mm_s",
+        "unbalance_um",
+        "current_a"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "温度": "℃",
+        "电流": "A",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "温度",
+        "电流",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/喷漆室废气处理/WQT01-RCP01-VSE01/M12FAN201_MA1/不平衡/objectresult",
+        "江淮涂装车间/喷漆室废气处理/WQT01-RCP01-VSE01/M12FAN201_MA1/振动/objectresult",
+        "江淮涂装车间/喷漆室废气处理/WQT01-RCP01-VSE01/M12FAN201_MA1/温度/objectresult",
+        "江淮涂装车间/喷漆室废气处理/WQT01-RCP01-VSE01/M12FAN201_MA1/电流/objectresult",
+        "江淮涂装车间/喷漆室废气处理/WQT01-RCP01-VSE01/M12FAN201_MA1/转速/objectresult",
+        "江淮涂装车间/喷漆室废气处理/WQT01-RCP01-VSE01/M12FAN201_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "WQT01",
+        "喷漆室废气处理",
+        "WQT01-RCP01-VSE01",
+        "TREAT",
+        "M12FAN201_MA1",
+        "M12FAN201_MA1",
+        "FAN",
+        "M12",
+        2
+      ]
+    },
+    "d_wqt01_m16fan101_ma1": {
+      "subtable_name": "d_wqt01_m16fan101_ma1",
+      "physical_key": "WQT01|WQT01-RCP01-VSE01|M16FAN101_MA1",
+      "area_code": "WQT01",
+      "area_name": "喷漆室废气处理",
+      "system_code": "WQT01-RCP01-VSE01",
+      "system_kind": "TREAT",
+      "device_code": "M16FAN101_MA1",
+      "device_name": null,
+      "device_type": "FAN",
+      "device_class": "M16",
+      "src_level": 2,
+      "columns": [
+        "temp_c",
+        "bearing_index",
+        "bearing_temp_c",
+        "speed_rpm",
+        "vib_mm_s",
+        "unbalance_um",
+        "current_a"
+      ],
+      "unit_map": {
+        "不平衡": "μm",
+        "振动": "mm/s",
+        "温度": "℃",
+        "电流": "A",
+        "转速": "rpm",
+        "轴承": "无量纲",
+        "轴承温度": "℃"
+      },
+      "synthetic_columns": [
+        "bearing_temp_c"
+      ],
+      "src_metrics": [
+        "不平衡",
+        "振动",
+        "温度",
+        "电流",
+        "转速",
+        "轴承"
+      ],
+      "src_paths": [
+        "江淮涂装车间/喷漆室废气处理/WQT01-RCP01-VSE01/M16FAN101_MA1/不平衡/objectresult",
+        "江淮涂装车间/喷漆室废气处理/WQT01-RCP01-VSE01/M16FAN101_MA1/振动/objectresult",
+        "江淮涂装车间/喷漆室废气处理/WQT01-RCP01-VSE01/M16FAN101_MA1/温度/objectresult",
+        "江淮涂装车间/喷漆室废气处理/WQT01-RCP01-VSE01/M16FAN101_MA1/电流/objectresult",
+        "江淮涂装车间/喷漆室废气处理/WQT01-RCP01-VSE01/M16FAN101_MA1/转速/objectresult",
+        "江淮涂装车间/喷漆室废气处理/WQT01-RCP01-VSE01/M16FAN101_MA1/轴承/objectresult"
+      ],
+      "tags": [
+        "WQT01",
+        "喷漆室废气处理",
+        "WQT01-RCP01-VSE01",
+        "TREAT",
+        "M16FAN101_MA1",
+        "M16FAN101_MA1",
+        "FAN",
+        "M16",
+        2
+      ]
+    }
+  }
+}

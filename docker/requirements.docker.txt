@@ -1,0 +1,62 @@
+# ─────────────────────────────────────────────────────────────
+# 容器内 Python 依赖（requirements.txt 的钉版本副本）
+#
+# 与 requirements.txt 的差异：
+#   APScheduler      core/scheduler.py，缺了巡检任务直接不启动
+#   PyYAML           core/skill_bridge.py 解析 SKILL.md frontmatter，缺了技能全哑
+#   去掉 psycopg2-binary —— GaussDB 必须用云厂商下发的驱动（见下一行）
+#
+# ⚠ psycopg2 由 `docker/gaussdb_driver/` 内置的**官方 GaussDB 驱动**提供，
+#   不走 pip（生产纯内网 + 上游 libpq 连不上 GaussDB）。本文件里绝不能
+#   再出现 psycopg2-binary，否则会被装进 site-packages 且排在 PYTHONPATH 之后，
+#   现场表现为「import psycopg2 成功但连库报协议/口令错误」。
+#
+# 版本号 = 本项目 132 个单测全绿时实测的版本（Python 3.11）。
+# 升级依赖请同步改这里与 requirements.txt，并重跑 pytest。
+#
+# 安装：pip install -i <镜像源> -r docker/requirements.docker.txt
+# ─────────────────────────────────────────────────────────────
+
+# ── Web 服务 ──
+fastapi==0.136.3
+uvicorn[standard]==0.52.4
+pydantic==2.13.4
+python-multipart==0.0.32
+aiofiles==24.1.0
+httpx==0.28.1
+brotli==1.2.1
+
+# ── Agent 框架 ──
+deepagents==0.6.7
+langchain==1.3.9
+langchain-core==1.8.1
+langchain-openai==1.8.0
+langgraph==1.2.5
+
+# ── 数据源 ──
+pymysql==1.2.0
+# psycopg2 由 GaussDB 官方驱动提供（docker/gaussdb_driver/），此处刻意留空
+neo4j==6.4.1
+paho-mqtt==2.1.0
+# ToolsNet（Atlas Copco 拧紧机 SQL Server）只读通道：skills/_shared/toolsnet_db.py。
+# 缺它时容器内 import pyodbc 失败，拧紧质量分析全部接口返回 50301。
+# 驱动本体 msodbcsql18 由 Dockerfile 里 dpkg 安装（arm64 deb）。
+pyodbc==5.3.0
+
+# ── 分析 / 报告 ──
+numpy==1.26.4
+pandas==2.1.4
+scipy==1.11.4
+markdown2==2.5.5
+Pillow==11.3.0
+cryptography==46.0.7
+reportlab==4.4.4
+
+# ── 问答附件解析 ──
+python-docx==1.2.0
+openpyxl==3.0.10
+pypdf==7.1.1
+
+# ── 定时任务 / 技能元数据 ──
+APScheduler==3.11.3
+PyYAML==6.0.1

@@ -1,0 +1,122 @@
+{
+  "checked_at": "2026-12-17T14:15:25",
+  "container": "jac-compat-arm64",
+  "image": "jac-paint:1.0.0",
+  "platform": "linux/arm64",
+  "qemu": true,
+  "inspect": {
+    "exit": 0,
+    "stdout": "running healthy sha256:9c48c7ab7ddf826cb6cb7e2e8e165a59e461aa615aca641e41b5d69dfb40e051 linux 2026-12-17T06:14:01.8631482Z\n",
+    "stderr": ""
+  },
+  "uname": {
+    "exit": 0,
+    "stdout": "Linux iZbp1a8is44jtce8cl995iZ 5.15.0-177-generic #187-Ubuntu SMP Sat Apr 11 22:54:33 UTC 2026 aarch64 GNU/Linux\n",
+    "stderr": ""
+  },
+  "python": {
+    "exit": 0,
+    "stdout": "Python 3.11.18\n",
+    "stderr": ""
+  },
+  "http_checks": {
+    "/health": {
+      "status": 200,
+      "bytes": 22698,
+      "content_type": "application/json",
+      "ms": 49.3,
+      "head": "{\"status\":\"ok\",\"service\":\"江淮涂装车间工艺质量分析 Agent\",\"version\":\"1.0.0\",\"build\":{\"prompt_version\":\"2.1.0\",\"skills_sha256\":\"bf6d1c2eb0fbb5332d7bb470bdc64f953bdfb252c5671717788f818037046"
+    },
+    "/health?deep=1": {
+      "status": 200,
+      "bytes": 23689,
+      "content_type": "application/json",
+      "ms": 1531.9,
+      "head": "{\"status\":\"ok\",\"service\":\"江淮涂装车间工艺质量分析 Agent\",\"version\":\"1.0.0\",\"build\":{\"prompt_version\":\"2.1.0\",\"skills_sha256\":\"bf6d1c2eb0fbb5332d7bb470bdc64f953bdfb252c5671717788f818037046"
+    },
+    "/api/v1/ping": {
+      "status": 200,
+      "bytes": 247,
+      "content_type": "application/json",
+      "ms": 74.8,
+      "head": "{\"code\":0,\"data\":{\"pong\":true,\"prefix\":\"/api/v1\",\"n_endpoints\":209,\"n_modules\":24,\"missing\":[]},\"message\":\"pong\",\"meta\":{\"query_ms\":0.0,\"ts\":\"2026-11-12 23:59:59\",\"trace_id\":\"35272f18f25e\",\"cached\":fa"
+    },
+    "/": {
+      "status": 200,
+      "bytes": 1820,
+      "content_type": "text/html; charset=utf-8",
+      "ms": 7.1,
+      "head": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n  <title>产业链协同制造与质量管控平台 · "
+    },
+    "/openapi.json": {
+      "status": 200,
+      "bytes": 233328,
+      "content_type": "application/json",
+      "ms": 2541.8,
+      "head": "{\"openapi\":\"3.1.0\",\"info\":{\"title\":\"江淮涂装车间工艺质量分析 Agent\",\"description\":\"江淮涂装车间工艺质量 multi-agent 对话服务。提供 SSE 流式对话、三库取数（MySQL "
+    }
+  },
+  "deep_health": {
+    "status": "ok",
+    "env": "test",
+    "checks_ok": {
+      "config_env": true,
+      "db_init": true,
+      "startup_probes": true,
+      "llm_key": true,
+      "dictionaries": true,
+      "skills": true,
+      "subagents": true,
+      "api_v1": true,
+      "stores": true
+    }
+  },
+  "page_checks": [
+    {
+      "name": "overview",
+      "route": "/#/overview",
+      "selector": ".ov-stat",
+      "count": 3,
+      "visible": true,
+      "body_text_len": 1859,
+      "console_errors": [],
+      "ms": 9556.6,
+      "ok": true,
+      "screenshot": "docs/准入测试/证据/2.3_arm64_overview.png"
+    },
+    {
+      "name": "spc-chart",
+      "route": "/#/spc/chart",
+      "selector": ".chart canvas",
+      "count": 1,
+      "visible": true,
+      "body_text_len": 3481,
+      "console_errors": [],
+      "ms": 12782.6,
+      "ok": true
+    },
+    {
+      "name": "supplier-baolong",
+      "route": "/#/supplier/baolong",
+      "selector": ".bl-report",
+      "console_errors": [],
+      "ok": false,
+      "error": "TimeoutError: Page.wait_for_selector: Timeout 60000ms exceeded.\nCall log:\n  - waiting for locator(\".bl-report\")\n",
+      "ms": 60191.9,
+      "retest_timeout_s": 60
+    },
+    {
+      "name": "qa",
+      "route": "/#/qa",
+      "selector": ".ask-welcome__card",
+      "count": 9,
+      "visible": true,
+      "body_text_len": 965,
+      "console_errors": [],
+      "ms": 740.6,
+      "ok": true
+    }
+  ],
+  "page_all_ok": false,
+  "logs_tail": "  0.02s  (disabled)\n=================================================\n2026-12-17 14:15:07.354 | INFO     | pid=164 tid=MainThread | trace=- | jac_s800.app_lifecycle | app_lifecycle.py:_on_startup:286 | [startup] FastAPI startup 完成 | total_elapsed_ms=11283.7\n2026-12-17 14:15:07.357 | INFO     | pid=164 tid=MainThread | trace=- | uvicorn.error | on.py:startup:62 | Application startup complete.\n2026-12-17 14:15:07.374 | INFO     | pid=164 tid=MainThread | trace=- | uvicorn.error | server.py:_log_started_message:225 | Uvicorn running on http://127.0.0.1:18089 (Press CTRL+C to quit)\n2026-12-17 14:15:09.294 | INFO     | pid=164 tid=AnyIO worker thread | trace=6878d0eadfde | jac_s800.skill_bridge | skill_bridge.py:skill_index:158 | 技能索引已加载 | n=19 | ['jac-anomaly-detection', 'jac-capa-closure', 'jac-data-quality', 'jac-mysql-skill', 'jac-neo4j-skill', 'jac-oee-readiness', 'jac-point-catalog', 'jac-predictive-maintenance', 'jac-process-param', 'jac-rca', 'jac-release-eval', 'jac-spc', 'jac-supplier-quality', 'jac-tdengine-skill', 'jac-tightening-spc', 'jac-tightening-tool', 'jac-traceability', 'jac-yield-defect', 'paint-anomaly-scan']\n2026-12-17 14:15:09.302 | INFO     | pid=164 tid=AnyIO worker thread | trace=6878d0eadfde | jac_s800.system | system_routes.py:health:206 | 健康状态变化 | - -> ok | agent_ready=True failed=[] deep=False\n[entrypoint 14:15:09 +67s] 后端就绪（耗时 60s）\n[entrypoint 14:15:10 +68s] health: status=ok agent_ready=True port=18089 version=1.0.0\n\n[entrypoint 14:15:10 +68s] [7/7] 启动 nginx 前台\n[entrypoint 14:15:10 +68s] 0.0.0.0:8080 → 反代 127.0.0.1:18089\n[entrypoint 14:15:10 +68s] nginx pid=555\n[entrypoint 14:15:10 +68s] 启动完成，总耗时 68s；下方为运行日志\n2026-12-17 14:15:26.207 | INFO     | pid=164 tid=AnyIO worker thread | trace=7142925eb623 | jac_s800.config_manager | config_manager.py:ping_mysql:572 | MySQL 连通性探测成功 | dsn=mysql://root@127.0.0.1:3306/jac_paint_mes db=jac_paint_mes server_version=8.0.46-0ubuntu0.22.04.6 tables=24 elapsed_ms=491.4\n2026-12-17 14:15:26.689 | INFO     | pid=164 tid=AnyIO worker thread | trace=7142925eb623 | jac_s800.config_manager | config_manager.py:ping_mysql:572 | MySQL 连通性探测成功 | dsn=mysql://root@127.0.0.1:3306/jac_paint_agent db=jac_paint_agent server_version=8.0.46-0ubuntu0.22.04.6 tables=42 elapsed_ms=471.3\n2026-12-17 14:15:27.172 | INFO     | pid=164 tid=AnyIO worker thread | trace=7142925eb623 | jac_s800.config_manager | config_manager.py:ping_tdengine:627 | TDengine 连通性探测成功 | dsn=tdengine://root@http://127.0.0.1:6041/paint_ts version=3.4.2.8.community database=paint_ts stables=4 elapsed_ms=475.8\n2026-12-17 14:15:27.196 | INFO     | pid=164 tid=AnyIO worker thread | trace=7142925eb623 | jac_s800.config_manager | config_manager.py:ping_neo4j:658 | Neo4j 连通性探测成功 | dsn=neo4j://neo4j@bolt://127.0.0.1:7687/neo4j nodes=9099 relationships=9297 labels=21 elapsed_ms=21.6\n2026-12-17 14:15:30.334 | INFO     | pid=164 tid=AnyIO worker thread | trace=70939d8c0d9b | jac_s800.config_manager | config_manager.py:ping_mysql:572 | MySQL 连通性探测成功 | dsn=mysql://root@127.0.0.1:3306/jac_paint_mes db=jac_paint_mes server_version=8.0.46-0ubuntu0.22.04.6 tables=24 elapsed_ms=462.6\n2026-12-17 14:15:30.774 | INFO     | pid=164 tid=AnyIO worker thread | trace=70939d8c0d9b | jac_s800.config_manager | config_manager.py:ping_mysql:572 | MySQL 连通性探测成功 | dsn=mysql://root@127.0.0.1:3306/jac_paint_agent db=jac_paint_agent server_version=8.0.46-0ubuntu0.22.04.6 tables=42 elapsed_ms=432.4\n2026-12-17 14:15:31.111 | INFO     | pid=164 tid=AnyIO worker thread | trace=70939d8c0d9b | jac_s800.config_manager | config_manager.py:ping_tdengine:627 | TDengine 连通性探测成功 | dsn=tdengine://root@http://127.0.0.1:6041/paint_ts version=3.4.2.8.community database=paint_ts stables=4 elapsed_ms=329.8\n2026-12-17 14:15:31.126 | INFO     | pid=164 tid=AnyIO worker thread | trace=70939d8c0d9b | jac_s800.config_manager | config_manager.py:ping_neo4j:658 | Neo4j 连通性探测成功 | dsn=neo4j://neo4j@bolt://127.0.0.1:7687/neo4j nodes=9099 relationships=9297 labels=21 elapsed_ms=13.9\n"
+}

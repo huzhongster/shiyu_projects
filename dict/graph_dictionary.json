@@ -1,0 +1,207 @@
+{
+  "_meta": {
+    "kind": "graph_dictionary",
+    "probe_version": "2",
+    "probed_at": "2026-12-18",
+    "source": "conf/door_tightening_graph.json + services/knowledge.py（静态本体 + jac_pfmea_record 动态派生）",
+    "database": "neo4j（同步标签 TighteningFailureMode / TighteningTool）",
+    "n_categories": 8,
+    "n_relationship_types": 10,
+    "static_nodes": 59,
+    "static_links": 110,
+    "dynamic_note": "失效模式/控制措施由当前 PFMEA 记录动态派生，运行时节点/边计数以 GET /api/v1/knowledge/package 为准；不要将 59/110 写死为线上实时值"
+  },
+  "_doc": "车门拧紧知识图谱使用中文分类命名空间（工序/工位/拧紧点/拧紧枪/拧紧程序/工艺参数/失效模式/控制措施），静态本体来自 conf/door_tightening_graph.json。关系上无属性，语义由关系类型承载。旧 Paint* 涂装图谱与旧业务关系不进入车门拧紧知识库接口。",
+  "_doc_dynamic": "失效模式与控制措施不在基础 JSON 中固化，由 services.knowledge 按 services.fmea.list_records() 动态生成：FM-xxx 节点经 OCCURS_IN 指向工序、经 AFFECTS 指向拧紧枪、经 MITIGATED_BY 指向对应控制措施。",
+  "labels": {
+    "工序": {
+      "count": 6,
+      "dynamic": false,
+      "properties": [
+        "code",
+        "name"
+      ],
+      "sample": {
+        "id": "工序:DT-P1",
+        "name": "前门铰链拧紧",
+        "code": "DT-P1"
+      }
+    },
+    "工位": {
+      "count": 6,
+      "dynamic": false,
+      "properties": [
+        "code",
+        "name",
+        "process"
+      ],
+      "sample": {
+        "id": "工位:DS-01",
+        "name": "前门分装工位",
+        "code": "DS-01",
+        "process": "DT-P1"
+      }
+    },
+    "拧紧点": {
+      "count": 8,
+      "dynamic": false,
+      "properties": [
+        "code",
+        "name",
+        "tool"
+      ],
+      "sample": {
+        "id": "拧紧点:DT-FH-01",
+        "name": "前门铰链上螺栓",
+        "code": "DT-FH-01",
+        "tool": "A6830172"
+      }
+    },
+    "拧紧枪": {
+      "count": 3,
+      "dynamic": false,
+      "properties": [
+        "serial",
+        "model",
+        "maxTorque"
+      ],
+      "sample": {
+        "id": "拧紧枪:A6830172",
+        "name": "A6830172 · 铰链拧紧枪",
+        "serial": "A6830172",
+        "model": "ETV STB64",
+        "maxTorque": 70
+      }
+    },
+    "拧紧程序": {
+      "count": 6,
+      "dynamic": false,
+      "properties": [
+        "code",
+        "tool",
+        "strategy"
+      ],
+      "sample": {
+        "id": "拧紧程序:PRG-DH-25",
+        "name": "铰链终拧程序（25±3Nm）",
+        "code": "PRG-DH-25",
+        "tool": "A6830172",
+        "strategy": "twoStage"
+      }
+    },
+    "工艺参数": {
+      "count": 6,
+      "dynamic": false,
+      "properties": [
+        "name",
+        "unit"
+      ],
+      "sample": {
+        "id": "工艺参数:终拧扭矩",
+        "name": "终拧扭矩",
+        "unit": "Nm"
+      }
+    },
+    "失效模式": {
+      "count": 12,
+      "dynamic": true,
+      "properties": [
+        "key",
+        "name",
+        "dim",
+        "rpn",
+        "symbolSize"
+      ],
+      "sample": {
+        "id": "失效模式:FM-001",
+        "name": "前门铰链螺栓欠拧（扭矩低于下限）",
+        "dim": "参数层",
+        "rpn": 224
+      }
+    },
+    "控制措施": {
+      "count": 12,
+      "dynamic": true,
+      "properties": [
+        "key",
+        "name"
+      ],
+      "sample": {
+        "id": "控制措施:FM-001",
+        "name": "锁定工艺程序限值、枪标定与首件确认"
+      }
+    }
+  },
+  "relationships": {
+    "CONTROLS_PARAM": {
+      "count": 24,
+      "node_pairs": [
+        "拧紧程序->工艺参数"
+      ],
+      "properties": []
+    },
+    "USES_PROGRAM": {
+      "count": 16,
+      "node_pairs": [
+        "拧紧点->拧紧程序"
+      ],
+      "properties": []
+    },
+    "AFFECTS": {
+      "count": 12,
+      "node_pairs": [
+        "失效模式->拧紧枪"
+      ],
+      "properties": []
+    },
+    "OCCURS_IN": {
+      "count": 12,
+      "node_pairs": [
+        "失效模式->工序"
+      ],
+      "properties": []
+    },
+    "MITIGATED_BY": {
+      "count": 12,
+      "node_pairs": [
+        "失效模式->控制措施"
+      ],
+      "properties": []
+    },
+    "HAS_POINT": {
+      "count": 8,
+      "node_pairs": [
+        "工位->拧紧点"
+      ],
+      "properties": []
+    },
+    "USES_TOOL": {
+      "count": 8,
+      "node_pairs": [
+        "拧紧点->拧紧枪"
+      ],
+      "properties": []
+    },
+    "HAS_STATION": {
+      "count": 6,
+      "node_pairs": [
+        "工序->工位"
+      ],
+      "properties": []
+    },
+    "OWNS_PROGRAM": {
+      "count": 6,
+      "node_pairs": [
+        "拧紧枪->拧紧程序"
+      ],
+      "properties": []
+    },
+    "EQUIPPED_WITH": {
+      "count": 6,
+      "node_pairs": [
+        "工位->拧紧枪"
+      ],
+      "properties": []
+    }
+  }
+}

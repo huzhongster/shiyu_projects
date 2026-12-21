@@ -1,0 +1,29 @@
+{
+  "_comment": [
+    "生产环境覆盖层：2026-12-14 起填写中科晶格生产环境真实凭据，默认 live。",
+    "⚠ 含 secret_key / password 明文：本文件可入库，仓库需限权；也可覆盖为环境变量。",
+    "base_url 要带 /luc/api；代码幂等去重，不会拼出 /luc/api/luc/api。",
+    "优先级：shell 环境变量 JAC_BAAS_* > .env.prod > 本文件 > config/baas_config.json。"
+  ],
+  "baas": {
+    "enabled": true,
+    "mode": "live",
+    "base_url": "http://192.168.190.112:4900/luc/api",
+    "node_id": "ZLTC1:1",
+    "chain_id": 1,
+    "dev_id": "72042202937564466163",
+    "secret_key": "TNGRO3RFB0YNRNK3FV45FXD7N3FF6D",
+    "uri": "55834574849",
+    "password": "QicheJH1",
+    "business_addr": "zltc_YBomBNykwMqxm719giBL3VtYV4ABT9a8D",
+    "encrypt_flag": 0,
+    "timeout_ms": 15000,
+    "batch_size": 30,
+    "max_retries": 2,
+    "verify_batch_size": 200
+  },
+  "evidence": {
+    "enabled": true,
+    "auto_compensate": true
+  }
+}

@@ -1,0 +1,187 @@
+{
+  "target": {
+    "name": "jac-paint-prod-gaussdb",
+    "kind": "production",
+    "base_url": "https://jac-quality.example.internal",
+    "expected_app_env": "prod",
+    "expected_version": null,
+    "verify_tls": true,
+    "ca_file": null,
+    "timeout_seconds": 20,
+    "allow_insecure_transport": false
+  },
+  "auth": {
+    "mode": "bearer",
+    "tokens": {
+      "quality": {
+        "env": "JAC_ACCEPT_TOKEN_QUALITY"
+      },
+      "admin": {
+        "env": "JAC_ACCEPT_TOKEN_ADMIN"
+      },
+      "supplier": {
+        "env": "JAC_ACCEPT_TOKEN_SUPPLIER"
+      },
+      "auditor": {
+        "env": "JAC_ACCEPT_TOKEN_AUDITOR"
+      }
+    },
+    "default_roles": [
+      "quality",
+      "admin"
+    ]
+  },
+  "gaussdb": {
+    "enabled": true,
+    "dialect": "gaussdb",
+    "host_env": "JAC_ACCEPT_GAUSS_HOST",
+    "port_env": "JAC_ACCEPT_GAUSS_PORT",
+    "user_env": "JAC_ACCEPT_GAUSS_USER",
+    "password_env": "JAC_ACCEPT_GAUSS_PASSWORD",
+    "database": "jac_paint_agent",
+    "archive_schema": "jac_paint_agent",
+    "mes_schema": "jac_paint_mes",
+    "server_marker": "gauss",
+    "statement_timeout_ms": 5000
+  },
+  "cases": {
+    "spc_points": [
+      "MQ-03"
+    ],
+    "tables": [
+      "jac_rectify_ticket",
+      "jac_rectify_event",
+      "jac_alarm_event",
+      "jac_supplier_scorecard",
+      "jac_supplier_dim_score",
+      "jac_pfmea_record",
+      "jac_kb_document",
+      "jac_vision_task",
+      "jac_user",
+      "jac_conversation",
+      "jac_health_score_snapshot"
+    ],
+    "smoke_endpoints": [
+      "/api/v1/overview/kpi",
+      "/api/v1/alarm/list",
+      "/api/v1/iqc/stats"
+    ],
+    "leak_probe_endpoints": [
+      "/api/v1/auth/me",
+      "/api/v1/alarm/list",
+      "/api/v1/iqc/stats"
+    ]
+  },
+  "perf": {
+    "enabled": false,
+    "allowed_on_production": false,
+    "concurrency": [
+      1,
+      5
+    ],
+    "max_concurrency": 5,
+    "requests_per_level": 20,
+    "warmup_requests": 2,
+    "max_error_rate": 0.01,
+    "p95_target_ms": null,
+    "dataset": "生产只读现有数据",
+    "endpoints": [
+      {
+        "path": "/api/v1/overview/kpi",
+        "query": {}
+      },
+      {
+        "path": "/api/v1/alarm/list",
+        "query": {
+          "page": 1,
+          "page_size": 20
+        }
+      },
+      {
+        "path": "/api/v1/spc/package",
+        "query": {
+          "include_series": 0,
+          "days": 14
+        }
+      }
+    ],
+    "avg_target_ms": null,
+    "tps_target": null
+  },
+  "writes": {
+    "enabled": false
+  },
+  "limits": {
+    "max_total_requests": 500
+  },
+  "output": {
+    "dir": "prod_acceptance_reports"
+  },
+  "report": {
+    "systemName": "江淮车门拧紧工艺质量分析 Agent（含设备预测性维护）",
+    "systemVersion": "v1.0.0",
+    "documentNo": "JAC-AC-T04-TR-001",
+    "documentVersion": "V0.1（草稿）",
+    "planDoc": "docs/准入测试/T04_测试计划.md",
+    "environment": {
+      "appServer": "麒麟 V10 ARM64 应用服务器，容器化运行 FastAPI + nginx",
+      "databaseServer": "GaussDB M 兼容模式（只读验收账号）",
+      "clientHardware": "PC 测试终端",
+      "clientSoftware": "Chrome / Edge 最新版本",
+      "network": "生产内网（带宽按现场环境填写）"
+    },
+    "thresholds": {
+      "cpuMaxPct": 80,
+      "memMaxPct": 90
+    },
+    "schedule": [
+      {
+        "type": "功能测试",
+        "time": "______",
+        "content": "核心功能与业务流程",
+        "tester": "______"
+      },
+      {
+        "type": "性能测试",
+        "time": "______",
+        "content": "基准、并发梯度与稳定性",
+        "tester": "______"
+      },
+      {
+        "type": "安全性测试",
+        "time": "______",
+        "content": "接口安全、扫描与合规",
+        "tester": "______"
+      }
+    ],
+    "recommendations": [
+      "认证适配完成后重新执行依赖登录态的生产只读用例；适配前 401/阻塞项不得记为通过。",
+      "CPU/内存等服务器指标通过 telemetry 文件或运维监控补充，不以响应时间推算。",
+      "外部漏洞扫描与渗透测试结论以 C02 4.1/4.3/4.4 报告和第三方证据为准。"
+    ],
+    "relatedDocs": [
+      {
+        "name": "12.2.3.2_T04 测试报告模板",
+        "code": "12.2.3.2_T04"
+      },
+      {
+        "name": "12.2.3.1_C02 IT产品准入检查表",
+        "code": "12.2.3.1_C02"
+      },
+      {
+        "name": "T04 测试计划",
+        "code": "JAC-AC-T04-TP-001"
+      },
+      {
+        "name": "prod_acceptance 工具说明",
+        "code": "tools/prod_acceptance/README.md"
+      }
+    ]
+  },
+  "telemetry": {
+    "path": null
+  },
+  "external_findings": {
+    "path": null
+  }
+}

@@ -1,0 +1,384 @@
+{
+  "started_at": "2026-12-17T13:59:44",
+  "base": "http://127.0.0.1:8012",
+  "host": {
+    "hostname": "iZbp1a8is44jtce8cl995iZ",
+    "cpu_count": 4,
+    "kernel": "5.15.0-177-generic"
+  },
+  "drills": [
+    {
+      "name": "进程重启（kill -9 后端 API，supervise_web.py 守护自动拉起）",
+      "steps": [],
+      "pid_before": 3057182,
+      "before": {
+        "health": {
+          "ok": true,
+          "status": 200,
+          "ms": 9.8,
+          "agent_ready": true,
+          "status_field": "ok"
+        },
+        "signature": {
+          "/api/v1/overview/kpi": {
+            "status": 200,
+            "sha256": "7389e7454c386f1b7844d72fa693725ae0b6ae2709fc7bd1a1c3ad6e3210f407"
+          },
+          "/api/v1/alarm/list": {
+            "status": 200,
+            "sha256": "0a139480c8af418108f75fc71e61adb874e997652e44466ac0fd515d0e454f38"
+          },
+          "/api/v1/knowledge/package": {
+            "status": 200,
+            "sha256": "505c7cdbfddd3cfa46b4736844ddc2b4535ee431a4f269af1ea774822f048746"
+          },
+          "/api/v1/qa/suggestions": {
+            "status": 200,
+            "sha256": "7c4d9b3021f1e7738f919986a2073e96596ef635bc6156346f4f6c6a921d611b"
+          }
+        },
+        "supervisor_restarts": [
+          0,
+          0
+        ],
+        "supervisor_services": [
+          {
+            "name": "api",
+            "pid": 3057182,
+            "restarts": 0,
+            "uptime_s": 200.3
+          },
+          {
+            "name": "web",
+            "pid": 2418963,
+            "restarts": 0,
+            "uptime_s": 63066.4
+          }
+        ]
+      },
+      "fault_injected_at": "2026-12-17T13:59:44.991",
+      "kill_sent": true,
+      "supervisor_state_at": "2026-12-17 13:59:48",
+      "first_fail_s": 0.02,
+      "recovery_s": 6.28,
+      "pid_after": 3065766,
+      "timed_out": false,
+      "health_after": {
+        "ok": true,
+        "status": 200,
+        "ms": 32.2,
+        "agent_ready": true,
+        "status_field": "ok"
+      },
+      "health_deep_after": {
+        "ok": true,
+        "status": 200,
+        "ms": 30.7,
+        "agent_ready": true,
+        "status_field": "ok"
+      },
+      "signature_after": {
+        "/api/v1/overview/kpi": {
+          "status": 200,
+          "sha256": "7389e7454c386f1b7844d72fa693725ae0b6ae2709fc7bd1a1c3ad6e3210f407"
+        },
+        "/api/v1/alarm/list": {
+          "status": 200,
+          "sha256": "0a139480c8af418108f75fc71e61adb874e997652e44466ac0fd515d0e454f38"
+        },
+        "/api/v1/knowledge/package": {
+          "status": 200,
+          "sha256": "505c7cdbfddd3cfa46b4736844ddc2b4535ee431a4f269af1ea774822f048746"
+        },
+        "/api/v1/qa/suggestions": {
+          "status": 200,
+          "sha256": "7c4d9b3021f1e7738f919986a2073e96596ef635bc6156346f4f6c6a921d611b"
+        }
+      },
+      "data_consistent": true,
+      "supervisor_after": [
+        {
+          "name": "api",
+          "pid": 3065766,
+          "restarts": 1,
+          "uptime_s": 0.0,
+          "last_error": "进程退出 code=-9"
+        },
+        {
+          "name": "web",
+          "pid": 2418963,
+          "restarts": 0,
+          "uptime_s": 63081.5,
+          "last_error": ""
+        }
+      ],
+      "supervisor_log": [
+        "2026-12-17 13:59:48 [exit ] api 退出 code=-9 signal=SIGKILL",
+        "2026-12-17 13:59:48 [spawn] api | argv=['/root/anaconda3/envs/shiyu/bin/python', 'server.py', '--env', 'test'] cwd=/root/projects/jac_tuzhuang_project port=8012 capture_log=/root/projects/jac_tuzhuang_project/logs/api-console-20261217.log restart=#1",
+        "2026-12-17 13:59:48 [start] api pid=3065766 → http://127.0.0.1:8012/health",
+        "2026-12-17 13:59:48 [retry] api 下次故障将等待 2s 再重启"
+      ],
+      "qa_after_restart": {
+        "question": "MQ-03 为什么连续 7 点同侧？",
+        "ok": true,
+        "fallback": false,
+        "status": 200,
+        "ms": 18013.6,
+        "code": 0,
+        "engine": "agent",
+        "answer_chars": 2934,
+        "answer_head": "## 结论\n\nMQ-03（面漆色差ΔE）的「连续 7 点位于中心线同侧」判异（SPC-002，2026-11-03 10:10）**不是过程漂移，而是 LOT-MQ-2610-B 这一批 24 台车全部被记录为同一个值 1.8 造成的**。该批次 24 条 MQ-03 实测值全部等于 1.8（= 规格上限 1.5 之上",
+        "fallback_marker": false,
+        "error": null,
+        "thread_id": "aac98ee2-202c-450c-b1d8-1a225612c3bd"
+      },
+      "supervisor_restarts_delta": 1,
+      "supervisor_log_confirms_restart": true,
+      "restart_evidence": true,
+      "passed": true,
+      "conclusion": "通过"
+    },
+    {
+      "name": "数据库不可用（docker stop deepagent-plc-tdengine 模拟 TDengine 不可用，验证降级与自动恢复）",
+      "steps": [],
+      "container_before": {
+        "name": "deepagent-plc-tdengine",
+        "running": "true",
+        "rc": 0
+      },
+      "before": {
+        "ts_sources": {
+          "status": 200,
+          "ms": 109.5,
+          "code": 0,
+          "message": "",
+          "payload_sha256": "f8933aca47d35959902f432c27d8c7d92f96f16a3908ee544ea77ae69752ba87",
+          "available": true,
+          "sources_available": [
+            true
+          ],
+          "sources_reason": []
+        },
+        "kpi": {
+          "status": 200,
+          "ms": 435.8,
+          "code": 0,
+          "message": "",
+          "payload_sha256": "7389e7454c386f1b7844d72fa693725ae0b6ae2709fc7bd1a1c3ad6e3210f407"
+        },
+        "ts_sources_url": "http://127.0.0.1:8012/api/v1/ts/sources?refresh=1"
+      },
+      "docker_stop": {
+        "rc": 0,
+        "out": "deepagent-plc-tdengine",
+        "err": "",
+        "s": 2.42,
+        "at": "2026-12-17T14:00:11.236"
+      },
+      "during_outage": {
+        "detected_degradation_s": 2.46,
+        "ts_sources_degraded": {
+          "status": 200,
+          "ms": 35.9,
+          "code": 0,
+          "message": "",
+          "payload_sha256": "e18c593c865abb0a3565a3053d23cc2b83b51b4a3476bf65dddba8b52dc28887",
+          "available": false,
+          "sources_available": [
+            false
+          ],
+          "sources_reason": [
+            "TDengineError: 连接 TDengine 失败（http://127.0.0.1:6041）：[Errno 111] Connection refused"
+          ]
+        },
+        "ts_points_degraded": {
+          "status": 503,
+          "ms": 32.6,
+          "code": 50301,
+          "message": "时序库读取失败（st_equip_metric）",
+          "payload_sha256": "40e0393995676659db5018fd5e0ec90424965c0eea75aa56c886914ae91db67f"
+        },
+        "health": {
+          "ok": true,
+          "status": 200,
+          "ms": 5.7,
+          "agent_ready": true,
+          "status_field": "ok"
+        },
+        "kpi_unaffected": {
+          "status": 200,
+          "ms": 364.5,
+          "code": 0,
+          "message": "",
+          "payload_sha256": "e4d79ed5142a2fb25d2f642c5ca76a3f18ba550abe3c537181e40185d645af14"
+        },
+        "health_ok": true,
+        "kpi_ok": true,
+        "kpi_same_as_before": false,
+        "ts_points_degraded_ok": true
+      },
+      "docker_start": {
+        "rc": 0,
+        "out": "deepagent-plc-tdengine",
+        "err": "",
+        "at": "2026-12-17T14:00:14.094"
+      },
+      "ts_sources_after": {
+        "status": 200,
+        "ms": 78.4,
+        "code": 0,
+        "message": "",
+        "payload_sha256": "f8933aca47d35959902f432c27d8c7d92f96f16a3908ee544ea77ae69752ba87",
+        "available": true,
+        "sources_available": [
+          true
+        ],
+        "sources_reason": []
+      },
+      "kpi_after": {
+        "status": 200,
+        "ms": 354.5,
+        "code": 0,
+        "message": "",
+        "payload_sha256": "7389e7454c386f1b7844d72fa693725ae0b6ae2709fc7bd1a1c3ad6e3210f407"
+      },
+      "container_after": {
+        "running": "true",
+        "rc": 0
+      },
+      "recovery_s": 1.31,
+      "total_outage_s": 4.17,
+      "degraded_gracefully": true,
+      "data_consistent": true,
+      "passed": true,
+      "conclusion": "通过"
+    },
+    {
+      "name": "LLM 不可用（iptables 临时封禁 api.deepseek.com:443，验证规则引擎兜底与恢复）",
+      "steps": [],
+      "resolved_ips": [
+        "115.231.230.218",
+        "183.131.191.171"
+      ],
+      "blocked_ips": [
+        "115.231.230.218",
+        "183.131.191.171"
+      ],
+      "curl_while_blocked": {
+        "rc": 7,
+        "http_code": "000",
+        "err": "curl: (7) Failed to connect to api.deepseek.com port 443 after 77 ms: Connection refused",
+        "s": 0.08,
+        "reachable": false
+      },
+      "during_outage": {
+        "health": {
+          "ok": true,
+          "status": 200,
+          "ms": 6.8,
+          "agent_ready": true,
+          "status_field": "ok"
+        },
+        "qa_ask": {
+          "question": "MQ-03 为什么连续 7 点同侧？",
+          "ok": true,
+          "fallback": true,
+          "status": 200,
+          "ms": 2172.9,
+          "code": 0,
+          "engine": "fallback",
+          "answer_chars": 145,
+          "answer_head": "**质量总览**\n- 车辆 4108 台，涂装记录 230048 条，合格率 99.53%\n- Cpk 均值 1.594，低于 1.33 的点位 18 个\n- SPC 事件 30 条，最低设备健康分 66.2\n\n> 本答复由规则引擎基于业务库实时汇总生成（Agent 不可用时的兜底路径）。",
+          "fallback_marker": true,
+          "error": "APIConnectionError: Connection error.",
+          "thread_id": "a37b63e5-0dbc-435d-afe8-fdf50a1050a0",
+          "wall_s": 2.17
+        }
+      },
+      "fallback_detected": true,
+      "degraded_gracefully": true,
+      "curl_after_unblock": {
+        "rc": 0,
+        "http_code": "401",
+        "err": "",
+        "s": 0.24,
+        "reachable": true
+      },
+      "after_restore": {
+        "health": {
+          "ok": true,
+          "status": 200,
+          "ms": 6.3,
+          "agent_ready": true,
+          "status_field": "ok"
+        },
+        "qa_ask": {
+          "question": "MQ-03 为什么连续 7 点同侧？",
+          "ok": true,
+          "fallback": false,
+          "status": 200,
+          "ms": 22278.9,
+          "code": 0,
+          "engine": "agent",
+          "answer_chars": 2237,
+          "answer_head": "## 结论\n\nMQ-03 的「连续 7 点位于中心线同侧」判异（SPC-002，2026-11-03 10:10）**不是过程缓慢漂移，而是 LOT-MQ-2610-B 这一批 24 台车把色差 ΔE 全部固定在 1.8（规格上限 1.5）造成的**。这 24 条记录的值完全相同，全部为 1.8，全部为 NOK/E-H",
+          "fallback_marker": false,
+          "error": null,
+          "thread_id": "42039271-7381-4e07-a4b4-de4f20b7ea19",
+          "wall_s": 22.28
+        }
+      },
+      "recovered": true,
+      "passed": true,
+      "conclusion": "通过"
+    },
+    {
+      "name": "备份完整性校验（db_dump/jac_dump_20261209.tar.gz：sha256 + 包内 SHA256SUMS + manifest 逐表核验）",
+      "sha256_check": {
+        "rc": 0,
+        "out": "db_dump/jac_dump_20261209.tar.gz: OK",
+        "err": "",
+        "s": 0.1,
+        "expected_sha256": "aeeb1cfcd6f88385fb0b2565662af1ddc4211d034179fc5170e1f4de86c475cf"
+      },
+      "tar": {
+        "members": 66,
+        "s": 0.34,
+        "size_bytes": 33877868
+      },
+      "sha256sums": {
+        "rc": 0,
+        "ok_files": 60,
+        "bad_files": [],
+        "err": ""
+      },
+      "manifest": {
+        "format": 1,
+        "created_at": "2026-12-15T13:50:27",
+        "tables": 59,
+        "declared_rows": 608953,
+        "verified_rows": 608953,
+        "row_mismatch": [],
+        "file_issues": [],
+        "schemas": [
+          "jac_paint_agent",
+          "jac_paint_mes"
+        ]
+      },
+      "sample_files": [
+        "jac_dump_20261209",
+        "jac_dump_20261209/manifest.json",
+        "jac_dump_20261209/jac_paint_mes",
+        "jac_dump_20261209/jac_paint_mes/mes_vehicle.jsonl.gz",
+        "jac_dump_20261209/jac_paint_mes/mes_work_order.jsonl.gz",
+        "jac_dump_20261209/jac_paint_mes/mes_supplier_audit.jsonl.gz",
+        "jac_dump_20261209/jac_paint_mes/mes_supplier_process_sample.jsonl.gz",
+        "jac_dump_20261209/jac_paint_mes/mes_supplier_material.jsonl.gz"
+      ],
+      "passed": true,
+      "conclusion": "通过"
+    }
+  ],
+  "finished_at": "2026-12-17T14:00:42",
+  "all_passed": true
+}
