@@ -1,0 +1,71 @@
+{
+  "name": "equipment-monitor",
+  "displayName": "设备监控Agent",
+  "version": "1.0.0",
+  "category": "01-基础平台",
+  "categoryDesc": "平台底座，全场景复用，已部署",
+  "priority": "P0",
+  "sequence": 3,
+  "scene": "预测性维护/设备健康",
+  "capability": "振动/温度/电流趋势分析，故障提前7-10天预警",
+  "value": "非计划停机下降，紧急维修费下降",
+  "reuse": "全场景复用",
+  "dataNature": "内部",
+  "dataDetail": "传感器实时数据（温度/压力/电流/振动/流量）、设备运行状态、报警代码、设备保养记录、故障维修记录",
+  "upstreamSystems": "PLC/SCADA、EAM维修工单系统、传感器",
+  "defaultTable": "equipment_sensor",
+  "dataSources": [
+    "tdengine",
+    "mysql",
+    "csv"
+  ],
+  "entrypoint": "scripts/run.py",
+  "analyzer": "scripts/run.py",
+  "connectivity": "scripts/datasource.py",
+  "metrics": [
+    {
+      "col": "vibration",
+      "label": "振动",
+      "unit": "mm/s",
+      "lsl": null,
+      "usl": 4.5,
+      "weight": 0.3,
+      "driftWindow": 30,
+      "driftTol": 0.05
+    },
+    {
+      "col": "temperature",
+      "label": "温度",
+      "unit": "℃",
+      "lsl": 15,
+      "usl": 75,
+      "weight": 0.25,
+      "driftWindow": 30,
+      "driftTol": 0.04
+    },
+    {
+      "col": "current",
+      "label": "电流",
+      "unit": "A",
+      "lsl": 5,
+      "usl": 30,
+      "weight": 0.25,
+      "driftWindow": 30,
+      "driftTol": 0.06
+    },
+    {
+      "col": "pressure",
+      "label": "压力",
+      "unit": "bar",
+      "lsl": 3,
+      "usl": 8,
+      "weight": 0.2,
+      "driftWindow": 30,
+      "driftTol": 0.05
+    }
+  ],
+  "rootCauseCount": 3,
+  "acceptance": "故障提前预警 ≥ 7 天；误报率 ≤ 15%。",
+  "language": "zh-CN",
+  "agentCreated": true
+}

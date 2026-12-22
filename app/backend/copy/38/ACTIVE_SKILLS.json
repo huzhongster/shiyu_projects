@@ -1,0 +1,20 @@
+{
+  "user_id": 38,
+  "generated_at": "2026-10-10T05:01:06.477467+00:00",
+  "count": 1,
+  "skills": [
+    {
+      "slug": "seat-sewing",
+      "display_name": "座椅缝纫质量Agent",
+      "path": "D:\\workbuddy_workplace\\agent市场创建任务\\app\\backend\\copy\\38\\seat-sewing",
+      "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\05-座椅集群\\seat-sewing",
+      "mode": "copy",
+      "activated_at": "2026-10-10T05:01:06.459940+00:00",
+      "files": [
+        "SKILL.md",
+        "manifest.json",
+        "skill.json"
+      ]
+    }
+  ]
+}

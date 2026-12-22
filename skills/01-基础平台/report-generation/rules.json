@@ -1,0 +1,81 @@
+{
+  "agent": "报告生成Agent",
+  "slug": "report-generation",
+  "category": "01-基础平台",
+  "priority": "P1",
+  "table": "report_metric",
+  "metrics": [
+    {
+      "col": "kpi_actual",
+      "label": "指标实际值",
+      "unit": "-",
+      "lsl": 90,
+      "usl": 110,
+      "weight": 0.3,
+      "drift_window": 20,
+      "drift_tol": 0.05
+    },
+    {
+      "col": "kpi_target",
+      "label": "指标目标值",
+      "unit": "-",
+      "lsl": 90,
+      "weight": 0.1
+    },
+    {
+      "col": "output_qty",
+      "label": "产量",
+      "unit": "件",
+      "lsl": 300,
+      "weight": 0.25
+    },
+    {
+      "col": "defect_rate",
+      "label": "不良率",
+      "unit": "%",
+      "usl": 2.0,
+      "weight": 0.3
+    }
+  ],
+  "root_causes": [
+    {
+      "id": "RC1",
+      "title": "指标未达成且趋势恶化",
+      "when": {
+        "metric": "kpi_actual",
+        "op": "trend_down",
+        "value": -0.02
+      },
+      "evidence": "实际值趋势下行，目标达成风险上升",
+      "action": "在报告中单列该指标，并附归因下钻与责任部门",
+      "confidence": 0.8
+    },
+    {
+      "id": "RC2",
+      "title": "不良率超目标",
+      "when": {
+        "metric": "defect_rate",
+        "op": "gt",
+        "value": 2.0
+      },
+      "evidence": "不良率超 2% 目标线",
+      "action": "在报告中加入不良 Top3 缺陷与对应改善项",
+      "confidence": 0.78
+    }
+  ],
+  "actions": {
+    "健康": [
+      "按日报/周报/月报自动出稿并推送。"
+    ],
+    "关注": [
+      "对未达成指标增加归因段落。"
+    ],
+    "预警": [
+      "生成专项分析段落并抄送责任部门负责人。"
+    ],
+    "严重": [
+      "即时推送异常专报，触发管理层会前备料。"
+    ]
+  },
+  "acceptance": "报告自动生成率 100%，人工修改量 ≤ 10%。"
+}

@@ -1,0 +1,11 @@
+{
+  "slug": "tab-welding",
+  "display_name": "极耳焊接Agent",
+  "category": "06-电池集群",
+  "priority": "P0",
+  "user_id": 32,
+  "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\06-电池集群\\tab-welding",
+  "target_path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\32\\tab-welding",
+  "mode": "copy",
+  "activated_at": "2026-10-10T04:53:42.800722+00:00"
+}

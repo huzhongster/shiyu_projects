@@ -1,0 +1,11 @@
+{
+  "slug": "new-model-launch",
+  "display_name": "新车型导入项目Agent",
+  "category": "04-项目管理",
+  "priority": "P1",
+  "user_id": 32,
+  "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\04-项目管理\\new-model-launch",
+  "target_path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\32\\new-model-launch",
+  "mode": "copy",
+  "activated_at": "2026-10-10T04:53:42.733853+00:00"
+}

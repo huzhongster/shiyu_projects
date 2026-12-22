@@ -1,0 +1,93 @@
+{
+  "agent": "X-Ray智能判读Agent",
+  "slug": "xray-vision",
+  "category": "08-压铸集群",
+  "priority": "P1",
+  "table": "xray_inspection",
+  "metrics": [
+    {
+      "col": "defect_area",
+      "label": "缺陷面积",
+      "unit": "mm²",
+      "usl": 4.0,
+      "weight": 0.4
+    },
+    {
+      "col": "defect_count",
+      "label": "缺陷数量",
+      "unit": "个",
+      "usl": 3,
+      "weight": 0.35
+    },
+    {
+      "col": "confidence",
+      "label": "判读置信度",
+      "unit": "",
+      "lsl": 0.9,
+      "weight": 0.3
+    },
+    {
+      "col": "gray_level",
+      "label": "灰度值",
+      "unit": "",
+      "lsl": 60,
+      "usl": 200,
+      "weight": 0.15,
+      "drift_window": 25,
+      "drift_tol": 0.03
+    }
+  ],
+  "root_causes": [
+    {
+      "id": "RC1",
+      "title": "缺陷面积超标（需判废）",
+      "when": {
+        "metric": "defect_area",
+        "op": "gt",
+        "value": 4.0
+      },
+      "evidence": "缺陷面积超 4mm² 判废线",
+      "action": "按缺陷分级标准判废或降级，同步更新压铸参数 Agent 的输入",
+      "confidence": 0.9
+    },
+    {
+      "id": "RC2",
+      "title": "缺陷数量集中（工艺系统性问题）",
+      "when": {
+        "metric": "defect_count",
+        "op": "gt",
+        "value": 3
+      },
+      "evidence": "缺陷数量超 3 个",
+      "action": "按缺陷位置热力图定位，关联模温/真空度做工艺溯源",
+      "confidence": 0.85
+    },
+    {
+      "id": "RC3",
+      "title": "判读置信度不足（需人工复核）",
+      "when": {
+        "metric": "confidence",
+        "op": "lt",
+        "value": 0.9
+      },
+      "evidence": "AI 判读置信度低于 0.9",
+      "action": "转人工复核，复核结论回写作为再训练样本",
+      "confidence": 0.88
+    }
+  ],
+  "actions": {
+    "健康": [
+      "AI 自动判读，按抽检比例人工复核。"
+    ],
+    "关注": [
+      "提高人工复核比例至 20%。"
+    ],
+    "预警": [
+      "该批次转人工全检，复核判废边界样本。"
+    ],
+    "严重": [
+      "暂停 AI 判读，人工全检并启动模型再训练。"
+    ]
+  },
+  "acceptance": "判读效率提升 10 倍；误判率受控并持续下降。"
+}

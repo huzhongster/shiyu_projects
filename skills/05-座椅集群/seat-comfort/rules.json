@@ -1,0 +1,90 @@
+{
+  "agent": "座椅舒适性数据Agent",
+  "slug": "seat-comfort",
+  "category": "05-座椅集群",
+  "priority": "P2",
+  "table": "seat_comfort",
+  "metrics": [
+    {
+      "col": "frame_dim_dev",
+      "label": "骨架尺寸偏差",
+      "unit": "mm",
+      "lsl": -1.0,
+      "usl": 1.0,
+      "weight": 0.35,
+      "drift_window": 25,
+      "drift_tol": 0.05
+    },
+    {
+      "col": "comfort_score",
+      "label": "舒适性评分",
+      "unit": "",
+      "lsl": 7.5,
+      "weight": 0.4,
+      "drift_window": 25,
+      "drift_tol": -0.03
+    },
+    {
+      "col": "claim_count",
+      "label": "舒适性客诉数",
+      "unit": "件",
+      "usl": 5,
+      "weight": 0.35,
+      "drift_window": 25,
+      "drift_tol": 0.08
+    }
+  ],
+  "root_causes": [
+    {
+      "id": "RC1",
+      "title": "骨架尺寸偏差传导至舒适性客诉",
+      "when": {
+        "metric": "frame_dim_dev",
+        "op": "trend_up",
+        "value": 0.04
+      },
+      "evidence": "骨架尺寸偏差趋势上行，与舒适性客诉同向",
+      "action": "做尺寸偏差-舒适性评分相关性分析，锁定敏感尺寸维度",
+      "confidence": 0.82
+    },
+    {
+      "id": "RC2",
+      "title": "舒适性评分下滑",
+      "when": {
+        "metric": "comfort_score",
+        "op": "lt",
+        "value": 7.5
+      },
+      "evidence": "舒适性评分低于 7.5",
+      "action": "按区域/车型拆解评分，识别是骨架、发泡还是面套贡献",
+      "confidence": 0.8
+    },
+    {
+      "id": "RC3",
+      "title": "客诉集中爆发",
+      "when": {
+        "metric": "claim_count",
+        "op": "gt",
+        "value": 5
+      },
+      "evidence": "舒适性客诉数超阈值",
+      "action": "联动售后与质量，输出索赔支撑材料与整改方向",
+      "confidence": 0.78
+    }
+  ],
+  "actions": {
+    "健康": [
+      "按季度复盘舒适性数据与客诉趋势。"
+    ],
+    "关注": [
+      "做一次尺寸-舒适性相关性分析。"
+    ],
+    "预警": [
+      "输出索赔支撑分析报告，通知质量与售后。"
+    ],
+    "严重": [
+      "启动专项整改，评估批量返修或设计变更。"
+    ]
+  },
+  "acceptance": "舒适性客诉可归因到具体尺寸维度；索赔支撑材料自动生成。"
+}

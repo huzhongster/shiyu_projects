@@ -1,0 +1,89 @@
+{
+  "agent": "座舱测试数据Agent",
+  "slug": "cockpit-test",
+  "category": "09-座舱集群",
+  "priority": "P2",
+  "table": "cockpit_test",
+  "metrics": [
+    {
+      "col": "test_pass_rate",
+      "label": "测试通过率",
+      "unit": "%",
+      "lsl": 95,
+      "usl": 100,
+      "weight": 0.4,
+      "drift_window": 25,
+      "drift_tol": -0.02
+    },
+    {
+      "col": "misjudge_rate",
+      "label": "误判率",
+      "unit": "%",
+      "usl": 2.0,
+      "weight": 0.35
+    },
+    {
+      "col": "test_duration",
+      "label": "测试时长",
+      "unit": "s",
+      "lsl": 20,
+      "usl": 180,
+      "weight": 0.2,
+      "drift_window": 25,
+      "drift_tol": 0.08
+    }
+  ],
+  "root_causes": [
+    {
+      "id": "RC1",
+      "title": "测试通过率下滑（功能劣化）",
+      "when": {
+        "metric": "test_pass_rate",
+        "op": "lt",
+        "value": 95
+      },
+      "evidence": "测试通过率低于 95%",
+      "action": "按测试项结果聚类，定位失败集中的功能模块",
+      "confidence": 0.85
+    },
+    {
+      "id": "RC2",
+      "title": "误判率偏高（测试系统不可信）",
+      "when": {
+        "metric": "misjudge_rate",
+        "op": "gt",
+        "value": 2.0
+      },
+      "evidence": "误判率超 2%",
+      "action": "复核测试工装与判定阈值，用已知样本做判定系统验证",
+      "confidence": 0.85
+    },
+    {
+      "id": "RC3",
+      "title": "测试时长异常拉长",
+      "when": {
+        "metric": "test_duration",
+        "op": "trend_up",
+        "value": 0.06
+      },
+      "evidence": "测试时长趋势上行，节拍受影响",
+      "action": "检查测试台通信延迟与测试项冗余",
+      "confidence": 0.75
+    }
+  ],
+  "actions": {
+    "健康": [
+      "按常规抽检执行功能测试。"
+    ],
+    "关注": [
+      "分析测试项聚类结果，标出待观察模块。"
+    ],
+    "预警": [
+      "复核测试系统判定阈值，人工复测边界样本。"
+    ],
+    "严重": [
+      "停用自动判定，人工全检并修复测试系统。"
+    ]
+  },
+  "acceptance": "误判率下降 ≥ 50%。"
+}

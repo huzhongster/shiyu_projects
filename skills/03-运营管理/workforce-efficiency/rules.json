@@ -1,0 +1,102 @@
+{
+  "agent": "人员人效管理Agent",
+  "slug": "workforce-efficiency",
+  "category": "03-运营管理",
+  "priority": "P1",
+  "table": "workforce_eff",
+  "metrics": [
+    {
+      "col": "output_per_head",
+      "label": "人均产出",
+      "unit": "件/人",
+      "lsl": 20,
+      "weight": 0.35,
+      "drift_window": 20,
+      "drift_tol": -0.04
+    },
+    {
+      "col": "work_hours",
+      "label": "工时",
+      "unit": "h",
+      "lsl": 6,
+      "usl": 11,
+      "weight": 0.25,
+      "drift_window": 20,
+      "drift_tol": 0.05
+    },
+    {
+      "col": "skill_coverage",
+      "label": "技能矩阵覆盖率",
+      "unit": "%",
+      "lsl": 70,
+      "weight": 0.25
+    },
+    {
+      "col": "ai_saved_hours",
+      "label": "AI 节省工时",
+      "unit": "h",
+      "lsl": 0,
+      "weight": 0.25
+    },
+    {
+      "col": "headcount",
+      "label": "在岗人数",
+      "unit": "人",
+      "lsl": 1,
+      "weight": 0.1
+    }
+  ],
+  "root_causes": [
+    {
+      "id": "RC1",
+      "title": "人均产出下滑",
+      "when": {
+        "metric": "output_per_head",
+        "op": "trend_down",
+        "value": -0.03
+      },
+      "evidence": "人均产出趋势下行",
+      "action": "按班次/工位拆解，区分技能不足、排班不合理、设备瓶颈三类原因",
+      "confidence": 0.8
+    },
+    {
+      "id": "RC2",
+      "title": "技能矩阵覆盖不足（单点依赖）",
+      "when": {
+        "metric": "skill_coverage",
+        "op": "lt",
+        "value": 70
+      },
+      "evidence": "技能矩阵覆盖率低于 70%，存在单点依赖风险",
+      "action": "制定多能工培养计划，优先补齐瓶颈工位第二技能",
+      "confidence": 0.82
+    },
+    {
+      "id": "RC3",
+      "title": "工时超限（疲劳与合规风险）",
+      "when": {
+        "metric": "work_hours",
+        "op": "gt",
+        "value": 11
+      },
+      "evidence": "工时超 11 小时上限",
+      "action": "调整排班，核查加班合规性并与 HR 对齐",
+      "confidence": 0.85
+    }
+  ],
+  "actions": {
+    "健康": [
+      "按现有编制运行，月度复盘人效。"
+    ],
+    "关注": [
+      "观察一个排班周期的人效曲线。"
+    ],
+    "预警": [
+      "输出人力配置优化建议与多能工培养清单。"
+    ],
+    "严重": [
+      "立即复盘排班与编制，纠偏超时用工。"
+    ]
+  },
+  "acceptance": "人效实时可算；人力成本优化 20-35% 有数据支撑。"
+}

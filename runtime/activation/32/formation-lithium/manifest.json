@@ -1,0 +1,11 @@
+{
+  "slug": "formation-lithium",
+  "display_name": "化成析锂预警Agent",
+  "category": "06-电池集群",
+  "priority": "P1",
+  "user_id": 32,
+  "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\06-电池集群\\formation-lithium",
+  "target_path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\32\\formation-lithium",
+  "mode": "copy",
+  "activated_at": "2026-10-10T04:53:42.818796+00:00"
+}

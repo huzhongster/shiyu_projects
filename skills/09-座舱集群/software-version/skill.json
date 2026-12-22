@@ -1,0 +1,71 @@
+{
+  "name": "software-version",
+  "displayName": "软件版本管理Agent",
+  "version": "1.0.0",
+  "category": "09-座舱集群",
+  "categoryDesc": "电子制造逻辑，进入 3C 跳板",
+  "priority": "P2",
+  "sequence": 42,
+  "scene": "固件刷写",
+  "capability": "刷写记录自动比对+版本追溯",
+  "value": "刷写错误归零",
+  "reuse": "新模板",
+  "dataNature": "内部",
+  "dataDetail": "刷写记录、固件版本、VIN",
+  "upstreamSystems": "刷写工具、MES",
+  "defaultTable": "firmware_flash",
+  "dataSources": [
+    "tdengine",
+    "mysql",
+    "csv"
+  ],
+  "entrypoint": "scripts/run.py",
+  "analyzer": "scripts/run.py",
+  "connectivity": "scripts/datasource.py",
+  "metrics": [
+    {
+      "col": "flash_success",
+      "label": "刷写成功标记",
+      "unit": "",
+      "lsl": 1,
+      "usl": 1,
+      "weight": 0.45,
+      "driftWindow": null,
+      "driftTol": null
+    },
+    {
+      "col": "version_match",
+      "label": "版本匹配标记",
+      "unit": "",
+      "lsl": 1,
+      "usl": 1,
+      "weight": 0.45,
+      "driftWindow": null,
+      "driftTol": null
+    },
+    {
+      "col": "retry_count",
+      "label": "重试次数",
+      "unit": "次",
+      "lsl": null,
+      "usl": 0,
+      "weight": 0.35,
+      "driftWindow": null,
+      "driftTol": null
+    },
+    {
+      "col": "flash_duration",
+      "label": "刷写时长",
+      "unit": "s",
+      "lsl": 30,
+      "usl": 300,
+      "weight": 0.2,
+      "driftWindow": 25,
+      "driftTol": 0.1
+    }
+  ],
+  "rootCauseCount": 3,
+  "acceptance": "刷写错误归零；版本追溯 100% 绑定 VIN。",
+  "language": "zh-CN",
+  "agentCreated": true
+}

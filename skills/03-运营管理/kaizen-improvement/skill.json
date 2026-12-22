@@ -1,0 +1,81 @@
+{
+  "name": "kaizen-improvement",
+  "displayName": "精益改善Kaizen Agent",
+  "version": "1.0.0",
+  "category": "03-运营管理",
+  "categoryDesc": "管理层日常高频使用，粘性最强",
+  "priority": "P1",
+  "sequence": 17,
+  "scene": "改善提案/精益项目",
+  "capability": "提案AI评审、项目全流程追踪、改善效果自动验证、案例库沉淀",
+  "value": "改善管理数字化，效果可验证",
+  "reuse": "全客户通用",
+  "dataNature": "内部",
+  "dataDetail": "改善提案、项目进度、改善前后指标对比、精益案例库",
+  "upstreamSystems": "平台+各部门提交数据",
+  "defaultTable": "kaizen_project",
+  "dataSources": [
+    "tdengine",
+    "mysql",
+    "csv"
+  ],
+  "entrypoint": "scripts/run.py",
+  "analyzer": "scripts/run.py",
+  "connectivity": "scripts/datasource.py",
+  "metrics": [
+    {
+      "col": "before_value",
+      "label": "改善前指标",
+      "unit": "-",
+      "lsl": 0,
+      "usl": null,
+      "weight": 0.15,
+      "driftWindow": null,
+      "driftTol": null
+    },
+    {
+      "col": "after_value",
+      "label": "改善后指标",
+      "unit": "-",
+      "lsl": 0,
+      "usl": null,
+      "weight": 0.2,
+      "driftWindow": null,
+      "driftTol": null
+    },
+    {
+      "col": "improve_pct",
+      "label": "改善幅度",
+      "unit": "%",
+      "lsl": 5,
+      "usl": null,
+      "weight": 0.35,
+      "driftWindow": null,
+      "driftTol": null
+    },
+    {
+      "col": "progress",
+      "label": "项目进度",
+      "unit": "%",
+      "lsl": 80,
+      "usl": 100,
+      "weight": 0.3,
+      "driftWindow": 20,
+      "driftTol": -0.05
+    },
+    {
+      "col": "proposal_scores",
+      "label": "提案评审分",
+      "unit": "",
+      "lsl": 60,
+      "usl": null,
+      "weight": 0.25,
+      "driftWindow": null,
+      "driftTol": null
+    }
+  ],
+  "rootCauseCount": 3,
+  "acceptance": "改善效果自动验证率 100%；案例库沉淀完整。",
+  "language": "zh-CN",
+  "agentCreated": true
+}

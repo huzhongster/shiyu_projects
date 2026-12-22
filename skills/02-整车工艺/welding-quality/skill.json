@@ -1,0 +1,91 @@
+{
+  "name": "welding-quality",
+  "displayName": "焊接质量全链路Agent",
+  "version": "1.0.0",
+  "category": "02-整车工艺",
+  "categoryDesc": "整车厂标杆价值，工艺级护城河",
+  "priority": "P0",
+  "sequence": 9,
+  "scene": "焊装车间",
+  "capability": "焊点强度预测、焊枪/电极帽磨损预警、参数-质量映射库、破坏性试验智能抽样",
+  "value": "虚焊拦截，破坏性试验减少70%",
+  "reuse": "复用基础焊接能力",
+  "dataNature": "内部",
+  "dataDetail": "焊接电流/电压/压力/位移曲线、焊点检测结果、焊枪电极帽状态、破坏性试验记录、工艺参数标准",
+  "upstreamSystems": "焊机PLC、焊接数据采集器、检测设备",
+  "defaultTable": "weld_spot",
+  "dataSources": [
+    "tdengine",
+    "mysql",
+    "csv"
+  ],
+  "entrypoint": "scripts/run.py",
+  "analyzer": "scripts/run.py",
+  "connectivity": "scripts/datasource.py",
+  "metrics": [
+    {
+      "col": "current",
+      "label": "焊接电流",
+      "unit": "kA",
+      "lsl": 8.0,
+      "usl": 12.0,
+      "weight": 0.25,
+      "driftWindow": 25,
+      "driftTol": 0.03
+    },
+    {
+      "col": "voltage",
+      "label": "焊接电压",
+      "unit": "V",
+      "lsl": 2.0,
+      "usl": 4.0,
+      "weight": 0.15,
+      "driftWindow": 25,
+      "driftTol": 0.05
+    },
+    {
+      "col": "force",
+      "label": "电极压力",
+      "unit": "kN",
+      "lsl": 2.0,
+      "usl": 4.5,
+      "weight": 0.2,
+      "driftWindow": 25,
+      "driftTol": 0.04
+    },
+    {
+      "col": "displacement",
+      "label": "位移",
+      "unit": "mm",
+      "lsl": 1.0,
+      "usl": 6.0,
+      "weight": 0.15,
+      "driftWindow": 25,
+      "driftTol": 0.06
+    },
+    {
+      "col": "weld_strength",
+      "label": "焊点强度（拉剪）",
+      "unit": "kN",
+      "lsl": 4.5,
+      "usl": null,
+      "weight": 0.4,
+      "driftWindow": null,
+      "driftTol": null
+    },
+    {
+      "col": "electrode_dress_count",
+      "label": "电极帽打点数",
+      "unit": "点",
+      "lsl": null,
+      "usl": 1200,
+      "weight": 0.3,
+      "driftWindow": null,
+      "driftTol": null
+    }
+  ],
+  "rootCauseCount": 4,
+  "acceptance": "虚焊漏检率下降 ≥ 70%；破坏性试验频次下降 ≥ 70%。",
+  "language": "zh-CN",
+  "agentCreated": true
+}

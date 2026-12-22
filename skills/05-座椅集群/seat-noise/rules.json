@@ -1,0 +1,96 @@
+{
+  "agent": "座椅异响诊断Agent",
+  "slug": "seat-noise",
+  "category": "05-座椅集群",
+  "priority": "P1",
+  "table": "seat_noise",
+  "metrics": [
+    {
+      "col": "torque",
+      "label": "装配力矩",
+      "unit": "N·m",
+      "lsl": 18,
+      "usl": 26,
+      "weight": 0.3,
+      "drift_window": 25,
+      "drift_tol": 0.03
+    },
+    {
+      "col": "noise_db",
+      "label": "异响噪声值",
+      "unit": "dB",
+      "usl": 35,
+      "weight": 0.4
+    },
+    {
+      "col": "noise_count",
+      "label": "异响检出次数",
+      "unit": "次",
+      "usl": 2,
+      "weight": 0.3
+    },
+    {
+      "col": "gap",
+      "label": "配合间隙",
+      "unit": "mm",
+      "lsl": 0.1,
+      "usl": 0.8,
+      "weight": 0.25,
+      "drift_window": 25,
+      "drift_tol": 0.06
+    }
+  ],
+  "root_causes": [
+    {
+      "id": "RC1",
+      "title": "配合间隙超标（异响主因）",
+      "when": {
+        "metric": "gap",
+        "op": "gt",
+        "value": 0.8
+      },
+      "evidence": "配合间隙超上限，运动件易碰撞异响",
+      "action": "匹配异响案例库，核查骨架尺寸链与装配间隙设定",
+      "confidence": 0.85
+    },
+    {
+      "id": "RC2",
+      "title": "装配力矩不足（松动异响）",
+      "when": {
+        "metric": "torque",
+        "op": "lt",
+        "value": 18
+      },
+      "evidence": "装配力矩低于下限",
+      "action": "复紧并复核工具标定，做路试复测",
+      "confidence": 0.85
+    },
+    {
+      "id": "RC3",
+      "title": "异响噪声超限（案例库匹配）",
+      "when": {
+        "metric": "noise_db",
+        "op": "gt",
+        "value": 35
+      },
+      "evidence": "异响噪声值超 35dB",
+      "action": "提取噪声频谱特征，与历史案例库做相似度匹配定位声源",
+      "confidence": 0.82
+    }
+  ],
+  "actions": {
+    "健康": [
+      "按抽检频次做路试异响检测。"
+    ],
+    "关注": [
+      "复核间隙与力矩，记录噪声频谱。"
+    ],
+    "预警": [
+      "按案例库匹配结果定向整改，复测确认。"
+    ],
+    "严重": [
+      "暂停该批次座椅放行，全数做异响检测与尺寸复测。"
+    ]
+  },
+  "acceptance": "异响客诉下降 ≥ 40%。"
+}

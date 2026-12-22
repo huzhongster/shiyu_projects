@@ -1,0 +1,71 @@
+{
+  "name": "meeting-system",
+  "displayName": "会议体系Agent",
+  "version": "1.0.0",
+  "category": "03-运营管理",
+  "categoryDesc": "管理层日常高频使用，粘性最强",
+  "priority": "P0",
+  "sequence": 15,
+  "scene": "晨会/周会/经营会",
+  "capability": "会前自动备数据、会上实时问答、会后纪要+行动项自动派发追踪",
+  "value": "会议准备2小时到10分钟",
+  "reuse": "全客户通用",
+  "dataNature": "内部",
+  "dataDetail": "会议纪要、KPI指标、行动项、各部门报表数据",
+  "upstreamSystems": "平台数据底座+会议系统",
+  "defaultTable": "meeting_action",
+  "dataSources": [
+    "tdengine",
+    "mysql",
+    "csv"
+  ],
+  "entrypoint": "scripts/run.py",
+  "analyzer": "scripts/run.py",
+  "connectivity": "scripts/datasource.py",
+  "metrics": [
+    {
+      "col": "action_on_time_rate",
+      "label": "行动项按期率",
+      "unit": "%",
+      "lsl": 85,
+      "usl": 100,
+      "weight": 0.4,
+      "driftWindow": 20,
+      "driftTol": -0.05
+    },
+    {
+      "col": "open_actions",
+      "label": "未闭环行动项",
+      "unit": "个",
+      "lsl": null,
+      "usl": 10,
+      "weight": 0.3,
+      "driftWindow": null,
+      "driftTol": null
+    },
+    {
+      "col": "prepare_minutes",
+      "label": "会前备料耗时",
+      "unit": "min",
+      "lsl": null,
+      "usl": 10,
+      "weight": 0.25,
+      "driftWindow": null,
+      "driftTol": null
+    },
+    {
+      "col": "kpi_deviation",
+      "label": "KPI 偏离度",
+      "unit": "%",
+      "lsl": null,
+      "usl": 10,
+      "weight": 0.25,
+      "driftWindow": null,
+      "driftTol": null
+    }
+  ],
+  "rootCauseCount": 3,
+  "acceptance": "会议准备耗时 ≤ 10 分钟；行动项按期率 ≥ 85%。",
+  "language": "zh-CN",
+  "agentCreated": true
+}

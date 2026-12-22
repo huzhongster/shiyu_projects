@@ -1,0 +1,11 @@
+{
+  "slug": "supply-chain",
+  "display_name": "供应链Agent",
+  "category": "01-基础平台",
+  "priority": "P1",
+  "user_id": 32,
+  "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\01-基础平台\\supply-chain",
+  "target_path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\32\\supply-chain",
+  "mode": "copy",
+  "activated_at": "2026-10-10T04:53:42.580310+00:00"
+}

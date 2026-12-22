@@ -1,0 +1,81 @@
+{
+  "name": "seat-foaming",
+  "displayName": "座椅发泡工艺Agent",
+  "version": "1.0.0",
+  "category": "05-座椅集群",
+  "categoryDesc": "创始人 20 年根据地，焊接 Agent 复用",
+  "priority": "P0",
+  "sequence": 23,
+  "scene": "发泡成型",
+  "capability": "料温/压力/模温与密度缺陷关联",
+  "value": "发泡不良率下降30%+",
+  "reuse": "复用漂移检测",
+  "dataNature": "内部",
+  "dataDetail": "料温/压力/模温、密度缺陷检测",
+  "upstreamSystems": "发泡机PLC、传感器",
+  "defaultTable": "seat_foam",
+  "dataSources": [
+    "tdengine",
+    "mysql",
+    "csv"
+  ],
+  "entrypoint": "scripts/run.py",
+  "analyzer": "scripts/run.py",
+  "connectivity": "scripts/datasource.py",
+  "metrics": [
+    {
+      "col": "material_temp",
+      "label": "料温",
+      "unit": "℃",
+      "lsl": 20,
+      "usl": 26,
+      "weight": 0.3,
+      "driftWindow": 25,
+      "driftTol": 0.04
+    },
+    {
+      "col": "injection_pressure",
+      "label": "注射压力",
+      "unit": "bar",
+      "lsl": 120,
+      "usl": 180,
+      "weight": 0.3,
+      "driftWindow": 25,
+      "driftTol": 0.05
+    },
+    {
+      "col": "mold_temp",
+      "label": "模温",
+      "unit": "℃",
+      "lsl": 55,
+      "usl": 70,
+      "weight": 0.3,
+      "driftWindow": 25,
+      "driftTol": 0.03
+    },
+    {
+      "col": "density",
+      "label": "泡沫密度",
+      "unit": "kg/m³",
+      "lsl": 45,
+      "usl": 60,
+      "weight": 0.35,
+      "driftWindow": null,
+      "driftTol": null
+    },
+    {
+      "col": "defect_rate",
+      "label": "发泡缺陷率",
+      "unit": "%",
+      "lsl": null,
+      "usl": 2.0,
+      "weight": 0.35,
+      "driftWindow": null,
+      "driftTol": null
+    }
+  ],
+  "rootCauseCount": 3,
+  "acceptance": "发泡不良率下降 ≥ 30%。",
+  "language": "zh-CN",
+  "agentCreated": true
+}

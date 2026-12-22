@@ -1,0 +1,120 @@
+{
+  "agent": "压铸参数Agent",
+  "slug": "die-casting-param",
+  "category": "08-压铸集群",
+  "priority": "P1",
+  "table": "die_casting",
+  "metrics": [
+    {
+      "col": "shot_velocity",
+      "label": "压射速度",
+      "unit": "m/s",
+      "lsl": 3.0,
+      "usl": 6.0,
+      "weight": 0.25,
+      "drift_window": 25,
+      "drift_tol": 0.04
+    },
+    {
+      "col": "intensify_pressure",
+      "label": "增压压力",
+      "unit": "MPa",
+      "lsl": 60,
+      "usl": 100,
+      "weight": 0.3,
+      "drift_window": 25,
+      "drift_tol": 0.04
+    },
+    {
+      "col": "mold_temp",
+      "label": "模温",
+      "unit": "℃",
+      "lsl": 180,
+      "usl": 240,
+      "weight": 0.3,
+      "drift_window": 25,
+      "drift_tol": 0.03
+    },
+    {
+      "col": "vacuum_degree",
+      "label": "真空度",
+      "unit": "kPa",
+      "lsl": 5,
+      "weight": 0.25,
+      "drift_window": 25,
+      "drift_tol": 0.05
+    },
+    {
+      "col": "porosity",
+      "label": "气孔率",
+      "unit": "%",
+      "usl": 2.0,
+      "weight": 0.4
+    }
+  ],
+  "root_causes": [
+    {
+      "id": "RC1",
+      "title": "模温偏低（气孔缺陷主因）",
+      "when": {
+        "metric": "mold_temp",
+        "op": "trend_down",
+        "value": -0.02
+      },
+      "evidence": "模温趋势下行，充填末期冷隔",
+      "action": "调整模温机设定与喷涂量，恢复模温至 200-220℃ 窗口中心",
+      "confidence": 0.88
+    },
+    {
+      "id": "RC2",
+      "title": "真空度不足（卷气形成气孔）",
+      "when": {
+        "metric": "vacuum_degree",
+        "op": "lt",
+        "value": 5
+      },
+      "evidence": "真空度低于 5kPa",
+      "action": "检查真空阀密封与抽真空时序，缩短充填前抽真空等待",
+      "confidence": 0.85
+    },
+    {
+      "id": "RC3",
+      "title": "压射速度偏低（充填不足）",
+      "when": {
+        "metric": "shot_velocity",
+        "op": "lt",
+        "value": 3.0
+      },
+      "evidence": "压射速度跌破下限",
+      "action": "校验压射缸蓄能器压力与快压射切换点",
+      "confidence": 0.82
+    },
+    {
+      "id": "RC4",
+      "title": "气孔率超标",
+      "when": {
+        "metric": "porosity",
+        "op": "gt",
+        "value": 2.0
+      },
+      "evidence": "气孔率超 2%",
+      "action": "按 模温/真空度/压射曲线 三因素做正交分析定位主因",
+      "confidence": 0.85
+    }
+  ],
+  "actions": {
+    "健康": [
+      "维持压射参数与模温窗口，按模次抽检。"
+    ],
+    "关注": [
+      "加密模温与真空度采样。"
+    ],
+    "预警": [
+      "调参复位并做首件 X-Ray 确认。"
+    ],
+    "严重": [
+      "停线排查压铸机与模具真空系统，隔离可疑铸件。"
+    ]
+  },
+  "acceptance": "气孔缺陷下降 ≥ 40%。"
+}

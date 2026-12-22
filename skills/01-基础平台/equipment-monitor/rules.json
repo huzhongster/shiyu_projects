@@ -1,0 +1,101 @@
+{
+  "agent": "设备监控Agent",
+  "slug": "equipment-monitor",
+  "category": "01-基础平台",
+  "priority": "P0",
+  "table": "equipment_sensor",
+  "metrics": [
+    {
+      "col": "vibration",
+      "label": "振动",
+      "unit": "mm/s",
+      "usl": 4.5,
+      "weight": 0.3,
+      "drift_window": 30,
+      "drift_tol": 0.05
+    },
+    {
+      "col": "temperature",
+      "label": "温度",
+      "unit": "℃",
+      "lsl": 15,
+      "usl": 75,
+      "weight": 0.25,
+      "drift_window": 30,
+      "drift_tol": 0.04
+    },
+    {
+      "col": "current",
+      "label": "电流",
+      "unit": "A",
+      "lsl": 5,
+      "usl": 30,
+      "weight": 0.25,
+      "drift_window": 30,
+      "drift_tol": 0.06
+    },
+    {
+      "col": "pressure",
+      "label": "压力",
+      "unit": "bar",
+      "lsl": 3,
+      "usl": 8,
+      "weight": 0.2,
+      "drift_window": 30,
+      "drift_tol": 0.05
+    }
+  ],
+  "root_causes": [
+    {
+      "id": "RC1",
+      "title": "轴承早期磨损（振动上行 + 温度上行）",
+      "when": {
+        "metric": "vibration",
+        "op": "trend_up",
+        "value": 0.01
+      },
+      "evidence": "振动趋势持续上行，温度同向，符合轴承退化特征",
+      "action": "安排振动频谱分析，确认特征频率后列入 7-10 天内更换计划",
+      "confidence": 0.85
+    },
+    {
+      "id": "RC2",
+      "title": "润滑失效 / 负载异常（电流上行）",
+      "when": {
+        "metric": "current",
+        "op": "trend_up",
+        "value": 0.01
+      },
+      "evidence": "电流趋势上行，负载侧阻力增大",
+      "action": "检查润滑脂状态与传动机构阻力，核对是否超载运行",
+      "confidence": 0.75
+    },
+    {
+      "id": "RC3",
+      "title": "温度越上限（散热失效）",
+      "when": {
+        "metric": "temperature",
+        "op": "gt",
+        "value": 75
+      },
+      "evidence": "温度峰值超上限，存在过热停机风险",
+      "action": "检查冷却水路流量/风道堵塞，必要时降载运行",
+      "confidence": 0.9
+    }
+  ],
+  "actions": {
+    "健康": [
+      "按 EAM 保养计划例行点检。"
+    ],
+    "关注": [
+      "加密振动/温度采样，做一次频谱快照存档。"
+    ],
+    "预警": [
+      "生成预测性维护工单，排入 7-10 天窗口。"
+    ],
+    "严重": [
+      "立即安排停机检查，同步备件与维修资源。"
+    ]
+  },
+  "acceptance": "故障提前预警 ≥ 7 天；误报率 ≤ 15%。"
+}

@@ -1,0 +1,100 @@
+{
+  "agent": "卷绕对齐Agent",
+  "slug": "winding-alignment",
+  "category": "06-电池集群",
+  "priority": "P0",
+  "table": "winding_process",
+  "metrics": [
+    {
+      "col": "tension",
+      "label": "卷绕张力",
+      "unit": "N",
+      "lsl": 1.5,
+      "usl": 4.0,
+      "weight": 0.3,
+      "drift_window": 25,
+      "drift_tol": 0.04
+    },
+    {
+      "col": "alignment_error",
+      "label": "对齐度偏差",
+      "unit": "mm",
+      "lsl": -0.5,
+      "usl": 0.5,
+      "weight": 0.45,
+      "drift_window": 25,
+      "drift_tol": 0.05
+    },
+    {
+      "col": "deviation_offset",
+      "label": "纠偏偏移",
+      "unit": "mm",
+      "lsl": -0.3,
+      "usl": 0.3,
+      "weight": 0.3
+    },
+    {
+      "col": "speed",
+      "label": "卷绕速度",
+      "unit": "m/s",
+      "lsl": 1.0,
+      "usl": 3.0,
+      "weight": 0.15,
+      "drift_window": 25,
+      "drift_tol": 0.05
+    }
+  ],
+  "root_causes": [
+    {
+      "id": "RC1",
+      "title": "对齐度偏差超差（内短路风险·安全关键）",
+      "when": {
+        "metric": "alignment_error",
+        "op": "gt",
+        "value": 0.5
+      },
+      "evidence": "对齐度偏差超 ±0.5mm",
+      "action": "立即拦截该电芯，校核纠偏系统与 CCD 标定，做首件全检",
+      "confidence": 0.92
+    },
+    {
+      "id": "RC2",
+      "title": "张力波动（极片褶皱/变形）",
+      "when": {
+        "metric": "tension",
+        "op": "trend_down",
+        "value": -0.03
+      },
+      "evidence": "卷绕张力趋势下行",
+      "action": "检查放卷制动与张力闭环控制，复核卷针状态",
+      "confidence": 0.85
+    },
+    {
+      "id": "RC3",
+      "title": "纠偏系统失准",
+      "when": {
+        "metric": "deviation_offset",
+        "op": "gt",
+        "value": 0.3
+      },
+      "evidence": "纠偏偏移超 ±0.3mm",
+      "action": "重新标定纠偏传感器与执行机构，验证响应带宽",
+      "confidence": 0.82
+    }
+  ],
+  "actions": {
+    "健康": [
+      "按常规抽检做卷芯对齐度检测。"
+    ],
+    "关注": [
+      "加密对齐度与张力采样。"
+    ],
+    "预警": [
+      "校核纠偏与张力系统，首件全检后恢复。"
+    ],
+    "严重": [
+      "停线排查卷绕机，隔离该时段电芯并按安全件流程评估。"
+    ]
+  },
+  "acceptance": "对齐度超差 100% 拦截；内短路风险提前预警。"
+}

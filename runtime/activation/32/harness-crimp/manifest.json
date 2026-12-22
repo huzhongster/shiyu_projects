@@ -1,0 +1,11 @@
+{
+  "slug": "harness-crimp",
+  "display_name": "线束压接力监控Agent",
+  "category": "11-长尾集群",
+  "priority": "P3",
+  "user_id": 32,
+  "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\11-长尾集群\\harness-crimp",
+  "target_path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\32\\harness-crimp",
+  "mode": "copy",
+  "activated_at": "2026-10-10T04:53:43.025131+00:00"
+}

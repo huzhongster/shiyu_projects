@@ -1,0 +1,11 @@
+{
+  "slug": "decision-verify",
+  "display_name": "决策验证Agent",
+  "category": "01-基础平台",
+  "priority": "P0",
+  "user_id": 32,
+  "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\01-基础平台\\decision-verify",
+  "target_path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\32\\decision-verify",
+  "mode": "copy",
+  "activated_at": "2026-10-10T04:53:42.589078+00:00"
+}

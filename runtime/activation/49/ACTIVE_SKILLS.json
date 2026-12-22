@@ -1,0 +1,20 @@
+{
+  "user_id": 49,
+  "generated_at": "2026-10-10T05:20:47.014437+00:00",
+  "count": 1,
+  "skills": [
+    {
+      "slug": "apqp-project",
+      "display_name": "APQP项目Agent",
+      "path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\49\\apqp-project",
+      "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\04-项目管理\\apqp-project",
+      "mode": "copy",
+      "activated_at": "2026-10-10T05:20:47.007029+00:00",
+      "files": [
+        "SKILL.md",
+        "manifest.json",
+        "skill.json"
+      ]
+    }
+  ]
+}

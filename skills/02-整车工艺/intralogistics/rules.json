@@ -1,0 +1,98 @@
+{
+  "agent": "厂内物流Agent",
+  "slug": "intralogistics",
+  "category": "02-整车工艺",
+  "priority": "P2",
+  "table": "agv_logistics",
+  "metrics": [
+    {
+      "col": "agv_utilization",
+      "label": "AGV 利用率",
+      "unit": "%",
+      "lsl": 60,
+      "usl": 95,
+      "weight": 0.3,
+      "drift_window": 20,
+      "drift_tol": -0.05
+    },
+    {
+      "col": "line_side_level",
+      "label": "线边库水位",
+      "unit": "%",
+      "lsl": 20,
+      "usl": 85,
+      "weight": 0.35,
+      "drift_window": 20,
+      "drift_tol": -0.08
+    },
+    {
+      "col": "task_backlog",
+      "label": "任务积压",
+      "unit": "个",
+      "usl": 5,
+      "weight": 0.3
+    },
+    {
+      "col": "wait_time",
+      "label": "等待时长",
+      "unit": "min",
+      "usl": 10,
+      "weight": 0.25,
+      "drift_window": 20,
+      "drift_tol": 0.1
+    }
+  ],
+  "root_causes": [
+    {
+      "id": "RC1",
+      "title": "线边库水位告急（补料不及时）",
+      "when": {
+        "metric": "line_side_level",
+        "op": "lt",
+        "value": 20
+      },
+      "evidence": "线边库水位低于 20% 安全线",
+      "action": "触发拉动式补料，同时优化 AGV 路线减少空驶",
+      "confidence": 0.88
+    },
+    {
+      "id": "RC2",
+      "title": "AGV 调度瓶颈（任务积压）",
+      "when": {
+        "metric": "task_backlog",
+        "op": "gt",
+        "value": 5
+      },
+      "evidence": "任务积压超阈值，运力不足或路径冲突",
+      "action": "重排调度优先级，检查关键路口是否发生死锁",
+      "confidence": 0.82
+    },
+    {
+      "id": "RC3",
+      "title": "利用率偏低（空驶率高）",
+      "when": {
+        "metric": "agv_utilization",
+        "op": "lt",
+        "value": 60
+      },
+      "evidence": "AGV 利用率低于 60%",
+      "action": "做空驶路径分析，合并往返任务",
+      "confidence": 0.75
+    }
+  ],
+  "actions": {
+    "健康": [
+      "按拉动节拍运行，日更水位看板。"
+    ],
+    "关注": [
+      "观察一个班次的水位与任务积压曲线。"
+    ],
+    "预警": [
+      "启动补料预案，人工介入调度关键路段。"
+    ],
+    "严重": [
+      "切换备用人工配送，避免产线因缺料停线。"
+    ]
+  },
+  "acceptance": "因物流原因导致的停线下降；线边库水位稳定在安全区间。"
+}

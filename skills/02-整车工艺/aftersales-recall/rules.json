@@ -1,0 +1,96 @@
+{
+  "agent": "售后质量与召回Agent",
+  "slug": "aftersales-recall",
+  "category": "02-整车工艺",
+  "priority": "P2",
+  "table": "aftersales_dtc",
+  "metrics": [
+    {
+      "col": "dtc_count",
+      "label": "DTC 故障码数",
+      "unit": "个",
+      "usl": 5,
+      "weight": 0.3,
+      "drift_window": 25,
+      "drift_tol": 0.08
+    },
+    {
+      "col": "claim_rate",
+      "label": "索赔率",
+      "unit": "‰",
+      "usl": 3,
+      "weight": 0.35,
+      "drift_window": 25,
+      "drift_tol": 0.06
+    },
+    {
+      "col": "complaint_count",
+      "label": "客诉数",
+      "unit": "件",
+      "usl": 10,
+      "weight": 0.25,
+      "drift_window": 25,
+      "drift_tol": 0.1
+    },
+    {
+      "col": "mtd_days",
+      "label": "上市天数",
+      "unit": "天",
+      "lsl": 90,
+      "weight": 0.1
+    }
+  ],
+  "root_causes": [
+    {
+      "id": "RC1",
+      "title": "DTC 聚类出现新簇（潜在批次性问题）",
+      "when": {
+        "metric": "dtc_count",
+        "op": "trend_up",
+        "value": 0.05
+      },
+      "evidence": "DTC 数量趋势上行，疑似同批次共性问题",
+      "action": "按 DTC 聚类 + VIN 回溯生产窗口，锁定可疑批次",
+      "confidence": 0.85
+    },
+    {
+      "id": "RC2",
+      "title": "索赔率上升（市场质量恶化）",
+      "when": {
+        "metric": "claim_rate",
+        "op": "gt",
+        "value": 3
+      },
+      "evidence": "索赔率超 3‰ 阈值",
+      "action": "联动 QMS 做 PT 期质量预警，输出召回风险评估初判",
+      "confidence": 0.88
+    },
+    {
+      "id": "RC3",
+      "title": "客诉集中（客诉聚类定位）",
+      "when": {
+        "metric": "complaint_count",
+        "op": "gt",
+        "value": 10
+      },
+      "evidence": "客诉数量超阈值",
+      "action": "按客诉主题聚类，做趋势与区域分布分析",
+      "confidence": 0.78
+    }
+  ],
+  "actions": {
+    "健康": [
+      "按周输出市场质量简报。"
+    ],
+    "关注": [
+      "对新增 DTC 簇做专项跟踪。"
+    ],
+    "预警": [
+      "启动召回风险评估流程，通知质量与法务。"
+    ],
+    "严重": [
+      "升级至召回决策评审，准备 VIN 清单与备件预案。"
+    ]
+  },
+  "acceptance": "召回流定位时间由月级缩短至小时级；客诉预警提前。"
+}

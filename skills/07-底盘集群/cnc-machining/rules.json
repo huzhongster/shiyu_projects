@@ -1,0 +1,106 @@
+{
+  "agent": "CNC机加工过程Agent",
+  "slug": "cnc-machining",
+  "category": "07-底盘集群",
+  "priority": "P1",
+  "table": "cnc_process",
+  "metrics": [
+    {
+      "col": "spindle_speed",
+      "label": "主轴转速",
+      "unit": "rpm",
+      "lsl": 2000,
+      "usl": 8000,
+      "weight": 0.15,
+      "drift_window": 25,
+      "drift_tol": 0.04
+    },
+    {
+      "col": "feed_rate",
+      "label": "进给速度",
+      "unit": "mm/min",
+      "lsl": 200,
+      "usl": 800,
+      "weight": 0.15,
+      "drift_window": 25,
+      "drift_tol": 0.05
+    },
+    {
+      "col": "dimension",
+      "label": "关键尺寸",
+      "unit": "mm",
+      "lsl": 29.9,
+      "usl": 30.1,
+      "weight": 0.4,
+      "drift_window": 25,
+      "drift_tol": 0.03
+    },
+    {
+      "col": "tool_wear",
+      "label": "刀具磨损量",
+      "unit": "mm",
+      "usl": 0.2,
+      "weight": 0.35
+    },
+    {
+      "col": "surface_roughness",
+      "label": "表面粗糙度",
+      "unit": "μm",
+      "usl": 1.6,
+      "weight": 0.3
+    }
+  ],
+  "root_causes": [
+    {
+      "id": "RC1",
+      "title": "刀具磨损（尺寸单向漂移）",
+      "when": {
+        "metric": "tool_wear",
+        "op": "gt",
+        "value": 0.2
+      },
+      "evidence": "刀具磨损量超 0.2mm 上限",
+      "action": "换刀并做首件三坐标全尺寸确认，更新刀具寿命台账",
+      "confidence": 0.9
+    },
+    {
+      "id": "RC2",
+      "title": "尺寸漂移（热变形/装夹松动）",
+      "when": {
+        "metric": "dimension",
+        "op": "trend_up",
+        "value": 0.02
+      },
+      "evidence": "关键尺寸趋势单向漂移",
+      "action": "复检装夹夹紧力与主轴热平衡，做刀具补偿修正",
+      "confidence": 0.85
+    },
+    {
+      "id": "RC3",
+      "title": "表面粗糙度劣化（切削参数不当）",
+      "when": {
+        "metric": "surface_roughness",
+        "op": "gt",
+        "value": 1.6
+      },
+      "evidence": "表面粗糙度超 1.6μm",
+      "action": "复核转速/进给/切深组合与切削液状态",
+      "confidence": 0.8
+    }
+  ],
+  "actions": {
+    "健康": [
+      "按刀具寿命台账监控 CPK，常规抽检。"
+    ],
+    "关注": [
+      "加密尺寸抽检，记录 CPK 趋势。"
+    ],
+    "预警": [
+      "执行换刀与刀具补偿修正，首件全尺寸确认。"
+    ],
+    "严重": [
+      "停线排查，隔离该刀具加工的超差批次并复检。"
+    ]
+  },
+  "acceptance": "超差批次下降 ≥ 60%；刀具寿命提升 ≥ 20%。"
+}

@@ -1,0 +1,61 @@
+{
+  "name": "cockpit-test",
+  "displayName": "座舱测试数据Agent",
+  "version": "1.0.0",
+  "category": "09-座舱集群",
+  "categoryDesc": "电子制造逻辑，进入 3C 跳板",
+  "priority": "P2",
+  "sequence": 43,
+  "scene": "功能测试",
+  "capability": "测试项结果聚类，误判自动识别",
+  "value": "误判率下降50%",
+  "reuse": "复用数据分析",
+  "dataNature": "内部",
+  "dataDetail": "功能测试结果、误判样本",
+  "upstreamSystems": "测试台、ICT/FCT",
+  "defaultTable": "cockpit_test",
+  "dataSources": [
+    "tdengine",
+    "mysql",
+    "csv"
+  ],
+  "entrypoint": "scripts/run.py",
+  "analyzer": "scripts/run.py",
+  "connectivity": "scripts/datasource.py",
+  "metrics": [
+    {
+      "col": "test_pass_rate",
+      "label": "测试通过率",
+      "unit": "%",
+      "lsl": 95,
+      "usl": 100,
+      "weight": 0.4,
+      "driftWindow": 25,
+      "driftTol": -0.02
+    },
+    {
+      "col": "misjudge_rate",
+      "label": "误判率",
+      "unit": "%",
+      "lsl": null,
+      "usl": 2.0,
+      "weight": 0.35,
+      "driftWindow": null,
+      "driftTol": null
+    },
+    {
+      "col": "test_duration",
+      "label": "测试时长",
+      "unit": "s",
+      "lsl": 20,
+      "usl": 180,
+      "weight": 0.2,
+      "driftWindow": 25,
+      "driftTol": 0.08
+    }
+  ],
+  "rootCauseCount": 3,
+  "acceptance": "误判率下降 ≥ 50%。",
+  "language": "zh-CN",
+  "agentCreated": true
+}

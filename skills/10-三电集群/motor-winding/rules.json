@@ -1,0 +1,97 @@
+{
+  "agent": "电机绕线质量Agent",
+  "slug": "motor-winding",
+  "category": "10-三电集群",
+  "priority": "P2",
+  "table": "motor_winding",
+  "metrics": [
+    {
+      "col": "tension",
+      "label": "绕线张力",
+      "unit": "N",
+      "lsl": 2.0,
+      "usl": 6.0,
+      "weight": 0.35,
+      "drift_window": 25,
+      "drift_tol": 0.04
+    },
+    {
+      "col": "winding_speed",
+      "label": "绕线速度",
+      "unit": "rpm",
+      "lsl": 200,
+      "usl": 800,
+      "weight": 0.2,
+      "drift_window": 25,
+      "drift_tol": 0.05
+    },
+    {
+      "col": "interturn_resistance",
+      "label": "匝间绝缘电阻",
+      "unit": "MΩ",
+      "lsl": 100,
+      "weight": 0.45
+    },
+    {
+      "col": "wire_diameter",
+      "label": "线径偏差",
+      "unit": "mm",
+      "lsl": -0.02,
+      "usl": 0.02,
+      "weight": 0.25
+    }
+  ],
+  "root_causes": [
+    {
+      "id": "RC1",
+      "title": "张力过大/过小（漆膜损伤→匝间短路）",
+      "when": {
+        "metric": "tension",
+        "op": "trend_up",
+        "value": 0.03
+      },
+      "evidence": "绕线张力趋势上行，漆膜易划伤",
+      "action": "调整张力闭环设定与导线轮状态，复核漆包线批次",
+      "confidence": 0.88
+    },
+    {
+      "id": "RC2",
+      "title": "匝间绝缘不达标（安全风险）",
+      "when": {
+        "metric": "interturn_resistance",
+        "op": "lt",
+        "value": 100
+      },
+      "evidence": "匝间绝缘电阻低于 100MΩ",
+      "action": "隔离该批定子，做匝间冲击耐压复测与绕线工艺复盘",
+      "confidence": 0.92
+    },
+    {
+      "id": "RC3",
+      "title": "线径偏差（来料问题）",
+      "when": {
+        "metric": "wire_diameter",
+        "op": "gt",
+        "value": 0.02
+      },
+      "evidence": "线径偏差超 ±0.02mm",
+      "action": "追溯漆包线供应商批次，做来料复检",
+      "confidence": 0.82
+    }
+  ],
+  "actions": {
+    "健康": [
+      "按抽检频次做匝间耐压测试。"
+    ],
+    "关注": [
+      "加密张力采样与线径检测。"
+    ],
+    "预警": [
+      "调参复位并做首件匝间耐压全检。"
+    ],
+    "严重": [
+      "停线排查绕线机，隔离该批次定子并全数耐压复测。"
+    ]
+  },
+  "acceptance": "匝间不良下降 ≥ 50%。"
+}

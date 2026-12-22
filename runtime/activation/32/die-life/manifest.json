@@ -1,0 +1,11 @@
+{
+  "slug": "die-life",
+  "display_name": "压铸模具寿命Agent",
+  "category": "08-压铸集群",
+  "priority": "P1",
+  "user_id": 32,
+  "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\08-压铸集群\\die-life",
+  "target_path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\32\\die-life",
+  "mode": "copy",
+  "activated_at": "2026-10-10T04:53:42.895338+00:00"
+}

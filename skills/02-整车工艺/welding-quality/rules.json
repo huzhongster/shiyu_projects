@@ -1,0 +1,128 @@
+{
+  "agent": "焊接质量全链路Agent",
+  "slug": "welding-quality",
+  "category": "02-整车工艺",
+  "priority": "P0",
+  "table": "weld_spot",
+  "metrics": [
+    {
+      "col": "current",
+      "label": "焊接电流",
+      "unit": "kA",
+      "lsl": 8.0,
+      "usl": 12.0,
+      "weight": 0.25,
+      "drift_window": 25,
+      "drift_tol": 0.03
+    },
+    {
+      "col": "voltage",
+      "label": "焊接电压",
+      "unit": "V",
+      "lsl": 2.0,
+      "usl": 4.0,
+      "weight": 0.15,
+      "drift_window": 25,
+      "drift_tol": 0.05
+    },
+    {
+      "col": "force",
+      "label": "电极压力",
+      "unit": "kN",
+      "lsl": 2.0,
+      "usl": 4.5,
+      "weight": 0.2,
+      "drift_window": 25,
+      "drift_tol": 0.04
+    },
+    {
+      "col": "displacement",
+      "label": "位移",
+      "unit": "mm",
+      "lsl": 1.0,
+      "usl": 6.0,
+      "weight": 0.15,
+      "drift_window": 25,
+      "drift_tol": 0.06
+    },
+    {
+      "col": "weld_strength",
+      "label": "焊点强度（拉剪）",
+      "unit": "kN",
+      "lsl": 4.5,
+      "weight": 0.4
+    },
+    {
+      "col": "electrode_dress_count",
+      "label": "电极帽打点数",
+      "unit": "点",
+      "usl": 1200,
+      "weight": 0.3
+    }
+  ],
+  "root_causes": [
+    {
+      "id": "RC1",
+      "title": "电极帽磨损（电流上行 / 强度下行）",
+      "when": {
+        "metric": "electrode_dress_count",
+        "op": "gt",
+        "value": 1200
+      },
+      "evidence": "电极帽打点数超修磨上限，伴随焊点强度下滑",
+      "action": "按电极帽磨损台账核对打点数，超限即更换电极帽并做首件验证",
+      "confidence": 0.88
+    },
+    {
+      "id": "RC2",
+      "title": "焊接电流漂移（变压器/供电侧波动）",
+      "when": {
+        "metric": "current",
+        "op": "trend_up",
+        "value": 0.02
+      },
+      "evidence": "电流窗口标准差扩大，均值上行",
+      "action": "校验焊接控制器恒流模式与二次回路阻抗，复核网压波动",
+      "confidence": 0.82
+    },
+    {
+      "id": "RC3",
+      "title": "电极压力不足（虚焊风险）",
+      "when": {
+        "metric": "force",
+        "op": "lt",
+        "value": 2.0
+      },
+      "evidence": "电极压力跌破下限，接触电阻增大，易虚焊",
+      "action": "检查气路压力与焊钳机械磨损，复校压力标定",
+      "confidence": 0.85
+    },
+    {
+      "id": "RC4",
+      "title": "板件间隙/搭接异常（位移偏大）",
+      "when": {
+        "metric": "displacement",
+        "op": "gt",
+        "value": 6.0
+      },
+      "evidence": "位移最大值超上限，板件贴合不良",
+      "action": "检查夹具夹紧状态与板件来料平面度",
+      "confidence": 0.7
+    }
+  ],
+  "actions": {
+    "健康": [
+      "按抽检频次执行破坏性试验（可降频至 1/50）。"
+    ],
+    "关注": [
+      "加密焊点检测抽样，复核电极帽状态。"
+    ],
+    "预警": [
+      "执行电极帽更换 + 首件破坏性试验，确认后恢复生产。"
+    ],
+    "严重": [
+      "暂停该工位放行，全数复检近一个班次焊点，追溯已流出车身。"
+    ]
+  },
+  "acceptance": "虚焊漏检率下降 ≥ 70%；破坏性试验频次下降 ≥ 70%。"
+}

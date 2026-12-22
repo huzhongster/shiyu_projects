@@ -1,0 +1,86 @@
+{
+  "agent": "密封泄漏Agent",
+  "slug": "seal-leak",
+  "category": "11-长尾集群",
+  "priority": "P3",
+  "table": "seal_leak",
+  "metrics": [
+    {
+      "col": "pressure_drop",
+      "label": "压降",
+      "unit": "kPa",
+      "usl": 0.3,
+      "weight": 0.45
+    },
+    {
+      "col": "curve_slope",
+      "label": "泄漏曲线斜率",
+      "unit": "kPa/s",
+      "usl": 0.015,
+      "weight": 0.4
+    },
+    {
+      "col": "test_pressure",
+      "label": "测试压力",
+      "unit": "kPa",
+      "lsl": 90,
+      "usl": 110,
+      "weight": 0.2,
+      "drift_window": 25,
+      "drift_tol": 0.03
+    }
+  ],
+  "root_causes": [
+    {
+      "id": "RC1",
+      "title": "密封圈压缩量不足（泄漏主因）",
+      "when": {
+        "metric": "curve_slope",
+        "op": "gt",
+        "value": 0.015
+      },
+      "evidence": "泄漏曲线斜率超 0.015 kPa/s",
+      "action": "复核密封圈规格与装配压缩量，检查密封面粗糙度",
+      "confidence": 0.88
+    },
+    {
+      "id": "RC2",
+      "title": "压降超标",
+      "when": {
+        "metric": "pressure_drop",
+        "op": "gt",
+        "value": 0.3
+      },
+      "evidence": "压降超 0.3 kPa",
+      "action": "做泡水或示踪气体定位泄漏点，排除环境温漂干扰",
+      "confidence": 0.85
+    },
+    {
+      "id": "RC3",
+      "title": "测试压力偏离（测试条件不达标）",
+      "when": {
+        "metric": "test_pressure",
+        "op": "lt",
+        "value": 90
+      },
+      "evidence": "测试压力低于下限",
+      "action": "校核调压阀与压力表，压力不达标时测试结论无效",
+      "confidence": 0.82
+    }
+  ],
+  "actions": {
+    "健康": [
+      "按抽检频次执行密封泄漏测试。"
+    ],
+    "关注": [
+      "复核测试压力与工装密封状态。"
+    ],
+    "预警": [
+      "返修可疑件并复测，确认泄漏点。"
+    ],
+    "严重": [
+      "停线排查密封装配工艺，隔离批次并全数复测。"
+    ]
+  },
+  "acceptance": "漏检率下降；测试条件 100% 达标。"
+}

@@ -1,0 +1,93 @@
+{
+  "agent": "底盘泄漏测试Agent",
+  "slug": "chassis-leak-test",
+  "category": "07-底盘集群",
+  "priority": "P1",
+  "table": "leak_test",
+  "metrics": [
+    {
+      "col": "pressure_drop",
+      "label": "压降",
+      "unit": "kPa",
+      "usl": 0.5,
+      "weight": 0.45
+    },
+    {
+      "col": "test_pressure",
+      "label": "测试压力",
+      "unit": "kPa",
+      "lsl": 180,
+      "usl": 220,
+      "weight": 0.2,
+      "drift_window": 25,
+      "drift_tol": 0.03
+    },
+    {
+      "col": "curve_slope",
+      "label": "泄漏曲线斜率",
+      "unit": "kPa/s",
+      "usl": 0.02,
+      "weight": 0.4
+    },
+    {
+      "col": "calib_days",
+      "label": "测试台标定间隔",
+      "unit": "天",
+      "usl": 180,
+      "weight": 0.3
+    }
+  ],
+  "root_causes": [
+    {
+      "id": "RC1",
+      "title": "泄漏曲线斜率异常（密封不良）",
+      "when": {
+        "metric": "curve_slope",
+        "op": "gt",
+        "value": 0.02
+      },
+      "evidence": "泄漏曲线斜率超 0.02 kPa/s",
+      "action": "定位泄漏点（密封圈/接合面/管路），做返修与复测",
+      "confidence": 0.9
+    },
+    {
+      "id": "RC2",
+      "title": "测试台标定超期（判定不可信）",
+      "when": {
+        "metric": "calib_days",
+        "op": "gt",
+        "value": 180
+      },
+      "evidence": "测试台标定间隔超 180 天",
+      "action": "立即停用并送检标定，标定期内数据不做放行依据",
+      "confidence": 0.92
+    },
+    {
+      "id": "RC3",
+      "title": "压降超标",
+      "when": {
+        "metric": "pressure_drop",
+        "op": "gt",
+        "value": 0.5
+      },
+      "evidence": "压降超 0.5 kPa",
+      "action": "复核测试环境温漂与工装密封，排除误判后判定不良",
+      "confidence": 0.85
+    }
+  ],
+  "actions": {
+    "健康": [
+      "按抽检频次执行泄漏测试。"
+    ],
+    "关注": [
+      "复检测试台标定与工装密封状态。"
+    ],
+    "预警": [
+      "停用该测试台标定，返修可疑件并复测。"
+    ],
+    "严重": [
+      "停线排查，隔离该时段产品并按安全件流程评估。"
+    ]
+  },
+  "acceptance": "漏检率下降 ≥ 50%；测试台标定 100% 在有效期内。"
+}

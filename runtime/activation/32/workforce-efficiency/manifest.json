@@ -1,0 +1,11 @@
+{
+  "slug": "workforce-efficiency",
+  "display_name": "人员人效管理Agent",
+  "category": "03-运营管理",
+  "priority": "P1",
+  "user_id": 32,
+  "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\03-运营管理\\workforce-efficiency",
+  "target_path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\32\\workforce-efficiency",
+  "mode": "copy",
+  "activated_at": "2026-10-10T04:53:42.705520+00:00"
+}

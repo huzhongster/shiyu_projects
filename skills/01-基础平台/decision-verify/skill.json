@@ -1,0 +1,71 @@
+{
+  "name": "decision-verify",
+  "displayName": "决策验证Agent",
+  "version": "1.0.0",
+  "category": "01-基础平台",
+  "categoryDesc": "平台底座，全场景复用，已部署",
+  "priority": "P0",
+  "sequence": 5,
+  "scene": "AI决策自校验",
+  "capability": "对决策建议做置信度评估与风险提示，高风险转人工审批",
+  "value": "工业级可信AI决策",
+  "reuse": "全场景复用",
+  "dataNature": "内部",
+  "dataDetail": "历史决策结果、工艺参数标准、质量结果数据（模型自学习样本）",
+  "upstreamSystems": "平台内部决策库+各业务系统",
+  "defaultTable": "decision_record",
+  "dataSources": [
+    "tdengine",
+    "mysql",
+    "csv"
+  ],
+  "entrypoint": "scripts/run.py",
+  "analyzer": "scripts/run.py",
+  "connectivity": "scripts/datasource.py",
+  "metrics": [
+    {
+      "col": "confidence",
+      "label": "决策置信度",
+      "unit": "",
+      "lsl": 0.75,
+      "usl": 1.0,
+      "weight": 0.4,
+      "driftWindow": null,
+      "driftTol": null
+    },
+    {
+      "col": "risk_score",
+      "label": "风险分",
+      "unit": "",
+      "lsl": null,
+      "usl": 0.6,
+      "weight": 0.35,
+      "driftWindow": null,
+      "driftTol": null
+    },
+    {
+      "col": "actual_result",
+      "label": "实际结果符合度",
+      "unit": "",
+      "lsl": 0.7,
+      "usl": null,
+      "weight": 0.3,
+      "driftWindow": 20,
+      "driftTol": -0.05
+    },
+    {
+      "col": "human_override",
+      "label": "人工干预标记",
+      "unit": "",
+      "lsl": null,
+      "usl": 0,
+      "weight": 0.25,
+      "driftWindow": null,
+      "driftTol": null
+    }
+  ],
+  "rootCauseCount": 3,
+  "acceptance": "高风险决策 100% 人工复核；决策可追溯率 100%。",
+  "language": "zh-CN",
+  "agentCreated": true
+}

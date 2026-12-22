@@ -1,0 +1,71 @@
+{
+  "name": "8d-problem",
+  "displayName": "8D问题项目Agent",
+  "version": "1.0.0",
+  "category": "04-项目管理",
+  "categoryDesc": "合规刚需，Tier1/Tier2 付费意愿强",
+  "priority": "P0",
+  "sequence": 20,
+  "scene": "质量问题8D闭环",
+  "capability": "8D自动启动、D1-D8引导、根因分析辅助（鱼骨图/5Why）、报告生成、经验沉淀",
+  "value": "8D从罚款工具到改善引擎",
+  "reuse": "复用质量知识图谱",
+  "dataNature": "内部",
+  "dataDetail": "质量异常记录、8D报告、根因分析案例库、经验教训知识",
+  "upstreamSystems": "QMS、平台知识图谱",
+  "defaultTable": "eight_d",
+  "dataSources": [
+    "tdengine",
+    "mysql",
+    "csv"
+  ],
+  "entrypoint": "scripts/run.py",
+  "analyzer": "scripts/run.py",
+  "connectivity": "scripts/datasource.py",
+  "metrics": [
+    {
+      "col": "d_step_progress",
+      "label": "D 步骤进度",
+      "unit": "步",
+      "lsl": 8,
+      "usl": 8,
+      "weight": 0.45,
+      "driftWindow": null,
+      "driftTol": null
+    },
+    {
+      "col": "open_days",
+      "label": "问题开启天数",
+      "unit": "天",
+      "lsl": null,
+      "usl": 30,
+      "weight": 0.35,
+      "driftWindow": 20,
+      "driftTol": 0.1
+    },
+    {
+      "col": "root_cause_depth",
+      "label": "根因分析深度（5Why 层数）",
+      "unit": "层",
+      "lsl": 3,
+      "usl": null,
+      "weight": 0.25,
+      "driftWindow": null,
+      "driftTol": null
+    },
+    {
+      "col": "recurrence_rate",
+      "label": "问题重复发生率",
+      "unit": "%",
+      "lsl": null,
+      "usl": 5,
+      "weight": 0.35,
+      "driftWindow": null,
+      "driftTol": null
+    }
+  ],
+  "rootCauseCount": 4,
+  "acceptance": "8D 闭环率提升；重复发生率下降；经验教训可复用。",
+  "language": "zh-CN",
+  "agentCreated": true
+}

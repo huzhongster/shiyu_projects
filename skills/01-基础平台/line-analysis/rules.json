@@ -1,0 +1,119 @@
+{
+  "agent": "产线分析Agent",
+  "slug": "line-analysis",
+  "category": "01-基础平台",
+  "priority": "P0",
+  "table": "line_telemetry",
+  "metrics": [
+    {
+      "col": "cycle_time",
+      "label": "节拍",
+      "unit": "s",
+      "lsl": 40,
+      "usl": 65,
+      "weight": 0.25,
+      "drift_window": 20,
+      "drift_tol": 0.05
+    },
+    {
+      "col": "output_qty",
+      "label": "产量",
+      "unit": "件",
+      "lsl": 300,
+      "weight": 0.2,
+      "drift_window": 20,
+      "drift_tol": -0.05
+    },
+    {
+      "col": "alarm_count",
+      "label": "报警次数",
+      "unit": "次",
+      "usl": 3,
+      "weight": 0.25
+    },
+    {
+      "col": "sensor_value",
+      "label": "关键测点值",
+      "unit": "-",
+      "lsl": 20,
+      "usl": 80,
+      "weight": 0.15,
+      "drift_window": 20,
+      "drift_tol": 0.08
+    },
+    {
+      "col": "downtime_min",
+      "label": "停机时长",
+      "unit": "min",
+      "usl": 5,
+      "weight": 0.3
+    }
+  ],
+  "root_causes": [
+    {
+      "id": "RC1",
+      "title": "节拍持续拉长（上游供料或设备降速）",
+      "when": {
+        "metric": "cycle_time",
+        "op": "trend_up",
+        "value": 0.02
+      },
+      "evidence": "节拍最小二乘斜率持续为正，且报警次数同步上升",
+      "action": "先查瓶颈工位前道缓存水位，再调取该工位伺服电流曲线确认是否降速",
+      "confidence": 0.82
+    },
+    {
+      "id": "RC2",
+      "title": "报警密集爆发（多测点同时越限）",
+      "when": {
+        "metric": "alarm_count",
+        "op": "gt",
+        "value": 5
+      },
+      "evidence": "单位采集窗报警次数超阈值，属突发型停线前兆",
+      "action": "按报警代码频次排序，锁定 Top1 报警码对应回路，3 分钟内出处置单",
+      "confidence": 0.9
+    },
+    {
+      "id": "RC3",
+      "title": "关键测点漂移（工艺窗口正在移动）",
+      "when": {
+        "metric": "sensor_value",
+        "op": "trend_up",
+        "value": 0.05
+      },
+      "evidence": "测点后窗均值相对前窗偏移超 5%",
+      "action": "回退该测点最近一次换型/参数调整记录，做基线比对",
+      "confidence": 0.7
+    },
+    {
+      "id": "RC4",
+      "title": "产量不达标（有效作业时间被侵占）",
+      "when": {
+        "metric": "output_qty",
+        "op": "lt",
+        "value": 300
+      },
+      "evidence": "窗口内最低产量跌破下限",
+      "action": "核算停机时长占比，区分换型损失/故障损失/等待损失",
+      "confidence": 0.75
+    }
+  ],
+  "actions": {
+    "健康": [
+      "保持 7x24 监控，按常规频次抽检测点。"
+    ],
+    "关注": [
+      "对漂移测点加密采样，换型后 30 分钟内做基线比对。"
+    ],
+    "预警": [
+      "启动停线前预警流程，通知班组长与设备工程师待命。",
+      "对报警 Top1 回路做专项点检。"
+    ],
+    "严重": [
+      "立即触发停线诊断，3 分钟内输出根因报告并推送责任人。",
+      "人工复核高风险测点，必要时降速运行。"
+    ]
+  },
+  "acceptance": "停线前 5 分钟预警命中率 ≥ 80%；根因报告生成 ≤ 3 分钟。"
+}

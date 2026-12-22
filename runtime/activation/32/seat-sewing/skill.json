@@ -1,0 +1,81 @@
+{
+  "name": "seat-sewing",
+  "displayName": "座椅缝纫质量Agent",
+  "version": "1.0.0",
+  "category": "05-座椅集群",
+  "categoryDesc": "创始人 20 年根据地，焊接 Agent 复用",
+  "priority": "P1",
+  "sequence": 24,
+  "scene": "面套缝纫",
+  "capability": "缝纫机参数+断针检测联动",
+  "value": "漏检率下降50%",
+  "reuse": "新模板",
+  "dataNature": "内部",
+  "dataDetail": "缝纫机参数、断针检测信号",
+  "upstreamSystems": "缝纫机PLC、传感器",
+  "defaultTable": "seat_sewing",
+  "dataSources": [
+    "tdengine",
+    "mysql",
+    "csv"
+  ],
+  "entrypoint": "scripts/run.py",
+  "analyzer": "scripts/run.py",
+  "connectivity": "scripts/datasource.py",
+  "metrics": [
+    {
+      "col": "stitch_density",
+      "label": "针距密度",
+      "unit": "针/10cm",
+      "lsl": 35,
+      "usl": 50,
+      "weight": 0.3,
+      "driftWindow": 25,
+      "driftTol": 0.03
+    },
+    {
+      "col": "thread_tension",
+      "label": "线张力",
+      "unit": "cN",
+      "lsl": 120,
+      "usl": 220,
+      "weight": 0.3,
+      "driftWindow": 25,
+      "driftTol": 0.05
+    },
+    {
+      "col": "speed",
+      "label": "缝纫速度",
+      "unit": "rpm",
+      "lsl": 1500,
+      "usl": 3500,
+      "weight": 0.2,
+      "driftWindow": 25,
+      "driftTol": 0.05
+    },
+    {
+      "col": "needle_break",
+      "label": "断针次数",
+      "unit": "次",
+      "lsl": null,
+      "usl": 0,
+      "weight": 0.4,
+      "driftWindow": null,
+      "driftTol": null
+    },
+    {
+      "col": "defect_rate",
+      "label": "缝纫不良率",
+      "unit": "%",
+      "lsl": null,
+      "usl": 2.0,
+      "weight": 0.35,
+      "driftWindow": null,
+      "driftTol": null
+    }
+  ],
+  "rootCauseCount": 3,
+  "acceptance": "漏检率下降 ≥ 50%。",
+  "language": "zh-CN",
+  "agentCreated": true
+}

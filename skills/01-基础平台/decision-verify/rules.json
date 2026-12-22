@@ -1,0 +1,93 @@
+{
+  "agent": "决策验证Agent",
+  "slug": "decision-verify",
+  "category": "01-基础平台",
+  "priority": "P0",
+  "table": "decision_record",
+  "metrics": [
+    {
+      "col": "confidence",
+      "label": "决策置信度",
+      "unit": "",
+      "lsl": 0.75,
+      "usl": 1.0,
+      "weight": 0.4
+    },
+    {
+      "col": "risk_score",
+      "label": "风险分",
+      "unit": "",
+      "usl": 0.6,
+      "weight": 0.35
+    },
+    {
+      "col": "actual_result",
+      "label": "实际结果符合度",
+      "unit": "",
+      "lsl": 0.7,
+      "weight": 0.3,
+      "drift_window": 20,
+      "drift_tol": -0.05
+    },
+    {
+      "col": "human_override",
+      "label": "人工干预标记",
+      "unit": "",
+      "usl": 0,
+      "weight": 0.25
+    }
+  ],
+  "root_causes": [
+    {
+      "id": "RC1",
+      "title": "低置信度决策未走人工审批",
+      "when": {
+        "metric": "confidence",
+        "op": "lt",
+        "value": 0.75
+      },
+      "evidence": "置信度低于 0.75 门槛",
+      "action": "强制转人工审批，并回写审批结论作为再训练样本",
+      "confidence": 0.9
+    },
+    {
+      "id": "RC2",
+      "title": "高风险决策（需升级审批层级）",
+      "when": {
+        "metric": "risk_score",
+        "op": "gt",
+        "value": 0.6
+      },
+      "evidence": "风险分超阈值",
+      "action": "升级至工艺/质量负责人双签，附风险提示单",
+      "confidence": 0.88
+    },
+    {
+      "id": "RC3",
+      "title": "决策结果持续偏离（模型退化）",
+      "when": {
+        "metric": "actual_result",
+        "op": "trend_down",
+        "value": -0.03
+      },
+      "evidence": "实际符合度趋势下行，模型表现退化",
+      "action": "触发模型复核与再训练，纳入最近样本重标",
+      "confidence": 0.8
+    }
+  ],
+  "actions": {
+    "健康": [
+      "正常放行 AI 决策建议。"
+    ],
+    "关注": [
+      "对同类决策增加抽样人工复核比例。"
+    ],
+    "预警": [
+      "该决策族转半自动，人工确认后执行。"
+    ],
+    "严重": [
+      "暂停该决策族自动执行，全面转人工并启动模型复核。"
+    ]
+  },
+  "acceptance": "高风险决策 100% 人工复核；决策可追溯率 100%。"
+}

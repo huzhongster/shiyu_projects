@@ -1,0 +1,99 @@
+{
+  "agent": "质量诊断Agent",
+  "slug": "quality-diagnosis",
+  "category": "01-基础平台",
+  "priority": "P0",
+  "table": "quality_measurement",
+  "metrics": [
+    {
+      "col": "dimension",
+      "label": "关键尺寸",
+      "unit": "mm",
+      "lsl": 9.9,
+      "usl": 10.1,
+      "weight": 0.35,
+      "drift_window": 20,
+      "drift_tol": 0.03
+    },
+    {
+      "col": "spc_value",
+      "label": "SPC 控制值",
+      "unit": "-",
+      "lsl": -3,
+      "usl": 3,
+      "weight": 0.3,
+      "drift_window": 25,
+      "drift_tol": 0.1
+    },
+    {
+      "col": "visual_defect_rate",
+      "label": "视觉检出缺陷率",
+      "unit": "%",
+      "usl": 1.5,
+      "weight": 0.25
+    },
+    {
+      "col": "process_param",
+      "label": "工艺参数值",
+      "unit": "-",
+      "lsl": 100,
+      "usl": 160,
+      "weight": 0.2,
+      "drift_window": 20,
+      "drift_tol": 0.05
+    }
+  ],
+  "root_causes": [
+    {
+      "id": "RC1",
+      "title": "过程参数漂移导致尺寸偏移",
+      "when": {
+        "metric": "process_param",
+        "op": "trend_up",
+        "value": 0.03
+      },
+      "evidence": "工艺参数上行漂移与尺寸超差同窗出现",
+      "action": "按 FMEA 关联表核对参数-质量映射，回退参数至中心值",
+      "confidence": 0.85
+    },
+    {
+      "id": "RC2",
+      "title": "过程能力不足（Cpk<1.33）",
+      "when": {
+        "metric": "dimension",
+        "op": "gt",
+        "value": 10.1
+      },
+      "evidence": "关键尺寸最大值超上限，Cpk 不达标",
+      "action": "做换型基线对比，确认是否换型后未重新标定",
+      "confidence": 0.8
+    },
+    {
+      "id": "RC3",
+      "title": "视觉检出缺陷率突增",
+      "when": {
+        "metric": "visual_defect_rate",
+        "op": "gt",
+        "value": 2.0
+      },
+      "evidence": "视觉系统缺陷率超限，疑似来料或工艺突变",
+      "action": "比对不良品分类分布，锁定新增缺陷类别后回溯批次",
+      "confidence": 0.75
+    }
+  ],
+  "actions": {
+    "健康": [
+      "维持现有控制计划，SPC 按班次抽查。"
+    ],
+    "关注": [
+      "对漂移参数加密 SPC 采样，观察一个班次。"
+    ],
+    "预警": [
+      "启动 FMEA 关联推荐纠正措施，通知工艺工程师。"
+    ],
+    "严重": [
+      "不良拦截升级为在线拦截，暂停该工位放行直至参数复位。"
+    ]
+  },
+  "acceptance": "不良拦截从事后提前到事前；换型基线对比自动生成率 100%。"
+}

@@ -1,0 +1,105 @@
+{
+  "agent": "8D问题项目Agent",
+  "slug": "8d-problem",
+  "category": "04-项目管理",
+  "priority": "P0",
+  "table": "eight_d",
+  "metrics": [
+    {
+      "col": "d_step_progress",
+      "label": "D 步骤进度",
+      "unit": "步",
+      "lsl": 8,
+      "usl": 8,
+      "weight": 0.45
+    },
+    {
+      "col": "open_days",
+      "label": "问题开启天数",
+      "unit": "天",
+      "usl": 30,
+      "weight": 0.35,
+      "drift_window": 20,
+      "drift_tol": 0.1
+    },
+    {
+      "col": "root_cause_depth",
+      "label": "根因分析深度（5Why 层数）",
+      "unit": "层",
+      "lsl": 3,
+      "weight": 0.25
+    },
+    {
+      "col": "recurrence_rate",
+      "label": "问题重复发生率",
+      "unit": "%",
+      "usl": 5,
+      "weight": 0.35
+    }
+  ],
+  "root_causes": [
+    {
+      "id": "RC1",
+      "title": "D 步骤停滞（闭环中断）",
+      "when": {
+        "metric": "d_step_progress",
+        "op": "lt",
+        "value": 8
+      },
+      "evidence": "D1-D8 未走完全流程",
+      "action": "按 D1-D8 引导补齐缺失步骤，重点检查 D4 根因与 D6 验证",
+      "confidence": 0.88
+    },
+    {
+      "id": "RC2",
+      "title": "问题超期未闭环",
+      "when": {
+        "metric": "open_days",
+        "op": "gt",
+        "value": 30
+      },
+      "evidence": "问题开启超 30 天",
+      "action": "升级至质量经理，重新确认根因与措施有效性",
+      "confidence": 0.85
+    },
+    {
+      "id": "RC3",
+      "title": "根因分析过浅（未到系统层）",
+      "when": {
+        "metric": "root_cause_depth",
+        "op": "lt",
+        "value": 3
+      },
+      "evidence": "5Why 分析不足 3 层",
+      "action": "重做 5Why / 鱼骨图，追问到管理或系统原因",
+      "confidence": 0.8
+    },
+    {
+      "id": "RC4",
+      "title": "问题重复发生（措施无效）",
+      "when": {
+        "metric": "recurrence_rate",
+        "op": "gt",
+        "value": 5
+      },
+      "evidence": "重复发生率超 5%",
+      "action": "重新验证措施并横向展开（Yokoten），更新知识库",
+      "confidence": 0.88
+    }
+  ],
+  "actions": {
+    "健康": [
+      "按 8D 流程归档，经验教训入库知识图谱。"
+    ],
+    "关注": [
+      "复核 D4 根因与 D6 有效性验证。"
+    ],
+    "预警": [
+      "重新做根因分析并横向展开，通知跨部门协同。"
+    ],
+    "严重": [
+      "升级至质量负责人，评估是否需要召回或客户通报。"
+    ]
+  },
+  "acceptance": "8D 闭环率提升；重复发生率下降；经验教训可复用。"
+}

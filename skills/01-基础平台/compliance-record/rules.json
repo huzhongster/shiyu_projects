@@ -1,0 +1,94 @@
+{
+  "agent": "合规留痕Agent",
+  "slug": "compliance-record",
+  "category": "01-基础平台",
+  "priority": "P0",
+  "table": "compliance_event",
+  "metrics": [
+    {
+      "col": "record_completeness",
+      "label": "记录完整率",
+      "unit": "%",
+      "lsl": 98,
+      "usl": 100,
+      "weight": 0.35
+    },
+    {
+      "col": "trace_chain_ok",
+      "label": "证据链完整标记",
+      "unit": "",
+      "lsl": 1,
+      "usl": 1,
+      "weight": 0.4
+    },
+    {
+      "col": "open_8d_days",
+      "label": "8D 未闭环天数",
+      "unit": "天",
+      "usl": 30,
+      "weight": 0.3,
+      "drift_window": 20,
+      "drift_tol": 0.1
+    },
+    {
+      "col": "spc_alarm_open",
+      "label": "SPC 报警未闭环数",
+      "unit": "个",
+      "usl": 2,
+      "weight": 0.25
+    }
+  ],
+  "root_causes": [
+    {
+      "id": "RC1",
+      "title": "过程记录缺失（审核风险）",
+      "when": {
+        "metric": "record_completeness",
+        "op": "lt",
+        "value": 98
+      },
+      "evidence": "记录完整率低于 IATF 审核底线 98%",
+      "action": "自动补齐过程记录并标记缺失工位，生成审核证据补充清单",
+      "confidence": 0.9
+    },
+    {
+      "id": "RC2",
+      "title": "证据链断裂（追溯不可用）",
+      "when": {
+        "metric": "trace_chain_ok",
+        "op": "lt",
+        "value": 1
+      },
+      "evidence": "存在证据链不完整的记录",
+      "action": "定位断点（来料/工序/检验/放行），补齐签核与时间戳",
+      "confidence": 0.92
+    },
+    {
+      "id": "RC3",
+      "title": "8D 超期未闭环",
+      "when": {
+        "metric": "open_8d_days",
+        "op": "gt",
+        "value": 30
+      },
+      "evidence": "8D 问题超过 30 天未闭环",
+      "action": "推送责任人并升级至质量经理，输出超期清单",
+      "confidence": 0.85
+    }
+  ],
+  "actions": {
+    "健康": [
+      "按周生成审核证据包，归档。"
+    ],
+    "关注": [
+      "对缺失项下发补录任务，48 小时内闭环。"
+    ],
+    "预警": [
+      "生成审核风险提示单，通知体系工程师。"
+    ],
+    "严重": [
+      "启动审核前专项自查，逐项闭环直至证据链完整。"
+    ]
+  },
+  "acceptance": "过程记录自动生成率 100%；8D 闭环追溯一键可查；审核通过率提升。"
+}

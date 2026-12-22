@@ -1,0 +1,11 @@
+{
+  "slug": "intralogistics",
+  "display_name": "厂内物流Agent",
+  "category": "02-整车工艺",
+  "priority": "P2",
+  "user_id": 32,
+  "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\02-整车工艺\\intralogistics",
+  "target_path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\32\\intralogistics",
+  "mode": "copy",
+  "activated_at": "2026-10-10T04:53:42.659242+00:00"
+}

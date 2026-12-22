@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SkillHub — 汽车制造全场景 Agent 技能市场</title>
+<style>
+:root{
+  --bg:#0b0d10;
+  --bg-soft:#0f1216;
+  --panel:#12161b;
+  --panel-2:#161b21;
+  --panel-3:#1b2129;
+  --line:#232a33;
+  --line-2:#2e3843;
+  --txt:#e6edf3;
+  --txt-2:#9aa7b4;
+  --txt-3:#6b7885;
+  --accent:#4fd1a5;
+  --accent-dim:rgba(79,209,165,.12);
+  --accent-line:rgba(79,209,165,.35);
+  --blue:#5a9df8;
+  --amber:#e0a94a;
+  --red:#e06c75;
+  --purple:#a48bf0;
+  --mint:#4fd1a5;
+  --mono:"JetBrains Mono","SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+  --sans:"Inter","PingFang SC","Microsoft YaHei","Segoe UI",system-ui,sans-serif;
+  --r:8px;
+  --r-lg:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background:var(--bg);
+  color:var(--txt);
+  font-family:var(--sans);
+  font-size:13px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;font-size:inherit;color:inherit;background:none;border:none;cursor:pointer}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--line-2);border-radius:5px;border:2px solid var(--bg)}
+::selection{background:rgba(79,209,165,.25)}
+
+.wrap{max-width:1280px;margin:0 auto;padding:0 28px}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:20;
+  background:rgba(11,13,16,.86);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-in{display:flex;align-items:center;gap:20px;height:52px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:500;letter-spacing:-.2px}
+.brand-mark{
+  width:22px;height:22px;border-radius:6px;
+  background:linear-gradient(140deg,var(--accent),var(--blue));
+  display:grid;place-items:center;font-size:11px;font-weight:500;color:#07120e;
+}
+.brand small{color:var(--txt-3);font-weight:400;font-size:12px}
+.nav{display:flex;gap:2px;margin-left:8px}
+.nav button{
+  padding:6px 12px;border-radius:6px;color:var(--txt-2);font-size:13px;
+  transition:background .15s,color .15s;
+}
+.nav button:hover{background:var(--panel-2);color:var(--txt)}
+.nav button.on{background:var(--panel-3);color:var(--txt)}
+.spacer{flex:1}
+.kbd{
+  font-family:var(--mono);font-size:11px;color:var(--txt-3);
+  border:1px solid var(--line-2);border-radius:4px;padding:1px 5px;
+}
+.ghost-btn{
+  display:inline-flex;align-items:center;gap:7px;
+  border:1px solid var(--line-2);border-radius:var(--r);
+  padding:6px 12px;color:var(--txt-2);font-size:12px;
+  transition:border-color .15s,color .15s,background .15s;
+}
+.ghost-btn:hover{border-color:var(--accent-line);color:var(--txt);background:var(--panel-2)}
+.ghost-btn .dot{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+
+/* ---------- hero ---------- */
+.hero{padding:56px 0 36px;border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:48px;align-items:start}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--mono);font-size:11px;color:var(--accent);
+  border:1px solid var(--accent-line);background:var(--accent-dim);
+  border-radius:999px;padding:4px 11px;margin-bottom:20px;
+}
+.eyebrow .pulse{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.32}}
+h1{font-size:38px;line-height:1.18;font-weight:500;letter-spacing:-1px;margin-bottom:16px}
+h1 em{font-style:normal;color:var(--accent)}
+.lede{color:var(--txt-2);font-size:14px;max-width:560px;margin-bottom:26px}
+.cta-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--accent);color:#07120e;font-weight:500;font-size:13px;
+  border-radius:var(--r);padding:9px 18px;
+  transition:filter .15s,transform .1s;
+}
+.btn-primary:hover{filter:brightness(1.08)}
+.btn-primary:active{transform:translateY(1px)}
+.btn-quiet{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1px solid var(--line-2);border-radius:var(--r);
+  padding:9px 16px;color:var(--txt-2);font-size:13px;
+  transition:border-color .15s,color .15s;
+}
+.btn-quiet:hover{border-color:var(--line-2);color:var(--txt);background:var(--panel-2)}
+
+/* terminal */
+.term{
+  border:1px solid var(--line);border-radius:var(--r-lg);
+  background:var(--panel);overflow:hidden;
+  font-family:var(--mono);font-size:12px;
+}
+.term-bar{
+  display:flex;align-items:center;gap:7px;
+  padding:9px 13px;border-bottom:1px solid var(--line);
+  background:var(--panel-2);
+}
+.term-bar i{width:9px;height:9px;border-radius:50%;background:var(--line-2);display:block}
+.term-bar i:nth-child(1){background:#3d4450}
+.term-bar i:nth-child(2){background:#33393f}
+.term-bar i:nth-child(3){background:#2d3238}
+.term-bar span{margin-left:6px;color:var(--txt-3);font-size:11px}
+.term-body{padding:14px 15px;line-height:1.85}
+.term-body .p{color:var(--accent)}
+.term-body .c{color:var(--txt)}
+.term-body .m{color:var(--txt-3)}
+.term-body .s{color:var(--blue)}
+.term-body .w{color:var(--amber)}
+.term-caret{display:inline-block;width:7px;height:14px;background:var(--accent);vertical-align:-2px;animation:pulse 1.1s steps(2) infinite}
+
+/* ---------- stat strip ---------- */
+.stats{border-bottom:1px solid var(--line)}
+.stats-in{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.stat{padding:20px 0;border-right:1px solid var(--line)}
+.stat:last-child{border-right:none}
+.stat .k{color:var(--txt-3);font-size:11px;font-family:var(--mono);margin-bottom:5px}
+.stat .v{font-size:24px;font-weight:500;letter-spacing:-.6px;line-height:1.2}
+.stat .v.small{font-size:15px;letter-spacing:0}
+.stat .v .u{font-size:12px;color:var(--txt-3);font-weight:400;margin-left:3px}
+
+/* ---------- section ---------- */
+.section{padding:44px 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:20px}
+.sec-head h2{font-size:17px;font-weight:500;letter-spacing:-.3px;display:flex;align-items:center;gap:9px}
+.sec-head h2 .tag{
+  font-family:var(--mono);font-size:10px;color:var(--txt-3);
+  border:1px solid var(--line-2);border-radius:4px;padding:1px 5px;font-weight:400;
+}
+.sec-head p{color:var(--txt-3);font-size:12px;font-family:var(--mono)}
+
+/* ---------- featured ---------- */
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(238px,1fr));gap:12px}
+.feat{
+  border:1px solid var(--line);border-radius:var(--r-lg);
+  background:var(--panel);padding:14px;
+  display:flex;flex-direction:column;gap:9px;
+  transition:border-color .16s,background .16s;
+}
+.feat:hover{border-color:var(--line-2);background:var(--panel-2)}
+.feat-top{display:flex;align-items:flex-start;gap:10px}
+.ic{
+  width:30px;height:30px;border-radius:7px;flex:none;
+  display:grid;place-items:center;font-size:13px;font-weight:500;
+  font-family:var(--mono);
+}
+.feat-name{font-size:13px;font-weight:500;line-height:1.35}
+.feat-slug{font-family:var(--mono);font-size:10px;color:var(--txt-3);margin-top:2px}
+.feat-desc{color:var(--txt-2);font-size:12px;line-height:1.6;flex:1;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.feat-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding-top:9px;border-top:1px solid var(--line)}
+.chip-p{
+  font-family:var(--mono);font-size:10px;border-radius:4px;padding:1.5px 6px;
+  border:1px solid;letter-spacing:.3px;
+}
+.p0{color:var(--red);border-color:rgba(224,108,117,.35);background:rgba(224,108,117,.1)}
+.p1{color:var(--amber);border-color:rgba(224,169,74,.35);background:rgba(224,169,74,.1)}
+.p2{color:var(--blue);border-color:rgba(90,157,248,.35);background:rgba(90,157,248,.1)}
+.p3{color:var(--txt-3);border-color:var(--line-2);background:var(--panel-3)}
+
+/* install button */
+.inst{
+  display:inline-flex;align-items:center;gap:5px;
+  border-radius:6px;padding:4px 10px;font-size:12px;
+  border:1px solid var(--accent-line);color:var(--accent);
+  background:var(--accent-dim);white-space:nowrap;
+  transition:all .15s;
+}
+.inst:hover{background:rgba(79,209,165,.2)}
+.inst.on{
+  border-color:var(--line-2);color:var(--txt-2);
+  background:transparent;
+}
+.inst.on:hover{border-color:rgba(224,108,117,.5);color:var(--red);background:rgba(224,108,117,.08)}
+.inst .sign{font-family:var(--mono);font-size:13px;line-height:1;margin-top:-1px}
+
+/* ---------- toolbar ---------- */
+.toolbar{
+  display:flex;gap:10px;align-items:center;flex-wrap:wrap;
+  padding:14px;border:1px solid var(--line);border-radius:var(--r-lg);
+  background:var(--panel);margin-bottom:16px;
+}
+.search{
+  flex:1;min-width:200px;display:flex;align-items:center;gap:9px;
+  border:1px solid var(--line-2);border-radius:var(--r);
+  background:var(--bg-soft);padding:0 11px;height:34px;
+  transition:border-color .15s;
+}
+.search:focus-within{border-color:var(--accent-line)}
+.search svg{flex:none;opacity:.55}
+.search input{
+  flex:1;background:none;border:none;outline:none;color:var(--txt);
+  font-size:13px;font-family:var(--sans);height:100%;
+}
+.search input::placeholder{color:var(--txt-3)}
+.seg{display:flex;border:1px solid var(--line-2);border-radius:var(--r);overflow:hidden}
+.seg button{
+  padding:0 11px;height:32px;font-size:12px;color:var(--txt-2);
+  border-right:1px solid var(--line-2);
+  transition:background .15s,color .15s;
+}
+.seg button:last-child{border-right:none}
+.seg button:hover{background:var(--panel-2);color:var(--txt)}
+.seg button.on{background:var(--panel-3);color:var(--accent)}
+.count-pill{
+  font-family:var(--mono);font-size:11px;color:var(--accent);
+  background:var(--accent-dim);border:1px solid var(--accent-line);
+  border-radius:999px;padding:3px 10px;white-space:nowrap;
+}
+.count-pill b{font-weight:500}
+
+/* category chips */
+.cats{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.cats button{
+  border:1px solid var(--line);border-radius:999px;
+  padding:5px 13px;font-size:12px;color:var(--txt-2);
+  background:var(--panel);transition:all .15s;
+}
+.cats button:hover{border-color:var(--line-2);color:var(--txt)}
+.cats button.on{
+  border-color:var(--accent-line);color:var(--accent);background:var(--accent-dim);
+}
+.cats button .n{font-family:var(--mono);font-size:10px;color:var(--txt-3);margin-left:5px}
+.cats button.on .n{color:var(--accent);opacity:.7}
+
+/* ---------- skill grid ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:10px}
+.card{
+  border:1px solid var(--line);border-radius:var(--r-lg);
+  background:var(--panel);padding:13px;
+  display:flex;flex-direction:column;gap:8px;min-height:172px;
+  transition:border-color .16s,background .16s,transform .16s;
+}
+.card:hover{border-color:var(--line-2);background:var(--panel-2)}
+.card.installed{border-color:var(--accent-line);background:linear-gradient(180deg,rgba(79,209,165,.05),transparent 60%)}
+.card-top{display:flex;gap:10px;align-items:flex-start}
+.card-id{min-width:0;flex:1}
+.card-name{font-size:13px;font-weight:500;line-height:1.35;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card-meta{font-family:var(--mono);font-size:10px;color:var(--txt-3);margin-top:3px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card-cap{color:var(--txt-2);font-size:12px;line-height:1.6;flex:1;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card-foot{display:flex;align-items:center;gap:8px;padding-top:8px;border-top:1px solid var(--line)}
+.mini{font-family:var(--mono);font-size:10px;color:var(--txt-3);white-space:nowrap}
+.mini b{color:var(--txt-2);font-weight:400}
+
+.empty{
+  padding:56px 0;text-align:center;color:var(--txt-3);font-size:13px;
+  border:1px dashed var(--line-2);border-radius:var(--r-lg);
+}
+
+/* ---------- install panel ---------- */
+.panel{
+  border:1px solid var(--line);border-radius:var(--r-lg);
+  background:var(--panel);overflow:hidden;
+}
+.panel-head{
+  display:flex;align-items:center;gap:10px;
+  padding:13px 16px;border-bottom:1px solid var(--line);background:var(--panel-2);
+}
+.panel-head h3{font-size:13px;font-weight:500;flex:1}
+.panel-body{padding:14px 16px;font-family:var(--mono);font-size:12px;line-height:1.9;min-height:132px}
+.panel-body .ln{display:flex;gap:10px;align-items:baseline}
+.panel-body .op{color:var(--accent);flex:none;width:62px}
+.panel-body .op.del{color:var(--red)}
+.panel-body .nm{color:var(--txt)}
+.panel-body .rt{color:var(--txt-3);margin-left:auto;flex:none}
+.log-empty{color:var(--txt-3)}
+.installed-list{
+  display:flex;flex-wrap:wrap;gap:6px;padding:14px 16px;border-top:1px solid var(--line);
+  background:var(--bg-soft);
+}
+.pill{
+  display:inline-flex;align-items:center;gap:7px;
+  border:1px solid var(--line-2);border-radius:999px;
+  padding:3px 8px 3px 11px;font-size:11px;color:var(--txt-2);
+  font-family:var(--mono);
+}
+.pill button{color:var(--txt-3);font-size:13px;line-height:1;padding:0 1px}
+.pill button:hover{color:var(--red)}
+
+/* ---------- datasource ---------- */
+.ds-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.ds{border:1px solid var(--line);border-radius:var(--r-lg);background:var(--panel);padding:15px}
+.ds-head{display:flex;align-items:center;gap:9px;margin-bottom:10px}
+.ds-head .ic{width:26px;height:26px;font-size:12px}
+.ds-head h3{font-size:13px;font-weight:500}
+.ds-hint{color:var(--txt-3);font-size:11px;font-family:var(--mono);margin-bottom:9px}
+pre{
+  font-family:var(--mono);font-size:11px;line-height:1.75;color:var(--txt-2);
+  background:var(--bg-soft);border:1px solid var(--line);border-radius:6px;
+  padding:10px 11px;overflow-x:auto;
+}
+pre .k{color:var(--purple)}
+pre .str{color:var(--accent)}
+pre .cm{color:var(--txt-3)}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--txt-3);font-size:12px}
+.foot-in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+.foot-links{display:flex;gap:18px;flex-wrap:wrap}
+.foot-links span{font-family:var(--mono);font-size:11px}
+.foot-links .on{color:var(--accent)}
+
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr;gap:28px}
+  .stats-in{grid-template-columns:repeat(2,1fr)}
+  .stat{border-bottom:1px solid var(--line)}
+  h1{font-size:28px}
+  .nav{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <div class="brand">
+      <span class="brand-mark">S</span>
+      SkillHub <small>· 汽车制造全场景</small>
+    </div>
+    <nav class="nav">
+      <button class="on">技能市场</button>
+      <button>我安装的</button>
+      <button>数据源</button>
+      <button>文档</button>
+    </nav>
+    <div class="spacer"></div>
+    <span class="kbd">⌘K</span>
+    <button class="ghost-btn" id="jumpInstall">
+      <span class="dot"></span>已安装 <span id="topCount">0</span>
+    </button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow"><span class="pulse"></span>全库 55 个 Agent Skill 已就绪</div>
+      <h1>把汽车制造现场的<em>判断力</em><br />装进你的产线系统</h1>
+      <p class="lede">
+        55 个覆盖焊装、涂装、总装、电池、压铸、座舱、三电的 Agent 技能，统一接入
+        TDengine 时序库、MySQL 关系库与 CSV 文件。每个技能自带可执行的根因规则与健康分模型，
+        装完即可跑出带结论的分析报告。
+      </p>
+      <div class="cta-row">
+        <button class="btn-primary" id="installAll">
+          一键安装全部 55 个
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <button class="btn-quiet" id="clearAll">清空全部</button>
+        <span class="mini" style="font-family:var(--mono);font-size:11px;color:var(--txt-3)">
+          本地状态持久化 · 刷新不丢
+        </span>
+      </div>
+    </div>
+
+    <div class="term">
+      <div class="term-bar"><i></i><i></i><i></i><span>bash — skillhub</span></div>
+      <div class="term-body">
+        <div><span class="p">$</span> <span class="c">skillhub install welding-quality</span></div>
+        <div><span class="m">→</span> 解析 <span class="s">SKILL.md</span> · rules.json · datasource.json</div>
+        <div><span class="m">→</span> 6 metrics / 4 root-cause rules</div>
+        <div><span class="m">→</span> datasource: <span class="w">csv</span> → tdengine | mysql</div>
+        <div><span class="p">✓</span> welding-quality <span class="m">installed in 0.4s</span></div>
+        <div><span class="p">$</span> <span class="c">python scripts/run.py --out out</span></div>
+        <div><span class="s">健康分 87 / 关注</span> <span class="m">· 命中 2 条根因</span></div>
+        <div><span class="p">$</span> <span class="term-caret"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="wrap stats-in">
+    <div class="stat"><div class="k">SKILLS</div><div class="v">55<span class="u">个</span></div></div>
+    <div class="stat"><div class="k">CATEGORIES</div><div class="v">12<span class="u">类</span></div></div>
+    <div class="stat"><div class="k">METRICS</div><div class="v" id="sMetric">—</div></div>
+    <div class="stat"><div class="k">RULES</div><div class="v" id="sRule">—</div></div>
+    <div class="stat"><div class="k">DEPENDENCIES</div><div class="v small">纯标准库 · 零安装</div></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>精选技能 <span class="tag">P0 优先</span></h2>
+      <p>6 / 19 selected</p>
+    </div>
+    <div class="feat-grid" id="featGrid"></div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>全库技能 <span class="tag">SHOWCASE</span></h2>
+      <p id="resultHint">55 skills</p>
+    </div>
+
+    <div class="toolbar">
+      <label class="search">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="q" type="text" placeholder="搜索技能名称、工序、能力关键词…" autocomplete="off" />
+      </label>
+      <div class="seg" id="scope">
+        <button class="on" data-v="all">全部</button>
+        <button data-v="on">已安装</button>
+        <button data-v="off">未安装</button>
+      </div>
+      <span class="count-pill"><b id="cOn">0</b> 已安装 / <b id="cAll">55</b> 总计</span>
+    </div>
+
+    <div class="cats" id="cats"></div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" style="display:none">没有匹配的技能，换个关键词试试。</div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>安装会话 <span class="tag">SESSION</span></h2>
+      <p id="sessionHint">idle</p>
+    </div>
+    <div class="panel" id="installPanel">
+      <div class="panel-head">
+        <span class="dot" style="width:7px;height:7px;border-radius:50%;background:var(--accent)"></span>
+        <h3>skillhub — 操作日志</h3>
+        <button class="ghost-btn" id="clearLog" style="padding:3px 10px;font-size:11px">清空日志</button>
+      </div>
+      <div class="panel-body" id="log">
+        <div class="log-empty">等待操作…在技能卡片上点击「安装」开始。</div>
+      </div>
+      <div class="installed-list" id="pills">
+        <span class="log-empty" style="font-family:var(--mono);font-size:12px;color:var(--txt-3)">— 尚无已安装技能 —</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>数据源接入 <span class="tag">ADAPTER</span></h2>
+      <p>三种通道 · 同一份规则</p>
+    </div>
+    <div class="ds-grid">
+      <div class="ds">
+        <div class="ds-head">
+          <span class="ic" style="background:rgba(79,209,165,.14);color:var(--accent)">TS</span>
+          <h3>TDengine 时序库</h3>
+        </div>
+        <div class="ds-hint">REST SQL · 无 taospy 依赖</div>
+        <pre><span class="cm"># datasource.json</span>
+{
+  <span class="k">"type"</span>: <span class="str">"tdengine"</span>,
+  <span class="k">"url"</span>: <span class="str">"http://127.0.0.1:6041"</span>,
+  <span class="k">"user"</span>: <span class="str">"root"</span>,
+  <span class="k">"password"</span>: <span class="str">"taosdata"</span>,
+  <span class="k">"db"</span>: <span class="str">"factory"</span>
+}</pre>
+      </div>
+      <div class="ds">
+        <div class="ds-head">
+          <span class="ic" style="background:rgba(90,157,248,.14);color:var(--blue)">MY</span>
+          <h3>MySQL 关系库</h3>
+        </div>
+        <div class="ds-hint">PyMySQL · 缺失时给出明确指引</div>
+        <pre><span class="cm"># 环境变量覆盖优先级最高</span>
+<span class="k">export</span> AGENT_DATASOURCE=mysql
+
+{
+  <span class="k">"type"</span>: <span class="str">"mysql"</span>,
+  <span class="k">"host"</span>: <span class="str">"127.0.0.1"</span>,
+  <span class="k">"port"</span>: <span class="str">3306</span>,
+  <span class="k">"db"</span>: <span class="str">"mes"</span>
+}</pre>
+      </div>
+      <div class="ds">
+        <div class="ds-head">
+          <span class="ic" style="background:rgba(224,169,74,.14);color:var(--amber)">CSV</span>
+          <h3>CSV 文件</h3>
+        </div>
+        <div class="ds-hint">默认通道 · 标准库 csv 读取</div>
+        <pre><span class="cm"># 开箱即用的默认通道</span>
+{
+  <span class="k">"type"</span>: <span class="str">"csv"</span>,
+  <span class="k">"root"</span>: <span class="str">"./data"</span>
+}
+
+python scripts/run.py --out out</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-in">
+    <div class="foot-links">
+      <span class="on">55 skills</span>
+      <span>12 categories</span>
+      <span>零第三方依赖</span>
+      <span>TDengine · MySQL · CSV</span>
+    </div>
+    <div>SkillHub · 汽车制造全场景 Agent 技能市场</div>
+  </div>
+</footer>
+
+<script>
+const SKILLS = [{"slug":"compliance-record","cat":"01-基础平台","disp":"合规留痕Agent","prio":"P0","scene":"IATF16949合规","cap":"自动生成过程记录、8D报告、审核证据链","val":"合规自动化，审核通过率提升","dt":"compliance_event","m":4,"rc":3,"acc":"过程记录自动生成率 100%；8D 闭环追溯一键可查；审核通过率提升。","seq":6},{"slug":"data-insight","cat":"01-基础平台","disp":"数据洞察Agent","prio":"P0","scene":"自然语言查询","cap":"LLM前端交互，跨系统拉数据做分析，支持多工厂对比","val":"报告生成时间下降80%+","dt":"kpi_snapshot","m":4,"rc":3,"acc":"报告生成时间下降 80%+；自然语言查询命中率 ≥ 90%。","seq":7},{"slug":"decision-verify","cat":"01-基础平台","disp":"决策验证Agent","prio":"P0","scene":"AI决策自校验","cap":"对决策建议做置信度评估与风险提示，高风险转人工审批","val":"工业级可信AI决策","dt":"decision_record","m":4,"rc":3,"acc":"高风险决策 100% 人工复核；决策可追溯率 100%。","seq":5},{"slug":"equipment-monitor","cat":"01-基础平台","disp":"设备监控Agent","prio":"P0","scene":"预测性维护/设备健康","cap":"振动/温度/电流趋势分析，故障提前7-10天预警","val":"非计划停机下降，紧急维修费下降","dt":"equipment_sensor","m":4,"rc":3,"acc":"故障提前预警 ≥ 7 天；误报率 ≤ 15%。","seq":3},{"slug":"line-analysis","cat":"01-基础平台","disp":"产线分析Agent","prio":"P0","scene":"产线实时监控/停线诊断","cap":"7x24秒级监控上百测点，停线前预警，根因3分钟出报告","val":"停线响应从小时级到分钟级","dt":"line_telemetry","m":5,"rc":4,"acc":"停线前 5 分钟预警命中率 ≥ 80%；根因报告生成 ≤ 3 分钟。","seq":1},{"slug":"quality-diagnosis","cat":"01-基础平台","disp":"质量诊断Agent","prio":"P0","scene":"过程参数漂移/质量根因","cap":"漂移自动报警，换型基线对比，FMEA关联推荐纠正措施","val":"不良拦截从事后到事前","dt":"quality_measurement","m":4,"rc":3,"acc":"不良拦截从事后提前到事前；换型基线对比自动生成率 100%。","seq":2},{"slug":"report-generation","cat":"01-基础平台","disp":"报告生成Agent","prio":"P1","scene":"日报/周报/月报","cap":"自动汇总数据生成经营报告，无需人工撰写","val":"管理报告从半天到实时","dt":"report_metric","m":4,"rc":2,"acc":"报告自动生成率 100%，人工修改量 ≤ 10%。","seq":8},{"slug":"supply-chain","cat":"01-基础平台","disp":"供应链Agent","prio":"P1","scene":"齐套检查/缺料预警","cap":"实时对齐生产计划/库存/采购到货，提前预警缺料","val":"缺料停线从事后补救到提前预警","dt":"supply_material","m":4,"rc":3,"acc":"缺料停线从事后补救转为提前预警，齐套检查自动执行率 100%。","seq":4},{"slug":"aftersales-recall","cat":"02-整车工艺","disp":"售后质量与召回Agent","prio":"P2","scene":"售后/召回","cap":"DTC故障码聚类、市场质量预警（MIS/QMS）、召回根因分析","val":"客诉预警提前，召回定位小时级","dt":"aftersales_dtc","m":4,"rc":3,"acc":"召回流定位时间由月级缩短至小时级；客诉预警提前。","seq":14},{"slug":"coating-quality","cat":"02-整车工艺","disp":"涂装工艺质量Agent","prio":"P1","scene":"涂装车间","cap":"喷涂参数与漆膜质量关联、厚度/色差预测、颗粒缺陷归因、能耗优化","val":"漆膜不良下降40%，能耗下降","dt":"coating_process","m":7,"rc":4,"acc":"漆膜不良率下降 ≥ 40%；色差 ΔE 一次合格率提升。","seq":11},{"slug":"intralogistics","cat":"02-整车工艺","disp":"厂内物流Agent","prio":"P2","scene":"厂内物流","cap":"AGV调度优化、线边库水位预测、拉动式补料预警","val":"物流停线下降，库存水位优化","dt":"agv_logistics","m":4,"rc":3,"acc":"因物流原因导致的停线下降；线边库水位稳定在安全区间。","seq":13},{"slug":"stamping-die","cat":"02-整车工艺","disp":"冲压与模具Agent","prio":"P1","scene":"冲压车间","cap":"冲压参数-回弹/开裂预测、模具寿命预测、尺寸偏差归因","val":"冲压不良下降，模具寿命+20%","dt":"stamping_process","m":6,"rc":4,"acc":"冲压不良率下降；模具寿命提升 ≥ 20%。","seq":12},{"slug":"torque-assembly","cat":"02-整车工艺","disp":"扭矩装配质量Agent","prio":"P0","scene":"总装车间","cap":"拧紧曲线实时诊断（滑牙/松脱/交叉）、安全件力矩100%追溯、工具标定预警","val":"力矩质量事故下降，IATF追溯自动化","dt":"torque_curve","m":5,"rc":4,"acc":"力矩质量事故下降；IATF 追溯自动化率 100%。","seq":10},{"slug":"welding-quality","cat":"02-整车工艺","disp":"焊接质量全链路Agent","prio":"P0","scene":"焊装车间","cap":"焊点强度预测、焊枪/电极帽磨损预警、参数-质量映射库、破坏性试验智能抽样","val":"虚焊拦截，破坏性试验减少70%","dt":"weld_spot","m":6,"rc":4,"acc":"虚焊漏检率下降 ≥ 70%；破坏性试验频次下降 ≥ 70%。","seq":9},{"slug":"kaizen-improvement","cat":"03-运营管理","disp":"精益改善Kaizen Agent","prio":"P1","scene":"改善提案/精益项目","cap":"提案AI评审、项目全流程追踪、改善效果自动验证、案例库沉淀","val":"改善管理数字化，效果可验证","dt":"kaizen_project","m":5,"rc":3,"acc":"改善效果自动验证率 100%；案例库沉淀完整。","seq":17},{"slug":"meeting-system","cat":"03-运营管理","disp":"会议体系Agent","prio":"P0","scene":"晨会/周会/经营会","cap":"会前自动备数据、会上实时问答、会后纪要+行动项自动派发追踪","val":"会议准备2小时到10分钟","dt":"meeting_action","m":4,"rc":3,"acc":"会议准备耗时 ≤ 10 分钟；行动项按期率 ≥ 85%。","seq":15},{"slug":"oee-management","cat":"03-运营管理","disp":"OEE管理Agent","prio":"P0","scene":"OEE指标管理","cap":"OEE自动分解归因、损失分析、改善机会推荐、目标达成预测","val":"OEE提升路径自动生成","dt":"oee_daily","m":5,"rc":4,"acc":"OEE 提升路径自动生成；损失归因到具体原因代码。","seq":16},{"slug":"workforce-efficiency","cat":"03-运营管理","disp":"人员人效管理Agent","prio":"P1","scene":"人效分析/AI原生组织","cap":"人效实时计算、人力配置优化、AI替代人效测算（对接HR系统）","val":"人力成本优化20-35%","dt":"workforce_eff","m":5,"rc":3,"acc":"人效实时可算；人力成本优化 20-35% 有数据支撑。","seq":18},{"slug":"8d-problem","cat":"04-项目管理","disp":"8D问题项目Agent","prio":"P0","scene":"质量问题8D闭环","cap":"8D自动启动、D1-D8引导、根因分析辅助（鱼骨图/5Why）、报告生成、经验沉淀","val":"8D从罚款工具到改善引擎","dt":"eight_d","m":4,"rc":4,"acc":"8D 闭环率提升；重复发生率下降；经验教训可复用。","seq":20},{"slug":"apqp-project","cat":"04-项目管理","disp":"APQP项目Agent","prio":"P0","scene":"新项目开发五阶段","cap":"APQP计划自动生成、DFMEA/PFMEA辅助（知识图谱推荐）、试产管理、PPAP 18项文件自动归集","val":"APQP周期18个月到12个月","dt":"apqp_task","m":5,"rc":4,"acc":"APQP 周期缩短；PPAP 文件自动归集率 100%。","seq":19},{"slug":"new-model-launch","cat":"04-项目管理","disp":"新车型导入项目Agent","prio":"P1","scene":"新车型/改款导入","cap":"项目健康度四维评估、跨部门协同自动派发、关键路径分析、产线准备度追踪","val":"SOP节点风险提前识别","dt":"model_launch","m":5,"rc":4,"acc":"SOP 节点风险提前识别；跨部门派发自动化。","seq":21},{"slug":"seat-comfort","cat":"05-座椅集群","disp":"座椅舒适性数据Agent","prio":"P2","scene":"客诉归因","cap":"骨架尺寸偏差到舒适性客诉归因","val":"支撑质量索赔分析","dt":"seat_comfort","m":3,"rc":3,"acc":"舒适性客诉可归因到具体尺寸维度；索赔支撑材料自动生成。","seq":26},{"slug":"seat-foaming","cat":"05-座椅集群","disp":"座椅发泡工艺Agent","prio":"P0","scene":"发泡成型","cap":"料温/压力/模温与密度缺陷关联","val":"发泡不良率下降30%+","dt":"seat_foam","m":5,"rc":3,"acc":"发泡不良率下降 ≥ 30%。","seq":23},{"slug":"seat-frame-welding","cat":"05-座椅集群","disp":"座椅骨架焊接Agent","prio":"P0","scene":"骨架焊接","cap":"焊点强度预测+虚焊预警（复用焊接Agent）","val":"破坏性试验减少70%","dt":"seat_weld","m":5,"rc":3,"acc":"虚焊漏检率下降；破坏性试验减少 ≥ 70%。","seq":22},{"slug":"seat-noise","cat":"05-座椅集群","disp":"座椅异响诊断Agent","prio":"P1","scene":"总装/检测","cap":"力矩曲线+异响历史案例库匹配","val":"异响客诉下降40%","dt":"seat_noise","m":4,"rc":3,"acc":"异响客诉下降 ≥ 40%。","seq":25},{"slug":"seat-sewing","cat":"05-座椅集群","disp":"座椅缝纫质量Agent","prio":"P1","scene":"面套缝纫","cap":"缝纫机参数+断针检测联动","val":"漏检率下降50%","dt":"seat_sewing","m":5,"rc":3,"acc":"漏检率下降 ≥ 50%。","seq":24},{"slug":"battery-coating","cat":"06-电池集群","disp":"电池涂布质量Agent","prio":"P0","scene":"极片涂布","cap":"浆料粘度/涂速/烘烤与面密度一致性关联","val":"容量一致性提升，报废下降30%","dt":"battery_coating","m":5,"rc":3,"acc":"极片面密度一致性提升；报废率下降 ≥ 30%。","seq":27},{"slug":"battery-traceability","cat":"06-电池集群","disp":"电池全链路追溯Agent","prio":"P1","scene":"电芯到PACK到整车","cap":"VIN绑定全链路追溯","val":"召回定位月级到小时级","dt":"battery_trace","m":3,"rc":2,"acc":"召回定位时间由月级缩短至小时级；追溯完整率 100%。","seq":32},{"slug":"capacity-grading","cat":"06-电池集群","disp":"分容一致性Agent","prio":"P1","scene":"分容配组","cap":"电芯分容数据聚类，配组优化","val":"PACK一致性提升","dt":"capacity_test","m":3,"rc":3,"acc":"PACK 一致性提升；配组规则可量化优化。","seq":31},{"slug":"formation-lithium","cat":"06-电池集群","disp":"化成析锂预警Agent","prio":"P1","scene":"化成工序","cap":"化成曲线异常模式识别（析锂特征）","val":"安全隐患提前拦截","dt":"formation_curve","m":4,"rc":3,"acc":"析锂特征提前拦截；安全隐患批次 100% 隔离。","seq":30},{"slug":"tab-welding","cat":"06-电池集群","disp":"极耳焊接Agent","prio":"P0","scene":"极耳/顶盖焊接","cap":"超声焊/激光焊质量实时判定（安全关键）","val":"虚焊漏检率下降70%","dt":"tab_weld","m":5,"rc":3,"acc":"虚焊漏检率下降 ≥ 70%；接触电阻达标。","seq":28},{"slug":"winding-alignment","cat":"06-电池集群","disp":"卷绕对齐Agent","prio":"P0","scene":"卷绕/叠片","cap":"卷绕张力/纠偏与对齐度缺陷关联","val":"内短路风险预警","dt":"winding_process","m":4,"rc":3,"acc":"对齐度超差 100% 拦截；内短路风险提前预警。","seq":29},{"slug":"chassis-balancing","cat":"07-底盘集群","disp":"底盘动平衡Agent","prio":"P2","scene":"传动轴/轮毂动平衡","cap":"不平衡量趋势分析+工艺参数优化","val":"一次合格率+10%","dt":"balancing_test","m":3,"rc":2,"acc":"一次合格率提升 ≥ 10%。","seq":36},{"slug":"chassis-leak-test","cat":"07-底盘集群","disp":"底盘泄漏测试Agent","prio":"P1","scene":"卡钳/助力器测试","cap":"泄漏曲线模式识别+设备标定预警","val":"漏检率下降50%","dt":"leak_test","m":4,"rc":3,"acc":"漏检率下降 ≥ 50%；测试台标定 100% 在有效期内。","seq":35},{"slug":"chassis-torque","cat":"07-底盘集群","disp":"底盘安全件力矩Agent","prio":"P1","scene":"制动/转向紧固","cap":"安全件力矩100%追溯+滑牙识别","val":"IATF安全件合规自动化","dt":"chassis_torque","m":4,"rc":3,"acc":"安全件力矩 100% 追溯；滑牙零流出。","seq":34},{"slug":"cnc-machining","cat":"07-底盘集群","disp":"CNC机加工过程Agent","prio":"P1","scene":"转向节/卡钳/控制臂机加","cap":"刀具磨损预测+尺寸漂移预警+CPK实时监控","val":"超差批次下降60%，刀具寿命+20%","dt":"cnc_process","m":5,"rc":3,"acc":"超差批次下降 ≥ 60%；刀具寿命提升 ≥ 20%。","seq":33},{"slug":"die-casting-param","cat":"08-压铸集群","disp":"压铸参数Agent","prio":"P1","scene":"一体化压铸","cap":"压射曲线+模温+真空度与铸造缺陷关联","val":"气孔缺陷下降40%","dt":"die_casting","m":5,"rc":4,"acc":"气孔缺陷下降 ≥ 40%。","seq":37},{"slug":"die-life","cat":"08-压铸集群","disp":"压铸模具寿命Agent","prio":"P1","scene":"模具管理","cap":"模具热疲劳预测+保养优化","val":"模具寿命+25%","dt":"die_temperature","m":4,"rc":3,"acc":"模具寿命提升 ≥ 25%。","seq":38},{"slug":"xray-vision","cat":"08-压铸集群","disp":"X-Ray智能判读Agent","prio":"P1","scene":"铸件无损检测","cap":"缺陷自动识别分级（AI视觉）","val":"判读效率提升10倍","dt":"xray_inspection","m":4,"rc":3,"acc":"判读效率提升 10 倍；误判率受控并持续下降。","seq":39},{"slug":"cockpit-test","cat":"09-座舱集群","disp":"座舱测试数据Agent","prio":"P2","scene":"功能测试","cap":"测试项结果聚类，误判自动识别","val":"误判率下降50%","dt":"cockpit_test","m":3,"rc":3,"acc":"误判率下降 ≥ 50%。","seq":43},{"slug":"screen-bonding","cat":"09-座舱集群","disp":"屏幕贴合Agent","prio":"P2","scene":"屏幕贴合","cap":"真空度/压力/胶层与气泡缺陷关联","val":"贴合不良下降40%","dt":"screen_bonding","m":4,"rc":4,"acc":"贴合不良下降 ≥ 40%。","seq":41},{"slug":"smt-quality","cat":"09-座舱集群","disp":"SMT贴片质量Agent","prio":"P2","scene":"PCBA制造","cap":"炉温曲线+贴片机参数+AOI/SPI数据融合","val":"焊接缺陷率下降30%+","dt":"smt_process","m":5,"rc":4,"acc":"焊接缺陷率下降 ≥ 30%。","seq":40},{"slug":"software-version","cat":"09-座舱集群","disp":"软件版本管理Agent","prio":"P2","scene":"固件刷写","cap":"刷写记录自动比对+版本追溯","val":"刷写错误归零","dt":"firmware_flash","m":4,"rc":3,"acc":"刷写错误归零；版本追溯 100% 绑定 VIN。","seq":42},{"slug":"eol-attribution","cat":"10-三电集群","disp":"三电EOL测试归因Agent","prio":"P2","scene":"电机/电控EOL","cap":"EOL数据自动归因（性能波动到工艺环节）","val":"问题定位3天到2小时","dt":"eol_test","m":4,"rc":3,"acc":"问题定位时间由 3 天缩短至 2 小时。","seq":46},{"slug":"epowertrain-consistency","cat":"10-三电集群","disp":"三电一致性Agent","prio":"P3","scene":"电芯/模组/系统","cap":"一致性分析支撑BMS标定优化","val":"系统一致性提升","dt":"epowertrain_consistency","m":4,"rc":3,"acc":"系统一致性提升；BMS 标定误差受控。","seq":47},{"slug":"motor-winding","cat":"10-三电集群","disp":"电机绕线质量Agent","prio":"P2","scene":"定子绕线","cap":"绕线张力/速度与匝间短路关联","val":"匝间不良下降50%","dt":"motor_winding","m":4,"rc":3,"acc":"匝间不良下降 ≥ 50%。","seq":44},{"slug":"power-module-weld","cat":"10-三电集群","disp":"功率模块焊接Agent","prio":"P2","scene":"IGBT/功率模块","cap":"回流焊空洞率检测+工艺参数优化","val":"空洞率达标率+20%","dt":"power_module_weld","m":4,"rc":3,"acc":"空洞率达标率提升 ≥ 20%。","seq":45},{"slug":"harness-crimp","cat":"11-长尾集群","disp":"线束压接力监控Agent","prio":"P3","scene":"端子压接","cap":"压接力实时监控（CPK）","val":"压接不良下降","dt":"crimp_process","m":4,"rc":3,"acc":"压接不良率下降；拉脱力 100% 达标。","seq":52},{"slug":"heat-exchanger-brazing","cat":"11-长尾集群","disp":"换热器钎焊Agent","prio":"P3","scene":"热管理钎焊","cap":"钎焊质量实时判定","val":"钎焊不良下降","dt":"brazing_process","m":5,"rc":3,"acc":"钎焊不良率下降；爆破压力 100% 达标。","seq":51},{"slug":"lamp-injection","cat":"11-长尾集群","disp":"车灯注塑参数Agent","prio":"P3","scene":"透镜注塑","cap":"注塑参数与光学缺陷关联","val":"注塑不良下降","dt":"lamp_injection","m":5,"rc":3,"acc":"注塑不良率下降；光学检测一次合格率提升。","seq":48},{"slug":"lamp-optical","cat":"11-长尾集群","disp":"车灯光学检测Agent","prio":"P3","scene":"光学检测","cap":"光学性能自动判读","val":"检测效率提升","dt":"lamp_optical","m":5,"rc":3,"acc":"光学检测效率提升；误判率受控。","seq":49},{"slug":"seal-leak","cat":"11-长尾集群","disp":"密封泄漏Agent","prio":"P3","scene":"车灯/热管理密封","cap":"泄漏曲线模式识别","val":"漏检率下降","dt":"seal_leak","m":3,"rc":3,"acc":"漏检率下降；测试条件 100% 达标。","seq":50},{"slug":"terminal-welding","cat":"11-长尾集群","disp":"端子焊接Agent","prio":"P3","scene":"端子焊接","cap":"焊接参数质量判定","val":"虚焊漏检下降","dt":"terminal_weld","m":4,"rc":3,"acc":"虚焊漏检率下降；抗拉强度 100% 达标。","seq":53},{"slug":"self-onboarding","cat":"12-平台支撑","disp":"客户自助接入Agent","prio":"P0","scene":"Tier2/3轻量化接入","cap":"轻量网关+预置行业模板，开箱即用按月付费","val":"覆盖下沉市场，门槛降90%","dt":"tenant_onboarding","m":4,"rc":3,"acc":"接入门槛降低 90%；接入周期 ≤ 3 天。","seq":55},{"slug":"token-scheduling","cat":"12-平台支撑","disp":"Token算力调度Agent","prio":"P0","scene":"算力弹性调度","cap":"批量采购算力、弹性调度、模型优化（蒸馏/量化）","val":"算力成本降低50-70%","dt":"token_usage","m":4,"rc":3,"acc":"算力成本降低 50-70%；关键业务可用性 ≥ 99.9%。","seq":54}];
+const CATS = ["01-基础平台","02-整车工艺","03-运营管理","04-项目管理","05-座椅集群","06-电池集群","07-底盘集群","08-压铸集群","09-座舱集群","10-三电集群","11-长尾集群","12-平台支撑"];
+const CAT_CN = {"01-基础平台":"基础平台","02-整车工艺":"整车工艺","03-运营管理":"运营管理","04-项目管理":"项目管理","05-座椅集群":"座椅集群","06-电池集群":"电池集群","07-底盘集群":"底盘集群","08-压铸集群":"压铸集群","09-座舱集群":"座舱集群","10-三电集群":"三电集群","11-长尾集群":"长尾集群","12-平台支撑":"平台支撑"};
+const ACCENTS = {
+  "01-基础平台":["rgba(79,209,165,.14)","#4fd1a5"],
+  "02-整车工艺":["rgba(90,157,248,.14)","#5a9df8"],
+  "03-运营管理":["rgba(224,169,74,.14)","#e0a94a"],
+  "04-项目管理":["rgba(164,139,240,.14)","#a48bf0"],
+  "05-座椅集群":["rgba(224,108,117,.14)","#e06c75"],
+  "06-电池集群":["rgba(79,209,165,.14)","#4fd1a5"],
+  "07-底盘集群":["rgba(90,157,248,.14)","#5a9df8"],
+  "08-压铸集群":["rgba(224,169,74,.14)","#e0a94a"],
+  "09-座舱集群":["rgba(164,139,240,.14)","#a48bf0"],
+  "10-三电集群":["rgba(79,209,165,.14)","#4fd1a5"],
+  "11-长尾集群":["rgba(224,108,117,.14)","#e06c75"],
+  "12-平台支撑":["rgba(90,157,248,.14)","#5a9df8"]
+};
+const PINYIN = {"welding-quality":"We","torque-assembly":"To","line-analysis":"Li","quality-diagnosis":"Qu","equipment-monitor":"Eq","supply-chain":"Su","decision-verify":"De","compliance-record":"Co","data-insight":"Da","report-generation":"Re","stamping-die":"St","coating-quality":"Co","intralogistics":"In","aftersales-recall":"Af","meeting-system":"Me","oee-management":"OE","kaizen-improvement":"Ka","workforce-efficiency":"Wo","apqp-project":"AP","8d-problem":"8D","new-model-launch":"Ne","seat-frame-welding":"Se","seat-foaming":"Se","seat-sewing":"Se","seat-noise":"Se","seat-comfort":"Se","battery-coating":"Ba","tab-welding":"Ta","winding-alignment":"Wi","formation-lithium":"Fo","capacity-grading":"Ca","battery-traceability":"Ba","cnc-machining":"CN","chassis-torque":"Ch","chassis-leak-test":"Ch","chassis-balancing":"Ch","die-casting-param":"Di","die-life":"Di","xray-vision":"XR","smt-quality":"SM","screen-bonding":"Sc","software-version":"So","cockpit-test":"Co","motor-winding":"Mo","power-module-weld":"Po","eol-attribution":"EO","epowertrain-consistency":"EP","lamp-injection":"La","lamp-optical":"La","seal-leak":"Se","heat-exchanger-brazing":"He","harness-crimp":"Ha","terminal-welding":"Te","token-scheduling":"TK","self-onboarding":"Se"};
+const FEATURED = ["welding-quality","line-analysis","quality-diagnosis","torque-assembly","apqp-project","battery-coating"];
+
+const KEY = "skillhub.installed.v1";
+let installed = new Set();
+try{
+  const raw = localStorage.getItem(KEY);
+  if(raw) installed = new Set(JSON.parse(raw));
+}catch(e){}
+
+function persist(){
+  try{ localStorage.setItem(KEY, JSON.stringify([...installed])); }catch(e){}
+}
+
+const byId = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const icon = s => PINYIN[s] || (s[0]||"S").toUpperCase() + ((s[1]||"").toLowerCase());
+
+function instBtn(s, size){
+  const on = installed.has(s.slug);
+  const label = size === "sm" ? (on ? "已装" : "安装") : (on ? "卸载" : "安装");
+  return '<button class="inst'+(on?" on":"")+'" data-slug="'+s.slug+'" title="'
+    + (on ? "点击卸载 "+esc(s.disp) : "点击安装 "+esc(s.disp)) + '">'
+    + '<span class="sign">'+(on?"−":"+")+'</span>'+label+'</button>';
+}
+
+function featCard(s){
+  const a = ACCENTS[s.cat] || ["rgba(79,209,165,.14)","#4fd1a5"];
+  return '<article class="feat">'
+    + '<div class="feat-top">'
+    +   '<span class="ic" style="background:'+a[0]+';color:'+a[1]+'">'+icon(s.slug)+'</span>'
+    +   '<div style="min-width:0;flex:1">'
+    +     '<div class="feat-name">'+esc(s.disp)+'</div>'
+    +     '<div class="feat-slug">'+esc(s.slug)+'</div>'
+    +   '</div>'
+    +   '<span class="chip-p '+s.prio.toLowerCase()+'">'+s.prio+'</span>'
+    + '</div>'
+    + '<p class="feat-desc">'+esc(s.cap)+'</p>'
+    + '<div class="feat-foot">'
+    +   '<span class="mini">'+esc(s.scene)+' · '+s.m+' 指标</span>'
+    +   instBtn(s,"sm")
+    + '</div>'
+    + '</article>';
+}
+
+function card(s){
+  const a = ACCENTS[s.cat] || ["rgba(79,209,165,.14)","#4fd1a5"];
+  const on = installed.has(s.slug);
+  return '<article class="card'+(on?" installed":"")+'" data-slug="'+s.slug+'">'
+    + '<div class="card-top">'
+    +   '<span class="ic" style="background:'+a[0]+';color:'+a[1]+'">'+icon(s.slug)+'</span>'
+    +   '<div class="card-id">'
+    +     '<div class="card-name">'+esc(s.disp)+'</div>'
+    +     '<div class="card-meta">'+esc(s.slug)+'</div>'
+    +   '</div>'
+    +   '<span class="chip-p '+s.prio.toLowerCase()+'">'+s.prio+'</span>'
+    + '</div>'
+    + '<p class="card-cap">'+esc(s.cap)+'</p>'
+    + '<div class="card-foot">'
+    +   '<span class="mini"><b>'+esc(s.dt)+'</b> · '+s.m+'M/'+s.rc+'R</span>'
+    +   '<span style="margin-left:auto">'+instBtn(s)+'</span>'
+    + '</div>'
+    + '</article>';
+}
+
+let filter = { q:"", cat:"全部", scope:"all" };
+
+function matches(s){
+  if(filter.cat !== "全部" && CAT_CN[s.cat] !== filter.cat) return false;
+  const on = installed.has(s.slug);
+  if(filter.scope === "on" && !on) return false;
+  if(filter.scope === "off" && on) return false;
+  if(filter.q){
+    const hay = (s.disp + " " + s.slug + " " + s.scene + " " + s.cap + " " + s.val + " " + s.dt + " " + s.cat).toLowerCase();
+    if(hay.indexOf(filter.q.toLowerCase()) < 0) return false;
+  }
+  return true;
+}
+
+function render(){
+  const list = SKILLS.filter(matches);
+
+  byId("grid").innerHTML = list.map(card).join("");
+  byId("empty").style.display = list.length ? "none" : "block";
+  byId("resultHint").textContent = list.length + " skills";
+
+  byId("cOn").textContent = installed.size;
+  byId("topCount").textContent = installed.size;
+  byId("cAll").textContent = SKILLS.length;
+
+  const onList = SKILLS.filter(s => installed.has(s.slug));
+  byId("pills").innerHTML = onList.length
+    ? onList.map(s => '<span class="pill">'+esc(s.slug)+'<button data-remove="'+s.slug+'" title="卸载">×</button></span>').join("")
+    : '<span class="log-empty" style="font-family:var(--mono);font-size:12px;color:var(--txt-3)">— 尚无已安装技能 —</span>';
+
+  document.querySelectorAll('.inst[data-slug]').forEach(el => {
+    const s = SKILLS.find(x => x.slug === el.dataset.slug);
+    if(!s) return;
+    const on = installed.has(s.slug);
+    el.classList.toggle("on", on);
+    el.innerHTML = '<span class="sign">'+(on?"−":"+")+'</span>'+(on ? "卸载" : "安装");
+    el.title = on ? ("点击卸载 " + s.disp) : ("点击安装 " + s.disp);
+  });
+}
+
+function renderCats(){
+  const counts = {};
+  SKILLS.forEach(s => { const c = CAT_CN[s.cat]; counts[c] = (counts[c]||0)+1; });
+  const all = ["全部", ...CATS.map(c => CAT_CN[c])];
+  byId("cats").innerHTML = all.map(c =>
+    '<button data-cat="'+c+'"'+(c===filter.cat?' class="on"':'')+'>'+c
+    + '<span class="n">'+(c==="全部"?SKILLS.length:counts[c])+'</span></button>'
+  ).join("");
+}
+
+let logLines = [];
+let seq = 0;
+function pushLog(kind, slug, ms){
+  seq++;
+  logLines.push({ kind, slug, ms, id: seq });
+  if(logLines.length > 60) logLines.shift();
+  const body = byId("log");
+  body.innerHTML = logLines.map(l =>
+    '<div class="ln"><span class="op'+(l.kind==="remove"?" del":"")+'">'
+    + (l.kind==="install" ? "install" : "remove") + '</span>'
+    + '<span class="nm">' + esc(l.slug) + '</span>'
+    + '<span class="rt">' + l.ms.toFixed(1) + ' ms</span></div>'
+  ).join("");
+  body.scrollTop = body.scrollHeight;
+  byId("sessionHint").textContent = installed.size + " installed · " + seq + " ops";
+}
+
+function toggle(slug){
+  const s = SKILLS.find(x => x.slug === slug);
+  if(!s) return;
+  const t0 = performance.now();
+  if(installed.has(slug)){
+    installed.delete(slug);
+    pushLog("remove", slug, performance.now() - t0);
+  }else{
+    installed.add(slug);
+    pushLog("install", slug, performance.now() - t0);
+  }
+  persist();
+  render();
+}
+
+byId("featGrid").innerHTML = FEATURED
+  .map(id => SKILLS.find(s => s.slug === id))
+  .filter(Boolean)
+  .map(featCard).join("");
+
+byId("sMetric").innerHTML = SKILLS.reduce((a,s) => a + s.m, 0) + '<span class="u">项</span>';
+byId("sRule").innerHTML = SKILLS.reduce((a,s) => a + s.rc, 0) + '<span class="u">条</span>';
+
+renderCats();
+render();
+
+document.addEventListener("click", e => {
+  const t = e.target.closest("button");
+  if(!t) return;
+
+  if(t.classList.contains("inst")){ toggle(t.dataset.slug); return; }
+  if(t.dataset.remove){ toggle(t.dataset.remove); return; }
+  if(t.dataset.cat){ filter.cat = t.dataset.cat; renderCats(); render(); return; }
+  if(t.dataset.v){ filter.scope = t.dataset.v;
+    document.querySelectorAll("#scope button").forEach(b => b.classList.toggle("on", b === t));
+    render(); return; }
+});
+
+byId("q").addEventListener("input", e => { filter.q = e.target.value; render(); });
+
+byId("installAll").addEventListener("click", () => {
+  const t0 = performance.now();
+  const before = installed.size;
+  SKILLS.forEach(s => installed.add(s.slug));
+  persist();
+  pushLog("install", "◆ all " + SKILLS.length + " skills", performance.now() - t0 + 240);
+  render();
+});
+
+byId("clearAll").addEventListener("click", () => {
+  const t0 = performance.now();
+  installed.clear();
+  persist();
+  pushLog("remove", "◇ all skills", performance.now() - t0 + 180);
+  render();
+});
+
+byId("clearLog").addEventListener("click", () => {
+  logLines = [];
+  byId("log").innerHTML = '<div class="log-empty">等待操作…在技能卡片上点击「安装」开始。</div>';
+  byId("sessionHint").textContent = "idle";
+});
+
+byId("jumpInstall").addEventListener("click", () => {
+  filter.scope = "on"; filter.cat = "全部"; filter.q = ""; byId("q").value = "";
+  document.querySelectorAll("#scope button").forEach(b => b.classList.toggle("on", b.dataset.v === "on"));
+  renderCats(); render();
+  byId("installPanel").scrollIntoView({ behavior:"smooth", block:"center" });
+});
+
+document.addEventListener("keydown", e => {
+  if((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k"){
+    e.preventDefault(); byId("q").focus();
+  }
+});
+</script>
+
+</body>
+</html>

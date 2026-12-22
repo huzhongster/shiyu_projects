@@ -1,0 +1,96 @@
+{
+  "agent": "压铸模具寿命Agent",
+  "slug": "die-life",
+  "category": "08-压铸集群",
+  "priority": "P1",
+  "table": "die_temperature",
+  "metrics": [
+    {
+      "col": "die_temp",
+      "label": "模具表面温度",
+      "unit": "℃",
+      "lsl": 150,
+      "usl": 320,
+      "weight": 0.3,
+      "drift_window": 30,
+      "drift_tol": 0.03
+    },
+    {
+      "col": "thermal_cycles",
+      "label": "累计热循环次数",
+      "unit": "次",
+      "usl": 100000,
+      "weight": 0.35
+    },
+    {
+      "col": "cooling_time",
+      "label": "冷却时间",
+      "unit": "s",
+      "lsl": 5,
+      "usl": 20,
+      "weight": 0.2,
+      "drift_window": 30,
+      "drift_tol": 0.05
+    },
+    {
+      "col": "crack_indicator",
+      "label": "裂纹指标",
+      "unit": "mm",
+      "usl": 0.5,
+      "weight": 0.4
+    }
+  ],
+  "root_causes": [
+    {
+      "id": "RC1",
+      "title": "热疲劳累积（模具寿命临近）",
+      "when": {
+        "metric": "thermal_cycles",
+        "op": "gt",
+        "value": 100000
+      },
+      "evidence": "累计热循环超 10 万次",
+      "action": "安排模具保养与裂纹检测（渗透/磁粉），评估继续使用或修复",
+      "confidence": 0.88
+    },
+    {
+      "id": "RC2",
+      "title": "模具表面温度偏高（热应力加剧）",
+      "when": {
+        "metric": "die_temp",
+        "op": "trend_up",
+        "value": 0.02
+      },
+      "evidence": "模具表面温度趋势上行",
+      "action": "检查冷却水路流量与喷涂脱模剂节奏，恢复热平衡",
+      "confidence": 0.82
+    },
+    {
+      "id": "RC3",
+      "title": "裂纹指标超限（需立即处理）",
+      "when": {
+        "metric": "crack_indicator",
+        "op": "gt",
+        "value": 0.5
+      },
+      "evidence": "裂纹指标超 0.5mm",
+      "action": "立即停用该模具，做焊补修复或更换镶件",
+      "confidence": 0.92
+    }
+  ],
+  "actions": {
+    "健康": [
+      "按模次台账执行模具保养。"
+    ],
+    "关注": [
+      "加密模具温度监控，做一次裂纹检测。"
+    ],
+    "预警": [
+      "安排保养与裂纹处置，恢复模具热平衡。"
+    ],
+    "严重": [
+      "停用模具，焊补/换镶件或更换模具，评估已产件质量。"
+    ]
+  },
+  "acceptance": "模具寿命提升 ≥ 25%。"
+}

@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 环境变量与密钥
+.env
+.env.local
+.env.*.local
+
+# 本地数据库与数据
+*.db
+*.db-wal
+*.db-shm
+*.sqlite3
+
+# 日志与临时产物
+*.log
+*.out
+*.pid
+logs/
+nohup.out
+tmp/
+.cache/
+
+# 本地工作记忆
+.workbuddy/
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+node_modules/

@@ -1,0 +1,71 @@
+{
+  "name": "eol-attribution",
+  "displayName": "三电EOL测试归因Agent",
+  "version": "1.0.0",
+  "category": "10-三电集群",
+  "categoryDesc": "跟随新能源扩张",
+  "priority": "P2",
+  "sequence": 46,
+  "scene": "电机/电控EOL",
+  "capability": "EOL数据自动归因（性能波动到工艺环节）",
+  "value": "问题定位3天到2小时",
+  "reuse": "复用质量诊断",
+  "dataNature": "内部",
+  "dataDetail": "EOL性能数据、工艺记录",
+  "upstreamSystems": "EOL测试台、MES",
+  "defaultTable": "eol_test",
+  "dataSources": [
+    "tdengine",
+    "mysql",
+    "csv"
+  ],
+  "entrypoint": "scripts/run.py",
+  "analyzer": "scripts/run.py",
+  "connectivity": "scripts/datasource.py",
+  "metrics": [
+    {
+      "col": "eol_pass_rate",
+      "label": "EOL 通过率",
+      "unit": "%",
+      "lsl": 98,
+      "usl": 100,
+      "weight": 0.4,
+      "driftWindow": 25,
+      "driftTol": -0.015
+    },
+    {
+      "col": "performance_dev",
+      "label": "性能偏差",
+      "unit": "%",
+      "lsl": -5,
+      "usl": 5,
+      "weight": 0.35,
+      "driftWindow": 25,
+      "driftTol": 0.05
+    },
+    {
+      "col": "nvh_value",
+      "label": "NVH 值",
+      "unit": "dB",
+      "lsl": null,
+      "usl": 70,
+      "weight": 0.3,
+      "driftWindow": null,
+      "driftTol": null
+    },
+    {
+      "col": "efficiency",
+      "label": "效率",
+      "unit": "%",
+      "lsl": 92,
+      "usl": null,
+      "weight": 0.35,
+      "driftWindow": null,
+      "driftTol": null
+    }
+  ],
+  "rootCauseCount": 3,
+  "acceptance": "问题定位时间由 3 天缩短至 2 小时。",
+  "language": "zh-CN",
+  "agentCreated": true
+}

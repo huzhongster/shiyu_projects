@@ -1,0 +1,11 @@
+{
+  "slug": "apqp-project",
+  "display_name": "APQP项目Agent",
+  "category": "04-项目管理",
+  "priority": "P0",
+  "user_id": 34,
+  "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\04-项目管理\\apqp-project",
+  "target_path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\34\\apqp-project",
+  "mode": "copy",
+  "activated_at": "2026-10-10T04:55:29.828807+00:00"
+}

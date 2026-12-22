@@ -1,0 +1,92 @@
+{
+  "agent": "三电一致性Agent",
+  "slug": "epowertrain-consistency",
+  "category": "10-三电集群",
+  "priority": "P3",
+  "table": "epowertrain_consistency",
+  "metrics": [
+    {
+      "col": "cell_spread",
+      "label": "电芯参数离散度",
+      "unit": "%",
+      "usl": 3.0,
+      "weight": 0.35,
+      "drift_window": 25,
+      "drift_tol": 0.06
+    },
+    {
+      "col": "module_spread",
+      "label": "模组参数离散度",
+      "unit": "%",
+      "usl": 2.5,
+      "weight": 0.3
+    },
+    {
+      "col": "soc_error",
+      "label": "SOC 估算误差",
+      "unit": "%",
+      "usl": 5.0,
+      "weight": 0.35
+    },
+    {
+      "col": "voltage_spread",
+      "label": "压差",
+      "unit": "mV",
+      "usl": 50,
+      "weight": 0.3
+    }
+  ],
+  "root_causes": [
+    {
+      "id": "RC1",
+      "title": "电芯离散度偏大（BMS 标定难度上升）",
+      "when": {
+        "metric": "cell_spread",
+        "op": "gt",
+        "value": 3.0
+      },
+      "evidence": "电芯参数离散度超 3%",
+      "action": "回溯分容配组规则，输出一致性改善建议支撑 BMS 标定",
+      "confidence": 0.85
+    },
+    {
+      "id": "RC2",
+      "title": "SOC 估算误差偏大",
+      "when": {
+        "metric": "soc_error",
+        "op": "gt",
+        "value": 5.0
+      },
+      "evidence": "SOC 估算误差超 5%",
+      "action": "复核 OCV-SOC 曲线标定与均衡策略，增加标定点",
+      "confidence": 0.82
+    },
+    {
+      "id": "RC3",
+      "title": "压差超限",
+      "when": {
+        "metric": "voltage_spread",
+        "op": "gt",
+        "value": 50
+      },
+      "evidence": "压差超 50mV",
+      "action": "检查均衡功能与连接内阻，定位高阻连接点",
+      "confidence": 0.82
+    }
+  ],
+  "actions": {
+    "健康": [
+      "按季度复盘一致性数据，优化标定。"
+    ],
+    "关注": [
+      "分析离散度分布，微调配组阈值。"
+    ],
+    "预警": [
+      "调整 BMS 标定参数并做验证测试。"
+    ],
+    "严重": [
+      "暂停系统放行，全面复核配组与标定并评估返工。"
+    ]
+  },
+  "acceptance": "系统一致性提升；BMS 标定误差受控。"
+}

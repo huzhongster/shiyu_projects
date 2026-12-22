@@ -1,0 +1,96 @@
+{
+  "agent": "化成析锂预警Agent",
+  "slug": "formation-lithium",
+  "category": "06-电池集群",
+  "priority": "P1",
+  "table": "formation_curve",
+  "metrics": [
+    {
+      "col": "voltage",
+      "label": "化成电压",
+      "unit": "V",
+      "lsl": 2.5,
+      "usl": 4.3,
+      "weight": 0.35,
+      "drift_window": 25,
+      "drift_tol": 0.02
+    },
+    {
+      "col": "temperature",
+      "label": "化成温度",
+      "unit": "℃",
+      "lsl": 20,
+      "usl": 45,
+      "weight": 0.25,
+      "drift_window": 25,
+      "drift_tol": 0.04
+    },
+    {
+      "col": "dchg_capacity",
+      "label": "放电容量",
+      "unit": "Ah",
+      "lsl": 40,
+      "weight": 0.35
+    },
+    {
+      "col": "curve_anomaly_score",
+      "label": "曲线异常分",
+      "unit": "",
+      "usl": 0.6,
+      "weight": 0.4
+    }
+  ],
+  "root_causes": [
+    {
+      "id": "RC1",
+      "title": "化成曲线异常（析锂特征·安全隐患）",
+      "when": {
+        "metric": "curve_anomaly_score",
+        "op": "gt",
+        "value": 0.6
+      },
+      "evidence": "曲线异常分超 0.6，存在析锂特征模式",
+      "action": "隔离该批次电芯，复核充电倍率与温度窗口，做拆解验证",
+      "confidence": 0.9
+    },
+    {
+      "id": "RC2",
+      "title": "温度窗口偏离（析锂诱发条件）",
+      "when": {
+        "metric": "temperature",
+        "op": "lt",
+        "value": 20
+      },
+      "evidence": "化成温度低于 20℃，低温充电易析锂",
+      "action": "调整化成柜温度控制，低温时段禁止快充",
+      "confidence": 0.88
+    },
+    {
+      "id": "RC3",
+      "title": "放电容量不达标（化成不充分）",
+      "when": {
+        "metric": "dchg_capacity",
+        "op": "lt",
+        "value": 40
+      },
+      "evidence": "放电容量低于下限",
+      "action": "复核化成工步与老化时间，评估补化成可行性",
+      "confidence": 0.82
+    }
+  ],
+  "actions": {
+    "健康": [
+      "按常规化成曲线抽检。"
+    ],
+    "关注": [
+      "加密曲线异常分监控。"
+    ],
+    "预警": [
+      "隔离可疑批次，复核化成工步与温度窗口。"
+    ],
+    "严重": [
+      "停线排查化成柜，按安全流程拆解验证并评估报废。"
+    ]
+  },
+  "acceptance": "析锂特征提前拦截；安全隐患批次 100% 隔离。"
+}

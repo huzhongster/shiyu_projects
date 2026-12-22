@@ -1,0 +1,71 @@
+{
+  "name": "xray-vision",
+  "displayName": "X-Ray智能判读Agent",
+  "version": "1.0.0",
+  "category": "08-压铸集群",
+  "categoryDesc": "工艺 Know-how 变现最强",
+  "priority": "P1",
+  "sequence": 39,
+  "scene": "铸件无损检测",
+  "capability": "缺陷自动识别分级（AI视觉）",
+  "value": "判读效率提升10倍",
+  "reuse": "视觉AI底座",
+  "dataNature": "内部",
+  "dataDetail": "X-Ray图像、缺陷标注数据",
+  "upstreamSystems": "X-Ray设备、图像数据库",
+  "defaultTable": "xray_inspection",
+  "dataSources": [
+    "tdengine",
+    "mysql",
+    "csv"
+  ],
+  "entrypoint": "scripts/run.py",
+  "analyzer": "scripts/run.py",
+  "connectivity": "scripts/datasource.py",
+  "metrics": [
+    {
+      "col": "defect_area",
+      "label": "缺陷面积",
+      "unit": "mm²",
+      "lsl": null,
+      "usl": 4.0,
+      "weight": 0.4,
+      "driftWindow": null,
+      "driftTol": null
+    },
+    {
+      "col": "defect_count",
+      "label": "缺陷数量",
+      "unit": "个",
+      "lsl": null,
+      "usl": 3,
+      "weight": 0.35,
+      "driftWindow": null,
+      "driftTol": null
+    },
+    {
+      "col": "confidence",
+      "label": "判读置信度",
+      "unit": "",
+      "lsl": 0.9,
+      "usl": null,
+      "weight": 0.3,
+      "driftWindow": null,
+      "driftTol": null
+    },
+    {
+      "col": "gray_level",
+      "label": "灰度值",
+      "unit": "",
+      "lsl": 60,
+      "usl": 200,
+      "weight": 0.15,
+      "driftWindow": 25,
+      "driftTol": 0.03
+    }
+  ],
+  "rootCauseCount": 3,
+  "acceptance": "判读效率提升 10 倍；误判率受控并持续下降。",
+  "language": "zh-CN",
+  "agentCreated": true
+}

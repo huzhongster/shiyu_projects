@@ -1,0 +1,101 @@
+{
+  "name": "coating-quality",
+  "displayName": "涂装工艺质量Agent",
+  "version": "1.0.0",
+  "category": "02-整车工艺",
+  "categoryDesc": "整车厂标杆价值，工艺级护城河",
+  "priority": "P1",
+  "sequence": 11,
+  "scene": "涂装车间",
+  "capability": "喷涂参数与漆膜质量关联、厚度/色差预测、颗粒缺陷归因、能耗优化",
+  "value": "漆膜不良下降40%，能耗下降",
+  "reuse": "复用漂移检测",
+  "dataNature": "内部",
+  "dataDetail": "喷涂参数（流量/雾化/静电/炉温）、漆膜厚度检测、色差检测、颗粒缺陷记录",
+  "upstreamSystems": "喷涂机器人、烘房PLC、漆膜检测仪",
+  "defaultTable": "coating_process",
+  "dataSources": [
+    "tdengine",
+    "mysql",
+    "csv"
+  ],
+  "entrypoint": "scripts/run.py",
+  "analyzer": "scripts/run.py",
+  "connectivity": "scripts/datasource.py",
+  "metrics": [
+    {
+      "col": "flow_rate",
+      "label": "涂料流量",
+      "unit": "ml/min",
+      "lsl": 180,
+      "usl": 300,
+      "weight": 0.2,
+      "driftWindow": 25,
+      "driftTol": 0.05
+    },
+    {
+      "col": "atomization",
+      "label": "雾化压力",
+      "unit": "bar",
+      "lsl": 3.0,
+      "usl": 5.5,
+      "weight": 0.2,
+      "driftWindow": 25,
+      "driftTol": 0.05
+    },
+    {
+      "col": "electrostatic",
+      "label": "静电电压",
+      "unit": "kV",
+      "lsl": 60,
+      "usl": 90,
+      "weight": 0.15,
+      "driftWindow": 25,
+      "driftTol": 0.04
+    },
+    {
+      "col": "oven_temp",
+      "label": "烘房温度",
+      "unit": "℃",
+      "lsl": 135,
+      "usl": 155,
+      "weight": 0.25,
+      "driftWindow": 25,
+      "driftTol": 0.02
+    },
+    {
+      "col": "film_thickness",
+      "label": "漆膜厚度",
+      "unit": "μm",
+      "lsl": 90,
+      "usl": 130,
+      "weight": 0.35,
+      "driftWindow": null,
+      "driftTol": null
+    },
+    {
+      "col": "color_delta_e",
+      "label": "色差 ΔE",
+      "unit": "",
+      "lsl": null,
+      "usl": 1.0,
+      "weight": 0.3,
+      "driftWindow": null,
+      "driftTol": null
+    },
+    {
+      "col": "particle_defect",
+      "label": "颗粒缺陷数",
+      "unit": "个",
+      "lsl": null,
+      "usl": 3,
+      "weight": 0.3,
+      "driftWindow": null,
+      "driftTol": null
+    }
+  ],
+  "rootCauseCount": 4,
+  "acceptance": "漆膜不良率下降 ≥ 40%；色差 ΔE 一次合格率提升。",
+  "language": "zh-CN",
+  "agentCreated": true
+}

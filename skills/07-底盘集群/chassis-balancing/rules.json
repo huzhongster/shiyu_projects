@@ -1,0 +1,76 @@
+{
+  "agent": "底盘动平衡Agent",
+  "slug": "chassis-balancing",
+  "category": "07-底盘集群",
+  "priority": "P2",
+  "table": "balancing_test",
+  "metrics": [
+    {
+      "col": "unbalance",
+      "label": "不平衡量",
+      "unit": "g·mm",
+      "usl": 50,
+      "weight": 0.45,
+      "drift_window": 25,
+      "drift_tol": 0.08
+    },
+    {
+      "col": "rotation_speed",
+      "label": "转速",
+      "unit": "rpm",
+      "lsl": 600,
+      "usl": 1500,
+      "weight": 0.2,
+      "drift_window": 25,
+      "drift_tol": 0.04
+    },
+    {
+      "col": "correction_count",
+      "label": "修正次数",
+      "unit": "次",
+      "usl": 2,
+      "weight": 0.3
+    }
+  ],
+  "root_causes": [
+    {
+      "id": "RC1",
+      "title": "不平衡量趋势上行（工艺累积偏差）",
+      "when": {
+        "metric": "unbalance",
+        "op": "trend_up",
+        "value": 0.06
+      },
+      "evidence": "不平衡量趋势上行",
+      "action": "回溯前道（焊接/装配）对称性，优化去重工艺参数",
+      "confidence": 0.82
+    },
+    {
+      "id": "RC2",
+      "title": "修正次数偏多（一次合格率低）",
+      "when": {
+        "metric": "correction_count",
+        "op": "gt",
+        "value": 2
+      },
+      "evidence": "修正次数超 2 次",
+      "action": "复核初始不平衡分布，调整去重位置策略",
+      "confidence": 0.8
+    }
+  ],
+  "actions": {
+    "健康": [
+      "按抽检频次做动平衡检测。"
+    ],
+    "关注": [
+      "记录不平衡量趋势，观察一个批次。"
+    ],
+    "预警": [
+      "优化去重工艺参数并做首件验证。"
+    ],
+    "严重": [
+      "停线排查前道对称性工序，隔离超差批次。"
+    ]
+  },
+  "acceptance": "一次合格率提升 ≥ 10%。"
+}

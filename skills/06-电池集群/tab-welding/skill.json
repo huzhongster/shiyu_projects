@@ -1,0 +1,81 @@
+{
+  "name": "tab-welding",
+  "displayName": "极耳焊接Agent",
+  "version": "1.0.0",
+  "category": "06-电池集群",
+  "categoryDesc": "市场最大增量 + 安全刚需",
+  "priority": "P0",
+  "sequence": 28,
+  "scene": "极耳/顶盖焊接",
+  "capability": "超声焊/激光焊质量实时判定（安全关键）",
+  "value": "虚焊漏检率下降70%",
+  "reuse": "复用焊接Agent",
+  "dataNature": "内部",
+  "dataDetail": "焊接参数、超声焊/激光焊质量检测",
+  "upstreamSystems": "焊接设备、检测系统",
+  "defaultTable": "tab_weld",
+  "dataSources": [
+    "tdengine",
+    "mysql",
+    "csv"
+  ],
+  "entrypoint": "scripts/run.py",
+  "analyzer": "scripts/run.py",
+  "connectivity": "scripts/datasource.py",
+  "metrics": [
+    {
+      "col": "power",
+      "label": "超声功率",
+      "unit": "W",
+      "lsl": 1200,
+      "usl": 2000,
+      "weight": 0.25,
+      "driftWindow": 25,
+      "driftTol": 0.04
+    },
+    {
+      "col": "pressure",
+      "label": "焊接压力",
+      "unit": "MPa",
+      "lsl": 0.2,
+      "usl": 0.5,
+      "weight": 0.25,
+      "driftWindow": 25,
+      "driftTol": 0.05
+    },
+    {
+      "col": "weld_time",
+      "label": "焊接时间",
+      "unit": "ms",
+      "lsl": 80,
+      "usl": 250,
+      "weight": 0.15,
+      "driftWindow": 25,
+      "driftTol": 0.05
+    },
+    {
+      "col": "peel_strength",
+      "label": "剥离强度",
+      "unit": "N",
+      "lsl": 15,
+      "usl": null,
+      "weight": 0.45,
+      "driftWindow": null,
+      "driftTol": null
+    },
+    {
+      "col": "resistance",
+      "label": "焊接接触电阻",
+      "unit": "mΩ",
+      "lsl": null,
+      "usl": 0.5,
+      "weight": 0.35,
+      "driftWindow": null,
+      "driftTol": null
+    }
+  ],
+  "rootCauseCount": 3,
+  "acceptance": "虚焊漏检率下降 ≥ 70%；接触电阻达标。",
+  "language": "zh-CN",
+  "agentCreated": true
+}

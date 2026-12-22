@@ -1,0 +1,96 @@
+{
+  "agent": "端子焊接Agent",
+  "slug": "terminal-welding",
+  "category": "11-长尾集群",
+  "priority": "P3",
+  "table": "terminal_weld",
+  "metrics": [
+    {
+      "col": "weld_current",
+      "label": "焊接电流",
+      "unit": "kA",
+      "lsl": 3.0,
+      "usl": 6.0,
+      "weight": 0.3,
+      "drift_window": 25,
+      "drift_tol": 0.04
+    },
+    {
+      "col": "weld_time",
+      "label": "焊接时间",
+      "unit": "ms",
+      "lsl": 20,
+      "usl": 200,
+      "weight": 0.2,
+      "drift_window": 25,
+      "drift_tol": 0.05
+    },
+    {
+      "col": "tensile_force",
+      "label": "抗拉强度",
+      "unit": "N",
+      "lsl": 150,
+      "weight": 0.45
+    },
+    {
+      "col": "contact_resistance",
+      "label": "接触电阻",
+      "unit": "mΩ",
+      "usl": 1.0,
+      "weight": 0.35
+    }
+  ],
+  "root_causes": [
+    {
+      "id": "RC1",
+      "title": "焊接电流漂移（虚焊风险）",
+      "when": {
+        "metric": "weld_current",
+        "op": "trend_down",
+        "value": -0.03
+      },
+      "evidence": "焊接电流趋势下行",
+      "action": "校验焊接电源输出与电极磨损，做抗拉首件验证",
+      "confidence": 0.88
+    },
+    {
+      "id": "RC2",
+      "title": "抗拉强度不足",
+      "when": {
+        "metric": "tensile_force",
+        "op": "lt",
+        "value": 150
+      },
+      "evidence": "抗拉强度低于 150N",
+      "action": "隔离该批端子，复核端子/导线材质匹配与焊接参数",
+      "confidence": 0.9
+    },
+    {
+      "id": "RC3",
+      "title": "接触电阻偏高（发热风险）",
+      "when": {
+        "metric": "contact_resistance",
+        "op": "gt",
+        "value": 1.0
+      },
+      "evidence": "接触电阻超 1.0mΩ",
+      "action": "做剖面金相与拉脱复测，评估返工或报废",
+      "confidence": 0.88
+    }
+  ],
+  "actions": {
+    "健康": [
+      "按抽检频次做抗拉与电阻检测。"
+    ],
+    "关注": [
+      "加密焊接参数与电极状态监控。"
+    ],
+    "预警": [
+      "焊接参数复位并做首件抗拉验证。"
+    ],
+    "严重": [
+      "停线排查焊接设备，隔离批次并全数拉脱复测。"
+    ]
+  },
+  "acceptance": "虚焊漏检率下降；抗拉强度 100% 达标。"
+}

@@ -1,0 +1,11 @@
+{
+  "slug": "torque-assembly",
+  "display_name": "扭矩装配质量Agent",
+  "category": "02-整车工艺",
+  "priority": "P0",
+  "user_id": 32,
+  "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\02-整车工艺\\torque-assembly",
+  "target_path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\32\\torque-assembly",
+  "mode": "copy",
+  "activated_at": "2026-10-10T04:53:42.631565+00:00"
+}

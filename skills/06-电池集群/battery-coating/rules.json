@@ -1,0 +1,107 @@
+{
+  "agent": "电池涂布质量Agent",
+  "slug": "battery-coating",
+  "category": "06-电池集群",
+  "priority": "P0",
+  "table": "battery_coating",
+  "metrics": [
+    {
+      "col": "slurry_viscosity",
+      "label": "浆料粘度",
+      "unit": "mPa·s",
+      "lsl": 3000,
+      "usl": 6000,
+      "weight": 0.3,
+      "drift_window": 25,
+      "drift_tol": 0.04
+    },
+    {
+      "col": "coating_speed",
+      "label": "涂布速度",
+      "unit": "m/min",
+      "lsl": 30,
+      "usl": 70,
+      "weight": 0.2,
+      "drift_window": 25,
+      "drift_tol": 0.05
+    },
+    {
+      "col": "oven_temp",
+      "label": "烘箱温度",
+      "unit": "℃",
+      "lsl": 90,
+      "usl": 120,
+      "weight": 0.25,
+      "drift_window": 25,
+      "drift_tol": 0.03
+    },
+    {
+      "col": "area_density",
+      "label": "面密度",
+      "unit": "mg/cm²",
+      "lsl": 18,
+      "usl": 22,
+      "weight": 0.4
+    },
+    {
+      "col": "consistency",
+      "label": "面密度一致性（σ/μ）",
+      "unit": "%",
+      "usl": 1.5,
+      "weight": 0.35
+    }
+  ],
+  "root_causes": [
+    {
+      "id": "RC1",
+      "title": "浆料粘度漂移（面密度不均主因）",
+      "when": {
+        "metric": "slurry_viscosity",
+        "op": "trend_up",
+        "value": 0.03
+      },
+      "evidence": "浆料粘度趋势上行，影响涂布湿膜均匀性",
+      "action": "复核浆料搅拌工艺与固含量，必要时返混或调整搅拌时间",
+      "confidence": 0.88
+    },
+    {
+      "id": "RC2",
+      "title": "烘箱温度漂移（极片开裂/附着力不足）",
+      "when": {
+        "metric": "oven_temp",
+        "op": "trend_down",
+        "value": -0.02
+      },
+      "evidence": "烘箱温度趋势下行",
+      "action": "校核各温区热电偶与风量，恢复温度曲线",
+      "confidence": 0.82
+    },
+    {
+      "id": "RC3",
+      "title": "面密度一致性超差",
+      "when": {
+        "metric": "consistency",
+        "op": "gt",
+        "value": 1.5
+      },
+      "evidence": "面密度变异系数超 1.5%",
+      "action": "检查模头间隙与背辊精度，做全幅面密度扫描",
+      "confidence": 0.85
+    }
+  ],
+  "actions": {
+    "健康": [
+      "维持涂布参数窗口，按卷抽检面密度。"
+    ],
+    "关注": [
+      "加密面密度扫描与浆料粘度检测。"
+    ],
+    "预警": [
+      "调参复位并做首件全幅扫描确认。"
+    ],
+    "严重": [
+      "停线排查涂布机与浆料系统，隔离可疑极卷。"
+    ]
+  },
+  "acceptance": "极片面密度一致性提升；报废率下降 ≥ 30%。"
+}

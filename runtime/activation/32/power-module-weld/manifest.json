@@ -1,0 +1,11 @@
+{
+  "slug": "power-module-weld",
+  "display_name": "功率模块焊接Agent",
+  "category": "10-三电集群",
+  "priority": "P2",
+  "user_id": 32,
+  "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\10-三电集群\\power-module-weld",
+  "target_path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\32\\power-module-weld",
+  "mode": "copy",
+  "activated_at": "2026-10-10T04:53:42.960223+00:00"
+}

@@ -1,0 +1,100 @@
+{
+  "agent": "车灯光学检测Agent",
+  "slug": "lamp-optical",
+  "category": "11-长尾集群",
+  "priority": "P3",
+  "table": "lamp_optical",
+  "metrics": [
+    {
+      "col": "luminous_flux",
+      "label": "光通量",
+      "unit": "lm",
+      "lsl": 1200,
+      "usl": 1600,
+      "weight": 0.4
+    },
+    {
+      "col": "illuminance",
+      "label": "照度",
+      "unit": "lx",
+      "lsl": 50,
+      "usl": 120,
+      "weight": 0.3
+    },
+    {
+      "col": "color_temp",
+      "label": "色温",
+      "unit": "K",
+      "lsl": 5500,
+      "usl": 6500,
+      "weight": 0.25
+    },
+    {
+      "col": "chromaticity_dev",
+      "label": "色度偏差",
+      "unit": "",
+      "usl": 0.02,
+      "weight": 0.35
+    },
+    {
+      "col": "transmittance",
+      "label": "透光率",
+      "unit": "%",
+      "lsl": 88,
+      "weight": 0.35
+    }
+  ],
+  "root_causes": [
+    {
+      "id": "RC1",
+      "title": "光通量偏低（发光效率不足）",
+      "when": {
+        "metric": "luminous_flux",
+        "op": "lt",
+        "value": 1200
+      },
+      "evidence": "光通量低于 1200lm",
+      "action": "复核光源批次与光学件透光率，做同批次对比",
+      "confidence": 0.85
+    },
+    {
+      "id": "RC2",
+      "title": "色度偏差超差",
+      "when": {
+        "metric": "chromaticity_dev",
+        "op": "gt",
+        "value": 0.02
+      },
+      "evidence": "色度偏差超 0.02",
+      "action": "复核 LED 分光 BIN 使用与配光设计，检查镀层一致性",
+      "confidence": 0.85
+    },
+    {
+      "id": "RC3",
+      "title": "透光率不达标",
+      "when": {
+        "metric": "transmittance",
+        "op": "lt",
+        "value": 88
+      },
+      "evidence": "透光率低于 88%",
+      "action": "复核注塑件表面质量（雾度/流痕）与镀膜工艺",
+      "confidence": 0.82
+    }
+  ],
+  "actions": {
+    "健康": [
+      "按抽检频次做光学性能检测。"
+    ],
+    "关注": [
+      "复核光源 BIN 与光学件批次。"
+    ],
+    "预警": [
+      "定向返工并做配光复测。"
+    ],
+    "严重": [
+      "停线排查光源与光学件，全数配光复检。"
+    ]
+  },
+  "acceptance": "光学检测效率提升；误判率受控。"
+}

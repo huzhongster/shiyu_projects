@@ -1,0 +1,81 @@
+{
+  "name": "lamp-optical",
+  "displayName": "车灯光学检测Agent",
+  "version": "1.0.0",
+  "category": "11-长尾集群",
+  "categoryDesc": "成熟后自然覆盖",
+  "priority": "P3",
+  "sequence": 49,
+  "scene": "光学检测",
+  "capability": "光学性能自动判读",
+  "value": "检测效率提升",
+  "reuse": "视觉AI底座",
+  "dataNature": "内部",
+  "dataDetail": "光学检测数据",
+  "upstreamSystems": "光学检测设备",
+  "defaultTable": "lamp_optical",
+  "dataSources": [
+    "tdengine",
+    "mysql",
+    "csv"
+  ],
+  "entrypoint": "scripts/run.py",
+  "analyzer": "scripts/run.py",
+  "connectivity": "scripts/datasource.py",
+  "metrics": [
+    {
+      "col": "luminous_flux",
+      "label": "光通量",
+      "unit": "lm",
+      "lsl": 1200,
+      "usl": 1600,
+      "weight": 0.4,
+      "driftWindow": null,
+      "driftTol": null
+    },
+    {
+      "col": "illuminance",
+      "label": "照度",
+      "unit": "lx",
+      "lsl": 50,
+      "usl": 120,
+      "weight": 0.3,
+      "driftWindow": null,
+      "driftTol": null
+    },
+    {
+      "col": "color_temp",
+      "label": "色温",
+      "unit": "K",
+      "lsl": 5500,
+      "usl": 6500,
+      "weight": 0.25,
+      "driftWindow": null,
+      "driftTol": null
+    },
+    {
+      "col": "chromaticity_dev",
+      "label": "色度偏差",
+      "unit": "",
+      "lsl": null,
+      "usl": 0.02,
+      "weight": 0.35,
+      "driftWindow": null,
+      "driftTol": null
+    },
+    {
+      "col": "transmittance",
+      "label": "透光率",
+      "unit": "%",
+      "lsl": 88,
+      "usl": null,
+      "weight": 0.35,
+      "driftWindow": null,
+      "driftTol": null
+    }
+  ],
+  "rootCauseCount": 3,
+  "acceptance": "光学检测效率提升；误判率受控。",
+  "language": "zh-CN",
+  "agentCreated": true
+}

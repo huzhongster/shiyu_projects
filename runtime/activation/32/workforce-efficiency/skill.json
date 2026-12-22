@@ -1,0 +1,81 @@
+{
+  "name": "workforce-efficiency",
+  "displayName": "人员人效管理Agent",
+  "version": "1.0.0",
+  "category": "03-运营管理",
+  "categoryDesc": "管理层日常高频使用，粘性最强",
+  "priority": "P1",
+  "sequence": 18,
+  "scene": "人效分析/AI原生组织",
+  "capability": "人效实时计算、人力配置优化、AI替代人效测算（对接HR系统）",
+  "value": "人力成本优化20-35%",
+  "reuse": "对接SAP SF理念",
+  "dataNature": "内部",
+  "dataDetail": "班次排班表、操作员工号与技能矩阵、工时数据、AI调用记录与节省工时",
+  "upstreamSystems": "HR系统、排班系统、平台AI日志",
+  "defaultTable": "workforce_eff",
+  "dataSources": [
+    "tdengine",
+    "mysql",
+    "csv"
+  ],
+  "entrypoint": "scripts/run.py",
+  "analyzer": "scripts/run.py",
+  "connectivity": "scripts/datasource.py",
+  "metrics": [
+    {
+      "col": "output_per_head",
+      "label": "人均产出",
+      "unit": "件/人",
+      "lsl": 20,
+      "usl": null,
+      "weight": 0.35,
+      "driftWindow": 20,
+      "driftTol": -0.04
+    },
+    {
+      "col": "work_hours",
+      "label": "工时",
+      "unit": "h",
+      "lsl": 6,
+      "usl": 11,
+      "weight": 0.25,
+      "driftWindow": 20,
+      "driftTol": 0.05
+    },
+    {
+      "col": "skill_coverage",
+      "label": "技能矩阵覆盖率",
+      "unit": "%",
+      "lsl": 70,
+      "usl": null,
+      "weight": 0.25,
+      "driftWindow": null,
+      "driftTol": null
+    },
+    {
+      "col": "ai_saved_hours",
+      "label": "AI 节省工时",
+      "unit": "h",
+      "lsl": 0,
+      "usl": null,
+      "weight": 0.25,
+      "driftWindow": null,
+      "driftTol": null
+    },
+    {
+      "col": "headcount",
+      "label": "在岗人数",
+      "unit": "人",
+      "lsl": 1,
+      "usl": null,
+      "weight": 0.1,
+      "driftWindow": null,
+      "driftTol": null
+    }
+  ],
+  "rootCauseCount": 3,
+  "acceptance": "人效实时可算；人力成本优化 20-35% 有数据支撑。",
+  "language": "zh-CN",
+  "agentCreated": true
+}

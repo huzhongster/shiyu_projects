@@ -1,0 +1,107 @@
+{
+  "agent": "座椅发泡工艺Agent",
+  "slug": "seat-foaming",
+  "category": "05-座椅集群",
+  "priority": "P0",
+  "table": "seat_foam",
+  "metrics": [
+    {
+      "col": "material_temp",
+      "label": "料温",
+      "unit": "℃",
+      "lsl": 20,
+      "usl": 26,
+      "weight": 0.3,
+      "drift_window": 25,
+      "drift_tol": 0.04
+    },
+    {
+      "col": "injection_pressure",
+      "label": "注射压力",
+      "unit": "bar",
+      "lsl": 120,
+      "usl": 180,
+      "weight": 0.3,
+      "drift_window": 25,
+      "drift_tol": 0.05
+    },
+    {
+      "col": "mold_temp",
+      "label": "模温",
+      "unit": "℃",
+      "lsl": 55,
+      "usl": 70,
+      "weight": 0.3,
+      "drift_window": 25,
+      "drift_tol": 0.03
+    },
+    {
+      "col": "density",
+      "label": "泡沫密度",
+      "unit": "kg/m³",
+      "lsl": 45,
+      "usl": 60,
+      "weight": 0.35
+    },
+    {
+      "col": "defect_rate",
+      "label": "发泡缺陷率",
+      "unit": "%",
+      "usl": 2.0,
+      "weight": 0.35
+    }
+  ],
+  "root_causes": [
+    {
+      "id": "RC1",
+      "title": "料温失控（密度不均主因）",
+      "when": {
+        "metric": "material_temp",
+        "op": "trend_up",
+        "value": 0.03
+      },
+      "evidence": "料温漂移超 3%，影响发泡反应速率",
+      "action": "校核料温控制回路与原料周转时间，恢复至 22-24℃ 窗口中心",
+      "confidence": 0.85
+    },
+    {
+      "id": "RC2",
+      "title": "模温漂移（表皮缺陷/塌泡）",
+      "when": {
+        "metric": "mold_temp",
+        "op": "trend_down",
+        "value": -0.02
+      },
+      "evidence": "模温趋势下行",
+      "action": "检查模温机与管路，核对模具热平衡",
+      "confidence": 0.82
+    },
+    {
+      "id": "RC3",
+      "title": "注射压力不稳（填充不足）",
+      "when": {
+        "metric": "injection_pressure",
+        "op": "lt",
+        "value": 120
+      },
+      "evidence": "注射压力跌破下限",
+      "action": "检查混合头堵塞与计量泵精度",
+      "confidence": 0.8
+    }
+  ],
+  "actions": {
+    "健康": [
+      "维持发泡参数窗口，按班次抽检密度。"
+    ],
+    "关注": [
+      "加密料温/模温采样。"
+    ],
+    "预警": [
+      "调参复位并做首件密度与外观确认。"
+    ],
+    "严重": [
+      "停线排查发泡机与模温系统，返修/报废已成型件。"
+    ]
+  },
+  "acceptance": "发泡不良率下降 ≥ 30%。"
+}

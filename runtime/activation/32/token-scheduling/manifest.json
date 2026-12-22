@@ -1,0 +1,11 @@
+{
+  "slug": "token-scheduling",
+  "display_name": "Token算力调度Agent",
+  "category": "12-平台支撑",
+  "priority": "P0",
+  "user_id": 32,
+  "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\12-平台支撑\\token-scheduling",
+  "target_path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\32\\token-scheduling",
+  "mode": "copy",
+  "activated_at": "2026-10-10T04:53:43.041376+00:00"
+}

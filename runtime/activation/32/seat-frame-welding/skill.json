@@ -1,0 +1,81 @@
+{
+  "name": "seat-frame-welding",
+  "displayName": "座椅骨架焊接Agent",
+  "version": "1.0.0",
+  "category": "05-座椅集群",
+  "categoryDesc": "创始人 20 年根据地，焊接 Agent 复用",
+  "priority": "P0",
+  "sequence": 22,
+  "scene": "骨架焊接",
+  "capability": "焊点强度预测+虚焊预警（复用焊接Agent）",
+  "value": "破坏性试验减少70%",
+  "reuse": "复用焊接Agent",
+  "dataNature": "内部",
+  "dataDetail": "焊接参数、焊点检测、破坏性试验（复用焊接Agent）",
+  "upstreamSystems": "焊机PLC、检测设备",
+  "defaultTable": "seat_weld",
+  "dataSources": [
+    "tdengine",
+    "mysql",
+    "csv"
+  ],
+  "entrypoint": "scripts/run.py",
+  "analyzer": "scripts/run.py",
+  "connectivity": "scripts/datasource.py",
+  "metrics": [
+    {
+      "col": "current",
+      "label": "焊接电流",
+      "unit": "kA",
+      "lsl": 6.5,
+      "usl": 9.5,
+      "weight": 0.25,
+      "driftWindow": 25,
+      "driftTol": 0.03
+    },
+    {
+      "col": "force",
+      "label": "电极压力",
+      "unit": "kN",
+      "lsl": 1.8,
+      "usl": 3.5,
+      "weight": 0.2,
+      "driftWindow": 25,
+      "driftTol": 0.04
+    },
+    {
+      "col": "weld_strength",
+      "label": "焊点强度",
+      "unit": "kN",
+      "lsl": 3.5,
+      "usl": null,
+      "weight": 0.4,
+      "driftWindow": null,
+      "driftTol": null
+    },
+    {
+      "col": "electrode_dress_count",
+      "label": "电极帽打点数",
+      "unit": "点",
+      "lsl": null,
+      "usl": 1000,
+      "weight": 0.3,
+      "driftWindow": null,
+      "driftTol": null
+    },
+    {
+      "col": "cycle_time",
+      "label": "节拍",
+      "unit": "s",
+      "lsl": 20,
+      "usl": 40,
+      "weight": 0.15,
+      "driftWindow": 25,
+      "driftTol": 0.05
+    }
+  ],
+  "rootCauseCount": 3,
+  "acceptance": "虚焊漏检率下降；破坏性试验减少 ≥ 70%。",
+  "language": "zh-CN",
+  "agentCreated": true
+}

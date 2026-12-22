@@ -1,0 +1,96 @@
+{
+  "agent": "三电EOL测试归因Agent",
+  "slug": "eol-attribution",
+  "category": "10-三电集群",
+  "priority": "P2",
+  "table": "eol_test",
+  "metrics": [
+    {
+      "col": "eol_pass_rate",
+      "label": "EOL 通过率",
+      "unit": "%",
+      "lsl": 98,
+      "usl": 100,
+      "weight": 0.4,
+      "drift_window": 25,
+      "drift_tol": -0.015
+    },
+    {
+      "col": "performance_dev",
+      "label": "性能偏差",
+      "unit": "%",
+      "lsl": -5,
+      "usl": 5,
+      "weight": 0.35,
+      "drift_window": 25,
+      "drift_tol": 0.05
+    },
+    {
+      "col": "nvh_value",
+      "label": "NVH 值",
+      "unit": "dB",
+      "usl": 70,
+      "weight": 0.3
+    },
+    {
+      "col": "efficiency",
+      "label": "效率",
+      "unit": "%",
+      "lsl": 92,
+      "weight": 0.35
+    }
+  ],
+  "root_causes": [
+    {
+      "id": "RC1",
+      "title": "性能偏差超差（工艺环节归因）",
+      "when": {
+        "metric": "performance_dev",
+        "op": "gt",
+        "value": 5
+      },
+      "evidence": "性能偏差超 ±5%",
+      "action": "沿工艺链回溯（绕线/装配/充磁），做单机历史工序数据串联分析",
+      "confidence": 0.88
+    },
+    {
+      "id": "RC2",
+      "title": "效率不达标",
+      "when": {
+        "metric": "efficiency",
+        "op": "lt",
+        "value": 92
+      },
+      "evidence": "效率低于 92%",
+      "action": "复核气隙/磁钢装配与绕组参数，定位效率损失环节",
+      "confidence": 0.85
+    },
+    {
+      "id": "RC3",
+      "title": "NVH 超标（噪声振动）",
+      "when": {
+        "metric": "nvh_value",
+        "op": "gt",
+        "value": 70
+      },
+      "evidence": "NVH 值超 70dB",
+      "action": "做阶次分析定位电磁或机械来源，复核动平衡与装配同轴度",
+      "confidence": 0.82
+    }
+  ],
+  "actions": {
+    "健康": [
+      "按常规抽检执行 EOL 测试。"
+    ],
+    "关注": [
+      "对性能偏差做一次工序串联分析。"
+    ],
+    "预警": [
+      "定向返修并复核关键工序参数。"
+    ],
+    "严重": [
+      "停线排查，全数 EOL 复测并评估批次放行。"
+    ]
+  },
+  "acceptance": "问题定位时间由 3 天缩短至 2 小时。"
+}

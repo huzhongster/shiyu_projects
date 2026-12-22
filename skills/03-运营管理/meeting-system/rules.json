@@ -1,0 +1,93 @@
+{
+  "agent": "会议体系Agent",
+  "slug": "meeting-system",
+  "category": "03-运营管理",
+  "priority": "P0",
+  "table": "meeting_action",
+  "metrics": [
+    {
+      "col": "action_on_time_rate",
+      "label": "行动项按期率",
+      "unit": "%",
+      "lsl": 85,
+      "usl": 100,
+      "weight": 0.4,
+      "drift_window": 20,
+      "drift_tol": -0.05
+    },
+    {
+      "col": "open_actions",
+      "label": "未闭环行动项",
+      "unit": "个",
+      "usl": 10,
+      "weight": 0.3
+    },
+    {
+      "col": "prepare_minutes",
+      "label": "会前备料耗时",
+      "unit": "min",
+      "usl": 10,
+      "weight": 0.25
+    },
+    {
+      "col": "kpi_deviation",
+      "label": "KPI 偏离度",
+      "unit": "%",
+      "usl": 10,
+      "weight": 0.25
+    }
+  ],
+  "root_causes": [
+    {
+      "id": "RC1",
+      "title": "行动项积压（落实链条断裂）",
+      "when": {
+        "metric": "open_actions",
+        "op": "gt",
+        "value": 10
+      },
+      "evidence": "未闭环行动项超阈值",
+      "action": "按责任人分组催办，超期项升级至上级例会",
+      "confidence": 0.85
+    },
+    {
+      "id": "RC2",
+      "title": "按期率下滑（执行力衰减）",
+      "when": {
+        "metric": "action_on_time_rate",
+        "op": "trend_down",
+        "value": -0.03
+      },
+      "evidence": "行动项按期率趋势下行",
+      "action": "核查是否任务颗粒度过大或责任人不明确，重切任务",
+      "confidence": 0.8
+    },
+    {
+      "id": "RC3",
+      "title": "会前备料超时（数据未就绪）",
+      "when": {
+        "metric": "prepare_minutes",
+        "op": "gt",
+        "value": 10
+      },
+      "evidence": "会前备料耗时超 10 分钟",
+      "action": "检查数据底座刷新状态，把备料自动化前置到会前 1 小时",
+      "confidence": 0.75
+    }
+  ],
+  "actions": {
+    "健康": [
+      "按晨会/周会/经营会节奏自动备料与派发。"
+    ],
+    "关注": [
+      "对逾期行动项做一次集中催办。"
+    ],
+    "预警": [
+      "会上专项过一遍未闭环行动项，重定责任与截止时间。"
+    ],
+    "严重": [
+      "暂停新增行动项，先清空积压再恢复派发。"
+    ]
+  },
+  "acceptance": "会议准备耗时 ≤ 10 分钟；行动项按期率 ≥ 85%。"
+}

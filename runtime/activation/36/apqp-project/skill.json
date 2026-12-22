@@ -1,0 +1,81 @@
+{
+  "name": "apqp-project",
+  "displayName": "APQP项目Agent",
+  "version": "1.0.0",
+  "category": "04-项目管理",
+  "categoryDesc": "合规刚需，Tier1/Tier2 付费意愿强",
+  "priority": "P0",
+  "sequence": 19,
+  "scene": "新项目开发五阶段",
+  "capability": "APQP计划自动生成、DFMEA/PFMEA辅助（知识图谱推荐）、试产管理、PPAP 18项文件自动归集",
+  "value": "APQP周期18个月到12个月",
+  "reuse": "合规引擎核心",
+  "dataNature": "内部",
+  "dataDetail": "APQP计划、DFMEA/PFMEA、控制计划、试产数据、PPAP 18项文件、SOP",
+  "upstreamSystems": "PLM、QMS、工艺文件库",
+  "defaultTable": "apqp_task",
+  "dataSources": [
+    "tdengine",
+    "mysql",
+    "csv"
+  ],
+  "entrypoint": "scripts/run.py",
+  "analyzer": "scripts/run.py",
+  "connectivity": "scripts/datasource.py",
+  "metrics": [
+    {
+      "col": "plan_progress",
+      "label": "计划完成度",
+      "unit": "%",
+      "lsl": 80,
+      "usl": 100,
+      "weight": 0.35,
+      "driftWindow": 20,
+      "driftTol": -0.05
+    },
+    {
+      "col": "ppap_completeness",
+      "label": "PPAP 文件完整率",
+      "unit": "%",
+      "lsl": 100,
+      "usl": 100,
+      "weight": 0.4,
+      "driftWindow": null,
+      "driftTol": null
+    },
+    {
+      "col": "fmea_action_open",
+      "label": "FMEA 未关闭措施",
+      "unit": "项",
+      "lsl": null,
+      "usl": 5,
+      "weight": 0.3,
+      "driftWindow": null,
+      "driftTol": null
+    },
+    {
+      "col": "trial_pass_rate",
+      "label": "试产通过率",
+      "unit": "%",
+      "lsl": 90,
+      "usl": null,
+      "weight": 0.3,
+      "driftWindow": null,
+      "driftTol": null
+    },
+    {
+      "col": "phase_delay_days",
+      "label": "阶段延期天数",
+      "unit": "天",
+      "lsl": null,
+      "usl": 10,
+      "weight": 0.3,
+      "driftWindow": null,
+      "driftTol": null
+    }
+  ],
+  "rootCauseCount": 4,
+  "acceptance": "APQP 周期缩短；PPAP 文件自动归集率 100%。",
+  "language": "zh-CN",
+  "agentCreated": true
+}

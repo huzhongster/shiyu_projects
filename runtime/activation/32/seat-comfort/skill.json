@@ -1,0 +1,61 @@
+{
+  "name": "seat-comfort",
+  "displayName": "座椅舒适性数据Agent",
+  "version": "1.0.0",
+  "category": "05-座椅集群",
+  "categoryDesc": "创始人 20 年根据地，焊接 Agent 复用",
+  "priority": "P2",
+  "sequence": 26,
+  "scene": "客诉归因",
+  "capability": "骨架尺寸偏差到舒适性客诉归因",
+  "value": "支撑质量索赔分析",
+  "reuse": "复用质量诊断",
+  "dataNature": "内部",
+  "dataDetail": "骨架尺寸偏差、舒适性客诉记录",
+  "upstreamSystems": "三坐标测量、CRM",
+  "defaultTable": "seat_comfort",
+  "dataSources": [
+    "tdengine",
+    "mysql",
+    "csv"
+  ],
+  "entrypoint": "scripts/run.py",
+  "analyzer": "scripts/run.py",
+  "connectivity": "scripts/datasource.py",
+  "metrics": [
+    {
+      "col": "frame_dim_dev",
+      "label": "骨架尺寸偏差",
+      "unit": "mm",
+      "lsl": -1.0,
+      "usl": 1.0,
+      "weight": 0.35,
+      "driftWindow": 25,
+      "driftTol": 0.05
+    },
+    {
+      "col": "comfort_score",
+      "label": "舒适性评分",
+      "unit": "",
+      "lsl": 7.5,
+      "usl": null,
+      "weight": 0.4,
+      "driftWindow": 25,
+      "driftTol": -0.03
+    },
+    {
+      "col": "claim_count",
+      "label": "舒适性客诉数",
+      "unit": "件",
+      "lsl": null,
+      "usl": 5,
+      "weight": 0.35,
+      "driftWindow": 25,
+      "driftTol": 0.08
+    }
+  ],
+  "rootCauseCount": 3,
+  "acceptance": "舒适性客诉可归因到具体尺寸维度；索赔支撑材料自动生成。",
+  "language": "zh-CN",
+  "agentCreated": true
+}

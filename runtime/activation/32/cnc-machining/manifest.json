@@ -1,0 +1,11 @@
+{
+  "slug": "cnc-machining",
+  "display_name": "CNC机加工过程Agent",
+  "category": "07-底盘集群",
+  "priority": "P1",
+  "user_id": 32,
+  "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\07-底盘集群\\cnc-machining",
+  "target_path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\32\\cnc-machining",
+  "mode": "copy",
+  "activated_at": "2026-10-10T04:53:42.845541+00:00"
+}

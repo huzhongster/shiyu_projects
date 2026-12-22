@@ -1,0 +1,11 @@
+{
+  "slug": "quality-diagnosis",
+  "display_name": "质量诊断Agent",
+  "category": "01-基础平台",
+  "priority": "P0",
+  "user_id": 50,
+  "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\01-基础平台\\quality-diagnosis",
+  "target_path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\50\\quality-diagnosis",
+  "mode": "copy",
+  "activated_at": "2026-10-10T05:41:58.057898+00:00"
+}

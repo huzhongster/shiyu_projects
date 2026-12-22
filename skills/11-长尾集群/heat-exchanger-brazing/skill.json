@@ -1,0 +1,81 @@
+{
+  "name": "heat-exchanger-brazing",
+  "displayName": "换热器钎焊Agent",
+  "version": "1.0.0",
+  "category": "11-长尾集群",
+  "categoryDesc": "成熟后自然覆盖",
+  "priority": "P3",
+  "sequence": 51,
+  "scene": "热管理钎焊",
+  "capability": "钎焊质量实时判定",
+  "value": "钎焊不良下降",
+  "reuse": "复用焊接Agent",
+  "dataNature": "内部",
+  "dataDetail": "钎焊参数、焊缝检测",
+  "upstreamSystems": "钎焊设备、检测设备",
+  "defaultTable": "brazing_process",
+  "dataSources": [
+    "tdengine",
+    "mysql",
+    "csv"
+  ],
+  "entrypoint": "scripts/run.py",
+  "analyzer": "scripts/run.py",
+  "connectivity": "scripts/datasource.py",
+  "metrics": [
+    {
+      "col": "brazing_temp",
+      "label": "钎焊温度",
+      "unit": "℃",
+      "lsl": 590,
+      "usl": 620,
+      "weight": 0.35,
+      "driftWindow": 25,
+      "driftTol": 0.01
+    },
+    {
+      "col": "furnace_speed",
+      "label": "网带速度",
+      "unit": "mm/min",
+      "lsl": 150,
+      "usl": 300,
+      "weight": 0.2,
+      "driftWindow": 25,
+      "driftTol": 0.05
+    },
+    {
+      "col": "flux_amount",
+      "label": "钎剂用量",
+      "unit": "g/m²",
+      "lsl": 5,
+      "usl": 15,
+      "weight": 0.25,
+      "driftWindow": null,
+      "driftTol": null
+    },
+    {
+      "col": "weld_seal_rate",
+      "label": "焊缝密封合格率",
+      "unit": "%",
+      "lsl": 99,
+      "usl": null,
+      "weight": 0.4,
+      "driftWindow": null,
+      "driftTol": null
+    },
+    {
+      "col": "burst_pressure",
+      "label": "爆破压力",
+      "unit": "MPa",
+      "lsl": 3.0,
+      "usl": null,
+      "weight": 0.4,
+      "driftWindow": null,
+      "driftTol": null
+    }
+  ],
+  "rootCauseCount": 3,
+  "acceptance": "钎焊不良率下降；爆破压力 100% 达标。",
+  "language": "zh-CN",
+  "agentCreated": true
+}

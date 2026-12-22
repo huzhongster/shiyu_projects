@@ -1,0 +1,11 @@
+{
+  "slug": "kaizen-improvement",
+  "display_name": "精益改善Kaizen Agent",
+  "category": "03-运营管理",
+  "priority": "P1",
+  "user_id": 32,
+  "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\03-运营管理\\kaizen-improvement",
+  "target_path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\32\\kaizen-improvement",
+  "mode": "copy",
+  "activated_at": "2026-10-10T04:53:42.695873+00:00"
+}

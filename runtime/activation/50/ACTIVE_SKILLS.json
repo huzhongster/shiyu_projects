@@ -1,0 +1,85 @@
+{
+  "user_id": 50,
+  "generated_at": "2026-10-10T05:42:00.170175+00:00",
+  "count": 6,
+  "skills": [
+    {
+      "slug": "apqp-project",
+      "display_name": "APQP项目Agent",
+      "path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\50\\apqp-project",
+      "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\04-项目管理\\apqp-project",
+      "mode": "copy",
+      "activated_at": "2026-10-10T05:41:59.637966+00:00",
+      "files": [
+        "SKILL.md",
+        "manifest.json",
+        "skill.json"
+      ]
+    },
+    {
+      "slug": "battery-coating",
+      "display_name": "电池涂布质量Agent",
+      "path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\50\\battery-coating",
+      "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\06-电池集群\\battery-coating",
+      "mode": "copy",
+      "activated_at": "2026-10-10T05:41:59.089693+00:00",
+      "files": [
+        "SKILL.md",
+        "manifest.json",
+        "skill.json"
+      ]
+    },
+    {
+      "slug": "line-analysis",
+      "display_name": "产线分析Agent",
+      "path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\50\\line-analysis",
+      "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\01-基础平台\\line-analysis",
+      "mode": "copy",
+      "activated_at": "2026-10-10T05:41:58.569758+00:00",
+      "files": [
+        "SKILL.md",
+        "manifest.json",
+        "skill.json"
+      ]
+    },
+    {
+      "slug": "quality-diagnosis",
+      "display_name": "质量诊断Agent",
+      "path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\50\\quality-diagnosis",
+      "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\01-基础平台\\quality-diagnosis",
+      "mode": "copy",
+      "activated_at": "2026-10-10T05:41:58.057898+00:00",
+      "files": [
+        "SKILL.md",
+        "manifest.json",
+        "skill.json"
+      ]
+    },
+    {
+      "slug": "torque-assembly",
+      "display_name": "扭矩装配质量Agent",
+      "path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\50\\torque-assembly",
+      "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\02-整车工艺\\torque-assembly",
+      "mode": "copy",
+      "activated_at": "2026-10-10T05:41:57.536224+00:00",
+      "files": [
+        "SKILL.md",
+        "manifest.json",
+        "skill.json"
+      ]
+    },
+    {
+      "slug": "welding-quality",
+      "display_name": "焊接质量全链路Agent",
+      "path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\50\\welding-quality",
+      "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\02-整车工艺\\welding-quality",
+      "mode": "copy",
+      "activated_at": "2026-10-10T05:42:00.126864+00:00",
+      "files": [
+        "SKILL.md",
+        "manifest.json",
+        "skill.json"
+      ]
+    }
+  ]
+}

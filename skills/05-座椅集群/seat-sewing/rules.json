@@ -1,0 +1,106 @@
+{
+  "agent": "座椅缝纫质量Agent",
+  "slug": "seat-sewing",
+  "category": "05-座椅集群",
+  "priority": "P1",
+  "table": "seat_sewing",
+  "metrics": [
+    {
+      "col": "stitch_density",
+      "label": "针距密度",
+      "unit": "针/10cm",
+      "lsl": 35,
+      "usl": 50,
+      "weight": 0.3,
+      "drift_window": 25,
+      "drift_tol": 0.03
+    },
+    {
+      "col": "thread_tension",
+      "label": "线张力",
+      "unit": "cN",
+      "lsl": 120,
+      "usl": 220,
+      "weight": 0.3,
+      "drift_window": 25,
+      "drift_tol": 0.05
+    },
+    {
+      "col": "speed",
+      "label": "缝纫速度",
+      "unit": "rpm",
+      "lsl": 1500,
+      "usl": 3500,
+      "weight": 0.2,
+      "drift_window": 25,
+      "drift_tol": 0.05
+    },
+    {
+      "col": "needle_break",
+      "label": "断针次数",
+      "unit": "次",
+      "usl": 0,
+      "weight": 0.4
+    },
+    {
+      "col": "defect_rate",
+      "label": "缝纫不良率",
+      "unit": "%",
+      "usl": 2.0,
+      "weight": 0.35
+    }
+  ],
+  "root_causes": [
+    {
+      "id": "RC1",
+      "title": "断针（缝纫机参数与面料不匹配）",
+      "when": {
+        "metric": "needle_break",
+        "op": "gt",
+        "value": 0
+      },
+      "evidence": "出现断针信号",
+      "action": "立即停机检查机针规格、面料批次与线张力，做首件确认",
+      "confidence": 0.92
+    },
+    {
+      "id": "RC2",
+      "title": "线张力漂移（浮线/跳针）",
+      "when": {
+        "metric": "thread_tension",
+        "op": "trend_up",
+        "value": 0.04
+      },
+      "evidence": "线张力趋势上行",
+      "action": "调校夹线器与旋梭配合，复核底线张力",
+      "confidence": 0.82
+    },
+    {
+      "id": "RC3",
+      "title": "针距密度偏离（外观不良）",
+      "when": {
+        "metric": "stitch_density",
+        "op": "lt",
+        "value": 35
+      },
+      "evidence": "针距密度低于下限",
+      "action": "检查送布牙与压脚设定，核对程序参数",
+      "confidence": 0.8
+    }
+  ],
+  "actions": {
+    "健康": [
+      "按常规抽检执行面套外观检查。"
+    ],
+    "关注": [
+      "复线张力与针距，观察一个班次。"
+    ],
+    "预警": [
+      "停机调校并做首件全检，确认后恢复。"
+    ],
+    "严重": [
+      "停线排查缝纫机，返工已缝制面套并全数复检。"
+    ]
+  },
+  "acceptance": "漏检率下降 ≥ 50%。"
+}

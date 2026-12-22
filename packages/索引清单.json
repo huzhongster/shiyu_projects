@@ -1,0 +1,206 @@
+{
+  "title": "草莓AI · 汽车制造全场景 Agent 技能包",
+  "generated_at": "2026-10-03 13:32:04",
+  "total_agents": 55,
+  "total_categories": 12,
+  "data_sources": [
+    "TDengine（时序库，REST SQL）",
+    "MySQL（关系库）",
+    "CSV（离线文件）"
+  ],
+  "runtime_deps": "纯标准库；MySQL 通道可选装 PyMySQL（未装则降级 CSV）",
+  "categories": [
+    {
+      "kind": "category",
+      "name": "01-基础平台",
+      "zip": "01-基础平台.zip",
+      "agents": [
+        "compliance-record",
+        "data-insight",
+        "decision-verify",
+        "equipment-monitor",
+        "line-analysis",
+        "quality-diagnosis",
+        "report-generation",
+        "supply-chain"
+      ],
+      "agent_count": 8,
+      "files": 73,
+      "size_kb": 182.2,
+      "sha256_16": "4d323473104096d1"
+    },
+    {
+      "kind": "category",
+      "name": "02-整车工艺",
+      "zip": "02-整车工艺.zip",
+      "agents": [
+        "aftersales-recall",
+        "coating-quality",
+        "intralogistics",
+        "stamping-die",
+        "torque-assembly",
+        "welding-quality"
+      ],
+      "agent_count": 6,
+      "files": 55,
+      "size_kb": 140.9,
+      "sha256_16": "7c8607b4581b0785"
+    },
+    {
+      "kind": "category",
+      "name": "03-运营管理",
+      "zip": "03-运营管理.zip",
+      "agents": [
+        "kaizen-improvement",
+        "meeting-system",
+        "oee-management",
+        "workforce-efficiency"
+      ],
+      "agent_count": 4,
+      "files": 37,
+      "size_kb": 91.1,
+      "sha256_16": "3a2a1e9bf438d9fd"
+    },
+    {
+      "kind": "category",
+      "name": "04-项目管理",
+      "zip": "04-项目管理.zip",
+      "agents": [
+        "8d-problem",
+        "apqp-project",
+        "new-model-launch"
+      ],
+      "agent_count": 3,
+      "files": 28,
+      "size_kb": 69.1,
+      "sha256_16": "edda2db6496e0ed8"
+    },
+    {
+      "kind": "category",
+      "name": "05-座椅集群",
+      "zip": "05-座椅集群.zip",
+      "agents": [
+        "seat-comfort",
+        "seat-foaming",
+        "seat-frame-welding",
+        "seat-noise",
+        "seat-sewing"
+      ],
+      "agent_count": 5,
+      "files": 46,
+      "size_kb": 112.9,
+      "sha256_16": "1e64f817d8c9c3d6"
+    },
+    {
+      "kind": "category",
+      "name": "06-电池集群",
+      "zip": "06-电池集群.zip",
+      "agents": [
+        "battery-coating",
+        "battery-traceability",
+        "capacity-grading",
+        "formation-lithium",
+        "tab-welding",
+        "winding-alignment"
+      ],
+      "agent_count": 6,
+      "files": 55,
+      "size_kb": 134.3,
+      "sha256_16": "5cbda34b7296fe18"
+    },
+    {
+      "kind": "category",
+      "name": "07-底盘集群",
+      "zip": "07-底盘集群.zip",
+      "agents": [
+        "chassis-balancing",
+        "chassis-leak-test",
+        "chassis-torque",
+        "cnc-machining"
+      ],
+      "agent_count": 4,
+      "files": 37,
+      "size_kb": 89.7,
+      "sha256_16": "97260316f139adc4"
+    },
+    {
+      "kind": "category",
+      "name": "08-压铸集群",
+      "zip": "08-压铸集群.zip",
+      "agents": [
+        "die-casting-param",
+        "die-life",
+        "xray-vision"
+      ],
+      "agent_count": 3,
+      "files": 28,
+      "size_kb": 68.4,
+      "sha256_16": "bfd85936b8dc08e8"
+    },
+    {
+      "kind": "category",
+      "name": "09-座舱集群",
+      "zip": "09-座舱集群.zip",
+      "agents": [
+        "cockpit-test",
+        "screen-bonding",
+        "smt-quality",
+        "software-version"
+      ],
+      "agent_count": 4,
+      "files": 37,
+      "size_kb": 88.2,
+      "sha256_16": "d04c5fe5cb64f936"
+    },
+    {
+      "kind": "category",
+      "name": "10-三电集群",
+      "zip": "10-三电集群.zip",
+      "agents": [
+        "eol-attribution",
+        "epowertrain-consistency",
+        "motor-winding",
+        "power-module-weld"
+      ],
+      "agent_count": 4,
+      "files": 37,
+      "size_kb": 90.0,
+      "sha256_16": "463f389f04fbc174"
+    },
+    {
+      "kind": "category",
+      "name": "11-长尾集群",
+      "zip": "11-长尾集群.zip",
+      "agents": [
+        "harness-crimp",
+        "heat-exchanger-brazing",
+        "lamp-injection",
+        "lamp-optical",
+        "seal-leak",
+        "terminal-welding"
+      ],
+      "agent_count": 6,
+      "files": 55,
+      "size_kb": 135.7,
+      "sha256_16": "0f81a75a5f6bc7fa"
+    },
+    {
+      "kind": "category",
+      "name": "12-平台支撑",
+      "zip": "12-平台支撑.zip",
+      "agents": [
+        "self-onboarding",
+        "token-scheduling"
+      ],
+      "agent_count": 2,
+      "files": 19,
+      "size_kb": 45.1,
+      "sha256_16": "0c59a032e4531a69"
+    }
+  ],
+  "all_in_one": {
+    "zip": "草莓AI-汽车制造全场景Agent技能包_全集.zip",
+    "size_kb": 1282.0,
+    "sha256_16": "e4ed629d2d52c6cb"
+  }
+}

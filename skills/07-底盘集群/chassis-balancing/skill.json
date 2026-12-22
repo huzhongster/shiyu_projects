@@ -1,0 +1,61 @@
+{
+  "name": "chassis-balancing",
+  "displayName": "底盘动平衡Agent",
+  "version": "1.0.0",
+  "category": "07-底盘集群",
+  "categoryDesc": "安全件合规刚需，Tier1 付费强",
+  "priority": "P2",
+  "sequence": 36,
+  "scene": "传动轴/轮毂动平衡",
+  "capability": "不平衡量趋势分析+工艺参数优化",
+  "value": "一次合格率+10%",
+  "reuse": "新模板",
+  "dataNature": "内部",
+  "dataDetail": "不平衡量、转速参数",
+  "upstreamSystems": "动平衡机、PLC",
+  "defaultTable": "balancing_test",
+  "dataSources": [
+    "tdengine",
+    "mysql",
+    "csv"
+  ],
+  "entrypoint": "scripts/run.py",
+  "analyzer": "scripts/run.py",
+  "connectivity": "scripts/datasource.py",
+  "metrics": [
+    {
+      "col": "unbalance",
+      "label": "不平衡量",
+      "unit": "g·mm",
+      "lsl": null,
+      "usl": 50,
+      "weight": 0.45,
+      "driftWindow": 25,
+      "driftTol": 0.08
+    },
+    {
+      "col": "rotation_speed",
+      "label": "转速",
+      "unit": "rpm",
+      "lsl": 600,
+      "usl": 1500,
+      "weight": 0.2,
+      "driftWindow": 25,
+      "driftTol": 0.04
+    },
+    {
+      "col": "correction_count",
+      "label": "修正次数",
+      "unit": "次",
+      "lsl": null,
+      "usl": 2,
+      "weight": 0.3,
+      "driftWindow": null,
+      "driftTol": null
+    }
+  ],
+  "rootCauseCount": 2,
+  "acceptance": "一次合格率提升 ≥ 10%。",
+  "language": "zh-CN",
+  "agentCreated": true
+}

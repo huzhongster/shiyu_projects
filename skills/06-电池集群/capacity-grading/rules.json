@@ -1,0 +1,89 @@
+{
+  "agent": "分容一致性Agent",
+  "slug": "capacity-grading",
+  "category": "06-电池集群",
+  "priority": "P1",
+  "table": "capacity_test",
+  "metrics": [
+    {
+      "col": "capacity",
+      "label": "分容容量",
+      "unit": "Ah",
+      "lsl": 48,
+      "usl": 52,
+      "weight": 0.4,
+      "drift_window": 25,
+      "drift_tol": 0.01
+    },
+    {
+      "col": "internal_resistance",
+      "label": "内阻",
+      "unit": "mΩ",
+      "lsl": 10,
+      "usl": 25,
+      "weight": 0.35,
+      "drift_window": 25,
+      "drift_tol": 0.03
+    },
+    {
+      "col": "voltage_diff",
+      "label": "压差",
+      "unit": "mV",
+      "usl": 30,
+      "weight": 0.3
+    }
+  ],
+  "root_causes": [
+    {
+      "id": "RC1",
+      "title": "容量离散度偏大（配组难度上升）",
+      "when": {
+        "metric": "capacity",
+        "op": "lt",
+        "value": 48
+      },
+      "evidence": "分容容量跌破下限",
+      "action": "做容量分布聚类，按聚类结果优化配组规则，剔除离群电芯",
+      "confidence": 0.85
+    },
+    {
+      "id": "RC2",
+      "title": "内阻偏高（电芯一致性差）",
+      "when": {
+        "metric": "internal_resistance",
+        "op": "gt",
+        "value": 25
+      },
+      "evidence": "内阻超上限",
+      "action": "回溯前道工序（焊接/注液/化成），定位高内阻来源",
+      "confidence": 0.82
+    },
+    {
+      "id": "RC3",
+      "title": "压差超限（自放电异常）",
+      "when": {
+        "metric": "voltage_diff",
+        "op": "gt",
+        "value": 30
+      },
+      "evidence": "压差超 30mV",
+      "action": "做自放电复测，异常电芯隔离降级",
+      "confidence": 0.85
+    }
+  ],
+  "actions": {
+    "健康": [
+      "按现有配组规则分容配组。"
+    ],
+    "关注": [
+      "分析容量/内阻分布，微调配组阈值。"
+    ],
+    "预警": [
+      "优化配组聚类规则，隔离离群电芯。"
+    ],
+    "严重": [
+      "暂停配组，回溯前道工序并评估该批次整体质量。"
+    ]
+  },
+  "acceptance": "PACK 一致性提升；配组规则可量化优化。"
+}

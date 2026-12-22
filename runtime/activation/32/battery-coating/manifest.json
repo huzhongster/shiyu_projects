@@ -1,0 +1,11 @@
+{
+  "slug": "battery-coating",
+  "display_name": "电池涂布质量Agent",
+  "category": "06-电池集群",
+  "priority": "P0",
+  "user_id": 32,
+  "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\06-电池集群\\battery-coating",
+  "target_path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\32\\battery-coating",
+  "mode": "copy",
+  "activated_at": "2026-10-10T04:53:42.791506+00:00"
+}

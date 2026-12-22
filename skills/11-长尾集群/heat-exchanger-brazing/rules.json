@@ -1,0 +1,104 @@
+{
+  "agent": "换热器钎焊Agent",
+  "slug": "heat-exchanger-brazing",
+  "category": "11-长尾集群",
+  "priority": "P3",
+  "table": "brazing_process",
+  "metrics": [
+    {
+      "col": "brazing_temp",
+      "label": "钎焊温度",
+      "unit": "℃",
+      "lsl": 590,
+      "usl": 620,
+      "weight": 0.35,
+      "drift_window": 25,
+      "drift_tol": 0.01
+    },
+    {
+      "col": "furnace_speed",
+      "label": "网带速度",
+      "unit": "mm/min",
+      "lsl": 150,
+      "usl": 300,
+      "weight": 0.2,
+      "drift_window": 25,
+      "drift_tol": 0.05
+    },
+    {
+      "col": "flux_amount",
+      "label": "钎剂用量",
+      "unit": "g/m²",
+      "lsl": 5,
+      "usl": 15,
+      "weight": 0.25
+    },
+    {
+      "col": "weld_seal_rate",
+      "label": "焊缝密封合格率",
+      "unit": "%",
+      "lsl": 99,
+      "weight": 0.4
+    },
+    {
+      "col": "burst_pressure",
+      "label": "爆破压力",
+      "unit": "MPa",
+      "lsl": 3.0,
+      "weight": 0.4
+    }
+  ],
+  "root_causes": [
+    {
+      "id": "RC1",
+      "title": "钎焊温度偏低（钎料未充分流动）",
+      "when": {
+        "metric": "brazing_temp",
+        "op": "trend_down",
+        "value": -0.008
+      },
+      "evidence": "钎焊温度趋势下行",
+      "action": "校核炉温曲线与热电偶，恢复钎焊温度窗口",
+      "confidence": 0.88
+    },
+    {
+      "id": "RC2",
+      "title": "钎剂不足（氧化膜未清除）",
+      "when": {
+        "metric": "flux_amount",
+        "op": "lt",
+        "value": 5
+      },
+      "evidence": "钎剂用量低于 5g/m²",
+      "action": "检查喷涂量与喷嘴堵塞，复核钎剂批次",
+      "confidence": 0.85
+    },
+    {
+      "id": "RC3",
+      "title": "爆破压力不达标（安全风险）",
+      "when": {
+        "metric": "burst_pressure",
+        "op": "lt",
+        "value": 3.0
+      },
+      "evidence": "爆破压力低于 3.0MPa",
+      "action": "隔离该批次，做剖切金相与焊缝致密性评估",
+      "confidence": 0.92
+    }
+  ],
+  "actions": {
+    "健康": [
+      "按抽检频次做爆破与气密测试。"
+    ],
+    "关注": [
+      "加密炉温与钎剂用量监控。"
+    ],
+    "预警": [
+      "调参复位并做首件爆破测试确认。"
+    ],
+    "严重": [
+      "停线排查钎焊炉，隔离批次并全数气密复测。"
+    ]
+  },
+  "acceptance": "钎焊不良率下降；爆破压力 100% 达标。"
+}

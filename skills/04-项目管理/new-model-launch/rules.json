@@ -1,0 +1,114 @@
+{
+  "agent": "新车型导入项目Agent",
+  "slug": "new-model-launch",
+  "category": "04-项目管理",
+  "priority": "P1",
+  "table": "model_launch",
+  "metrics": [
+    {
+      "col": "schedule_progress",
+      "label": "计划进度",
+      "unit": "%",
+      "lsl": 80,
+      "usl": 100,
+      "weight": 0.3,
+      "drift_window": 20,
+      "drift_tol": -0.05
+    },
+    {
+      "col": "line_readiness",
+      "label": "产线准备度",
+      "unit": "%",
+      "lsl": 85,
+      "weight": 0.35,
+      "drift_window": 20,
+      "drift_tol": -0.04
+    },
+    {
+      "col": "equipment_ready",
+      "label": "设备工装就绪率",
+      "unit": "%",
+      "lsl": 90,
+      "weight": 0.3
+    },
+    {
+      "col": "sop_node_done",
+      "label": "SOP 节点完成度",
+      "unit": "%",
+      "lsl": 95,
+      "weight": 0.35
+    },
+    {
+      "col": "risk_items",
+      "label": "高风险项数量",
+      "unit": "项",
+      "usl": 3,
+      "weight": 0.3
+    }
+  ],
+  "root_causes": [
+    {
+      "id": "RC1",
+      "title": "产线准备度不足（SOP 前风险）",
+      "when": {
+        "metric": "line_readiness",
+        "op": "lt",
+        "value": 85
+      },
+      "evidence": "产线准备度低于 85%",
+      "action": "按工位拆解准备度缺口，输出 SOP 前必清清单",
+      "confidence": 0.88
+    },
+    {
+      "id": "RC2",
+      "title": "设备工装未就绪（拖累关键路径）",
+      "when": {
+        "metric": "equipment_ready",
+        "op": "lt",
+        "value": 90
+      },
+      "evidence": "设备工装就绪率不足 90%",
+      "action": "更新关键路径，识别可并行工作，必要时增加调试资源",
+      "confidence": 0.85
+    },
+    {
+      "id": "RC3",
+      "title": "SOP 节点滞后",
+      "when": {
+        "metric": "sop_node_done",
+        "op": "lt",
+        "value": 95
+      },
+      "evidence": "SOP 节点完成度低于 95%",
+      "action": "跨部门协同自动派发，按节点倒排催办",
+      "confidence": 0.82
+    },
+    {
+      "id": "RC4",
+      "title": "高风险项集中（项目健康度下降）",
+      "when": {
+        "metric": "risk_items",
+        "op": "gt",
+        "value": 3
+      },
+      "evidence": "高风险项超 3 项",
+      "action": "项目健康度四维评估（进度/质量/成本/资源），输出红黄灯清单",
+      "confidence": 0.8
+    }
+  ],
+  "actions": {
+    "健康": [
+      "按节点推进，周度更新健康度四维看板。"
+    ],
+    "关注": [
+      "对准备度缺口做一次专项盘点。"
+    ],
+    "预警": [
+      "启动跨部门协同派发，列出 SOP 前必清项。"
+    ],
+    "严重": [
+      "升级项目管理委员会，评估 SOP 延期风险与补救方案。"
+    ]
+  },
+  "acceptance": "SOP 节点风险提前识别；跨部门派发自动化。"
+}

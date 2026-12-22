@@ -1,0 +1,71 @@
+{
+  "name": "terminal-welding",
+  "displayName": "端子焊接Agent",
+  "version": "1.0.0",
+  "category": "11-长尾集群",
+  "categoryDesc": "成熟后自然覆盖",
+  "priority": "P3",
+  "sequence": 53,
+  "scene": "端子焊接",
+  "capability": "焊接参数质量判定",
+  "value": "虚焊漏检下降",
+  "reuse": "复用焊接Agent",
+  "dataNature": "内部",
+  "dataDetail": "焊接参数、拉力测试",
+  "upstreamSystems": "焊接设备、拉力机",
+  "defaultTable": "terminal_weld",
+  "dataSources": [
+    "tdengine",
+    "mysql",
+    "csv"
+  ],
+  "entrypoint": "scripts/run.py",
+  "analyzer": "scripts/run.py",
+  "connectivity": "scripts/datasource.py",
+  "metrics": [
+    {
+      "col": "weld_current",
+      "label": "焊接电流",
+      "unit": "kA",
+      "lsl": 3.0,
+      "usl": 6.0,
+      "weight": 0.3,
+      "driftWindow": 25,
+      "driftTol": 0.04
+    },
+    {
+      "col": "weld_time",
+      "label": "焊接时间",
+      "unit": "ms",
+      "lsl": 20,
+      "usl": 200,
+      "weight": 0.2,
+      "driftWindow": 25,
+      "driftTol": 0.05
+    },
+    {
+      "col": "tensile_force",
+      "label": "抗拉强度",
+      "unit": "N",
+      "lsl": 150,
+      "usl": null,
+      "weight": 0.45,
+      "driftWindow": null,
+      "driftTol": null
+    },
+    {
+      "col": "contact_resistance",
+      "label": "接触电阻",
+      "unit": "mΩ",
+      "lsl": null,
+      "usl": 1.0,
+      "weight": 0.35,
+      "driftWindow": null,
+      "driftTol": null
+    }
+  ],
+  "rootCauseCount": 3,
+  "acceptance": "虚焊漏检率下降；抗拉强度 100% 达标。",
+  "language": "zh-CN",
+  "agentCreated": true
+}

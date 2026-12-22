@@ -1,0 +1,71 @@
+{
+  "name": "screen-bonding",
+  "displayName": "屏幕贴合Agent",
+  "version": "1.0.0",
+  "category": "09-座舱集群",
+  "categoryDesc": "电子制造逻辑，进入 3C 跳板",
+  "priority": "P2",
+  "sequence": 41,
+  "scene": "屏幕贴合",
+  "capability": "真空度/压力/胶层与气泡缺陷关联",
+  "value": "贴合不良下降40%",
+  "reuse": "复用漂移检测",
+  "dataNature": "内部",
+  "dataDetail": "真空度/压力/胶层、气泡检测",
+  "upstreamSystems": "贴合机PLC、视觉检测",
+  "defaultTable": "screen_bonding",
+  "dataSources": [
+    "tdengine",
+    "mysql",
+    "csv"
+  ],
+  "entrypoint": "scripts/run.py",
+  "analyzer": "scripts/run.py",
+  "connectivity": "scripts/datasource.py",
+  "metrics": [
+    {
+      "col": "vacuum_degree",
+      "label": "真空度",
+      "unit": "kPa",
+      "lsl": 1,
+      "usl": null,
+      "weight": 0.35,
+      "driftWindow": 25,
+      "driftTol": 0.05
+    },
+    {
+      "col": "bonding_pressure",
+      "label": "贴合压力",
+      "unit": "MPa",
+      "lsl": 0.2,
+      "usl": 0.6,
+      "weight": 0.3,
+      "driftWindow": 25,
+      "driftTol": 0.05
+    },
+    {
+      "col": "glue_thickness",
+      "label": "胶层厚度",
+      "unit": "μm",
+      "lsl": 100,
+      "usl": 250,
+      "weight": 0.3,
+      "driftWindow": null,
+      "driftTol": null
+    },
+    {
+      "col": "bubble_count",
+      "label": "气泡数",
+      "unit": "个",
+      "lsl": null,
+      "usl": 0,
+      "weight": 0.45,
+      "driftWindow": null,
+      "driftTol": null
+    }
+  ],
+  "rootCauseCount": 4,
+  "acceptance": "贴合不良下降 ≥ 40%。",
+  "language": "zh-CN",
+  "agentCreated": true
+}

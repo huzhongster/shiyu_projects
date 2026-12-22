@@ -1,0 +1,154 @@
+{
+  "agent": "电池涂布质量Agent",
+  "generated_at": "2026-10-10 12:44:01",
+  "data_source": "csv",
+  "row_count": 120,
+  "health_score": 70,
+  "grade": "预警",
+  "metrics": [
+    {
+      "col": "slurry_viscosity",
+      "label": "浆料粘度",
+      "unit": "mPa·s",
+      "n": 120,
+      "mean": 4577.4741,
+      "min": 4071.277,
+      "max": 5840.337,
+      "stdev": 385.1361,
+      "p50": 4519.0045,
+      "p95": 5495.3841,
+      "slope": 5.045467,
+      "weight": 0.3,
+      "cpk": 1.231,
+      "lsl": 3000,
+      "usl": 6000,
+      "drift": {
+        "drift": true,
+        "delta": 0.09510351425801133,
+        "pre_mean": 4529.45912,
+        "post_mean": 4960.2266,
+        "window": 25,
+        "reason": "后窗均值相对前窗偏移 0.0951"
+      },
+      "hits": [
+        "Cpk=1.23<1.33",
+        "漂移"
+      ],
+      "status": "异常",
+      "hit": true
+    },
+    {
+      "col": "coating_speed",
+      "label": "涂布速度",
+      "unit": "m/min",
+      "n": 120,
+      "mean": 49.9463,
+      "min": 44.113,
+      "max": 55.958,
+      "stdev": 3.217,
+      "p50": 49.807,
+      "p95": 55.1985,
+      "slope": -0.012966,
+      "weight": 0.2,
+      "cpk": 2.067,
+      "lsl": 30,
+      "usl": 70,
+      "drift": {
+        "drift": false,
+        "delta": -0.011571197788154691,
+        "pre_mean": 49.7684,
+        "post_mean": 49.19252,
+        "window": 25,
+        "reason": "后窗均值相对前窗偏移 -0.0116"
+      },
+      "hits": [],
+      "status": "正常",
+      "hit": false
+    },
+    {
+      "col": "oven_temp",
+      "label": "烘箱温度",
+      "unit": "℃",
+      "n": 120,
+      "mean": 105.1358,
+      "min": 100.59,
+      "max": 109.423,
+      "stdev": 2.5588,
+      "p50": 105.335,
+      "p95": 109.2511,
+      "slope": -0.006351,
+      "weight": 0.25,
+      "cpk": 1.936,
+      "lsl": 90,
+      "usl": 120,
+      "drift": {
+        "drift": false,
+        "delta": -0.01479697777387507,
+        "pre_mean": 105.68104,
+        "post_mean": 104.11728,
+        "window": 25,
+        "reason": "后窗均值相对前窗偏移 -0.0148"
+      },
+      "hits": [],
+      "status": "正常",
+      "hit": false
+    },
+    {
+      "col": "area_density",
+      "label": "面密度",
+      "unit": "mg/cm²",
+      "n": 120,
+      "mean": 19.9733,
+      "min": 19.435,
+      "max": 20.592,
+      "stdev": 0.3358,
+      "p50": 19.928,
+      "p95": 20.5272,
+      "slope": -0.000735,
+      "weight": 0.4,
+      "cpk": 1.959,
+      "lsl": 18,
+      "usl": 22,
+      "hits": [],
+      "status": "正常",
+      "hit": false
+    },
+    {
+      "col": "consistency",
+      "label": "面密度一致性（σ/μ）",
+      "unit": "%",
+      "n": 120,
+      "mean": 1.2495,
+      "min": 1.05,
+      "max": 1.424,
+      "stdev": 0.1035,
+      "p50": 1.255,
+      "p95": 1.4044,
+      "slope": -0.000579,
+      "weight": 0.35,
+      "hits": [],
+      "status": "正常",
+      "hit": false
+    }
+  ],
+  "root_causes": [
+    {
+      "id": "RC1",
+      "title": "浆料粘度漂移（面密度不均主因）",
+      "when": {
+        "metric": "slurry_viscosity",
+        "op": "trend_up",
+        "value": 0.03
+      },
+      "evidence": "浆料粘度趋势上行，影响涂布湿膜均匀性",
+      "action": "复核浆料搅拌工艺与固含量，必要时返混或调整搅拌时间",
+      "confidence": 0.88,
+      "observed": 5.045467,
+      "metric_label": "浆料粘度",
+      "status": "异常"
+    }
+  ],
+  "recommended_actions": [
+    "调参复位并做首件全幅扫描确认。"
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "name": "die-casting-param",
+  "displayName": "压铸参数Agent",
+  "version": "1.0.0",
+  "category": "08-压铸集群",
+  "categoryDesc": "工艺 Know-how 变现最强",
+  "priority": "P1",
+  "sequence": 37,
+  "scene": "一体化压铸",
+  "capability": "压射曲线+模温+真空度与铸造缺陷关联",
+  "value": "气孔缺陷下降40%",
+  "reuse": "复用漂移检测",
+  "dataNature": "内部",
+  "dataDetail": "压射曲线/模温/真空度、铸造缺陷检测",
+  "upstreamSystems": "压铸机PLC、模具传感器",
+  "defaultTable": "die_casting",
+  "dataSources": [
+    "tdengine",
+    "mysql",
+    "csv"
+  ],
+  "entrypoint": "scripts/run.py",
+  "analyzer": "scripts/run.py",
+  "connectivity": "scripts/datasource.py",
+  "metrics": [
+    {
+      "col": "shot_velocity",
+      "label": "压射速度",
+      "unit": "m/s",
+      "lsl": 3.0,
+      "usl": 6.0,
+      "weight": 0.25,
+      "driftWindow": 25,
+      "driftTol": 0.04
+    },
+    {
+      "col": "intensify_pressure",
+      "label": "增压压力",
+      "unit": "MPa",
+      "lsl": 60,
+      "usl": 100,
+      "weight": 0.3,
+      "driftWindow": 25,
+      "driftTol": 0.04
+    },
+    {
+      "col": "mold_temp",
+      "label": "模温",
+      "unit": "℃",
+      "lsl": 180,
+      "usl": 240,
+      "weight": 0.3,
+      "driftWindow": 25,
+      "driftTol": 0.03
+    },
+    {
+      "col": "vacuum_degree",
+      "label": "真空度",
+      "unit": "kPa",
+      "lsl": 5,
+      "usl": null,
+      "weight": 0.25,
+      "driftWindow": 25,
+      "driftTol": 0.05
+    },
+    {
+      "col": "porosity",
+      "label": "气孔率",
+      "unit": "%",
+      "lsl": null,
+      "usl": 2.0,
+      "weight": 0.4,
+      "driftWindow": null,
+      "driftTol": null
+    }
+  ],
+  "rootCauseCount": 4,
+  "acceptance": "气孔缺陷下降 ≥ 40%。",
+  "language": "zh-CN",
+  "agentCreated": true
+}

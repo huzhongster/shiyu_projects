@@ -1,0 +1,128 @@
+{
+  "agent": "冲压与模具Agent",
+  "slug": "stamping-die",
+  "category": "02-整车工艺",
+  "priority": "P1",
+  "table": "stamping_process",
+  "metrics": [
+    {
+      "col": "tonnage",
+      "label": "冲压吨位",
+      "unit": "T",
+      "lsl": 380,
+      "usl": 460,
+      "weight": 0.25,
+      "drift_window": 25,
+      "drift_tol": 0.03
+    },
+    {
+      "col": "speed",
+      "label": "滑块速度",
+      "unit": "spm",
+      "lsl": 8,
+      "usl": 16,
+      "weight": 0.15,
+      "drift_window": 25,
+      "drift_tol": 0.05
+    },
+    {
+      "col": "stroke",
+      "label": "行程",
+      "unit": "mm",
+      "lsl": 180,
+      "usl": 220,
+      "weight": 0.15,
+      "drift_window": 25,
+      "drift_tol": 0.02
+    },
+    {
+      "col": "dim_deviation",
+      "label": "尺寸偏差",
+      "unit": "mm",
+      "lsl": -0.5,
+      "usl": 0.5,
+      "weight": 0.35,
+      "drift_window": 25,
+      "drift_tol": 0.05
+    },
+    {
+      "col": "die_strokes",
+      "label": "模具冲次",
+      "unit": "万次",
+      "usl": 80,
+      "weight": 0.3
+    },
+    {
+      "col": "crack_rate",
+      "label": "开裂率",
+      "unit": "%",
+      "usl": 0.5,
+      "weight": 0.35
+    }
+  ],
+  "root_causes": [
+    {
+      "id": "RC1",
+      "title": "模具磨损（尺寸偏差漂移）",
+      "when": {
+        "metric": "dim_deviation",
+        "op": "trend_up",
+        "value": 0.04
+      },
+      "evidence": "尺寸偏差持续单向漂移，符合模具磨损特征",
+      "action": "按模具寿命台账核对冲次，安排刃口修磨并做首件全尺寸确认",
+      "confidence": 0.88
+    },
+    {
+      "id": "RC2",
+      "title": "回弹超差（吨位/速度组合偏离）",
+      "when": {
+        "metric": "tonnage",
+        "op": "trend_down",
+        "value": -0.02
+      },
+      "evidence": "吨位趋势下行，压边力不足导致回弹",
+      "action": "复核压边力设定与板料性能批次，做回弹补偿修正",
+      "confidence": 0.8
+    },
+    {
+      "id": "RC3",
+      "title": "开裂风险（速度过高 / 拉延不足）",
+      "when": {
+        "metric": "crack_rate",
+        "op": "gt",
+        "value": 0.5
+      },
+      "evidence": "开裂率超限",
+      "action": "降速验证 + 检查拉延筋与润滑状态",
+      "confidence": 0.82
+    },
+    {
+      "id": "RC4",
+      "title": "模具寿命临近（保养到期）",
+      "when": {
+        "metric": "die_strokes",
+        "op": "gt",
+        "value": 80
+      },
+      "evidence": "模具冲次超 80 万次",
+      "action": "排入保养计划，做模具型面检测与镀层评估",
+      "confidence": 0.85
+    }
+  ],
+  "actions": {
+    "健康": [
+      "按冲次台账执行例行模具保养。"
+    ],
+    "关注": [
+      "加密尺寸抽检，记录偏差趋势。"
+    ],
+    "预警": [
+      "安排模具修磨窗口，修磨后首件全尺寸确认。"
+    ],
+    "严重": [
+      "停线换模，追溯已冲制件并评估是否需要返修或报废。"
+    ]
+  },
+  "acceptance": "冲压不良率下降；模具寿命提升 ≥ 20%。"
+}

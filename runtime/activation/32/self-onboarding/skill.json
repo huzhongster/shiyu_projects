@@ -1,0 +1,71 @@
+{
+  "name": "self-onboarding",
+  "displayName": "客户自助接入Agent",
+  "version": "1.0.0",
+  "category": "12-平台支撑",
+  "categoryDesc": "覆盖 Tier2/3 下沉市场",
+  "priority": "P0",
+  "sequence": 55,
+  "scene": "Tier2/3轻量化接入",
+  "capability": "轻量网关+预置行业模板，开箱即用按月付费",
+  "value": "覆盖下沉市场，门槛降90%",
+  "reuse": "平台级",
+  "dataNature": "内部+外部（客户侧）",
+  "dataDetail": "客户网关数据、行业模板配置",
+  "upstreamSystems": "平台、轻量网关",
+  "defaultTable": "tenant_onboarding",
+  "dataSources": [
+    "tdengine",
+    "mysql",
+    "csv"
+  ],
+  "entrypoint": "scripts/run.py",
+  "analyzer": "scripts/run.py",
+  "connectivity": "scripts/datasource.py",
+  "metrics": [
+    {
+      "col": "gateway_status",
+      "label": "网关在线状态",
+      "unit": "",
+      "lsl": 1,
+      "usl": 1,
+      "weight": 0.45,
+      "driftWindow": null,
+      "driftTol": null
+    },
+    {
+      "col": "data_uplink_rate",
+      "label": "数据上行率",
+      "unit": "%",
+      "lsl": 98,
+      "usl": null,
+      "weight": 0.4,
+      "driftWindow": 20,
+      "driftTol": -0.02
+    },
+    {
+      "col": "onboard_days",
+      "label": "接入耗时",
+      "unit": "天",
+      "lsl": null,
+      "usl": 3,
+      "weight": 0.3,
+      "driftWindow": null,
+      "driftTol": null
+    },
+    {
+      "col": "template_coverage",
+      "label": "行业模板覆盖率",
+      "unit": "%",
+      "lsl": 80,
+      "usl": null,
+      "weight": 0.3,
+      "driftWindow": null,
+      "driftTol": null
+    }
+  ],
+  "rootCauseCount": 3,
+  "acceptance": "接入门槛降低 90%；接入周期 ≤ 3 天。",
+  "language": "zh-CN",
+  "agentCreated": true
+}

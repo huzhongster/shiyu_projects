@@ -1,0 +1,106 @@
+{
+  "agent": "极耳焊接Agent",
+  "slug": "tab-welding",
+  "category": "06-电池集群",
+  "priority": "P0",
+  "table": "tab_weld",
+  "metrics": [
+    {
+      "col": "power",
+      "label": "超声功率",
+      "unit": "W",
+      "lsl": 1200,
+      "usl": 2000,
+      "weight": 0.25,
+      "drift_window": 25,
+      "drift_tol": 0.04
+    },
+    {
+      "col": "pressure",
+      "label": "焊接压力",
+      "unit": "MPa",
+      "lsl": 0.2,
+      "usl": 0.5,
+      "weight": 0.25,
+      "drift_window": 25,
+      "drift_tol": 0.05
+    },
+    {
+      "col": "weld_time",
+      "label": "焊接时间",
+      "unit": "ms",
+      "lsl": 80,
+      "usl": 250,
+      "weight": 0.15,
+      "drift_window": 25,
+      "drift_tol": 0.05
+    },
+    {
+      "col": "peel_strength",
+      "label": "剥离强度",
+      "unit": "N",
+      "lsl": 15,
+      "weight": 0.45
+    },
+    {
+      "col": "resistance",
+      "label": "焊接接触电阻",
+      "unit": "mΩ",
+      "usl": 0.5,
+      "weight": 0.35
+    }
+  ],
+  "root_causes": [
+    {
+      "id": "RC1",
+      "title": "超声功率漂移（虚焊风险·安全关键）",
+      "when": {
+        "metric": "power",
+        "op": "trend_down",
+        "value": -0.03
+      },
+      "evidence": "超声功率趋势下行，焊头能量不足",
+      "action": "校验焊头磨损与振幅设定，做剥离强度首件验证后恢复",
+      "confidence": 0.9
+    },
+    {
+      "id": "RC2",
+      "title": "压力不稳（焊接面接触不良）",
+      "when": {
+        "metric": "pressure",
+        "op": "lt",
+        "value": 0.2
+      },
+      "evidence": "焊接压力跌破下限",
+      "action": "检查气路与焊座平行度，复核压力标定",
+      "confidence": 0.85
+    },
+    {
+      "id": "RC3",
+      "title": "接触电阻超标（内阻风险）",
+      "when": {
+        "metric": "resistance",
+        "op": "gt",
+        "value": 0.5
+      },
+      "evidence": "焊接接触电阻超上限",
+      "action": "做剥离强度复测与金相抽检，评估是否需要报废该批次",
+      "confidence": 0.88
+    }
+  ],
+  "actions": {
+    "健康": [
+      "按抽检频次做剥离强度与电阻检测。"
+    ],
+    "关注": [
+      "加密焊接质量检测，复核焊头状态。"
+    ],
+    "预警": [
+      "暂停该工位放行，焊接参数复位 + 首件剥离验证。"
+    ],
+    "严重": [
+      "隔离该批次电芯，按安全件流程评估报废或降级使用。"
+    ]
+  },
+  "acceptance": "虚焊漏检率下降 ≥ 70%；接触电阻达标。"
+}

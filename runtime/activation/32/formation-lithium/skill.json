@@ -1,0 +1,71 @@
+{
+  "name": "formation-lithium",
+  "displayName": "化成析锂预警Agent",
+  "version": "1.0.0",
+  "category": "06-电池集群",
+  "categoryDesc": "市场最大增量 + 安全刚需",
+  "priority": "P1",
+  "sequence": 30,
+  "scene": "化成工序",
+  "capability": "化成曲线异常模式识别（析锂特征）",
+  "value": "安全隐患提前拦截",
+  "reuse": "复用曲线诊断",
+  "dataNature": "内部",
+  "dataDetail": "化成曲线（电压/温度/时间）、批次信息",
+  "upstreamSystems": "化成柜、数据采集系统",
+  "defaultTable": "formation_curve",
+  "dataSources": [
+    "tdengine",
+    "mysql",
+    "csv"
+  ],
+  "entrypoint": "scripts/run.py",
+  "analyzer": "scripts/run.py",
+  "connectivity": "scripts/datasource.py",
+  "metrics": [
+    {
+      "col": "voltage",
+      "label": "化成电压",
+      "unit": "V",
+      "lsl": 2.5,
+      "usl": 4.3,
+      "weight": 0.35,
+      "driftWindow": 25,
+      "driftTol": 0.02
+    },
+    {
+      "col": "temperature",
+      "label": "化成温度",
+      "unit": "℃",
+      "lsl": 20,
+      "usl": 45,
+      "weight": 0.25,
+      "driftWindow": 25,
+      "driftTol": 0.04
+    },
+    {
+      "col": "dchg_capacity",
+      "label": "放电容量",
+      "unit": "Ah",
+      "lsl": 40,
+      "usl": null,
+      "weight": 0.35,
+      "driftWindow": null,
+      "driftTol": null
+    },
+    {
+      "col": "curve_anomaly_score",
+      "label": "曲线异常分",
+      "unit": "",
+      "lsl": null,
+      "usl": 0.6,
+      "weight": 0.4,
+      "driftWindow": null,
+      "driftTol": null
+    }
+  ],
+  "rootCauseCount": 3,
+  "acceptance": "析锂特征提前拦截；安全隐患批次 100% 隔离。",
+  "language": "zh-CN",
+  "agentCreated": true
+}

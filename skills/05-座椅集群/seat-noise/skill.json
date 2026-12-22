@@ -1,0 +1,71 @@
+{
+  "name": "seat-noise",
+  "displayName": "座椅异响诊断Agent",
+  "version": "1.0.0",
+  "category": "05-座椅集群",
+  "categoryDesc": "创始人 20 年根据地，焊接 Agent 复用",
+  "priority": "P1",
+  "sequence": 25,
+  "scene": "总装/检测",
+  "capability": "力矩曲线+异响历史案例库匹配",
+  "value": "异响客诉下降40%",
+  "reuse": "复用曲线诊断",
+  "dataNature": "内部",
+  "dataDetail": "力矩曲线、异响检测记录、异响案例库",
+  "upstreamSystems": "装配工具、检测台",
+  "defaultTable": "seat_noise",
+  "dataSources": [
+    "tdengine",
+    "mysql",
+    "csv"
+  ],
+  "entrypoint": "scripts/run.py",
+  "analyzer": "scripts/run.py",
+  "connectivity": "scripts/datasource.py",
+  "metrics": [
+    {
+      "col": "torque",
+      "label": "装配力矩",
+      "unit": "N·m",
+      "lsl": 18,
+      "usl": 26,
+      "weight": 0.3,
+      "driftWindow": 25,
+      "driftTol": 0.03
+    },
+    {
+      "col": "noise_db",
+      "label": "异响噪声值",
+      "unit": "dB",
+      "lsl": null,
+      "usl": 35,
+      "weight": 0.4,
+      "driftWindow": null,
+      "driftTol": null
+    },
+    {
+      "col": "noise_count",
+      "label": "异响检出次数",
+      "unit": "次",
+      "lsl": null,
+      "usl": 2,
+      "weight": 0.3,
+      "driftWindow": null,
+      "driftTol": null
+    },
+    {
+      "col": "gap",
+      "label": "配合间隙",
+      "unit": "mm",
+      "lsl": 0.1,
+      "usl": 0.8,
+      "weight": 0.25,
+      "driftWindow": 25,
+      "driftTol": 0.06
+    }
+  ],
+  "rootCauseCount": 3,
+  "acceptance": "异响客诉下降 ≥ 40%。",
+  "language": "zh-CN",
+  "agentCreated": true
+}

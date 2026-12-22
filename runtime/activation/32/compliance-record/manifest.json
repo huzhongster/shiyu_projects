@@ -1,0 +1,11 @@
+{
+  "slug": "compliance-record",
+  "display_name": "合规留痕Agent",
+  "category": "01-基础平台",
+  "priority": "P0",
+  "user_id": 32,
+  "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\01-基础平台\\compliance-record",
+  "target_path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\32\\compliance-record",
+  "mode": "copy",
+  "activated_at": "2026-10-10T04:53:42.598601+00:00"
+}

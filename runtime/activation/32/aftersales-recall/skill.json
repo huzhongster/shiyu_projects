@@ -1,0 +1,71 @@
+{
+  "name": "aftersales-recall",
+  "displayName": "售后质量与召回Agent",
+  "version": "1.0.0",
+  "category": "02-整车工艺",
+  "categoryDesc": "整车厂标杆价值，工艺级护城河",
+  "priority": "P2",
+  "sequence": 14,
+  "scene": "售后/召回",
+  "capability": "DTC故障码聚类、市场质量预警（MIS/QMS）、召回根因分析",
+  "value": "客诉预警提前，召回定位小时级",
+  "reuse": "复用质量诊断",
+  "dataNature": "内部",
+  "dataDetail": "售后故障码DTC、保修数据、客户投诉/退货记录、召回历史、市场质量数据",
+  "upstreamSystems": "售后系统DMS、CRM、质量数据库",
+  "defaultTable": "aftersales_dtc",
+  "dataSources": [
+    "tdengine",
+    "mysql",
+    "csv"
+  ],
+  "entrypoint": "scripts/run.py",
+  "analyzer": "scripts/run.py",
+  "connectivity": "scripts/datasource.py",
+  "metrics": [
+    {
+      "col": "dtc_count",
+      "label": "DTC 故障码数",
+      "unit": "个",
+      "lsl": null,
+      "usl": 5,
+      "weight": 0.3,
+      "driftWindow": 25,
+      "driftTol": 0.08
+    },
+    {
+      "col": "claim_rate",
+      "label": "索赔率",
+      "unit": "‰",
+      "lsl": null,
+      "usl": 3,
+      "weight": 0.35,
+      "driftWindow": 25,
+      "driftTol": 0.06
+    },
+    {
+      "col": "complaint_count",
+      "label": "客诉数",
+      "unit": "件",
+      "lsl": null,
+      "usl": 10,
+      "weight": 0.25,
+      "driftWindow": 25,
+      "driftTol": 0.1
+    },
+    {
+      "col": "mtd_days",
+      "label": "上市天数",
+      "unit": "天",
+      "lsl": 90,
+      "usl": null,
+      "weight": 0.1,
+      "driftWindow": null,
+      "driftTol": null
+    }
+  ],
+  "rootCauseCount": 3,
+  "acceptance": "召回流定位时间由月级缩短至小时级；客诉预警提前。",
+  "language": "zh-CN",
+  "agentCreated": true
+}

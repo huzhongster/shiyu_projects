@@ -1,0 +1,11 @@
+{
+  "slug": "terminal-welding",
+  "display_name": "端子焊接Agent",
+  "category": "11-长尾集群",
+  "priority": "P3",
+  "user_id": 32,
+  "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\11-长尾集群\\terminal-welding",
+  "target_path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\32\\terminal-welding",
+  "mode": "copy",
+  "activated_at": "2026-10-10T04:53:43.032985+00:00"
+}

@@ -1,0 +1,11 @@
+{
+  "slug": "chassis-balancing",
+  "display_name": "底盘动平衡Agent",
+  "category": "07-底盘集群",
+  "priority": "P2",
+  "user_id": 32,
+  "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\07-底盘集群\\chassis-balancing",
+  "target_path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\32\\chassis-balancing",
+  "mode": "copy",
+  "activated_at": "2026-10-10T04:53:42.874485+00:00"
+}

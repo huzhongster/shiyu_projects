@@ -1,0 +1,11 @@
+{
+  "slug": "welding-quality",
+  "display_name": "焊接质量全链路Agent",
+  "category": "02-整车工艺",
+  "priority": "P0",
+  "user_id": 32,
+  "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\02-整车工艺\\welding-quality",
+  "target_path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\32\\welding-quality",
+  "mode": "copy",
+  "activated_at": "2026-10-10T04:53:42.624729+00:00"
+}

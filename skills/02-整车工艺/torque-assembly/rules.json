@@ -1,0 +1,118 @@
+{
+  "agent": "扭矩装配质量Agent",
+  "slug": "torque-assembly",
+  "category": "02-整车工艺",
+  "priority": "P0",
+  "table": "torque_curve",
+  "metrics": [
+    {
+      "col": "torque",
+      "label": "终拧扭矩",
+      "unit": "N·m",
+      "lsl": 45,
+      "usl": 55,
+      "weight": 0.4,
+      "drift_window": 25,
+      "drift_tol": 0.03
+    },
+    {
+      "col": "angle",
+      "label": "转角",
+      "unit": "°",
+      "lsl": 60,
+      "usl": 110,
+      "weight": 0.25,
+      "drift_window": 25,
+      "drift_tol": 0.05
+    },
+    {
+      "col": "gradient",
+      "label": "拧紧斜率",
+      "unit": "N·m/°",
+      "lsl": 0.2,
+      "usl": 1.2,
+      "weight": 0.25,
+      "drift_window": 25,
+      "drift_tol": 0.08
+    },
+    {
+      "col": "slip_flag",
+      "label": "滑牙标记",
+      "unit": "",
+      "usl": 0,
+      "weight": 0.4
+    },
+    {
+      "col": "tool_calib_days",
+      "label": "工具标定间隔",
+      "unit": "天",
+      "usl": 90,
+      "weight": 0.3
+    }
+  ],
+  "root_causes": [
+    {
+      "id": "RC1",
+      "title": "滑牙（斜率异常抬高）",
+      "when": {
+        "metric": "gradient",
+        "op": "gt",
+        "value": 1.2
+      },
+      "evidence": "拧紧斜率超上限，螺纹咬死/滑牙特征",
+      "action": "锁定该工位螺柱批次，检查螺纹来料与拧紧枪转速策略",
+      "confidence": 0.88
+    },
+    {
+      "id": "RC2",
+      "title": "松脱风险（转角偏大 / 扭矩塌陷）",
+      "when": {
+        "metric": "angle",
+        "op": "gt",
+        "value": 110
+      },
+      "evidence": "转角超上限但扭矩未升，存在未贴合或螺纹拉长",
+      "action": "复检贴合面与垫片状态，必要时做残余扭矩复测",
+      "confidence": 0.8
+    },
+    {
+      "id": "RC3",
+      "title": "工具标定超期（测量不可信）",
+      "when": {
+        "metric": "tool_calib_days",
+        "op": "gt",
+        "value": 90
+      },
+      "evidence": "工具标定间隔超 90 天",
+      "action": "立即送检标定，标定前该工具数据不纳入放行判定",
+      "confidence": 0.92
+    },
+    {
+      "id": "RC4",
+      "title": "交叉螺纹（扭矩曲线提前到位）",
+      "when": {
+        "metric": "torque",
+        "op": "lt",
+        "value": 45
+      },
+      "evidence": "终拧扭矩低于下限，疑似交叉攻牙",
+      "action": "拆解复检螺纹状态，追溯操作手法与对位工装",
+      "confidence": 0.75
+    }
+  ],
+  "actions": {
+    "健康": [
+      "安全件 100% 数据留痕，按 IATF 追溯要求归档。"
+    ],
+    "关注": [
+      "复核该工具标定有效期与拧紧策略。"
+    ],
+    "预警": [
+      "该工位暂停放行，执行拆解复检与工具标定。"
+    ],
+    "严重": [
+      "全数追溯该工具近期装配车身，按 IATF 流程出评估报告。"
+    ]
+  },
+  "acceptance": "力矩质量事故下降；IATF 追溯自动化率 100%。"
+}

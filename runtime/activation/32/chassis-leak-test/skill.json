@@ -1,0 +1,71 @@
+{
+  "name": "chassis-leak-test",
+  "displayName": "底盘泄漏测试Agent",
+  "version": "1.0.0",
+  "category": "07-底盘集群",
+  "categoryDesc": "安全件合规刚需，Tier1 付费强",
+  "priority": "P1",
+  "sequence": 35,
+  "scene": "卡钳/助力器测试",
+  "capability": "泄漏曲线模式识别+设备标定预警",
+  "value": "漏检率下降50%",
+  "reuse": "复用曲线诊断",
+  "dataNature": "内部",
+  "dataDetail": "泄漏曲线、测试台标定",
+  "upstreamSystems": "泄漏测试台、PLC",
+  "defaultTable": "leak_test",
+  "dataSources": [
+    "tdengine",
+    "mysql",
+    "csv"
+  ],
+  "entrypoint": "scripts/run.py",
+  "analyzer": "scripts/run.py",
+  "connectivity": "scripts/datasource.py",
+  "metrics": [
+    {
+      "col": "pressure_drop",
+      "label": "压降",
+      "unit": "kPa",
+      "lsl": null,
+      "usl": 0.5,
+      "weight": 0.45,
+      "driftWindow": null,
+      "driftTol": null
+    },
+    {
+      "col": "test_pressure",
+      "label": "测试压力",
+      "unit": "kPa",
+      "lsl": 180,
+      "usl": 220,
+      "weight": 0.2,
+      "driftWindow": 25,
+      "driftTol": 0.03
+    },
+    {
+      "col": "curve_slope",
+      "label": "泄漏曲线斜率",
+      "unit": "kPa/s",
+      "lsl": null,
+      "usl": 0.02,
+      "weight": 0.4,
+      "driftWindow": null,
+      "driftTol": null
+    },
+    {
+      "col": "calib_days",
+      "label": "测试台标定间隔",
+      "unit": "天",
+      "lsl": null,
+      "usl": 180,
+      "weight": 0.3,
+      "driftWindow": null,
+      "driftTol": null
+    }
+  ],
+  "rootCauseCount": 3,
+  "acceptance": "漏检率下降 ≥ 50%；测试台标定 100% 在有效期内。",
+  "language": "zh-CN",
+  "agentCreated": true
+}

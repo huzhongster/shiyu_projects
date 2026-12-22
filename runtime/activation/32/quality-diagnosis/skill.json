@@ -1,0 +1,71 @@
+{
+  "name": "quality-diagnosis",
+  "displayName": "质量诊断Agent",
+  "version": "1.0.0",
+  "category": "01-基础平台",
+  "categoryDesc": "平台底座，全场景复用，已部署",
+  "priority": "P0",
+  "sequence": 2,
+  "scene": "过程参数漂移/质量根因",
+  "capability": "漂移自动报警，换型基线对比，FMEA关联推荐纠正措施",
+  "value": "不良拦截从事后到事前",
+  "reuse": "全场景复用",
+  "dataNature": "内部",
+  "dataDetail": "在线检测数据（视觉检测、尺寸测量）、SPC控制图数据、工艺参数标准、不良品记录与分类",
+  "upstreamSystems": "MES、SPC系统、检测设备（三坐标/视觉）",
+  "defaultTable": "quality_measurement",
+  "dataSources": [
+    "tdengine",
+    "mysql",
+    "csv"
+  ],
+  "entrypoint": "scripts/run.py",
+  "analyzer": "scripts/run.py",
+  "connectivity": "scripts/datasource.py",
+  "metrics": [
+    {
+      "col": "dimension",
+      "label": "关键尺寸",
+      "unit": "mm",
+      "lsl": 9.9,
+      "usl": 10.1,
+      "weight": 0.35,
+      "driftWindow": 20,
+      "driftTol": 0.03
+    },
+    {
+      "col": "spc_value",
+      "label": "SPC 控制值",
+      "unit": "-",
+      "lsl": -3,
+      "usl": 3,
+      "weight": 0.3,
+      "driftWindow": 25,
+      "driftTol": 0.1
+    },
+    {
+      "col": "visual_defect_rate",
+      "label": "视觉检出缺陷率",
+      "unit": "%",
+      "lsl": null,
+      "usl": 1.5,
+      "weight": 0.25,
+      "driftWindow": null,
+      "driftTol": null
+    },
+    {
+      "col": "process_param",
+      "label": "工艺参数值",
+      "unit": "-",
+      "lsl": 100,
+      "usl": 160,
+      "weight": 0.2,
+      "driftWindow": 20,
+      "driftTol": 0.05
+    }
+  ],
+  "rootCauseCount": 3,
+  "acceptance": "不良拦截从事后提前到事前；换型基线对比自动生成率 100%。",
+  "language": "zh-CN",
+  "agentCreated": true
+}

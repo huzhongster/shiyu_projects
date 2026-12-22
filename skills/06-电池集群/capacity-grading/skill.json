@@ -1,0 +1,61 @@
+{
+  "name": "capacity-grading",
+  "displayName": "分容一致性Agent",
+  "version": "1.0.0",
+  "category": "06-电池集群",
+  "categoryDesc": "市场最大增量 + 安全刚需",
+  "priority": "P1",
+  "sequence": 31,
+  "scene": "分容配组",
+  "capability": "电芯分容数据聚类，配组优化",
+  "value": "PACK一致性提升",
+  "reuse": "复用数据分析",
+  "dataNature": "内部",
+  "dataDetail": "分容容量/内阻数据、配组规则",
+  "upstreamSystems": "分容设备、MES",
+  "defaultTable": "capacity_test",
+  "dataSources": [
+    "tdengine",
+    "mysql",
+    "csv"
+  ],
+  "entrypoint": "scripts/run.py",
+  "analyzer": "scripts/run.py",
+  "connectivity": "scripts/datasource.py",
+  "metrics": [
+    {
+      "col": "capacity",
+      "label": "分容容量",
+      "unit": "Ah",
+      "lsl": 48,
+      "usl": 52,
+      "weight": 0.4,
+      "driftWindow": 25,
+      "driftTol": 0.01
+    },
+    {
+      "col": "internal_resistance",
+      "label": "内阻",
+      "unit": "mΩ",
+      "lsl": 10,
+      "usl": 25,
+      "weight": 0.35,
+      "driftWindow": 25,
+      "driftTol": 0.03
+    },
+    {
+      "col": "voltage_diff",
+      "label": "压差",
+      "unit": "mV",
+      "lsl": null,
+      "usl": 30,
+      "weight": 0.3,
+      "driftWindow": null,
+      "driftTol": null
+    }
+  ],
+  "rootCauseCount": 3,
+  "acceptance": "PACK 一致性提升；配组规则可量化优化。",
+  "language": "zh-CN",
+  "agentCreated": true
+}

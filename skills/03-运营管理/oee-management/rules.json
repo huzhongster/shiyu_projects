@@ -1,0 +1,119 @@
+{
+  "agent": "OEE管理Agent",
+  "slug": "oee-management",
+  "category": "03-运营管理",
+  "priority": "P0",
+  "table": "oee_daily",
+  "metrics": [
+    {
+      "col": "availability",
+      "label": "时间开动率",
+      "unit": "%",
+      "lsl": 88,
+      "usl": 100,
+      "weight": 0.3,
+      "drift_window": 20,
+      "drift_tol": -0.02
+    },
+    {
+      "col": "performance",
+      "label": "性能开动率",
+      "unit": "%",
+      "lsl": 90,
+      "usl": 100,
+      "weight": 0.3,
+      "drift_window": 20,
+      "drift_tol": -0.02
+    },
+    {
+      "col": "quality_rate",
+      "label": "合格品率",
+      "unit": "%",
+      "lsl": 97,
+      "usl": 100,
+      "weight": 0.3,
+      "drift_window": 20,
+      "drift_tol": -0.01
+    },
+    {
+      "col": "oee",
+      "label": "OEE",
+      "unit": "%",
+      "lsl": 80,
+      "usl": 100,
+      "weight": 0.4
+    },
+    {
+      "col": "downtime_min",
+      "label": "停机时长",
+      "unit": "min",
+      "usl": 30,
+      "weight": 0.25
+    }
+  ],
+  "root_causes": [
+    {
+      "id": "RC1",
+      "title": "时间开动率受损（停机损失为主因）",
+      "when": {
+        "metric": "availability",
+        "op": "lt",
+        "value": 88
+      },
+      "evidence": "时间开动率低于 88%，停机损失占比高",
+      "action": "按停机原因代码帕累托排序，锁定 Top1 损失源做专项改善",
+      "confidence": 0.88
+    },
+    {
+      "id": "RC2",
+      "title": "性能开动率不足（小停机/降速）",
+      "when": {
+        "metric": "performance",
+        "op": "lt",
+        "value": 90
+      },
+      "evidence": "性能开动率低于 90%",
+      "action": "分析节拍达成率与短停机频次，检查设备降速与上料卡顿",
+      "confidence": 0.82
+    },
+    {
+      "id": "RC3",
+      "title": "合格品率拖累 OEE",
+      "when": {
+        "metric": "quality_rate",
+        "op": "lt",
+        "value": 97
+      },
+      "evidence": "合格品率低于 97%",
+      "action": "联动质量诊断 Agent 定位主要缺陷类别",
+      "confidence": 0.8
+    },
+    {
+      "id": "RC4",
+      "title": "OEE 未达目标线",
+      "when": {
+        "metric": "oee",
+        "op": "lt",
+        "value": 80
+      },
+      "evidence": "OEE 低于 80%",
+      "action": "按 OEE = A×P×Q 三因分解，输出改善机会清单与优先级",
+      "confidence": 0.85
+    }
+  ],
+  "actions": {
+    "健康": [
+      "维持当前班次排班与点检策略，日更 OEE 看板。"
+    ],
+    "关注": [
+      "对三因子做一次分解归因，标出待观察项。"
+    ],
+    "预警": [
+      "输出改善机会清单，指定责任人与验证节点。"
+    ],
+    "严重": [
+      "召开 OEE 专项会议，暂停非必要换型，优先恢复开动率。"
+    ]
+  },
+  "acceptance": "OEE 提升路径自动生成；损失归因到具体原因代码。"
+}

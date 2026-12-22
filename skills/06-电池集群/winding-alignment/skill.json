@@ -1,0 +1,71 @@
+{
+  "name": "winding-alignment",
+  "displayName": "卷绕对齐Agent",
+  "version": "1.0.0",
+  "category": "06-电池集群",
+  "categoryDesc": "市场最大增量 + 安全刚需",
+  "priority": "P0",
+  "sequence": 29,
+  "scene": "卷绕/叠片",
+  "capability": "卷绕张力/纠偏与对齐度缺陷关联",
+  "value": "内短路风险预警",
+  "reuse": "复用设备监控",
+  "dataNature": "内部",
+  "dataDetail": "卷绕张力/纠偏、对齐度检测",
+  "upstreamSystems": "卷绕机PLC、CCD视觉",
+  "defaultTable": "winding_process",
+  "dataSources": [
+    "tdengine",
+    "mysql",
+    "csv"
+  ],
+  "entrypoint": "scripts/run.py",
+  "analyzer": "scripts/run.py",
+  "connectivity": "scripts/datasource.py",
+  "metrics": [
+    {
+      "col": "tension",
+      "label": "卷绕张力",
+      "unit": "N",
+      "lsl": 1.5,
+      "usl": 4.0,
+      "weight": 0.3,
+      "driftWindow": 25,
+      "driftTol": 0.04
+    },
+    {
+      "col": "alignment_error",
+      "label": "对齐度偏差",
+      "unit": "mm",
+      "lsl": -0.5,
+      "usl": 0.5,
+      "weight": 0.45,
+      "driftWindow": 25,
+      "driftTol": 0.05
+    },
+    {
+      "col": "deviation_offset",
+      "label": "纠偏偏移",
+      "unit": "mm",
+      "lsl": -0.3,
+      "usl": 0.3,
+      "weight": 0.3,
+      "driftWindow": null,
+      "driftTol": null
+    },
+    {
+      "col": "speed",
+      "label": "卷绕速度",
+      "unit": "m/s",
+      "lsl": 1.0,
+      "usl": 3.0,
+      "weight": 0.15,
+      "driftWindow": 25,
+      "driftTol": 0.05
+    }
+  ],
+  "rootCauseCount": 3,
+  "acceptance": "对齐度超差 100% 拦截；内短路风险提前预警。",
+  "language": "zh-CN",
+  "agentCreated": true
+}

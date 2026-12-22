@@ -1,0 +1,11 @@
+{
+  "slug": "die-casting-param",
+  "display_name": "压铸参数Agent",
+  "category": "08-压铸集群",
+  "priority": "P1",
+  "user_id": 32,
+  "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\08-压铸集群\\die-casting-param",
+  "target_path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\32\\die-casting-param",
+  "mode": "copy",
+  "activated_at": "2026-10-10T04:53:42.885781+00:00"
+}

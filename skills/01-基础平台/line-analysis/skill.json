@@ -1,0 +1,81 @@
+{
+  "name": "line-analysis",
+  "displayName": "产线分析Agent",
+  "version": "1.0.0",
+  "category": "01-基础平台",
+  "categoryDesc": "平台底座，全场景复用，已部署",
+  "priority": "P0",
+  "sequence": 1,
+  "scene": "产线实时监控/停线诊断",
+  "capability": "7x24秒级监控上百测点，停线前预警，根因3分钟出报告",
+  "value": "停线响应从小时级到分钟级",
+  "reuse": "全场景复用",
+  "dataNature": "内部",
+  "dataDetail": "设备运行状态、节拍/产量数据、报警代码与事件记录、传感器实时数据",
+  "upstreamSystems": "PLC/SCADA、MES、设备控制器",
+  "defaultTable": "line_telemetry",
+  "dataSources": [
+    "tdengine",
+    "mysql",
+    "csv"
+  ],
+  "entrypoint": "scripts/run.py",
+  "analyzer": "scripts/run.py",
+  "connectivity": "scripts/datasource.py",
+  "metrics": [
+    {
+      "col": "cycle_time",
+      "label": "节拍",
+      "unit": "s",
+      "lsl": 40,
+      "usl": 65,
+      "weight": 0.25,
+      "driftWindow": 20,
+      "driftTol": 0.05
+    },
+    {
+      "col": "output_qty",
+      "label": "产量",
+      "unit": "件",
+      "lsl": 300,
+      "usl": null,
+      "weight": 0.2,
+      "driftWindow": 20,
+      "driftTol": -0.05
+    },
+    {
+      "col": "alarm_count",
+      "label": "报警次数",
+      "unit": "次",
+      "lsl": null,
+      "usl": 3,
+      "weight": 0.25,
+      "driftWindow": null,
+      "driftTol": null
+    },
+    {
+      "col": "sensor_value",
+      "label": "关键测点值",
+      "unit": "-",
+      "lsl": 20,
+      "usl": 80,
+      "weight": 0.15,
+      "driftWindow": 20,
+      "driftTol": 0.08
+    },
+    {
+      "col": "downtime_min",
+      "label": "停机时长",
+      "unit": "min",
+      "lsl": null,
+      "usl": 5,
+      "weight": 0.3,
+      "driftWindow": null,
+      "driftTol": null
+    }
+  ],
+  "rootCauseCount": 4,
+  "acceptance": "停线前 5 分钟预警命中率 ≥ 80%；根因报告生成 ≤ 3 分钟。",
+  "language": "zh-CN",
+  "agentCreated": true
+}

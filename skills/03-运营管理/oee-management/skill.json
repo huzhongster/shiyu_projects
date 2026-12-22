@@ -1,0 +1,81 @@
+{
+  "name": "oee-management",
+  "displayName": "OEE管理Agent",
+  "version": "1.0.0",
+  "category": "03-运营管理",
+  "categoryDesc": "管理层日常高频使用，粘性最强",
+  "priority": "P0",
+  "sequence": 16,
+  "scene": "OEE指标管理",
+  "capability": "OEE自动分解归因、损失分析、改善机会推荐、目标达成预测",
+  "value": "OEE提升路径自动生成",
+  "reuse": "全客户通用",
+  "dataNature": "内部",
+  "dataDetail": "设备运行状态、节拍产量、停机原因代码、班次排班表",
+  "upstreamSystems": "PLC/SCADA、MES、排班系统",
+  "defaultTable": "oee_daily",
+  "dataSources": [
+    "tdengine",
+    "mysql",
+    "csv"
+  ],
+  "entrypoint": "scripts/run.py",
+  "analyzer": "scripts/run.py",
+  "connectivity": "scripts/datasource.py",
+  "metrics": [
+    {
+      "col": "availability",
+      "label": "时间开动率",
+      "unit": "%",
+      "lsl": 88,
+      "usl": 100,
+      "weight": 0.3,
+      "driftWindow": 20,
+      "driftTol": -0.02
+    },
+    {
+      "col": "performance",
+      "label": "性能开动率",
+      "unit": "%",
+      "lsl": 90,
+      "usl": 100,
+      "weight": 0.3,
+      "driftWindow": 20,
+      "driftTol": -0.02
+    },
+    {
+      "col": "quality_rate",
+      "label": "合格品率",
+      "unit": "%",
+      "lsl": 97,
+      "usl": 100,
+      "weight": 0.3,
+      "driftWindow": 20,
+      "driftTol": -0.01
+    },
+    {
+      "col": "oee",
+      "label": "OEE",
+      "unit": "%",
+      "lsl": 80,
+      "usl": 100,
+      "weight": 0.4,
+      "driftWindow": null,
+      "driftTol": null
+    },
+    {
+      "col": "downtime_min",
+      "label": "停机时长",
+      "unit": "min",
+      "lsl": null,
+      "usl": 30,
+      "weight": 0.25,
+      "driftWindow": null,
+      "driftTol": null
+    }
+  ],
+  "rootCauseCount": 4,
+  "acceptance": "OEE 提升路径自动生成；损失归因到具体原因代码。",
+  "language": "zh-CN",
+  "agentCreated": true
+}

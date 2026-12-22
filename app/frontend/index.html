@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SkillHub — 汽车制造全场景 Agent 技能市场</title>
+<link rel="stylesheet" href="/assets/app.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <div class="brand">
+      <span class="brand-mark">S</span>
+      SkillHub <small>· 汽车制造全场景</small>
+    </div>
+    <nav class="nav">
+      <button class="on">技能市场</button>
+      <button id="jumpInstall">我安装的</button>
+      <button data-scroll="actSection">生效目录</button>
+      <button data-scroll="dsSection">数据源</button>
+      <a href="/api/docs" target="_blank" rel="noopener">API 文档</a>
+    </nav>
+    <div class="spacer"></div>
+    <span class="kbd">⌘K</span>
+    <button class="ghost-btn" id="jumpInstall2">
+      <span class="dot"></span>已安装 <span id="topCount">0</span>
+    </button>
+    <span id="userArea" class="user-area"></span>
+  </div>
+</header>
+
+<div class="auth-banner" id="authBanner">
+  <div class="wrap auth-banner-in">
+    <span>当前为匿名浏览模式 · 安装 / 卸载需要登录</span>
+    <button class="btn-primary small" id="openAuth2">登录 / 注册</button>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow"><span class="pulse"></span>后端已连接 · <span id="heroCount">55</span> 个 Agent Skill 在线</div>
+      <h1>把汽车制造现场的<em>判断力</em><br />装进你的产线系统</h1>
+      <p class="lede">
+        从焊装、涂装、总装到电池、压铸、座舱、三电，55 个 Agent 技能统一接入
+        TDengine 时序库、MySQL 关系库与 CSV 文件。每个技能自带可执行的根因规则与健康分模型。
+        安装记录按账号持久化，换台设备登录即恢复。
+      </p>
+      <div class="cta-row">
+        <button class="btn-primary" id="installAll">
+          一键安装全部
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <button class="btn-quiet" id="clearAll">清空全部</button>
+        <span class="lock-note" style="font-family:var(--mono);font-size:11px;color:var(--txt-3)">
+          写入需登录 · 服务端持久化
+        </span>
+      </div>
+    </div>
+
+    <div class="term">
+      <div class="term-bar"><i></i><i></i><i></i><span>bash — skillhub</span></div>
+      <div class="term-body">
+        <div><span class="p">$</span> <span class="c">curl -X POST /api/v1/skills/welding-quality/install</span></div>
+        <div><span class="m">←</span> <span class="s">201</span> <span class="m">· 幂等 · JWT 校验通过</span></div>
+        <div><span class="m">→</span> installations 写入 1 行 <span class="m">(user_id, skill_id)</span></div>
+        <div><span class="p">✓</span> installed_total <span class="m">= 1</span></div>
+        <div><span class="p">$</span> <span class="c">curl /api/v1/skills?scope=installed</span></div>
+        <div><span class="s">200</span> <span class="m">· 返回当前账号已装技能</span></div>
+        <div><span class="p">$</span> <span class="term-caret"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="wrap stats-in">
+    <div class="stat"><div class="k">SKILLS</div><div class="v" id="sSkills">—</div></div>
+    <div class="stat"><div class="k">CATEGORIES</div><div class="v" id="sCats">—</div></div>
+    <div class="stat"><div class="k">METRICS</div><div class="v" id="sMetric">—</div></div>
+    <div class="stat"><div class="k">RULES</div><div class="v" id="sRule">—</div></div>
+    <div class="stat"><div class="k">USERS</div><div class="v" id="sUsers">—</div></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>精选技能 <span class="tag">P0 优先</span></h2>
+      <p>来自服务端 /skills?priority=P0</p>
+    </div>
+    <div class="feat-grid" id="featGrid"></div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>全库技能 <span class="tag">LIVE API</span></h2>
+      <p id="resultHint">加载中…</p>
+    </div>
+
+    <div class="toolbar">
+      <label class="search">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="q" type="text" placeholder="搜索技能名称、工序、能力关键词…" autocomplete="off" />
+      </label>
+      <div class="seg" id="scope">
+        <button class="on" data-scope="all">全部</button>
+        <button data-scope="installed">已安装</button>
+        <button data-scope="available">未安装</button>
+      </div>
+      <div class="seg">
+        <button data-prio="P0">P0</button>
+        <button data-prio="P1">P1</button>
+      </div>
+      <span class="count-pill"><b id="cOn">0</b> 已安装 / <b id="cAll">55</b> 总计</span>
+    </div>
+
+    <div class="cats" id="cats"></div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" style="display:none">没有匹配的技能，换个关键词试试。</div>
+    <div class="more-row"><button class="btn-quiet" id="loadMore" style="display:none">加载更多</button></div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>安装会话 <span class="tag">SESSION</span></h2>
+      <p id="sessionHint">idle</p>
+    </div>
+    <div class="panel" id="installPanel">
+      <div class="panel-head">
+        <span class="dot"></span>
+        <h3>skillhub — 操作日志</h3>
+        <button class="ghost-btn" id="clearLog" style="padding:3px 10px;font-size:11px">清空日志</button>
+      </div>
+      <div class="panel-body" id="log">
+        <div class="log-empty">等待操作…在技能卡片上点击「安装」开始。</div>
+      </div>
+      <div class="installed-list" id="pills">
+        <span class="log-empty">— 尚无已安装技能 —</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0" id="actSection">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>生效目录 <span class="tag">RUNTIME</span></h2>
+      <p>安装后技能落到这里 · Agent 运行时从这里读取</p>
+    </div>
+
+    <div class="panel act-panel">
+      <div class="panel-head">
+        <span class="dot"></span>
+        <h3>activation — 落盘位置</h3>
+        <span class="act-badge" id="actBadge">未登录</span>
+      </div>
+
+      <div class="act-body">
+        <div class="act-row">
+          <label class="act-label" for="actRoot">生效根目录</label>
+          <input id="actRoot" class="act-input mono" type="text" spellcheck="false"
+                 placeholder="D:/workbuddy_workplace/agent市场创建任务/runtime/activation" />
+        </div>
+        <div class="act-row">
+          <label class="act-label" for="actMode">物化方式</label>
+          <select id="actMode" class="act-input">
+            <option value="copy">copy — 复制副本（跨平台稳妥）</option>
+            <option value="symlink">symlink — 软链接（跟随源目录更新）</option>
+          </select>
+          <button class="btn-primary small" id="actSave">保存并同步</button>
+          <button class="btn-quiet" id="actSync">重新同步</button>
+          <button class="btn-quiet" id="actPurge">清空产物</button>
+        </div>
+        <p class="act-hint" id="actHint">登录后可配置。安装技能时会把 SKILL.md 与 skill.json 物化到此目录。</p>
+      </div>
+
+      <div class="act-stats" id="actStats"></div>
+      <div class="installed-list" id="actList">
+        <span class="log-empty">— 尚无生效中的技能 —</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0" id="dsSection">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>数据源接入 <span class="tag">ADAPTER</span></h2>
+      <p>三种通道 · 同一份规则</p>
+    </div>
+    <div class="ds-grid">
+      <div class="ds">
+        <div class="ds-head">
+          <span class="ic" style="background:rgba(79,209,165,.14);color:#4fd1a5">TS</span>
+          <h3>TDengine 时序库</h3>
+        </div>
+        <div class="ds-hint">REST SQL · 无 taospy 依赖</div>
+        <pre>{
+  <span class="k">"type"</span>: <span class="str">"tdengine"</span>,
+  <span class="k">"url"</span>: <span class="str">"http://127.0.0.1:6041"</span>,
+  <span class="k">"db"</span>: <span class="str">"factory"</span>
+}</pre>
+      </div>
+      <div class="ds">
+        <div class="ds-head">
+          <span class="ic" style="background:rgba(90,157,248,.14);color:#5a9df8">MY</span>
+          <h3>MySQL 关系库</h3>
+        </div>
+        <div class="ds-hint">环境变量优先级最高</div>
+        <pre><span class="k">export</span> AGENT_DATASOURCE=mysql
+{
+  <span class="k">"type"</span>: <span class="str">"mysql"</span>,
+  <span class="k">"db"</span>: <span class="str">"mes"</span>
+}</pre>
+      </div>
+      <div class="ds">
+        <div class="ds-head">
+          <span class="ic" style="background:rgba(224,169,74,.14);color:#e0a94a">API</span>
+          <h3>本应用后端</h3>
+        </div>
+        <div class="ds-hint">FastAPI + SQLite · OpenAPI 可交互</div>
+        <pre>GET  /api/v1/skills
+POST /api/v1/auth/login
+POST /api/v1/skills/{slug}/install
+GET  /health · /ready
+
+<span class="cm"># 打开 /api/docs 直接试</span></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-in">
+    <div class="foot-links">
+      <span class="on">FastAPI</span>
+      <span>SQLAlchemy 2.0</span>
+      <span>SQLite</span>
+      <span>JWT + HttpOnly Cookie</span>
+      <span>零第三方前端依赖</span>
+    </div>
+    <div>SkillHub · 汽车制造全场景 Agent 技能市场</div>
+  </div>
+</footer>
+
+<div class="modal" id="authModal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div class="seg" style="border:none">
+        <button id="tabLogin" class="tab on">登录</button>
+        <button id="tabRegister" class="tab">注册</button>
+      </div>
+      <button class="x-btn" id="closeAuth" title="关闭">×</button>
+    </div>
+    <p class="modal-hint" id="authHint">登录后可安装、卸载技能，记录按账号保存。</p>
+    <form id="authForm">
+      <div class="field" id="nameField" style="display:none">
+        <label for="authName">显示名</label>
+        <input id="authName" type="text" maxlength="80" placeholder="例如：胡忠" autocomplete="name" />
+      </div>
+      <div class="field">
+        <label for="authEmail">邮箱</label>
+        <input id="authEmail" type="email" required placeholder="you@example.com" autocomplete="email" />
+      </div>
+      <div class="field">
+        <label for="authPassword">密码</label>
+        <input id="authPassword" type="password" required minlength="8" maxlength="72"
+               placeholder="至少 8 位，含字母与数字" autocomplete="current-password" />
+      </div>
+      <p class="form-error" id="authError"></p>
+      <button class="btn-primary full" id="authSubmit" type="submit">登录</button>
+    </form>
+    <p class="modal-foot">访问令牌仅存内存 · 刷新令牌走 HttpOnly Cookie</p>
+  </div>
+</div>
+
+<div class="modal" id="detailModal">
+  <div class="modal-card wide">
+    <div class="modal-head d-head">
+      <span class="ic" id="dIcon">··</span>
+      <div style="min-width:0;flex:1">
+        <div class="d-name" id="dName">加载中…</div>
+        <div class="d-slug mono" id="dSlug"></div>
+      </div>
+      <span class="chip-p" id="dPrio" style="display:none"></span>
+      <button class="x-btn" id="closeDetail" title="关闭">×</button>
+    </div>
+
+    <div class="d-metabar" id="dMetaBar"></div>
+
+    <div class="d-tabs" id="dTabs">
+      <button class="tab on" data-dtab="doc">说明书</button>
+      <button class="tab" data-dtab="metrics">指标窗口</button>
+      <button class="tab" data-dtab="rules">根因规则</button>
+      <button class="tab" data-dtab="files">文件清单</button>
+    </div>
+
+    <div class="d-body" id="dBody">
+      <div class="log-empty">加载中…</div>
+    </div>
+
+    <div class="d-foot">
+      <span class="mono d-path" id="dPath"></span>
+      <span style="margin-left:auto" id="dAction"></span>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script type="module" src="/assets/app.js"></script>
+</body>
+</html>

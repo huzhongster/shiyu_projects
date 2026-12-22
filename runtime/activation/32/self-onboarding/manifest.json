@@ -1,0 +1,11 @@
+{
+  "slug": "self-onboarding",
+  "display_name": "客户自助接入Agent",
+  "category": "12-平台支撑",
+  "priority": "P0",
+  "user_id": 32,
+  "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\12-平台支撑\\self-onboarding",
+  "target_path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\32\\self-onboarding",
+  "mode": "copy",
+  "activated_at": "2026-10-10T04:53:43.048304+00:00"
+}

@@ -1,0 +1,94 @@
+{
+  "agent": "功率模块焊接Agent",
+  "slug": "power-module-weld",
+  "category": "10-三电集群",
+  "priority": "P2",
+  "table": "power_module_weld",
+  "metrics": [
+    {
+      "col": "reflow_temp",
+      "label": "回流焊温度",
+      "unit": "℃",
+      "lsl": 230,
+      "usl": 250,
+      "weight": 0.3,
+      "drift_window": 25,
+      "drift_tol": 0.015
+    },
+    {
+      "col": "void_rate",
+      "label": "空洞率",
+      "unit": "%",
+      "usl": 5.0,
+      "weight": 0.45
+    },
+    {
+      "col": "solder_thickness",
+      "label": "焊层厚度",
+      "unit": "μm",
+      "lsl": 80,
+      "usl": 150,
+      "weight": 0.25
+    },
+    {
+      "col": "thermal_resistance",
+      "label": "热阻",
+      "unit": "K/W",
+      "usl": 0.5,
+      "weight": 0.35
+    }
+  ],
+  "root_causes": [
+    {
+      "id": "RC1",
+      "title": "空洞率超标（散热失效风险）",
+      "when": {
+        "metric": "void_rate",
+        "op": "gt",
+        "value": 5.0
+      },
+      "evidence": "空洞率超 5%",
+      "action": "优化真空回流曲线与助焊剂用量，做 X-Ray 复检确认",
+      "confidence": 0.9
+    },
+    {
+      "id": "RC2",
+      "title": "回流焊温度偏离（焊层不良）",
+      "when": {
+        "metric": "reflow_temp",
+        "op": "trend_down",
+        "value": -0.01
+      },
+      "evidence": "回流焊温度趋势下行",
+      "action": "复测温区热电偶与真空回流炉密封，恢复温度曲线",
+      "confidence": 0.85
+    },
+    {
+      "id": "RC3",
+      "title": "热阻超标（长期可靠性风险）",
+      "when": {
+        "metric": "thermal_resistance",
+        "op": "gt",
+        "value": 0.5
+      },
+      "evidence": "热阻超 0.5 K/W",
+      "action": "复核焊层厚度与空洞分布，评估是否需返工或降级",
+      "confidence": 0.88
+    }
+  ],
+  "actions": {
+    "健康": [
+      "按抽检频次做 X-Ray 空洞率检测。"
+    ],
+    "关注": [
+      "加密空洞率与温度曲线监控。"
+    ],
+    "预警": [
+      "调参复位并做首件 X-Ray 确认。"
+    ],
+    "严重": [
+      "停线排查回流焊炉，隔离该批次模块并全数 X-Ray 复检。"
+    ]
+  },
+  "acceptance": "空洞率达标率提升 ≥ 20%。"
+}

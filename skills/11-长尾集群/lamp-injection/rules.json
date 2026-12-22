@@ -1,0 +1,109 @@
+{
+  "agent": "车灯注塑参数Agent",
+  "slug": "lamp-injection",
+  "category": "11-长尾集群",
+  "priority": "P3",
+  "table": "lamp_injection",
+  "metrics": [
+    {
+      "col": "melt_temp",
+      "label": "料筒温度",
+      "unit": "℃",
+      "lsl": 240,
+      "usl": 280,
+      "weight": 0.3,
+      "drift_window": 25,
+      "drift_tol": 0.02
+    },
+    {
+      "col": "injection_pressure",
+      "label": "注射压力",
+      "unit": "MPa",
+      "lsl": 60,
+      "usl": 120,
+      "weight": 0.3,
+      "drift_window": 25,
+      "drift_tol": 0.04
+    },
+    {
+      "col": "hold_pressure",
+      "label": "保压压力",
+      "unit": "MPa",
+      "lsl": 30,
+      "usl": 70,
+      "weight": 0.25,
+      "drift_window": 25,
+      "drift_tol": 0.05
+    },
+    {
+      "col": "mold_temp",
+      "label": "模温",
+      "unit": "℃",
+      "lsl": 60,
+      "usl": 90,
+      "weight": 0.3,
+      "drift_window": 25,
+      "drift_tol": 0.03
+    },
+    {
+      "col": "optical_defect_rate",
+      "label": "光学缺陷率",
+      "unit": "%",
+      "usl": 2.0,
+      "weight": 0.4
+    }
+  ],
+  "root_causes": [
+    {
+      "id": "RC1",
+      "title": "料筒温度漂移（光学缺陷主因）",
+      "when": {
+        "metric": "melt_temp",
+        "op": "trend_up",
+        "value": 0.015
+      },
+      "evidence": "料筒温度趋势上行，易产生流痕/银纹",
+      "action": "校核料筒各段温控与原料干燥状态，恢复温度曲线",
+      "confidence": 0.88
+    },
+    {
+      "id": "RC2",
+      "title": "模温偏低（透明度/内应力不良）",
+      "when": {
+        "metric": "mold_temp",
+        "op": "trend_down",
+        "value": -0.02
+      },
+      "evidence": "模温趋势下行",
+      "action": "检查模温机与水道流量，恢复模温窗口",
+      "confidence": 0.85
+    },
+    {
+      "id": "RC3",
+      "title": "保压不足（缩痕/尺寸不良）",
+      "when": {
+        "metric": "hold_pressure",
+        "op": "lt",
+        "value": 30
+      },
+      "evidence": "保压压力低于下限",
+      "action": "检查保压切换点与浇口凝固，优化保压曲线",
+      "confidence": 0.8
+    }
+  ],
+  "actions": {
+    "健康": [
+      "维持注塑参数窗口，按班次抽检光学件。"
+    ],
+    "关注": [
+      "加密模温与料温采样。"
+    ],
+    "预警": [
+      "调参复位并做首件光学检测确认。"
+    ],
+    "严重": [
+      "停线排查注塑机与模温系统，隔离可疑件。"
+    ]
+  },
+  "acceptance": "注塑不良率下降；光学检测一次合格率提升。"
+}

@@ -1,0 +1,71 @@
+{
+  "name": "die-life",
+  "displayName": "压铸模具寿命Agent",
+  "version": "1.0.0",
+  "category": "08-压铸集群",
+  "categoryDesc": "工艺 Know-how 变现最强",
+  "priority": "P1",
+  "sequence": 38,
+  "scene": "模具管理",
+  "capability": "模具热疲劳预测+保养优化",
+  "value": "模具寿命+25%",
+  "reuse": "复用设备监控",
+  "dataNature": "内部",
+  "dataDetail": "模具温度/热疲劳、保养记录",
+  "upstreamSystems": "模具传感器、EAM",
+  "defaultTable": "die_temperature",
+  "dataSources": [
+    "tdengine",
+    "mysql",
+    "csv"
+  ],
+  "entrypoint": "scripts/run.py",
+  "analyzer": "scripts/run.py",
+  "connectivity": "scripts/datasource.py",
+  "metrics": [
+    {
+      "col": "die_temp",
+      "label": "模具表面温度",
+      "unit": "℃",
+      "lsl": 150,
+      "usl": 320,
+      "weight": 0.3,
+      "driftWindow": 30,
+      "driftTol": 0.03
+    },
+    {
+      "col": "thermal_cycles",
+      "label": "累计热循环次数",
+      "unit": "次",
+      "lsl": null,
+      "usl": 100000,
+      "weight": 0.35,
+      "driftWindow": null,
+      "driftTol": null
+    },
+    {
+      "col": "cooling_time",
+      "label": "冷却时间",
+      "unit": "s",
+      "lsl": 5,
+      "usl": 20,
+      "weight": 0.2,
+      "driftWindow": 30,
+      "driftTol": 0.05
+    },
+    {
+      "col": "crack_indicator",
+      "label": "裂纹指标",
+      "unit": "mm",
+      "lsl": null,
+      "usl": 0.5,
+      "weight": 0.4,
+      "driftWindow": null,
+      "driftTol": null
+    }
+  ],
+  "rootCauseCount": 3,
+  "acceptance": "模具寿命提升 ≥ 25%。",
+  "language": "zh-CN",
+  "agentCreated": true
+}

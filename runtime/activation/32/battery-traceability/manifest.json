@@ -1,0 +1,11 @@
+{
+  "slug": "battery-traceability",
+  "display_name": "电池全链路追溯Agent",
+  "category": "06-电池集群",
+  "priority": "P1",
+  "user_id": 32,
+  "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\06-电池集群\\battery-traceability",
+  "target_path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\32\\battery-traceability",
+  "mode": "copy",
+  "activated_at": "2026-10-10T04:53:42.835887+00:00"
+}

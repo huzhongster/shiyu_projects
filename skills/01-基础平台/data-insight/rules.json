@@ -1,0 +1,93 @@
+{
+  "agent": "数据洞察Agent",
+  "slug": "data-insight",
+  "category": "01-基础平台",
+  "priority": "P0",
+  "table": "kpi_snapshot",
+  "metrics": [
+    {
+      "col": "kpi_value",
+      "label": "KPI 值",
+      "unit": "-",
+      "lsl": 80,
+      "usl": 120,
+      "weight": 0.3,
+      "drift_window": 20,
+      "drift_tol": 0.05
+    },
+    {
+      "col": "query_latency",
+      "label": "查询响应时长",
+      "unit": "s",
+      "usl": 10,
+      "weight": 0.2
+    },
+    {
+      "col": "multi_plant_delta",
+      "label": "多工厂差异度",
+      "unit": "%",
+      "usl": 15,
+      "weight": 0.3
+    },
+    {
+      "col": "data_freshness",
+      "label": "数据新鲜度",
+      "unit": "min",
+      "usl": 30,
+      "weight": 0.2
+    }
+  ],
+  "root_causes": [
+    {
+      "id": "RC1",
+      "title": "多工厂同指标差异过大",
+      "when": {
+        "metric": "multi_plant_delta",
+        "op": "gt",
+        "value": 15
+      },
+      "evidence": "工厂间差异度超 15%，存在标杆差距",
+      "action": "拉齐口径后做同工序对比，输出标杆工厂的可复制做法",
+      "confidence": 0.8
+    },
+    {
+      "id": "RC2",
+      "title": "数据新鲜度不足（决策依据过期）",
+      "when": {
+        "metric": "data_freshness",
+        "op": "gt",
+        "value": 30
+      },
+      "evidence": "数据更新时间超 30 分钟",
+      "action": "检查数据同步链路与调度任务，恢复实时性",
+      "confidence": 0.78
+    },
+    {
+      "id": "RC3",
+      "title": "KPI 异常偏离目标",
+      "when": {
+        "metric": "kpi_value",
+        "op": "gt",
+        "value": 120
+      },
+      "evidence": "KPI 值偏离中心区间",
+      "action": "下钻到工序/班次/设备维度定位贡献者",
+      "confidence": 0.72
+    }
+  ],
+  "actions": {
+    "健康": [
+      "自然语言问答正常服务，按需扩展指标口径。"
+    ],
+    "关注": [
+      "刷新物化视图，提升查询命中率。"
+    ],
+    "预警": [
+      "修复数据同步链路，冻结过期看板。"
+    ],
+    "严重": [
+      "数据底座告警，暂停对外报告推送直至数据恢复。"
+    ]
+  },
+  "acceptance": "报告生成时间下降 80%+；自然语言查询命中率 ≥ 90%。"
+}

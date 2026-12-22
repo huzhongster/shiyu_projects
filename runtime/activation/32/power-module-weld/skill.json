@@ -1,0 +1,71 @@
+{
+  "name": "power-module-weld",
+  "displayName": "功率模块焊接Agent",
+  "version": "1.0.0",
+  "category": "10-三电集群",
+  "categoryDesc": "跟随新能源扩张",
+  "priority": "P2",
+  "sequence": 45,
+  "scene": "IGBT/功率模块",
+  "capability": "回流焊空洞率检测+工艺参数优化",
+  "value": "空洞率达标率+20%",
+  "reuse": "复用焊接Agent",
+  "dataNature": "内部",
+  "dataDetail": "回流焊温度、空洞率检测",
+  "upstreamSystems": "回流焊设备、X-Ray",
+  "defaultTable": "power_module_weld",
+  "dataSources": [
+    "tdengine",
+    "mysql",
+    "csv"
+  ],
+  "entrypoint": "scripts/run.py",
+  "analyzer": "scripts/run.py",
+  "connectivity": "scripts/datasource.py",
+  "metrics": [
+    {
+      "col": "reflow_temp",
+      "label": "回流焊温度",
+      "unit": "℃",
+      "lsl": 230,
+      "usl": 250,
+      "weight": 0.3,
+      "driftWindow": 25,
+      "driftTol": 0.015
+    },
+    {
+      "col": "void_rate",
+      "label": "空洞率",
+      "unit": "%",
+      "lsl": null,
+      "usl": 5.0,
+      "weight": 0.45,
+      "driftWindow": null,
+      "driftTol": null
+    },
+    {
+      "col": "solder_thickness",
+      "label": "焊层厚度",
+      "unit": "μm",
+      "lsl": 80,
+      "usl": 150,
+      "weight": 0.25,
+      "driftWindow": null,
+      "driftTol": null
+    },
+    {
+      "col": "thermal_resistance",
+      "label": "热阻",
+      "unit": "K/W",
+      "lsl": null,
+      "usl": 0.5,
+      "weight": 0.35,
+      "driftWindow": null,
+      "driftTol": null
+    }
+  ],
+  "rootCauseCount": 3,
+  "acceptance": "空洞率达标率提升 ≥ 20%。",
+  "language": "zh-CN",
+  "agentCreated": true
+}

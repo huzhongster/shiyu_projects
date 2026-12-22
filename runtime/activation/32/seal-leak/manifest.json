@@ -1,0 +1,11 @@
+{
+  "slug": "seal-leak",
+  "display_name": "密封泄漏Agent",
+  "category": "11-长尾集群",
+  "priority": "P3",
+  "user_id": 32,
+  "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\11-长尾集群\\seal-leak",
+  "target_path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\32\\seal-leak",
+  "mode": "copy",
+  "activated_at": "2026-10-10T04:53:43.007789+00:00"
+}

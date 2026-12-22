@@ -1,0 +1,81 @@
+{
+  "name": "lamp-injection",
+  "displayName": "车灯注塑参数Agent",
+  "version": "1.0.0",
+  "category": "11-长尾集群",
+  "categoryDesc": "成熟后自然覆盖",
+  "priority": "P3",
+  "sequence": 48,
+  "scene": "透镜注塑",
+  "capability": "注塑参数与光学缺陷关联",
+  "value": "注塑不良下降",
+  "reuse": "复用漂移检测",
+  "dataNature": "内部",
+  "dataDetail": "注塑参数、光学缺陷检测",
+  "upstreamSystems": "注塑机PLC、检测设备",
+  "defaultTable": "lamp_injection",
+  "dataSources": [
+    "tdengine",
+    "mysql",
+    "csv"
+  ],
+  "entrypoint": "scripts/run.py",
+  "analyzer": "scripts/run.py",
+  "connectivity": "scripts/datasource.py",
+  "metrics": [
+    {
+      "col": "melt_temp",
+      "label": "料筒温度",
+      "unit": "℃",
+      "lsl": 240,
+      "usl": 280,
+      "weight": 0.3,
+      "driftWindow": 25,
+      "driftTol": 0.02
+    },
+    {
+      "col": "injection_pressure",
+      "label": "注射压力",
+      "unit": "MPa",
+      "lsl": 60,
+      "usl": 120,
+      "weight": 0.3,
+      "driftWindow": 25,
+      "driftTol": 0.04
+    },
+    {
+      "col": "hold_pressure",
+      "label": "保压压力",
+      "unit": "MPa",
+      "lsl": 30,
+      "usl": 70,
+      "weight": 0.25,
+      "driftWindow": 25,
+      "driftTol": 0.05
+    },
+    {
+      "col": "mold_temp",
+      "label": "模温",
+      "unit": "℃",
+      "lsl": 60,
+      "usl": 90,
+      "weight": 0.3,
+      "driftWindow": 25,
+      "driftTol": 0.03
+    },
+    {
+      "col": "optical_defect_rate",
+      "label": "光学缺陷率",
+      "unit": "%",
+      "lsl": null,
+      "usl": 2.0,
+      "weight": 0.4,
+      "driftWindow": null,
+      "driftTol": null
+    }
+  ],
+  "rootCauseCount": 3,
+  "acceptance": "注塑不良率下降；光学检测一次合格率提升。",
+  "language": "zh-CN",
+  "agentCreated": true
+}

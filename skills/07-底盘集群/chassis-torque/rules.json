@@ -1,0 +1,99 @@
+{
+  "agent": "底盘安全件力矩Agent",
+  "slug": "chassis-torque",
+  "category": "07-底盘集群",
+  "priority": "P1",
+  "table": "chassis_torque",
+  "metrics": [
+    {
+      "col": "torque",
+      "label": "紧固扭矩",
+      "unit": "N·m",
+      "lsl": 95,
+      "usl": 115,
+      "weight": 0.4,
+      "drift_window": 25,
+      "drift_tol": 0.03
+    },
+    {
+      "col": "angle",
+      "label": "转角",
+      "unit": "°",
+      "lsl": 70,
+      "usl": 120,
+      "weight": 0.25,
+      "drift_window": 25,
+      "drift_tol": 0.05
+    },
+    {
+      "col": "gradient",
+      "label": "拧紧斜率",
+      "unit": "N·m/°",
+      "lsl": 0.3,
+      "usl": 1.5,
+      "weight": 0.25,
+      "drift_window": 25,
+      "drift_tol": 0.08
+    },
+    {
+      "col": "slip_flag",
+      "label": "滑牙标记",
+      "unit": "",
+      "usl": 0,
+      "weight": 0.45
+    }
+  ],
+  "root_causes": [
+    {
+      "id": "RC1",
+      "title": "滑牙（安全件不可接受）",
+      "when": {
+        "metric": "slip_flag",
+        "op": "gt",
+        "value": 0
+      },
+      "evidence": "出现滑牙标记",
+      "action": "该件 100% 拦截报废，检查螺纹来料与拧紧策略",
+      "confidence": 0.95
+    },
+    {
+      "id": "RC2",
+      "title": "拧紧斜率异常",
+      "when": {
+        "metric": "gradient",
+        "op": "gt",
+        "value": 1.5
+      },
+      "evidence": "拧紧斜率超上限",
+      "action": "复检螺纹与贴合面状态，工具送检标定",
+      "confidence": 0.88
+    },
+    {
+      "id": "RC3",
+      "title": "扭矩不足（松脱风险）",
+      "when": {
+        "metric": "torque",
+        "op": "lt",
+        "value": 95
+      },
+      "evidence": "紧固扭矩低于下限",
+      "action": "拆解复检并按安全件流程做残余扭矩复测",
+      "confidence": 0.9
+    }
+  ],
+  "actions": {
+    "健康": [
+      "100% 力矩数据留痕，按 IATF 归档。"
+    ],
+    "关注": [
+      "复核工具标定有效期。"
+    ],
+    "预警": [
+      "该工位暂停放行，拆解复检 + 工具标定。"
+    ],
+    "严重": [
+      "全数追溯该工具装配车辆，按 IATF 安全件流程出评估报告。"
+    ]
+  },
+  "acceptance": "安全件力矩 100% 追溯；滑牙零流出。"
+}

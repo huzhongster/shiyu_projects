@@ -1,0 +1,71 @@
+{
+  "name": "epowertrain-consistency",
+  "displayName": "三电一致性Agent",
+  "version": "1.0.0",
+  "category": "10-三电集群",
+  "categoryDesc": "跟随新能源扩张",
+  "priority": "P3",
+  "sequence": 47,
+  "scene": "电芯/模组/系统",
+  "capability": "一致性分析支撑BMS标定优化",
+  "value": "系统一致性提升",
+  "reuse": "复用分容Agent",
+  "dataNature": "内部",
+  "dataDetail": "电芯/模组数据、BMS数据",
+  "upstreamSystems": "分容设备、BMS、平台",
+  "defaultTable": "epowertrain_consistency",
+  "dataSources": [
+    "tdengine",
+    "mysql",
+    "csv"
+  ],
+  "entrypoint": "scripts/run.py",
+  "analyzer": "scripts/run.py",
+  "connectivity": "scripts/datasource.py",
+  "metrics": [
+    {
+      "col": "cell_spread",
+      "label": "电芯参数离散度",
+      "unit": "%",
+      "lsl": null,
+      "usl": 3.0,
+      "weight": 0.35,
+      "driftWindow": 25,
+      "driftTol": 0.06
+    },
+    {
+      "col": "module_spread",
+      "label": "模组参数离散度",
+      "unit": "%",
+      "lsl": null,
+      "usl": 2.5,
+      "weight": 0.3,
+      "driftWindow": null,
+      "driftTol": null
+    },
+    {
+      "col": "soc_error",
+      "label": "SOC 估算误差",
+      "unit": "%",
+      "lsl": null,
+      "usl": 5.0,
+      "weight": 0.35,
+      "driftWindow": null,
+      "driftTol": null
+    },
+    {
+      "col": "voltage_spread",
+      "label": "压差",
+      "unit": "mV",
+      "lsl": null,
+      "usl": 50,
+      "weight": 0.3,
+      "driftWindow": null,
+      "driftTol": null
+    }
+  ],
+  "rootCauseCount": 3,
+  "acceptance": "系统一致性提升；BMS 标定误差受控。",
+  "language": "zh-CN",
+  "agentCreated": true
+}

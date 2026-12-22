@@ -1,0 +1,91 @@
+{
+  "name": "stamping-die",
+  "displayName": "冲压与模具Agent",
+  "version": "1.0.0",
+  "category": "02-整车工艺",
+  "categoryDesc": "整车厂标杆价值，工艺级护城河",
+  "priority": "P1",
+  "sequence": 12,
+  "scene": "冲压车间",
+  "capability": "冲压参数-回弹/开裂预测、模具寿命预测、尺寸偏差归因",
+  "value": "冲压不良下降，模具寿命+20%",
+  "reuse": "复用设备监控",
+  "dataNature": "内部",
+  "dataDetail": "冲压参数（吨位/速度/行程）、模具状态、尺寸检测数据、模具维修记录",
+  "upstreamSystems": "压机PLC、模具传感器、三坐标测量仪",
+  "defaultTable": "stamping_process",
+  "dataSources": [
+    "tdengine",
+    "mysql",
+    "csv"
+  ],
+  "entrypoint": "scripts/run.py",
+  "analyzer": "scripts/run.py",
+  "connectivity": "scripts/datasource.py",
+  "metrics": [
+    {
+      "col": "tonnage",
+      "label": "冲压吨位",
+      "unit": "T",
+      "lsl": 380,
+      "usl": 460,
+      "weight": 0.25,
+      "driftWindow": 25,
+      "driftTol": 0.03
+    },
+    {
+      "col": "speed",
+      "label": "滑块速度",
+      "unit": "spm",
+      "lsl": 8,
+      "usl": 16,
+      "weight": 0.15,
+      "driftWindow": 25,
+      "driftTol": 0.05
+    },
+    {
+      "col": "stroke",
+      "label": "行程",
+      "unit": "mm",
+      "lsl": 180,
+      "usl": 220,
+      "weight": 0.15,
+      "driftWindow": 25,
+      "driftTol": 0.02
+    },
+    {
+      "col": "dim_deviation",
+      "label": "尺寸偏差",
+      "unit": "mm",
+      "lsl": -0.5,
+      "usl": 0.5,
+      "weight": 0.35,
+      "driftWindow": 25,
+      "driftTol": 0.05
+    },
+    {
+      "col": "die_strokes",
+      "label": "模具冲次",
+      "unit": "万次",
+      "lsl": null,
+      "usl": 80,
+      "weight": 0.3,
+      "driftWindow": null,
+      "driftTol": null
+    },
+    {
+      "col": "crack_rate",
+      "label": "开裂率",
+      "unit": "%",
+      "lsl": null,
+      "usl": 0.5,
+      "weight": 0.35,
+      "driftWindow": null,
+      "driftTol": null
+    }
+  ],
+  "rootCauseCount": 4,
+  "acceptance": "冲压不良率下降；模具寿命提升 ≥ 20%。",
+  "language": "zh-CN",
+  "agentCreated": true
+}

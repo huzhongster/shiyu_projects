@@ -1,0 +1,71 @@
+{
+  "name": "motor-winding",
+  "displayName": "电机绕线质量Agent",
+  "version": "1.0.0",
+  "category": "10-三电集群",
+  "categoryDesc": "跟随新能源扩张",
+  "priority": "P2",
+  "sequence": 44,
+  "scene": "定子绕线",
+  "capability": "绕线张力/速度与匝间短路关联",
+  "value": "匝间不良下降50%",
+  "reuse": "复用漂移检测",
+  "dataNature": "内部",
+  "dataDetail": "绕线张力/速度、匝间测试",
+  "upstreamSystems": "绕线机PLC、匝间测试仪",
+  "defaultTable": "motor_winding",
+  "dataSources": [
+    "tdengine",
+    "mysql",
+    "csv"
+  ],
+  "entrypoint": "scripts/run.py",
+  "analyzer": "scripts/run.py",
+  "connectivity": "scripts/datasource.py",
+  "metrics": [
+    {
+      "col": "tension",
+      "label": "绕线张力",
+      "unit": "N",
+      "lsl": 2.0,
+      "usl": 6.0,
+      "weight": 0.35,
+      "driftWindow": 25,
+      "driftTol": 0.04
+    },
+    {
+      "col": "winding_speed",
+      "label": "绕线速度",
+      "unit": "rpm",
+      "lsl": 200,
+      "usl": 800,
+      "weight": 0.2,
+      "driftWindow": 25,
+      "driftTol": 0.05
+    },
+    {
+      "col": "interturn_resistance",
+      "label": "匝间绝缘电阻",
+      "unit": "MΩ",
+      "lsl": 100,
+      "usl": null,
+      "weight": 0.45,
+      "driftWindow": null,
+      "driftTol": null
+    },
+    {
+      "col": "wire_diameter",
+      "label": "线径偏差",
+      "unit": "mm",
+      "lsl": -0.02,
+      "usl": 0.02,
+      "weight": 0.25,
+      "driftWindow": null,
+      "driftTol": null
+    }
+  ],
+  "rootCauseCount": 3,
+  "acceptance": "匝间不良下降 ≥ 50%。",
+  "language": "zh-CN",
+  "agentCreated": true
+}

@@ -1,0 +1,73 @@
+{
+  "agent": "电池全链路追溯Agent",
+  "slug": "battery-traceability",
+  "category": "06-电池集群",
+  "priority": "P1",
+  "table": "battery_trace",
+  "metrics": [
+    {
+      "col": "trace_completeness",
+      "label": "追溯完整率",
+      "unit": "%",
+      "lsl": 100,
+      "usl": 100,
+      "weight": 0.45
+    },
+    {
+      "col": "process_records",
+      "label": "工序记录数",
+      "unit": "条",
+      "lsl": 1,
+      "weight": 0.15
+    },
+    {
+      "col": "vin_bind_ok",
+      "label": "VIN 绑定成功标记",
+      "unit": "",
+      "lsl": 1,
+      "usl": 1,
+      "weight": 0.4
+    }
+  ],
+  "root_causes": [
+    {
+      "id": "RC1",
+      "title": "追溯链断裂（无法定位到 VIN）",
+      "when": {
+        "metric": "trace_completeness",
+        "op": "lt",
+        "value": 100
+      },
+      "evidence": "追溯完整率未达 100%",
+      "action": "定位断点所在工序，补齐编码扫描与数据上传环节",
+      "confidence": 0.92
+    },
+    {
+      "id": "RC2",
+      "title": "VIN 绑定缺失",
+      "when": {
+        "metric": "vin_bind_ok",
+        "op": "lt",
+        "value": 1
+      },
+      "evidence": "存在 VIN 未成功绑定的记录",
+      "action": "核对 PACK 下线扫描与整车装配扫描的时间窗与对应关系",
+      "confidence": 0.9
+    }
+  ],
+  "actions": {
+    "健康": [
+      "按批次抽检追溯链路完整性。"
+    ],
+    "关注": [
+      "补录缺失的工序记录。"
+    ],
+    "预警": [
+      "定位断点并修复数据链路，输出缺口清单。"
+    ],
+    "严重": [
+      "召回定位受阻，升级至质量负责人并准备人工追溯方案。"
+    ]
+  },
+  "acceptance": "召回定位时间由月级缩短至小时级；追溯完整率 100%。"
+}

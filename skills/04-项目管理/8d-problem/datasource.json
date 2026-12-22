@@ -1,0 +1,21 @@
+{
+  "type": "csv",
+  "root": "./data",
+  "_alternatives": {
+    "tdengine": {
+      "type": "tdengine",
+      "url": "http://127.0.0.1:6041",
+      "user": "root",
+      "password": "taosdata",
+      "db": "factory"
+    },
+    "mysql": {
+      "type": "mysql",
+      "host": "127.0.0.1",
+      "port": 3306,
+      "user": "root",
+      "password": "",
+      "db": "mes"
+    }
+  }
+}

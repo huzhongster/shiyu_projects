@@ -1,0 +1,95 @@
+{
+  "agent": "软件版本管理Agent",
+  "slug": "software-version",
+  "category": "09-座舱集群",
+  "priority": "P2",
+  "table": "firmware_flash",
+  "metrics": [
+    {
+      "col": "flash_success",
+      "label": "刷写成功标记",
+      "unit": "",
+      "lsl": 1,
+      "usl": 1,
+      "weight": 0.45
+    },
+    {
+      "col": "version_match",
+      "label": "版本匹配标记",
+      "unit": "",
+      "lsl": 1,
+      "usl": 1,
+      "weight": 0.45
+    },
+    {
+      "col": "retry_count",
+      "label": "重试次数",
+      "unit": "次",
+      "usl": 0,
+      "weight": 0.35
+    },
+    {
+      "col": "flash_duration",
+      "label": "刷写时长",
+      "unit": "s",
+      "lsl": 30,
+      "usl": 300,
+      "weight": 0.2,
+      "drift_window": 25,
+      "drift_tol": 0.1
+    }
+  ],
+  "root_causes": [
+    {
+      "id": "RC1",
+      "title": "刷写失败（产线停线风险）",
+      "when": {
+        "metric": "flash_success",
+        "op": "lt",
+        "value": 1
+      },
+      "evidence": "存在刷写失败记录",
+      "action": "复刷并检查刷写工具/线束/供电稳定性，失败件转返修",
+      "confidence": 0.92
+    },
+    {
+      "id": "RC2",
+      "title": "版本不匹配（错装风险）",
+      "when": {
+        "metric": "version_match",
+        "op": "lt",
+        "value": 1
+      },
+      "evidence": "实际固件版本与工艺要求不一致",
+      "action": "核对 VIN 与版本对应关系，拦截错装件并校正",
+      "confidence": 0.95
+    },
+    {
+      "id": "RC3",
+      "title": "刷写重试（链路不稳）",
+      "when": {
+        "metric": "retry_count",
+        "op": "gt",
+        "value": 0
+      },
+      "evidence": "出现刷写重试",
+      "action": "检查刷写工装接触与 CAN 链路质量",
+      "confidence": 0.8
+    }
+  ],
+  "actions": {
+    "健康": [
+      "刷写记录自动比对，版本追溯正常。"
+    ],
+    "关注": [
+      "复核刷写工具与线束状态。"
+    ],
+    "预警": [
+      "拦截错装/失败件，复刷并复测功能。"
+    ],
+    "严重": [
+      "停线排查刷写链路，全数复核版本正确性。"
+    ]
+  },
+  "acceptance": "刷写错误归零；版本追溯 100% 绑定 VIN。"
+}

@@ -1,0 +1,81 @@
+{
+  "name": "smt-quality",
+  "displayName": "SMT贴片质量Agent",
+  "version": "1.0.0",
+  "category": "09-座舱集群",
+  "categoryDesc": "电子制造逻辑，进入 3C 跳板",
+  "priority": "P2",
+  "sequence": 40,
+  "scene": "PCBA制造",
+  "capability": "炉温曲线+贴片机参数+AOI/SPI数据融合",
+  "value": "焊接缺陷率下降30%+",
+  "reuse": "复用焊接能力",
+  "dataNature": "内部",
+  "dataDetail": "炉温曲线、贴片机参数、AOI/SPI数据",
+  "upstreamSystems": "SMT设备、AOI检测",
+  "defaultTable": "smt_process",
+  "dataSources": [
+    "tdengine",
+    "mysql",
+    "csv"
+  ],
+  "entrypoint": "scripts/run.py",
+  "analyzer": "scripts/run.py",
+  "connectivity": "scripts/datasource.py",
+  "metrics": [
+    {
+      "col": "reflow_temp",
+      "label": "回流焊峰值温度",
+      "unit": "℃",
+      "lsl": 235,
+      "usl": 250,
+      "weight": 0.35,
+      "driftWindow": 25,
+      "driftTol": 0.015
+    },
+    {
+      "col": "placement_offset",
+      "label": "贴片偏移",
+      "unit": "mm",
+      "lsl": null,
+      "usl": 0.1,
+      "weight": 0.3,
+      "driftWindow": null,
+      "driftTol": null
+    },
+    {
+      "col": "solder_volume",
+      "label": "锡量",
+      "unit": "%",
+      "lsl": 80,
+      "usl": 120,
+      "weight": 0.3,
+      "driftWindow": null,
+      "driftTol": null
+    },
+    {
+      "col": "aoi_ng_rate",
+      "label": "AOI 不良率",
+      "unit": "%",
+      "lsl": null,
+      "usl": 3.0,
+      "weight": 0.35,
+      "driftWindow": null,
+      "driftTol": null
+    },
+    {
+      "col": "spi_ng_rate",
+      "label": "SPI 不良率",
+      "unit": "%",
+      "lsl": null,
+      "usl": 5.0,
+      "weight": 0.3,
+      "driftWindow": null,
+      "driftTol": null
+    }
+  ],
+  "rootCauseCount": 4,
+  "acceptance": "焊接缺陷率下降 ≥ 30%。",
+  "language": "zh-CN",
+  "agentCreated": true
+}

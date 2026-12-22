@@ -1,0 +1,71 @@
+{
+  "name": "compliance-record",
+  "displayName": "合规留痕Agent",
+  "version": "1.0.0",
+  "category": "01-基础平台",
+  "categoryDesc": "平台底座，全场景复用，已部署",
+  "priority": "P0",
+  "sequence": 6,
+  "scene": "IATF16949合规",
+  "capability": "自动生成过程记录、8D报告、审核证据链",
+  "value": "合规自动化，审核通过率提升",
+  "reuse": "全场景复用",
+  "dataNature": "内部+外部标准",
+  "dataDetail": "FMEA、控制计划、SPC控制图数据、8D报告记录、报警事件与闭环记录、IATF标准",
+  "upstreamSystems": "QMS、SPC系统、MES、标准文件库",
+  "defaultTable": "compliance_event",
+  "dataSources": [
+    "tdengine",
+    "mysql",
+    "csv"
+  ],
+  "entrypoint": "scripts/run.py",
+  "analyzer": "scripts/run.py",
+  "connectivity": "scripts/datasource.py",
+  "metrics": [
+    {
+      "col": "record_completeness",
+      "label": "记录完整率",
+      "unit": "%",
+      "lsl": 98,
+      "usl": 100,
+      "weight": 0.35,
+      "driftWindow": null,
+      "driftTol": null
+    },
+    {
+      "col": "trace_chain_ok",
+      "label": "证据链完整标记",
+      "unit": "",
+      "lsl": 1,
+      "usl": 1,
+      "weight": 0.4,
+      "driftWindow": null,
+      "driftTol": null
+    },
+    {
+      "col": "open_8d_days",
+      "label": "8D 未闭环天数",
+      "unit": "天",
+      "lsl": null,
+      "usl": 30,
+      "weight": 0.3,
+      "driftWindow": 20,
+      "driftTol": 0.1
+    },
+    {
+      "col": "spc_alarm_open",
+      "label": "SPC 报警未闭环数",
+      "unit": "个",
+      "lsl": null,
+      "usl": 2,
+      "weight": 0.25,
+      "driftWindow": null,
+      "driftTol": null
+    }
+  ],
+  "rootCauseCount": 3,
+  "acceptance": "过程记录自动生成率 100%；8D 闭环追溯一键可查；审核通过率提升。",
+  "language": "zh-CN",
+  "agentCreated": true
+}

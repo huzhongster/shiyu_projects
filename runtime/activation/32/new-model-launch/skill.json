@@ -1,0 +1,81 @@
+{
+  "name": "new-model-launch",
+  "displayName": "新车型导入项目Agent",
+  "version": "1.0.0",
+  "category": "04-项目管理",
+  "categoryDesc": "合规刚需，Tier1/Tier2 付费意愿强",
+  "priority": "P1",
+  "sequence": 21,
+  "scene": "新车型/改款导入",
+  "capability": "项目健康度四维评估、跨部门协同自动派发、关键路径分析、产线准备度追踪",
+  "value": "SOP节点风险提前识别",
+  "reuse": "复用APQP",
+  "dataNature": "内部",
+  "dataDetail": "项目计划、产线准备度、设备工装状态、SOP节点完成度",
+  "upstreamSystems": "PLM、MES、项目管理系统",
+  "defaultTable": "model_launch",
+  "dataSources": [
+    "tdengine",
+    "mysql",
+    "csv"
+  ],
+  "entrypoint": "scripts/run.py",
+  "analyzer": "scripts/run.py",
+  "connectivity": "scripts/datasource.py",
+  "metrics": [
+    {
+      "col": "schedule_progress",
+      "label": "计划进度",
+      "unit": "%",
+      "lsl": 80,
+      "usl": 100,
+      "weight": 0.3,
+      "driftWindow": 20,
+      "driftTol": -0.05
+    },
+    {
+      "col": "line_readiness",
+      "label": "产线准备度",
+      "unit": "%",
+      "lsl": 85,
+      "usl": null,
+      "weight": 0.35,
+      "driftWindow": 20,
+      "driftTol": -0.04
+    },
+    {
+      "col": "equipment_ready",
+      "label": "设备工装就绪率",
+      "unit": "%",
+      "lsl": 90,
+      "usl": null,
+      "weight": 0.3,
+      "driftWindow": null,
+      "driftTol": null
+    },
+    {
+      "col": "sop_node_done",
+      "label": "SOP 节点完成度",
+      "unit": "%",
+      "lsl": 95,
+      "usl": null,
+      "weight": 0.35,
+      "driftWindow": null,
+      "driftTol": null
+    },
+    {
+      "col": "risk_items",
+      "label": "高风险项数量",
+      "unit": "项",
+      "lsl": null,
+      "usl": 3,
+      "weight": 0.3,
+      "driftWindow": null,
+      "driftTol": null
+    }
+  ],
+  "rootCauseCount": 4,
+  "acceptance": "SOP 节点风险提前识别；跨部门派发自动化。",
+  "language": "zh-CN",
+  "agentCreated": true
+}

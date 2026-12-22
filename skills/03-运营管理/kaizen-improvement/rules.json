@@ -1,0 +1,100 @@
+{
+  "agent": "精益改善Kaizen Agent",
+  "slug": "kaizen-improvement",
+  "category": "03-运营管理",
+  "priority": "P1",
+  "table": "kaizen_project",
+  "metrics": [
+    {
+      "col": "before_value",
+      "label": "改善前指标",
+      "unit": "-",
+      "lsl": 0,
+      "weight": 0.15
+    },
+    {
+      "col": "after_value",
+      "label": "改善后指标",
+      "unit": "-",
+      "lsl": 0,
+      "weight": 0.2
+    },
+    {
+      "col": "improve_pct",
+      "label": "改善幅度",
+      "unit": "%",
+      "lsl": 5,
+      "weight": 0.35
+    },
+    {
+      "col": "progress",
+      "label": "项目进度",
+      "unit": "%",
+      "lsl": 80,
+      "usl": 100,
+      "weight": 0.3,
+      "drift_window": 20,
+      "drift_tol": -0.05
+    },
+    {
+      "col": "proposal_scores",
+      "label": "提案评审分",
+      "unit": "",
+      "lsl": 60,
+      "weight": 0.25
+    }
+  ],
+  "root_causes": [
+    {
+      "id": "RC1",
+      "title": "改善效果未达预期（<5%）",
+      "when": {
+        "metric": "improve_pct",
+        "op": "lt",
+        "value": 5
+      },
+      "evidence": "改善幅度低于 5% 验收线",
+      "action": "复核前后数据口径一致性，重新界定问题边界与措施力度",
+      "confidence": 0.8
+    },
+    {
+      "id": "RC2",
+      "title": "项目进度滞后",
+      "when": {
+        "metric": "progress",
+        "op": "lt",
+        "value": 80
+      },
+      "evidence": "项目进度低于 80%",
+      "action": "识别卡点环节，必要时调整资源或拆分里程碑",
+      "confidence": 0.82
+    },
+    {
+      "id": "RC3",
+      "title": "提案质量偏低",
+      "when": {
+        "metric": "proposal_scores",
+        "op": "lt",
+        "value": 60
+      },
+      "evidence": "提案评审分低于 60",
+      "action": "补充培训与模板引导，按精益案例库给参考做法",
+      "confidence": 0.72
+    }
+  ],
+  "actions": {
+    "健康": [
+      "按节点验收并沉淀案例入库。"
+    ],
+    "关注": [
+      "复核数据口径，确认效果可验证。"
+    ],
+    "预警": [
+      "调整措施或资源，重设验证节点。"
+    ],
+    "严重": [
+      "项目立项复核，必要时终止并释放资源。"
+    ]
+  },
+  "acceptance": "改善效果自动验证率 100%；案例库沉淀完整。"
+}

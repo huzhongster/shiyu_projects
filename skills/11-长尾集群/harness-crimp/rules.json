@@ -1,0 +1,96 @@
+{
+  "agent": "线束压接力监控Agent",
+  "slug": "harness-crimp",
+  "category": "11-长尾集群",
+  "priority": "P3",
+  "table": "crimp_process",
+  "metrics": [
+    {
+      "col": "crimp_force",
+      "label": "压接力",
+      "unit": "kN",
+      "lsl": 2.5,
+      "usl": 4.5,
+      "weight": 0.45,
+      "drift_window": 25,
+      "drift_tol": 0.03
+    },
+    {
+      "col": "crimp_height",
+      "label": "压接高度",
+      "unit": "mm",
+      "lsl": 1.2,
+      "usl": 1.8,
+      "weight": 0.4,
+      "drift_window": 25,
+      "drift_tol": 0.03
+    },
+    {
+      "col": "pull_force",
+      "label": "拉脱力",
+      "unit": "N",
+      "lsl": 200,
+      "weight": 0.45
+    },
+    {
+      "col": "tool_cycles",
+      "label": "压接模具次数",
+      "unit": "次",
+      "usl": 200000,
+      "weight": 0.3
+    }
+  ],
+  "root_causes": [
+    {
+      "id": "RC1",
+      "title": "压接力漂移（压接模具磨损）",
+      "when": {
+        "metric": "crimp_force",
+        "op": "trend_up",
+        "value": 0.025
+      },
+      "evidence": "压接力趋势上行，模具磨损导致阻力增大",
+      "action": "按模具次数台账核对，送修模具并做压接高度首件确认",
+      "confidence": 0.88
+    },
+    {
+      "id": "RC2",
+      "title": "拉脱力不足（压接不牢·电气风险）",
+      "when": {
+        "metric": "pull_force",
+        "op": "lt",
+        "value": 200
+      },
+      "evidence": "拉脱力低于 200N",
+      "action": "隔离该批线束，复核端子与线径匹配及压接参数",
+      "confidence": 0.92
+    },
+    {
+      "id": "RC3",
+      "title": "压接高度超差",
+      "when": {
+        "metric": "crimp_height",
+        "op": "gt",
+        "value": 1.8
+      },
+      "evidence": "压接高度超 1.8mm",
+      "action": "重新标定压接机闭合高度，做首件剖面检查",
+      "confidence": 0.88
+    }
+  ],
+  "actions": {
+    "健康": [
+      "按 CPK 监控压接力，常规抽检拉脱力。"
+    ],
+    "关注": [
+      "加密压接高度与压接力采样。"
+    ],
+    "预警": [
+      "修磨/更换模具，压接参数复位并做首件剖面验证。"
+    ],
+    "严重": [
+      "停线排查压接机，隔离批次并全数拉脱力复测。"
+    ]
+  },
+  "acceptance": "压接不良率下降；拉脱力 100% 达标。"
+}

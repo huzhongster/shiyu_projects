@@ -1,0 +1,71 @@
+{
+  "name": "token-scheduling",
+  "displayName": "Token算力调度Agent",
+  "version": "1.0.0",
+  "category": "12-平台支撑",
+  "categoryDesc": "覆盖 Tier2/3 下沉市场",
+  "priority": "P0",
+  "sequence": 54,
+  "scene": "算力弹性调度",
+  "capability": "批量采购算力、弹性调度、模型优化（蒸馏/量化）",
+  "value": "算力成本降低50-70%",
+  "reuse": "平台级",
+  "dataNature": "内部+外部（算力资源）",
+  "dataDetail": "算力使用量、模型调用记录、客户用量",
+  "upstreamSystems": "平台、算力中心API",
+  "defaultTable": "token_usage",
+  "dataSources": [
+    "tdengine",
+    "mysql",
+    "csv"
+  ],
+  "entrypoint": "scripts/run.py",
+  "analyzer": "scripts/run.py",
+  "connectivity": "scripts/datasource.py",
+  "metrics": [
+    {
+      "col": "gpu_utilization",
+      "label": "GPU 利用率",
+      "unit": "%",
+      "lsl": 50,
+      "usl": 95,
+      "weight": 0.3,
+      "driftWindow": 20,
+      "driftTol": -0.08
+    },
+    {
+      "col": "queue_wait",
+      "label": "排队等待时长",
+      "unit": "s",
+      "lsl": null,
+      "usl": 30,
+      "weight": 0.3,
+      "driftWindow": null,
+      "driftTol": null
+    },
+    {
+      "col": "cost_per_1k",
+      "label": "千 Token 成本",
+      "unit": "元",
+      "lsl": null,
+      "usl": 0.5,
+      "weight": 0.35,
+      "driftWindow": 20,
+      "driftTol": 0.08
+    },
+    {
+      "col": "error_rate",
+      "label": "调用失败率",
+      "unit": "%",
+      "lsl": null,
+      "usl": 1.0,
+      "weight": 0.3,
+      "driftWindow": null,
+      "driftTol": null
+    }
+  ],
+  "rootCauseCount": 3,
+  "acceptance": "算力成本降低 50-70%；关键业务可用性 ≥ 99.9%。",
+  "language": "zh-CN",
+  "agentCreated": true
+}

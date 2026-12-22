@@ -1,0 +1,81 @@
+{
+  "name": "torque-assembly",
+  "displayName": "扭矩装配质量Agent",
+  "version": "1.0.0",
+  "category": "02-整车工艺",
+  "categoryDesc": "整车厂标杆价值，工艺级护城河",
+  "priority": "P0",
+  "sequence": 10,
+  "scene": "总装车间",
+  "capability": "拧紧曲线实时诊断（滑牙/松脱/交叉）、安全件力矩100%追溯、工具标定预警",
+  "value": "力矩质量事故下降，IATF追溯自动化",
+  "reuse": "复用曲线诊断引擎",
+  "dataNature": "内部",
+  "dataDetail": "拧紧曲线（角度-扭矩）、工具编号与标定记录、力矩检测结果、滑牙/松脱报警",
+  "upstreamSystems": "拧紧工具系统（Atlas/博世）、PLC采集",
+  "defaultTable": "torque_curve",
+  "dataSources": [
+    "tdengine",
+    "mysql",
+    "csv"
+  ],
+  "entrypoint": "scripts/run.py",
+  "analyzer": "scripts/run.py",
+  "connectivity": "scripts/datasource.py",
+  "metrics": [
+    {
+      "col": "torque",
+      "label": "终拧扭矩",
+      "unit": "N·m",
+      "lsl": 45,
+      "usl": 55,
+      "weight": 0.4,
+      "driftWindow": 25,
+      "driftTol": 0.03
+    },
+    {
+      "col": "angle",
+      "label": "转角",
+      "unit": "°",
+      "lsl": 60,
+      "usl": 110,
+      "weight": 0.25,
+      "driftWindow": 25,
+      "driftTol": 0.05
+    },
+    {
+      "col": "gradient",
+      "label": "拧紧斜率",
+      "unit": "N·m/°",
+      "lsl": 0.2,
+      "usl": 1.2,
+      "weight": 0.25,
+      "driftWindow": 25,
+      "driftTol": 0.08
+    },
+    {
+      "col": "slip_flag",
+      "label": "滑牙标记",
+      "unit": "",
+      "lsl": null,
+      "usl": 0,
+      "weight": 0.4,
+      "driftWindow": null,
+      "driftTol": null
+    },
+    {
+      "col": "tool_calib_days",
+      "label": "工具标定间隔",
+      "unit": "天",
+      "lsl": null,
+      "usl": 90,
+      "weight": 0.3,
+      "driftWindow": null,
+      "driftTol": null
+    }
+  ],
+  "rootCauseCount": 4,
+  "acceptance": "力矩质量事故下降；IATF 追溯自动化率 100%。",
+  "language": "zh-CN",
+  "agentCreated": true
+}

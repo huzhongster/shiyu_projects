@@ -1,0 +1,71 @@
+{
+  "name": "harness-crimp",
+  "displayName": "线束压接力监控Agent",
+  "version": "1.0.0",
+  "category": "11-长尾集群",
+  "categoryDesc": "成熟后自然覆盖",
+  "priority": "P3",
+  "sequence": 52,
+  "scene": "端子压接",
+  "capability": "压接力实时监控（CPK）",
+  "value": "压接不良下降",
+  "reuse": "复用曲线诊断",
+  "dataNature": "内部",
+  "dataDetail": "压接力曲线",
+  "upstreamSystems": "压接机PLC",
+  "defaultTable": "crimp_process",
+  "dataSources": [
+    "tdengine",
+    "mysql",
+    "csv"
+  ],
+  "entrypoint": "scripts/run.py",
+  "analyzer": "scripts/run.py",
+  "connectivity": "scripts/datasource.py",
+  "metrics": [
+    {
+      "col": "crimp_force",
+      "label": "压接力",
+      "unit": "kN",
+      "lsl": 2.5,
+      "usl": 4.5,
+      "weight": 0.45,
+      "driftWindow": 25,
+      "driftTol": 0.03
+    },
+    {
+      "col": "crimp_height",
+      "label": "压接高度",
+      "unit": "mm",
+      "lsl": 1.2,
+      "usl": 1.8,
+      "weight": 0.4,
+      "driftWindow": 25,
+      "driftTol": 0.03
+    },
+    {
+      "col": "pull_force",
+      "label": "拉脱力",
+      "unit": "N",
+      "lsl": 200,
+      "usl": null,
+      "weight": 0.45,
+      "driftWindow": null,
+      "driftTol": null
+    },
+    {
+      "col": "tool_cycles",
+      "label": "压接模具次数",
+      "unit": "次",
+      "lsl": null,
+      "usl": 200000,
+      "weight": 0.3,
+      "driftWindow": null,
+      "driftTol": null
+    }
+  ],
+  "rootCauseCount": 3,
+  "acceptance": "压接不良率下降；拉脱力 100% 达标。",
+  "language": "zh-CN",
+  "agentCreated": true
+}

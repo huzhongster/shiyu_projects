@@ -1,0 +1,11 @@
+{
+  "slug": "cockpit-test",
+  "display_name": "座舱测试数据Agent",
+  "category": "09-座舱集群",
+  "priority": "P2",
+  "user_id": 32,
+  "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\09-座舱集群\\cockpit-test",
+  "target_path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\32\\cockpit-test",
+  "mode": "copy",
+  "activated_at": "2026-10-10T04:53:42.941991+00:00"
+}

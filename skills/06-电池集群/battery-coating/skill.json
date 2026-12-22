@@ -1,0 +1,81 @@
+{
+  "name": "battery-coating",
+  "displayName": "电池涂布质量Agent",
+  "version": "1.0.0",
+  "category": "06-电池集群",
+  "categoryDesc": "市场最大增量 + 安全刚需",
+  "priority": "P0",
+  "sequence": 27,
+  "scene": "极片涂布",
+  "capability": "浆料粘度/涂速/烘烤与面密度一致性关联",
+  "value": "容量一致性提升，报废下降30%",
+  "reuse": "复用漂移检测",
+  "dataNature": "内部",
+  "dataDetail": "浆料粘度/涂速/烘烤温度、面密度检测",
+  "upstreamSystems": "涂布机PLC、面密度仪",
+  "defaultTable": "battery_coating",
+  "dataSources": [
+    "tdengine",
+    "mysql",
+    "csv"
+  ],
+  "entrypoint": "scripts/run.py",
+  "analyzer": "scripts/run.py",
+  "connectivity": "scripts/datasource.py",
+  "metrics": [
+    {
+      "col": "slurry_viscosity",
+      "label": "浆料粘度",
+      "unit": "mPa·s",
+      "lsl": 3000,
+      "usl": 6000,
+      "weight": 0.3,
+      "driftWindow": 25,
+      "driftTol": 0.04
+    },
+    {
+      "col": "coating_speed",
+      "label": "涂布速度",
+      "unit": "m/min",
+      "lsl": 30,
+      "usl": 70,
+      "weight": 0.2,
+      "driftWindow": 25,
+      "driftTol": 0.05
+    },
+    {
+      "col": "oven_temp",
+      "label": "烘箱温度",
+      "unit": "℃",
+      "lsl": 90,
+      "usl": 120,
+      "weight": 0.25,
+      "driftWindow": 25,
+      "driftTol": 0.03
+    },
+    {
+      "col": "area_density",
+      "label": "面密度",
+      "unit": "mg/cm²",
+      "lsl": 18,
+      "usl": 22,
+      "weight": 0.4,
+      "driftWindow": null,
+      "driftTol": null
+    },
+    {
+      "col": "consistency",
+      "label": "面密度一致性（σ/μ）",
+      "unit": "%",
+      "lsl": null,
+      "usl": 1.5,
+      "weight": 0.35,
+      "driftWindow": null,
+      "driftTol": null
+    }
+  ],
+  "rootCauseCount": 3,
+  "acceptance": "极片面密度一致性提升；报废率下降 ≥ 30%。",
+  "language": "zh-CN",
+  "agentCreated": true
+}

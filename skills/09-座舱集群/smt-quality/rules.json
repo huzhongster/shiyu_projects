@@ -1,0 +1,113 @@
+{
+  "agent": "SMT贴片质量Agent",
+  "slug": "smt-quality",
+  "category": "09-座舱集群",
+  "priority": "P2",
+  "table": "smt_process",
+  "metrics": [
+    {
+      "col": "reflow_temp",
+      "label": "回流焊峰值温度",
+      "unit": "℃",
+      "lsl": 235,
+      "usl": 250,
+      "weight": 0.35,
+      "drift_window": 25,
+      "drift_tol": 0.015
+    },
+    {
+      "col": "placement_offset",
+      "label": "贴片偏移",
+      "unit": "mm",
+      "usl": 0.1,
+      "weight": 0.3
+    },
+    {
+      "col": "solder_volume",
+      "label": "锡量",
+      "unit": "%",
+      "lsl": 80,
+      "usl": 120,
+      "weight": 0.3
+    },
+    {
+      "col": "aoi_ng_rate",
+      "label": "AOI 不良率",
+      "unit": "%",
+      "usl": 3.0,
+      "weight": 0.35
+    },
+    {
+      "col": "spi_ng_rate",
+      "label": "SPI 不良率",
+      "unit": "%",
+      "usl": 5.0,
+      "weight": 0.3
+    }
+  ],
+  "root_causes": [
+    {
+      "id": "RC1",
+      "title": "炉温曲线偏离（焊接缺陷主因）",
+      "when": {
+        "metric": "reflow_temp",
+        "op": "trend_down",
+        "value": -0.01
+      },
+      "evidence": "回流焊峰值温度趋势下行",
+      "action": "复测温区热电偶与传送带速度，恢复炉温曲线至工艺窗口",
+      "confidence": 0.88
+    },
+    {
+      "id": "RC2",
+      "title": "贴片偏移超差",
+      "when": {
+        "metric": "placement_offset",
+        "op": "gt",
+        "value": 0.1
+      },
+      "evidence": "贴片偏移超 0.1mm",
+      "action": "校核贴片机视觉标定与吸嘴状态",
+      "confidence": 0.85
+    },
+    {
+      "id": "RC3",
+      "title": "锡量不足/过量（SPI 报警）",
+      "when": {
+        "metric": "solder_volume",
+        "op": "lt",
+        "value": 80
+      },
+      "evidence": "锡量低于 80%",
+      "action": "检查钢网开孔与印刷参数、刮刀压力",
+      "confidence": 0.82
+    },
+    {
+      "id": "RC4",
+      "title": "AOI 不良率上升",
+      "when": {
+        "metric": "aoi_ng_rate",
+        "op": "gt",
+        "value": 3.0
+      },
+      "evidence": "AOI 不良率超 3%",
+      "action": "融合 SPI/AOI/炉温三源数据定位主因工序",
+      "confidence": 0.82
+    }
+  ],
+  "actions": {
+    "健康": [
+      "按常规抽检执行 AOI/SPI。"
+    ],
+    "关注": [
+      "加密 SPI 采样，复核印刷参数。"
+    ],
+    "预警": [
+      "复位炉温/印刷参数，首件全检确认。"
+    ],
+    "严重": [
+      "停线排查 SMT 线，隔离可疑批次并全数 AOI 复检。"
+    ]
+  },
+  "acceptance": "焊接缺陷率下降 ≥ 30%。"
+}

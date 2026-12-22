@@ -1,0 +1,95 @@
+{
+  "agent": "Token算力调度Agent",
+  "slug": "token-scheduling",
+  "category": "12-平台支撑",
+  "priority": "P0",
+  "table": "token_usage",
+  "metrics": [
+    {
+      "col": "gpu_utilization",
+      "label": "GPU 利用率",
+      "unit": "%",
+      "lsl": 50,
+      "usl": 95,
+      "weight": 0.3,
+      "drift_window": 20,
+      "drift_tol": -0.08
+    },
+    {
+      "col": "queue_wait",
+      "label": "排队等待时长",
+      "unit": "s",
+      "usl": 30,
+      "weight": 0.3
+    },
+    {
+      "col": "cost_per_1k",
+      "label": "千 Token 成本",
+      "unit": "元",
+      "usl": 0.5,
+      "weight": 0.35,
+      "drift_window": 20,
+      "drift_tol": 0.08
+    },
+    {
+      "col": "error_rate",
+      "label": "调用失败率",
+      "unit": "%",
+      "usl": 1.0,
+      "weight": 0.3
+    }
+  ],
+  "root_causes": [
+    {
+      "id": "RC1",
+      "title": "算力成本失控（单位成本上行）",
+      "when": {
+        "metric": "cost_per_1k",
+        "op": "trend_up",
+        "value": 0.06
+      },
+      "evidence": "千 Token 成本趋势上行",
+      "action": "启用蒸馏/量化模型替换高频简单任务，重新做路由分层",
+      "confidence": 0.85
+    },
+    {
+      "id": "RC2",
+      "title": "排队积压（调度容量不足）",
+      "when": {
+        "metric": "queue_wait",
+        "op": "gt",
+        "value": 30
+      },
+      "evidence": "排队等待超 30s",
+      "action": "弹性扩容或调整任务优先级，把非实时任务移到低峰",
+      "confidence": 0.82
+    },
+    {
+      "id": "RC3",
+      "title": "调用失败率上升",
+      "when": {
+        "metric": "error_rate",
+        "op": "gt",
+        "value": 1.0
+      },
+      "evidence": "调用失败率超 1%",
+      "action": "检查上游模型服务与限流策略，启用降级模型通道",
+      "confidence": 0.88
+    }
+  ],
+  "actions": {
+    "健康": [
+      "按现有路由策略调度，周度复盘成本。"
+    ],
+    "关注": [
+      "分析调用分布，识别可降级任务。"
+    ],
+    "预警": [
+      "调整模型路由与优先级，扩容弹性算力。"
+    ],
+    "严重": [
+      "启用降级通道保障关键业务，暂停非核心批任务。"
+    ]
+  },
+  "acceptance": "算力成本降低 50-70%；关键业务可用性 ≥ 99.9%。"
+}

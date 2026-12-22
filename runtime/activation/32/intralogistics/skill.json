@@ -1,0 +1,71 @@
+{
+  "name": "intralogistics",
+  "displayName": "厂内物流Agent",
+  "version": "1.0.0",
+  "category": "02-整车工艺",
+  "categoryDesc": "整车厂标杆价值，工艺级护城河",
+  "priority": "P2",
+  "sequence": 13,
+  "scene": "厂内物流",
+  "capability": "AGV调度优化、线边库水位预测、拉动式补料预警",
+  "value": "物流停线下降，库存水位优化",
+  "reuse": "复用供应链Agent",
+  "dataNature": "内部",
+  "dataDetail": "AGV运行状态、线边库水位、物料库存、生产节拍、拉动补料信号",
+  "upstreamSystems": "AGV调度系统、WMS、MES",
+  "defaultTable": "agv_logistics",
+  "dataSources": [
+    "tdengine",
+    "mysql",
+    "csv"
+  ],
+  "entrypoint": "scripts/run.py",
+  "analyzer": "scripts/run.py",
+  "connectivity": "scripts/datasource.py",
+  "metrics": [
+    {
+      "col": "agv_utilization",
+      "label": "AGV 利用率",
+      "unit": "%",
+      "lsl": 60,
+      "usl": 95,
+      "weight": 0.3,
+      "driftWindow": 20,
+      "driftTol": -0.05
+    },
+    {
+      "col": "line_side_level",
+      "label": "线边库水位",
+      "unit": "%",
+      "lsl": 20,
+      "usl": 85,
+      "weight": 0.35,
+      "driftWindow": 20,
+      "driftTol": -0.08
+    },
+    {
+      "col": "task_backlog",
+      "label": "任务积压",
+      "unit": "个",
+      "lsl": null,
+      "usl": 5,
+      "weight": 0.3,
+      "driftWindow": null,
+      "driftTol": null
+    },
+    {
+      "col": "wait_time",
+      "label": "等待时长",
+      "unit": "min",
+      "lsl": null,
+      "usl": 10,
+      "weight": 0.25,
+      "driftWindow": 20,
+      "driftTol": 0.1
+    }
+  ],
+  "rootCauseCount": 3,
+  "acceptance": "因物流原因导致的停线下降；线边库水位稳定在安全区间。",
+  "language": "zh-CN",
+  "agentCreated": true
+}

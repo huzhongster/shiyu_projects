@@ -1,0 +1,11 @@
+{
+  "slug": "coating-quality",
+  "display_name": "涂装工艺质量Agent",
+  "category": "02-整车工艺",
+  "priority": "P1",
+  "user_id": 32,
+  "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\02-整车工艺\\coating-quality",
+  "target_path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\32\\coating-quality",
+  "mode": "copy",
+  "activated_at": "2026-10-10T04:53:42.641418+00:00"
+}

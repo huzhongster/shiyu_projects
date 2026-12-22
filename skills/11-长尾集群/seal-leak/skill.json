@@ -1,0 +1,61 @@
+{
+  "name": "seal-leak",
+  "displayName": "密封泄漏Agent",
+  "version": "1.0.0",
+  "category": "11-长尾集群",
+  "categoryDesc": "成熟后自然覆盖",
+  "priority": "P3",
+  "sequence": 50,
+  "scene": "车灯/热管理密封",
+  "capability": "泄漏曲线模式识别",
+  "value": "漏检率下降",
+  "reuse": "复用泄漏Agent",
+  "dataNature": "内部",
+  "dataDetail": "泄漏曲线",
+  "upstreamSystems": "泄漏测试台",
+  "defaultTable": "seal_leak",
+  "dataSources": [
+    "tdengine",
+    "mysql",
+    "csv"
+  ],
+  "entrypoint": "scripts/run.py",
+  "analyzer": "scripts/run.py",
+  "connectivity": "scripts/datasource.py",
+  "metrics": [
+    {
+      "col": "pressure_drop",
+      "label": "压降",
+      "unit": "kPa",
+      "lsl": null,
+      "usl": 0.3,
+      "weight": 0.45,
+      "driftWindow": null,
+      "driftTol": null
+    },
+    {
+      "col": "curve_slope",
+      "label": "泄漏曲线斜率",
+      "unit": "kPa/s",
+      "lsl": null,
+      "usl": 0.015,
+      "weight": 0.4,
+      "driftWindow": null,
+      "driftTol": null
+    },
+    {
+      "col": "test_pressure",
+      "label": "测试压力",
+      "unit": "kPa",
+      "lsl": 90,
+      "usl": 110,
+      "weight": 0.2,
+      "driftWindow": 25,
+      "driftTol": 0.03
+    }
+  ],
+  "rootCauseCount": 3,
+  "acceptance": "漏检率下降；测试条件 100% 达标。",
+  "language": "zh-CN",
+  "agentCreated": true
+}

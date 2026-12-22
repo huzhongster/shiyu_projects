@@ -1,0 +1,81 @@
+{
+  "name": "cnc-machining",
+  "displayName": "CNC机加工过程Agent",
+  "version": "1.0.0",
+  "category": "07-底盘集群",
+  "categoryDesc": "安全件合规刚需，Tier1 付费强",
+  "priority": "P1",
+  "sequence": 33,
+  "scene": "转向节/卡钳/控制臂机加",
+  "capability": "刀具磨损预测+尺寸漂移预警+CPK实时监控",
+  "value": "超差批次下降60%，刀具寿命+20%",
+  "reuse": "复用漂移检测",
+  "dataNature": "内部",
+  "dataDetail": "刀具状态、尺寸测量、转速/进给参数",
+  "upstreamSystems": "CNC控制器、对刀仪、三坐标",
+  "defaultTable": "cnc_process",
+  "dataSources": [
+    "tdengine",
+    "mysql",
+    "csv"
+  ],
+  "entrypoint": "scripts/run.py",
+  "analyzer": "scripts/run.py",
+  "connectivity": "scripts/datasource.py",
+  "metrics": [
+    {
+      "col": "spindle_speed",
+      "label": "主轴转速",
+      "unit": "rpm",
+      "lsl": 2000,
+      "usl": 8000,
+      "weight": 0.15,
+      "driftWindow": 25,
+      "driftTol": 0.04
+    },
+    {
+      "col": "feed_rate",
+      "label": "进给速度",
+      "unit": "mm/min",
+      "lsl": 200,
+      "usl": 800,
+      "weight": 0.15,
+      "driftWindow": 25,
+      "driftTol": 0.05
+    },
+    {
+      "col": "dimension",
+      "label": "关键尺寸",
+      "unit": "mm",
+      "lsl": 29.9,
+      "usl": 30.1,
+      "weight": 0.4,
+      "driftWindow": 25,
+      "driftTol": 0.03
+    },
+    {
+      "col": "tool_wear",
+      "label": "刀具磨损量",
+      "unit": "mm",
+      "lsl": null,
+      "usl": 0.2,
+      "weight": 0.35,
+      "driftWindow": null,
+      "driftTol": null
+    },
+    {
+      "col": "surface_roughness",
+      "label": "表面粗糙度",
+      "unit": "μm",
+      "lsl": null,
+      "usl": 1.6,
+      "weight": 0.3,
+      "driftWindow": null,
+      "driftTol": null
+    }
+  ],
+  "rootCauseCount": 3,
+  "acceptance": "超差批次下降 ≥ 60%；刀具寿命提升 ≥ 20%。",
+  "language": "zh-CN",
+  "agentCreated": true
+}

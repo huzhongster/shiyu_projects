@@ -1,0 +1,71 @@
+{
+  "name": "report-generation",
+  "displayName": "报告生成Agent",
+  "version": "1.0.0",
+  "category": "01-基础平台",
+  "categoryDesc": "平台底座，全场景复用，已部署",
+  "priority": "P1",
+  "sequence": 8,
+  "scene": "日报/周报/月报",
+  "capability": "自动汇总数据生成经营报告，无需人工撰写",
+  "value": "管理报告从半天到实时",
+  "reuse": "全场景复用",
+  "dataNature": "内部",
+  "dataDetail": "KPI指标、产量/质量/设备/交付数据",
+  "upstreamSystems": "平台数据底座（各业务系统汇总）",
+  "defaultTable": "report_metric",
+  "dataSources": [
+    "tdengine",
+    "mysql",
+    "csv"
+  ],
+  "entrypoint": "scripts/run.py",
+  "analyzer": "scripts/run.py",
+  "connectivity": "scripts/datasource.py",
+  "metrics": [
+    {
+      "col": "kpi_actual",
+      "label": "指标实际值",
+      "unit": "-",
+      "lsl": 90,
+      "usl": 110,
+      "weight": 0.3,
+      "driftWindow": 20,
+      "driftTol": 0.05
+    },
+    {
+      "col": "kpi_target",
+      "label": "指标目标值",
+      "unit": "-",
+      "lsl": 90,
+      "usl": null,
+      "weight": 0.1,
+      "driftWindow": null,
+      "driftTol": null
+    },
+    {
+      "col": "output_qty",
+      "label": "产量",
+      "unit": "件",
+      "lsl": 300,
+      "usl": null,
+      "weight": 0.25,
+      "driftWindow": null,
+      "driftTol": null
+    },
+    {
+      "col": "defect_rate",
+      "label": "不良率",
+      "unit": "%",
+      "lsl": null,
+      "usl": 2.0,
+      "weight": 0.3,
+      "driftWindow": null,
+      "driftTol": null
+    }
+  ],
+  "rootCauseCount": 2,
+  "acceptance": "报告自动生成率 100%，人工修改量 ≤ 10%。",
+  "language": "zh-CN",
+  "agentCreated": true
+}

@@ -1,0 +1,96 @@
+{
+  "agent": "供应链Agent",
+  "slug": "supply-chain",
+  "category": "01-基础平台",
+  "priority": "P1",
+  "table": "supply_material",
+  "metrics": [
+    {
+      "col": "stock_qty",
+      "label": "库存量",
+      "unit": "件",
+      "lsl": 500,
+      "weight": 0.35,
+      "drift_window": 20,
+      "drift_tol": -0.08
+    },
+    {
+      "col": "lead_time",
+      "label": "采购在途天数",
+      "unit": "天",
+      "usl": 15,
+      "weight": 0.25,
+      "drift_window": 20,
+      "drift_tol": 0.08
+    },
+    {
+      "col": "daily_consume",
+      "label": "日耗用量",
+      "unit": "件/天",
+      "lsl": 50,
+      "weight": 0.2,
+      "drift_window": 20,
+      "drift_tol": 0.1
+    },
+    {
+      "col": "coverage_days",
+      "label": "物料覆盖天数",
+      "unit": "天",
+      "lsl": 3,
+      "weight": 0.35
+    }
+  ],
+  "root_causes": [
+    {
+      "id": "RC1",
+      "title": "齐套缺口（覆盖天数不足）",
+      "when": {
+        "metric": "coverage_days",
+        "op": "lt",
+        "value": 3
+      },
+      "evidence": "物料覆盖天数低于 3 天安全线",
+      "action": "对齐生产计划/库存/采购到货三张表，输出缺料清单与到货催办",
+      "confidence": 0.9
+    },
+    {
+      "id": "RC2",
+      "title": "库存持续下行（消耗快于补货）",
+      "when": {
+        "metric": "stock_qty",
+        "op": "trend_down",
+        "value": -0.05
+      },
+      "evidence": "库存趋势下行超 5%",
+      "action": "核对 BOM 用量与排产计划，触发紧急补货或计划调整",
+      "confidence": 0.8
+    },
+    {
+      "id": "RC3",
+      "title": "在途延迟（供应端风险）",
+      "when": {
+        "metric": "lead_time",
+        "op": "gt",
+        "value": 15
+      },
+      "evidence": "在途天数超阈值，供应端存在延迟",
+      "action": "通知 SRM 跟单，评估替代供应商或安全库存上调",
+      "confidence": 0.75
+    }
+  ],
+  "actions": {
+    "健康": [
+      "按 MRP 节奏运行，日更齐套看板。"
+    ],
+    "关注": [
+      "把该物料列入日跟踪清单。"
+    ],
+    "预警": [
+      "发出缺料预警，启动到货催办。"
+    ],
+    "严重": [
+      "触发停线风险通告，启动替代料/紧急调拨预案。"
+    ]
+  },
+  "acceptance": "缺料停线从事后补救转为提前预警，齐套检查自动执行率 100%。"
+}

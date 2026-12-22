@@ -1,0 +1,71 @@
+{
+  "name": "chassis-torque",
+  "displayName": "底盘安全件力矩Agent",
+  "version": "1.0.0",
+  "category": "07-底盘集群",
+  "categoryDesc": "安全件合规刚需，Tier1 付费强",
+  "priority": "P1",
+  "sequence": 34,
+  "scene": "制动/转向紧固",
+  "capability": "安全件力矩100%追溯+滑牙识别",
+  "value": "IATF安全件合规自动化",
+  "reuse": "复用扭矩Agent",
+  "dataNature": "内部",
+  "dataDetail": "紧固力矩曲线、滑牙检测",
+  "upstreamSystems": "拧紧工具、PLC",
+  "defaultTable": "chassis_torque",
+  "dataSources": [
+    "tdengine",
+    "mysql",
+    "csv"
+  ],
+  "entrypoint": "scripts/run.py",
+  "analyzer": "scripts/run.py",
+  "connectivity": "scripts/datasource.py",
+  "metrics": [
+    {
+      "col": "torque",
+      "label": "紧固扭矩",
+      "unit": "N·m",
+      "lsl": 95,
+      "usl": 115,
+      "weight": 0.4,
+      "driftWindow": 25,
+      "driftTol": 0.03
+    },
+    {
+      "col": "angle",
+      "label": "转角",
+      "unit": "°",
+      "lsl": 70,
+      "usl": 120,
+      "weight": 0.25,
+      "driftWindow": 25,
+      "driftTol": 0.05
+    },
+    {
+      "col": "gradient",
+      "label": "拧紧斜率",
+      "unit": "N·m/°",
+      "lsl": 0.3,
+      "usl": 1.5,
+      "weight": 0.25,
+      "driftWindow": 25,
+      "driftTol": 0.08
+    },
+    {
+      "col": "slip_flag",
+      "label": "滑牙标记",
+      "unit": "",
+      "lsl": null,
+      "usl": 0,
+      "weight": 0.45,
+      "driftWindow": null,
+      "driftTol": null
+    }
+  ],
+  "rootCauseCount": 3,
+  "acceptance": "安全件力矩 100% 追溯；滑牙零流出。",
+  "language": "zh-CN",
+  "agentCreated": true
+}

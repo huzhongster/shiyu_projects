@@ -1,0 +1,71 @@
+{
+  "name": "data-insight",
+  "displayName": "数据洞察Agent",
+  "version": "1.0.0",
+  "category": "01-基础平台",
+  "categoryDesc": "平台底座，全场景复用，已部署",
+  "priority": "P0",
+  "sequence": 7,
+  "scene": "自然语言查询",
+  "capability": "LLM前端交互，跨系统拉数据做分析，支持多工厂对比",
+  "value": "报告生成时间下降80%+",
+  "reuse": "全场景复用",
+  "dataNature": "内部",
+  "dataDetail": "全系统数据（生产/质量/设备/供应链/人员/库存）",
+  "upstreamSystems": "平台数据底座（全系统集成）",
+  "defaultTable": "kpi_snapshot",
+  "dataSources": [
+    "tdengine",
+    "mysql",
+    "csv"
+  ],
+  "entrypoint": "scripts/run.py",
+  "analyzer": "scripts/run.py",
+  "connectivity": "scripts/datasource.py",
+  "metrics": [
+    {
+      "col": "kpi_value",
+      "label": "KPI 值",
+      "unit": "-",
+      "lsl": 80,
+      "usl": 120,
+      "weight": 0.3,
+      "driftWindow": 20,
+      "driftTol": 0.05
+    },
+    {
+      "col": "query_latency",
+      "label": "查询响应时长",
+      "unit": "s",
+      "lsl": null,
+      "usl": 10,
+      "weight": 0.2,
+      "driftWindow": null,
+      "driftTol": null
+    },
+    {
+      "col": "multi_plant_delta",
+      "label": "多工厂差异度",
+      "unit": "%",
+      "lsl": null,
+      "usl": 15,
+      "weight": 0.3,
+      "driftWindow": null,
+      "driftTol": null
+    },
+    {
+      "col": "data_freshness",
+      "label": "数据新鲜度",
+      "unit": "min",
+      "lsl": null,
+      "usl": 30,
+      "weight": 0.2,
+      "driftWindow": null,
+      "driftTol": null
+    }
+  ],
+  "rootCauseCount": 3,
+  "acceptance": "报告生成时间下降 80%+；自然语言查询命中率 ≥ 90%。",
+  "language": "zh-CN",
+  "agentCreated": true
+}

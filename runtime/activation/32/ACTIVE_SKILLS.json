@@ -1,0 +1,722 @@
+{
+  "user_id": 32,
+  "generated_at": "2026-10-10T04:53:43.438862+00:00",
+  "count": 55,
+  "skills": [
+    {
+      "slug": "8d-problem",
+      "display_name": "8D问题项目Agent",
+      "path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\32\\8d-problem",
+      "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\04-项目管理\\8d-problem",
+      "mode": "copy",
+      "activated_at": "2026-10-10T04:53:42.724386+00:00",
+      "files": [
+        "SKILL.md",
+        "manifest.json",
+        "skill.json"
+      ]
+    },
+    {
+      "slug": "aftersales-recall",
+      "display_name": "售后质量与召回Agent",
+      "path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\32\\aftersales-recall",
+      "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\02-整车工艺\\aftersales-recall",
+      "mode": "copy",
+      "activated_at": "2026-10-10T04:53:42.669198+00:00",
+      "files": [
+        "SKILL.md",
+        "manifest.json",
+        "skill.json"
+      ]
+    },
+    {
+      "slug": "apqp-project",
+      "display_name": "APQP项目Agent",
+      "path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\32\\apqp-project",
+      "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\04-项目管理\\apqp-project",
+      "mode": "copy",
+      "activated_at": "2026-10-10T04:53:42.714618+00:00",
+      "files": [
+        "SKILL.md",
+        "manifest.json",
+        "skill.json"
+      ]
+    },
+    {
+      "slug": "battery-coating",
+      "display_name": "电池涂布质量Agent",
+      "path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\32\\battery-coating",
+      "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\06-电池集群\\battery-coating",
+      "mode": "copy",
+      "activated_at": "2026-10-10T04:53:42.791506+00:00",
+      "files": [
+        "SKILL.md",
+        "manifest.json",
+        "skill.json"
+      ]
+    },
+    {
+      "slug": "battery-traceability",
+      "display_name": "电池全链路追溯Agent",
+      "path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\32\\battery-traceability",
+      "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\06-电池集群\\battery-traceability",
+      "mode": "copy",
+      "activated_at": "2026-10-10T04:53:42.835887+00:00",
+      "files": [
+        "SKILL.md",
+        "manifest.json",
+        "skill.json"
+      ]
+    },
+    {
+      "slug": "capacity-grading",
+      "display_name": "分容一致性Agent",
+      "path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\32\\capacity-grading",
+      "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\06-电池集群\\capacity-grading",
+      "mode": "copy",
+      "activated_at": "2026-10-10T04:53:42.826997+00:00",
+      "files": [
+        "SKILL.md",
+        "manifest.json",
+        "skill.json"
+      ]
+    },
+    {
+      "slug": "chassis-balancing",
+      "display_name": "底盘动平衡Agent",
+      "path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\32\\chassis-balancing",
+      "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\07-底盘集群\\chassis-balancing",
+      "mode": "copy",
+      "activated_at": "2026-10-10T04:53:42.874485+00:00",
+      "files": [
+        "SKILL.md",
+        "manifest.json",
+        "skill.json"
+      ]
+    },
+    {
+      "slug": "chassis-leak-test",
+      "display_name": "底盘泄漏测试Agent",
+      "path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\32\\chassis-leak-test",
+      "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\07-底盘集群\\chassis-leak-test",
+      "mode": "copy",
+      "activated_at": "2026-10-10T04:53:42.864881+00:00",
+      "files": [
+        "SKILL.md",
+        "manifest.json",
+        "skill.json"
+      ]
+    },
+    {
+      "slug": "chassis-torque",
+      "display_name": "底盘安全件力矩Agent",
+      "path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\32\\chassis-torque",
+      "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\07-底盘集群\\chassis-torque",
+      "mode": "copy",
+      "activated_at": "2026-10-10T04:53:42.856047+00:00",
+      "files": [
+        "SKILL.md",
+        "manifest.json",
+        "skill.json"
+      ]
+    },
+    {
+      "slug": "cnc-machining",
+      "display_name": "CNC机加工过程Agent",
+      "path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\32\\cnc-machining",
+      "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\07-底盘集群\\cnc-machining",
+      "mode": "copy",
+      "activated_at": "2026-10-10T04:53:42.845541+00:00",
+      "files": [
+        "SKILL.md",
+        "manifest.json",
+        "skill.json"
+      ]
+    },
+    {
+      "slug": "coating-quality",
+      "display_name": "涂装工艺质量Agent",
+      "path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\32\\coating-quality",
+      "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\02-整车工艺\\coating-quality",
+      "mode": "copy",
+      "activated_at": "2026-10-10T04:53:42.641418+00:00",
+      "files": [
+        "SKILL.md",
+        "manifest.json",
+        "skill.json"
+      ]
+    },
+    {
+      "slug": "cockpit-test",
+      "display_name": "座舱测试数据Agent",
+      "path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\32\\cockpit-test",
+      "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\09-座舱集群\\cockpit-test",
+      "mode": "copy",
+      "activated_at": "2026-10-10T04:53:42.941991+00:00",
+      "files": [
+        "SKILL.md",
+        "manifest.json",
+        "skill.json"
+      ]
+    },
+    {
+      "slug": "compliance-record",
+      "display_name": "合规留痕Agent",
+      "path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\32\\compliance-record",
+      "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\01-基础平台\\compliance-record",
+      "mode": "copy",
+      "activated_at": "2026-10-10T04:53:42.598601+00:00",
+      "files": [
+        "SKILL.md",
+        "manifest.json",
+        "skill.json"
+      ]
+    },
+    {
+      "slug": "data-insight",
+      "display_name": "数据洞察Agent",
+      "path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\32\\data-insight",
+      "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\01-基础平台\\data-insight",
+      "mode": "copy",
+      "activated_at": "2026-10-10T04:53:42.608632+00:00",
+      "files": [
+        "SKILL.md",
+        "manifest.json",
+        "skill.json"
+      ]
+    },
+    {
+      "slug": "decision-verify",
+      "display_name": "决策验证Agent",
+      "path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\32\\decision-verify",
+      "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\01-基础平台\\decision-verify",
+      "mode": "copy",
+      "activated_at": "2026-10-10T04:53:42.589078+00:00",
+      "files": [
+        "SKILL.md",
+        "manifest.json",
+        "skill.json"
+      ]
+    },
+    {
+      "slug": "die-casting-param",
+      "display_name": "压铸参数Agent",
+      "path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\32\\die-casting-param",
+      "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\08-压铸集群\\die-casting-param",
+      "mode": "copy",
+      "activated_at": "2026-10-10T04:53:42.885781+00:00",
+      "files": [
+        "SKILL.md",
+        "manifest.json",
+        "skill.json"
+      ]
+    },
+    {
+      "slug": "die-life",
+      "display_name": "压铸模具寿命Agent",
+      "path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\32\\die-life",
+      "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\08-压铸集群\\die-life",
+      "mode": "copy",
+      "activated_at": "2026-10-10T04:53:42.895338+00:00",
+      "files": [
+        "SKILL.md",
+        "manifest.json",
+        "skill.json"
+      ]
+    },
+    {
+      "slug": "eol-attribution",
+      "display_name": "三电EOL测试归因Agent",
+      "path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\32\\eol-attribution",
+      "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\10-三电集群\\eol-attribution",
+      "mode": "copy",
+      "activated_at": "2026-10-10T04:53:42.969376+00:00",
+      "files": [
+        "SKILL.md",
+        "manifest.json",
+        "skill.json"
+      ]
+    },
+    {
+      "slug": "epowertrain-consistency",
+      "display_name": "三电一致性Agent",
+      "path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\32\\epowertrain-consistency",
+      "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\10-三电集群\\epowertrain-consistency",
+      "mode": "copy",
+      "activated_at": "2026-10-10T04:53:42.978893+00:00",
+      "files": [
+        "SKILL.md",
+        "manifest.json",
+        "skill.json"
+      ]
+    },
+    {
+      "slug": "equipment-monitor",
+      "display_name": "设备监控Agent",
+      "path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\32\\equipment-monitor",
+      "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\01-基础平台\\equipment-monitor",
+      "mode": "copy",
+      "activated_at": "2026-10-10T04:53:42.572164+00:00",
+      "files": [
+        "SKILL.md",
+        "manifest.json",
+        "skill.json"
+      ]
+    },
+    {
+      "slug": "formation-lithium",
+      "display_name": "化成析锂预警Agent",
+      "path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\32\\formation-lithium",
+      "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\06-电池集群\\formation-lithium",
+      "mode": "copy",
+      "activated_at": "2026-10-10T04:53:42.818796+00:00",
+      "files": [
+        "SKILL.md",
+        "manifest.json",
+        "skill.json"
+      ]
+    },
+    {
+      "slug": "harness-crimp",
+      "display_name": "线束压接力监控Agent",
+      "path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\32\\harness-crimp",
+      "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\11-长尾集群\\harness-crimp",
+      "mode": "copy",
+      "activated_at": "2026-10-10T04:53:43.025131+00:00",
+      "files": [
+        "SKILL.md",
+        "manifest.json",
+        "skill.json"
+      ]
+    },
+    {
+      "slug": "heat-exchanger-brazing",
+      "display_name": "换热器钎焊Agent",
+      "path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\32\\heat-exchanger-brazing",
+      "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\11-长尾集群\\heat-exchanger-brazing",
+      "mode": "copy",
+      "activated_at": "2026-10-10T04:53:43.016099+00:00",
+      "files": [
+        "SKILL.md",
+        "manifest.json",
+        "skill.json"
+      ]
+    },
+    {
+      "slug": "intralogistics",
+      "display_name": "厂内物流Agent",
+      "path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\32\\intralogistics",
+      "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\02-整车工艺\\intralogistics",
+      "mode": "copy",
+      "activated_at": "2026-10-10T04:53:42.659242+00:00",
+      "files": [
+        "SKILL.md",
+        "manifest.json",
+        "skill.json"
+      ]
+    },
+    {
+      "slug": "kaizen-improvement",
+      "display_name": "精益改善Kaizen Agent",
+      "path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\32\\kaizen-improvement",
+      "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\03-运营管理\\kaizen-improvement",
+      "mode": "copy",
+      "activated_at": "2026-10-10T04:53:42.695873+00:00",
+      "files": [
+        "SKILL.md",
+        "manifest.json",
+        "skill.json"
+      ]
+    },
+    {
+      "slug": "lamp-injection",
+      "display_name": "车灯注塑参数Agent",
+      "path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\32\\lamp-injection",
+      "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\11-长尾集群\\lamp-injection",
+      "mode": "copy",
+      "activated_at": "2026-10-10T04:53:42.988943+00:00",
+      "files": [
+        "SKILL.md",
+        "manifest.json",
+        "skill.json"
+      ]
+    },
+    {
+      "slug": "lamp-optical",
+      "display_name": "车灯光学检测Agent",
+      "path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\32\\lamp-optical",
+      "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\11-长尾集群\\lamp-optical",
+      "mode": "copy",
+      "activated_at": "2026-10-10T04:53:42.997319+00:00",
+      "files": [
+        "SKILL.md",
+        "manifest.json",
+        "skill.json"
+      ]
+    },
+    {
+      "slug": "line-analysis",
+      "display_name": "产线分析Agent",
+      "path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\32\\line-analysis",
+      "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\01-基础平台\\line-analysis",
+      "mode": "copy",
+      "activated_at": "2026-10-10T04:53:42.556670+00:00",
+      "files": [
+        "SKILL.md",
+        "manifest.json",
+        "skill.json"
+      ]
+    },
+    {
+      "slug": "meeting-system",
+      "display_name": "会议体系Agent",
+      "path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\32\\meeting-system",
+      "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\03-运营管理\\meeting-system",
+      "mode": "copy",
+      "activated_at": "2026-10-10T04:53:42.677893+00:00",
+      "files": [
+        "SKILL.md",
+        "manifest.json",
+        "skill.json"
+      ]
+    },
+    {
+      "slug": "motor-winding",
+      "display_name": "电机绕线质量Agent",
+      "path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\32\\motor-winding",
+      "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\10-三电集群\\motor-winding",
+      "mode": "copy",
+      "activated_at": "2026-10-10T04:53:42.951285+00:00",
+      "files": [
+        "SKILL.md",
+        "manifest.json",
+        "skill.json"
+      ]
+    },
+    {
+      "slug": "new-model-launch",
+      "display_name": "新车型导入项目Agent",
+      "path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\32\\new-model-launch",
+      "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\04-项目管理\\new-model-launch",
+      "mode": "copy",
+      "activated_at": "2026-10-10T04:53:42.733853+00:00",
+      "files": [
+        "SKILL.md",
+        "manifest.json",
+        "skill.json"
+      ]
+    },
+    {
+      "slug": "oee-management",
+      "display_name": "OEE管理Agent",
+      "path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\32\\oee-management",
+      "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\03-运营管理\\oee-management",
+      "mode": "copy",
+      "activated_at": "2026-10-10T04:53:42.687258+00:00",
+      "files": [
+        "SKILL.md",
+        "manifest.json",
+        "skill.json"
+      ]
+    },
+    {
+      "slug": "power-module-weld",
+      "display_name": "功率模块焊接Agent",
+      "path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\32\\power-module-weld",
+      "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\10-三电集群\\power-module-weld",
+      "mode": "copy",
+      "activated_at": "2026-10-10T04:53:42.960223+00:00",
+      "files": [
+        "SKILL.md",
+        "manifest.json",
+        "skill.json"
+      ]
+    },
+    {
+      "slug": "quality-diagnosis",
+      "display_name": "质量诊断Agent",
+      "path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\32\\quality-diagnosis",
+      "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\01-基础平台\\quality-diagnosis",
+      "mode": "copy",
+      "activated_at": "2026-10-10T04:53:42.563687+00:00",
+      "files": [
+        "SKILL.md",
+        "manifest.json",
+        "skill.json"
+      ]
+    },
+    {
+      "slug": "report-generation",
+      "display_name": "报告生成Agent",
+      "path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\32\\report-generation",
+      "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\01-基础平台\\report-generation",
+      "mode": "copy",
+      "activated_at": "2026-10-10T04:53:42.616305+00:00",
+      "files": [
+        "SKILL.md",
+        "manifest.json",
+        "skill.json"
+      ]
+    },
+    {
+      "slug": "screen-bonding",
+      "display_name": "屏幕贴合Agent",
+      "path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\32\\screen-bonding",
+      "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\09-座舱集群\\screen-bonding",
+      "mode": "copy",
+      "activated_at": "2026-10-10T04:53:42.922311+00:00",
+      "files": [
+        "SKILL.md",
+        "manifest.json",
+        "skill.json"
+      ]
+    },
+    {
+      "slug": "seal-leak",
+      "display_name": "密封泄漏Agent",
+      "path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\32\\seal-leak",
+      "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\11-长尾集群\\seal-leak",
+      "mode": "copy",
+      "activated_at": "2026-10-10T04:53:43.007789+00:00",
+      "files": [
+        "SKILL.md",
+        "manifest.json",
+        "skill.json"
+      ]
+    },
+    {
+      "slug": "seat-comfort",
+      "display_name": "座椅舒适性数据Agent",
+      "path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\32\\seat-comfort",
+      "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\05-座椅集群\\seat-comfort",
+      "mode": "copy",
+      "activated_at": "2026-10-10T04:53:42.782367+00:00",
+      "files": [
+        "SKILL.md",
+        "manifest.json",
+        "skill.json"
+      ]
+    },
+    {
+      "slug": "seat-foaming",
+      "display_name": "座椅发泡工艺Agent",
+      "path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\32\\seat-foaming",
+      "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\05-座椅集群\\seat-foaming",
+      "mode": "copy",
+      "activated_at": "2026-10-10T04:53:42.753241+00:00",
+      "files": [
+        "SKILL.md",
+        "manifest.json",
+        "skill.json"
+      ]
+    },
+    {
+      "slug": "seat-frame-welding",
+      "display_name": "座椅骨架焊接Agent",
+      "path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\32\\seat-frame-welding",
+      "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\05-座椅集群\\seat-frame-welding",
+      "mode": "copy",
+      "activated_at": "2026-10-10T04:53:42.742606+00:00",
+      "files": [
+        "SKILL.md",
+        "manifest.json",
+        "skill.json"
+      ]
+    },
+    {
+      "slug": "seat-noise",
+      "display_name": "座椅异响诊断Agent",
+      "path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\32\\seat-noise",
+      "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\05-座椅集群\\seat-noise",
+      "mode": "copy",
+      "activated_at": "2026-10-10T04:53:42.772940+00:00",
+      "files": [
+        "SKILL.md",
+        "manifest.json",
+        "skill.json"
+      ]
+    },
+    {
+      "slug": "seat-sewing",
+      "display_name": "座椅缝纫质量Agent",
+      "path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\32\\seat-sewing",
+      "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\05-座椅集群\\seat-sewing",
+      "mode": "copy",
+      "activated_at": "2026-10-10T04:53:42.763335+00:00",
+      "files": [
+        "SKILL.md",
+        "manifest.json",
+        "skill.json"
+      ]
+    },
+    {
+      "slug": "self-onboarding",
+      "display_name": "客户自助接入Agent",
+      "path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\32\\self-onboarding",
+      "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\12-平台支撑\\self-onboarding",
+      "mode": "copy",
+      "activated_at": "2026-10-10T04:53:43.048304+00:00",
+      "files": [
+        "SKILL.md",
+        "manifest.json",
+        "skill.json"
+      ]
+    },
+    {
+      "slug": "smt-quality",
+      "display_name": "SMT贴片质量Agent",
+      "path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\32\\smt-quality",
+      "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\09-座舱集群\\smt-quality",
+      "mode": "copy",
+      "activated_at": "2026-10-10T04:53:42.914208+00:00",
+      "files": [
+        "SKILL.md",
+        "manifest.json",
+        "skill.json"
+      ]
+    },
+    {
+      "slug": "software-version",
+      "display_name": "软件版本管理Agent",
+      "path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\32\\software-version",
+      "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\09-座舱集群\\software-version",
+      "mode": "copy",
+      "activated_at": "2026-10-10T04:53:42.931484+00:00",
+      "files": [
+        "SKILL.md",
+        "manifest.json",
+        "skill.json"
+      ]
+    },
+    {
+      "slug": "stamping-die",
+      "display_name": "冲压与模具Agent",
+      "path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\32\\stamping-die",
+      "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\02-整车工艺\\stamping-die",
+      "mode": "copy",
+      "activated_at": "2026-10-10T04:53:42.649326+00:00",
+      "files": [
+        "SKILL.md",
+        "manifest.json",
+        "skill.json"
+      ]
+    },
+    {
+      "slug": "supply-chain",
+      "display_name": "供应链Agent",
+      "path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\32\\supply-chain",
+      "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\01-基础平台\\supply-chain",
+      "mode": "copy",
+      "activated_at": "2026-10-10T04:53:42.580310+00:00",
+      "files": [
+        "SKILL.md",
+        "manifest.json",
+        "skill.json"
+      ]
+    },
+    {
+      "slug": "tab-welding",
+      "display_name": "极耳焊接Agent",
+      "path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\32\\tab-welding",
+      "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\06-电池集群\\tab-welding",
+      "mode": "copy",
+      "activated_at": "2026-10-10T04:53:42.800722+00:00",
+      "files": [
+        "SKILL.md",
+        "manifest.json",
+        "skill.json"
+      ]
+    },
+    {
+      "slug": "terminal-welding",
+      "display_name": "端子焊接Agent",
+      "path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\32\\terminal-welding",
+      "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\11-长尾集群\\terminal-welding",
+      "mode": "copy",
+      "activated_at": "2026-10-10T04:53:43.032985+00:00",
+      "files": [
+        "SKILL.md",
+        "manifest.json",
+        "skill.json"
+      ]
+    },
+    {
+      "slug": "token-scheduling",
+      "display_name": "Token算力调度Agent",
+      "path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\32\\token-scheduling",
+      "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\12-平台支撑\\token-scheduling",
+      "mode": "copy",
+      "activated_at": "2026-10-10T04:53:43.041376+00:00",
+      "files": [
+        "SKILL.md",
+        "manifest.json",
+        "skill.json"
+      ]
+    },
+    {
+      "slug": "torque-assembly",
+      "display_name": "扭矩装配质量Agent",
+      "path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\32\\torque-assembly",
+      "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\02-整车工艺\\torque-assembly",
+      "mode": "copy",
+      "activated_at": "2026-10-10T04:53:42.631565+00:00",
+      "files": [
+        "SKILL.md",
+        "manifest.json",
+        "skill.json"
+      ]
+    },
+    {
+      "slug": "welding-quality",
+      "display_name": "焊接质量全链路Agent",
+      "path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\32\\welding-quality",
+      "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\02-整车工艺\\welding-quality",
+      "mode": "copy",
+      "activated_at": "2026-10-10T04:53:42.624729+00:00",
+      "files": [
+        "SKILL.md",
+        "manifest.json",
+        "skill.json"
+      ]
+    },
+    {
+      "slug": "winding-alignment",
+      "display_name": "卷绕对齐Agent",
+      "path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\32\\winding-alignment",
+      "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\06-电池集群\\winding-alignment",
+      "mode": "copy",
+      "activated_at": "2026-10-10T04:53:42.810267+00:00",
+      "files": [
+        "SKILL.md",
+        "manifest.json",
+        "skill.json"
+      ]
+    },
+    {
+      "slug": "workforce-efficiency",
+      "display_name": "人员人效管理Agent",
+      "path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\32\\workforce-efficiency",
+      "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\03-运营管理\\workforce-efficiency",
+      "mode": "copy",
+      "activated_at": "2026-10-10T04:53:42.705520+00:00",
+      "files": [
+        "SKILL.md",
+        "manifest.json",
+        "skill.json"
+      ]
+    },
+    {
+      "slug": "xray-vision",
+      "display_name": "X-Ray智能判读Agent",
+      "path": "D:\\workbuddy_workplace\\agent市场创建任务\\runtime\\activation\\32\\xray-vision",
+      "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\08-压铸集群\\xray-vision",
+      "mode": "copy",
+      "activated_at": "2026-10-10T04:53:42.904917+00:00",
+      "files": [
+        "SKILL.md",
+        "manifest.json",
+        "skill.json"
+      ]
+    }
+  ]
+}

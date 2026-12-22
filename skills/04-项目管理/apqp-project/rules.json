@@ -1,0 +1,113 @@
+{
+  "agent": "APQP项目Agent",
+  "slug": "apqp-project",
+  "category": "04-项目管理",
+  "priority": "P0",
+  "table": "apqp_task",
+  "metrics": [
+    {
+      "col": "plan_progress",
+      "label": "计划完成度",
+      "unit": "%",
+      "lsl": 80,
+      "usl": 100,
+      "weight": 0.35,
+      "drift_window": 20,
+      "drift_tol": -0.05
+    },
+    {
+      "col": "ppap_completeness",
+      "label": "PPAP 文件完整率",
+      "unit": "%",
+      "lsl": 100,
+      "usl": 100,
+      "weight": 0.4
+    },
+    {
+      "col": "fmea_action_open",
+      "label": "FMEA 未关闭措施",
+      "unit": "项",
+      "usl": 5,
+      "weight": 0.3
+    },
+    {
+      "col": "trial_pass_rate",
+      "label": "试产通过率",
+      "unit": "%",
+      "lsl": 90,
+      "weight": 0.3
+    },
+    {
+      "col": "phase_delay_days",
+      "label": "阶段延期天数",
+      "unit": "天",
+      "usl": 10,
+      "weight": 0.3
+    }
+  ],
+  "root_causes": [
+    {
+      "id": "RC1",
+      "title": "PPAP 文件不齐（无法提交客户）",
+      "when": {
+        "metric": "ppap_completeness",
+        "op": "lt",
+        "value": 100
+      },
+      "evidence": "PPAP 18 项文件完整率未达 100%",
+      "action": "按 18 项清单逐项归集，指定责任人与交付日期",
+      "confidence": 0.92
+    },
+    {
+      "id": "RC2",
+      "title": "FMEA 措施迟迟未关闭",
+      "when": {
+        "metric": "fmea_action_open",
+        "op": "gt",
+        "value": 5
+      },
+      "evidence": "FMEA 未关闭措施超 5 项",
+      "action": "按 RPN 优先级排序，高频高风险项先行闭环",
+      "confidence": 0.85
+    },
+    {
+      "id": "RC3",
+      "title": "试产通过率不足",
+      "when": {
+        "metric": "trial_pass_rate",
+        "op": "lt",
+        "value": 90
+      },
+      "evidence": "试产通过率低于 90%",
+      "action": "定位试产失败模式，回写 DFMEA/PFMEA 并更新控制计划",
+      "confidence": 0.82
+    },
+    {
+      "id": "RC4",
+      "title": "阶段延期（关键路径受阻）",
+      "when": {
+        "metric": "phase_delay_days",
+        "op": "gt",
+        "value": 10
+      },
+      "evidence": "阶段延期超 10 天",
+      "action": "重排关键路径，识别可并行项，必要时升级资源",
+      "confidence": 0.8
+    }
+  ],
+  "actions": {
+    "健康": [
+      "按 APQP 五阶段推进，节点评审正常执行。"
+    ],
+    "关注": [
+      "对未关闭 FMEA 措施与延期项做一次专项跟踪。"
+    ],
+    "预警": [
+      "输出风险清单与资源需求，提交项目经理决策。"
+    ],
+    "严重": [
+      "启动项目健康度红牌机制，向客户同步风险与恢复计划。"
+    ]
+  },
+  "acceptance": "APQP 周期缩短；PPAP 文件自动归集率 100%。"
+}

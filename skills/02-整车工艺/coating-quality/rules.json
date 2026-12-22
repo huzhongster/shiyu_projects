@@ -1,0 +1,136 @@
+{
+  "agent": "涂装工艺质量Agent",
+  "slug": "coating-quality",
+  "category": "02-整车工艺",
+  "priority": "P1",
+  "table": "coating_process",
+  "metrics": [
+    {
+      "col": "flow_rate",
+      "label": "涂料流量",
+      "unit": "ml/min",
+      "lsl": 180,
+      "usl": 300,
+      "weight": 0.2,
+      "drift_window": 25,
+      "drift_tol": 0.05
+    },
+    {
+      "col": "atomization",
+      "label": "雾化压力",
+      "unit": "bar",
+      "lsl": 3.0,
+      "usl": 5.5,
+      "weight": 0.2,
+      "drift_window": 25,
+      "drift_tol": 0.05
+    },
+    {
+      "col": "electrostatic",
+      "label": "静电电压",
+      "unit": "kV",
+      "lsl": 60,
+      "usl": 90,
+      "weight": 0.15,
+      "drift_window": 25,
+      "drift_tol": 0.04
+    },
+    {
+      "col": "oven_temp",
+      "label": "烘房温度",
+      "unit": "℃",
+      "lsl": 135,
+      "usl": 155,
+      "weight": 0.25,
+      "drift_window": 25,
+      "drift_tol": 0.02
+    },
+    {
+      "col": "film_thickness",
+      "label": "漆膜厚度",
+      "unit": "μm",
+      "lsl": 90,
+      "usl": 130,
+      "weight": 0.35
+    },
+    {
+      "col": "color_delta_e",
+      "label": "色差 ΔE",
+      "unit": "",
+      "usl": 1.0,
+      "weight": 0.3
+    },
+    {
+      "col": "particle_defect",
+      "label": "颗粒缺陷数",
+      "unit": "个",
+      "usl": 3,
+      "weight": 0.3
+    }
+  ],
+  "root_causes": [
+    {
+      "id": "RC1",
+      "title": "漆膜偏薄（流量/雾化不匹配）",
+      "when": {
+        "metric": "film_thickness",
+        "op": "lt",
+        "value": 90
+      },
+      "evidence": "膜厚低于下限，喷涂量不足",
+      "action": "按喷涂参数-膜厚关联表回算流量/雾化组合，复核机器人轨迹重叠率",
+      "confidence": 0.85
+    },
+    {
+      "id": "RC2",
+      "title": "色差超差（静电/流量组合漂移）",
+      "when": {
+        "metric": "color_delta_e",
+        "op": "gt",
+        "value": 1.0
+      },
+      "evidence": "色差 ΔE 超 1.0 上限",
+      "action": "复核涂料批次与静电电压，做同批次色板比对",
+      "confidence": 0.8
+    },
+    {
+      "id": "RC3",
+      "title": "烘房温度漂移（固化不足/过烘）",
+      "when": {
+        "metric": "oven_temp",
+        "op": "trend_up",
+        "value": 0.015
+      },
+      "evidence": "炉温窗口漂移，直接影响漆膜性能",
+      "action": "校核烘房热电偶与控温回路，检查风量平衡",
+      "confidence": 0.82
+    },
+    {
+      "id": "RC4",
+      "title": "颗粒缺陷突增（环境洁净度劣化）",
+      "when": {
+        "metric": "particle_defect",
+        "op": "gt",
+        "value": 3
+      },
+      "evidence": "颗粒缺陷数超限",
+      "action": "检查喷房送风过滤、机器人清洁度与涂料过滤网",
+      "confidence": 0.78
+    }
+  ],
+  "actions": {
+    "健康": [
+      "维持喷涂参数窗口，按班次抽检膜厚与色差。"
+    ],
+    "关注": [
+      "加密膜厚/色差检测，观察一个班次。"
+    ],
+    "预警": [
+      "调参复位并做首件膜厚色差确认，同时排查烘房控温。"
+    ],
+    "严重": [
+      "停线排查喷涂与烘房回路，返修已涂车身并全数复检。"
+    ]
+  },
+  "acceptance": "漆膜不良率下降 ≥ 40%；色差 ΔE 一次合格率提升。"
+}

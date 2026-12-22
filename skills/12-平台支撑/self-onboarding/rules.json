@@ -1,0 +1,93 @@
+{
+  "agent": "客户自助接入Agent",
+  "slug": "self-onboarding",
+  "category": "12-平台支撑",
+  "priority": "P0",
+  "table": "tenant_onboarding",
+  "metrics": [
+    {
+      "col": "gateway_status",
+      "label": "网关在线状态",
+      "unit": "",
+      "lsl": 1,
+      "usl": 1,
+      "weight": 0.45
+    },
+    {
+      "col": "data_uplink_rate",
+      "label": "数据上行率",
+      "unit": "%",
+      "lsl": 98,
+      "weight": 0.4,
+      "drift_window": 20,
+      "drift_tol": -0.02
+    },
+    {
+      "col": "onboard_days",
+      "label": "接入耗时",
+      "unit": "天",
+      "usl": 3,
+      "weight": 0.3
+    },
+    {
+      "col": "template_coverage",
+      "label": "行业模板覆盖率",
+      "unit": "%",
+      "lsl": 80,
+      "weight": 0.3
+    }
+  ],
+  "root_causes": [
+    {
+      "id": "RC1",
+      "title": "数据上行率不足（接入链路不稳定）",
+      "when": {
+        "metric": "data_uplink_rate",
+        "op": "lt",
+        "value": 98
+      },
+      "evidence": "数据上行率低于 98%",
+      "action": "检查轻量网关网络与断点续传配置，排查客户侧防火墙",
+      "confidence": 0.88
+    },
+    {
+      "id": "RC2",
+      "title": "网关离线（客户侧异常）",
+      "when": {
+        "metric": "gateway_status",
+        "op": "lt",
+        "value": 1
+      },
+      "evidence": "网关在线状态异常",
+      "action": "远程诊断并联系客户侧 IT，必要时远程重配",
+      "confidence": 0.92
+    },
+    {
+      "id": "RC3",
+      "title": "接入周期过长（交付效率低）",
+      "when": {
+        "metric": "onboard_days",
+        "op": "gt",
+        "value": 3
+      },
+      "evidence": "接入耗时超 3 天",
+      "action": "复用行业模板加速配置，必要时安排远程实施支持",
+      "confidence": 0.8
+    }
+  ],
+  "actions": {
+    "健康": [
+      "自助接入正常，按月推送用量账单。"
+    ],
+    "关注": [
+      "复核模板匹配度与数据映射。"
+    ],
+    "预警": [
+      "远程协助排查链路，输出问题清单。"
+    ],
+    "严重": [
+      "升级交付团队介入，暂停该租户新功能开通。"
+    ]
+  },
+  "acceptance": "接入门槛降低 90%；接入周期 ≤ 3 天。"
+}

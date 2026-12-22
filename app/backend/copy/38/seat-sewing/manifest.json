@@ -1,0 +1,11 @@
+{
+  "slug": "seat-sewing",
+  "display_name": "座椅缝纫质量Agent",
+  "category": "05-座椅集群",
+  "priority": "P1",
+  "user_id": 38,
+  "source_path": "D:\\workbuddy_workplace\\agent市场创建任务\\skills\\05-座椅集群\\seat-sewing",
+  "target_path": "D:\\workbuddy_workplace\\agent市场创建任务\\app\\backend\\copy\\38\\seat-sewing",
+  "mode": "copy",
+  "activated_at": "2026-10-10T05:01:06.459940+00:00"
+}
