@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+
+# 虚拟环境
+.venv/
+venv/
+
+# 环境变量：本地私有配置不入库
+.env
+.env.prod
+.env.*.local
+!backend/.env.example
+!frontend/.env.example
+
+# 日志与运行期产物
+*.log
+*.pid
+logs/
+log/
+
+# 数据库运行时文件（由 seed 脚本生成）
+backend/data/*.db
+backend/data/*.db-shm
+backend/data/*.db-wal
+
+# 前端
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+*.tsbuildinfo
+
+# 编辑器 / 工具
+.vscode/
+.idea/
+.zcode/
+.DS_Store

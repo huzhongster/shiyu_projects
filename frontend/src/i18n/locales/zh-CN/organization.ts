@@ -1,0 +1,30 @@
+export default {
+  loading: '正在加载组织数据…',
+  rolesTitle: '项目角色矩阵（{{n}} 个角色）',
+  roleCol: {
+    role: '角色',
+    fullName: '全称',
+    duty: '职责',
+    keyNodes: '关键节点',
+    team: '团队归属',
+    members: '成员',
+  },
+  rosterTitle: '团队名册（{{n}} 人）',
+  allTeams: '全部团队',
+  memberCol: {
+    code: '编号',
+    name: '姓名',
+    role: '角色',
+    title: '职务',
+    duty: '分工职责',
+    email: '邮箱',
+    team: '团队',
+  },
+  noEmail: '未配置邮箱',
+  group: {
+    pmTeam: '项目管理团队',
+    extended: '扩展团队',
+    pmc: 'PMC 评审委员会',
+    customer: '客户方',
+  },
+}

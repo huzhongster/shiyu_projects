@@ -1,0 +1,75 @@
+import type { MessageSchema } from '../../types'
+import type zh from '../zh-CN/overview'
+
+const en: MessageSchema<typeof zh> = {
+  loading: 'Loading project overview…',
+  phaseTag: 'Current phase {{phase}}',
+  launchWeek: 'W{{current}} / {{total}}',
+  project: {
+    customer: 'Customer',
+    plant: 'Plant',
+    awardDate: 'Award date',
+    sop: 'SOP',
+    rampFull: 'Full ramp',
+    rampOee: 'Ramp-up OEE target',
+    launchWeek: 'Launch week',
+    gateStatus: 'Gate status',
+  },
+  kpi: {
+    taskTotal: 'Total tasks',
+    taskTotalFoot: 'PMS task list',
+    greenRate: 'Green rate',
+    greenRateFoot: 'G {{g}} / A {{y}} / R {{r}}',
+    red: 'Red tasks',
+    redFoot: 'Needs immediate action',
+    yellow: 'Amber tasks',
+    yellowFoot: 'Awaiting approval / deviation',
+    launch: 'Launch tasks',
+    phase3: 'Phase 3 progress',
+    phase3Foot: 'Manufacturing preparation',
+  },
+  phaseProgress: 'Phase progress',
+  milestones: 'Commercial milestones',
+  milestoneCol: {
+    code: 'Code',
+    name: 'Name',
+    owner: 'Owner',
+    status: 'Status',
+  },
+  gates: 'Gate review milestones',
+  gateCol: {
+    gate: 'Gate',
+    reviewDate: 'Review date',
+    status: 'Status',
+    conclusion: 'Decision',
+  },
+  alerts: 'Alert highlights',
+  alertsBtn: 'Alert center',
+  noAlerts: 'No alerts',
+  dueThisWeek: 'Tasks due this week',
+  viewAll: 'View all',
+  dueCol: {
+    wbs: 'WBS',
+    task: 'Task',
+    owner: 'Owner',
+    due: 'Due',
+    status: 'Status',
+  },
+  noDue: 'No tasks due this week',
+  mapping: 'PMS / APQP phase mapping',
+  mappingCol: {
+    pmsPhase: 'PMS phase',
+    apqpPhase: 'APQP phase',
+    tools: 'Tools',
+    gateReview: 'Gate review',
+  },
+  statusRules: 'Status rules (green/amber/red are derived from evidence and approval)',
+  ruleCol: {
+    status: 'Status',
+    values: 'Allowed values',
+  },
+  ruleTaskNature: 'Task class',
+  rulePriority: 'Priority',
+}
+
+export default en

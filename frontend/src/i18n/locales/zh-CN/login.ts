@@ -1,0 +1,16 @@
+export default {
+  title: 'PMS-APQP 工作台',
+  sub: '项目管理工作台 · 请登录后访问',
+  user: '账号',
+  userPlaceholder: '如 fan.shuling',
+  password: '密码',
+  submit: '登录',
+  submitting: '登录中…',
+  failed: '登录失败，请稍后重试',
+  demoTitle: '演示账号（点击填入）',
+  demoHint: '默认口令：Faurecia@2026（admin 为 Admin@2026）',
+  demoPm: '范舒玲 · 项目经理 (PM)',
+  demoPsl: '张昊 · 项目系统负责人 (PSL)',
+  demoPdl: '李文博 · 产品设计负责人 (PDL)',
+  demoAdmin: 'admin · 系统管理员',
+}

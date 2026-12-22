@@ -1,0 +1,18 @@
+export default {
+  name: 'PMS-APQP 项目管理工作台',
+  booting: '正在恢复会话…',
+  logout: '退出',
+  logoutOk: '已退出登录',
+  language: '切换语言',
+  sseConnected: '实时已连接',
+  sseConnecting: '连接中…',
+  sseOffline: '离线',
+  sseTitle: 'SSE 连接状态：{{status}}',
+  events: '事件 {{n}}',
+  lastEvent: '最后：{{type}}',
+  noEvent: '暂无事件',
+  title: '{{page}} · PMS-APQP',
+  titleLogin: '登录',
+  subtitle: '数据源：20261003 PMS-APQP 对照任务清单',
+  fallbackTitle: '项目管理',
+}

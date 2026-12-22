@@ -1,0 +1,43 @@
+export default {
+  loading: '正在加载实时看板…',
+  kpi: {
+    realtime: '实时连接',
+    connected: '已连接',
+    connecting: '连接中',
+    offline: '离线',
+    eventsFoot: '已接收 {{n}} 个事件',
+    taskTotal: '任务总数',
+    greenRate: '绿灯率',
+    greenFoot: '绿 {{g}} · 黄 {{y}} · 红 {{r}}',
+    red: '红灯',
+    launchTotal: '投产总数',
+    phase3: 'Phase 3',
+  },
+  events: {
+    title: '实时事件流（SSE）',
+    heartbeat: '心跳 15s',
+    empty: '暂无实时事件。在另一个标签页修改任务状态，这里会即时出现。',
+    colType: '事件类型',
+    colSummary: '摘要',
+    colTime: '时间',
+  },
+  workload: {
+    title: '责任人负荷（实时）',
+    owner: '责任人',
+    tasks: '任务数',
+    share: '占比',
+  },
+  due: {
+    title: '本周到期任务',
+    wbs: 'WBS',
+    task: '任务',
+    owner: '责任人',
+    due: '到期',
+    status: '状态',
+    empty: '本周无到期任务',
+  },
+  alerts: {
+    title: '告警中心',
+    empty: '暂无告警',
+  },
+}

@@ -1,0 +1,23 @@
+export default {
+  loading: '正在生成甘特图…',
+  title: '甘特图 · {{track}}（W{{min}} – W{{max}}，共 {{n}} 条）',
+  trackProject: 'PMS 项目任务',
+  trackLaunch: 'SOP 投产任务',
+  colorByStatus: '按状态着色',
+  colorByPhase: '按阶段着色',
+  hint: '鼠标悬停查看任务明细；横向滚动查看完整周次。',
+  statusLabel: '状态',
+  taskHead: '任务',
+  legendLight: '{{v}}灯',
+  milestoneHint: '◆ 表示里程碑节点',
+  milestoneTitle: '里程碑节点',
+  milestoneEmpty: '无里程碑节点',
+  col: {
+    wbs: 'WBS',
+    task: '任务',
+    owner: '责任人',
+    window: '窗口',
+    milestone: '里程碑',
+    status: '状态',
+  },
+}
