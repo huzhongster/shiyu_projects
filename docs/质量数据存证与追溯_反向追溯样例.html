@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>质量数据存证与追溯 · 反向追溯</title>
+<style>
+:root{
+  --bg:#f3f6fb; --card:#ffffff; --line:#e4eaf3; --line2:#eef2f8;
+  --txt:#1d2939; --txt2:#475467; --mut:#8a94a6; --dim:#aab3c2;
+  --blue:#3f6fc4; --blue2:#5b86d6; --bluebg:#e9f0fb;
+  --red:#d93025; --redbg:#fdecea; --green:#1e9e5a; --greenbg:#e7f6ee;
+  --amber:#c47b0a; --amberbg:#fdf3e2;
+  --mono:"Cascadia Code","JetBrains Mono",Consolas,"SFMono-Regular",Menlo,monospace;
+  --sans:"Microsoft YaHei UI","Microsoft YaHei","PingFang SC","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:var(--sans);font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.mono{font-family:var(--mono);font-size:12.5px}
+
+/* watermark */
+.wm{position:fixed;inset:-30%;transform:rotate(-24deg);display:flex;flex-direction:column;justify-content:space-around;pointer-events:none;z-index:0;opacity:.05;color:#12213a;font-size:14px;white-space:nowrap;font-family:var(--mono);overflow:hidden}
+.wm div{display:flex;gap:90px;padding-left:20px}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;height:56px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 20px 0 0}
+.logo{width:64px;height:56px;display:flex;align-items:center;justify-content:center;flex:none}
+.logo i{width:34px;height:34px;border-radius:4px;background:#c8161d;color:#fff;font-style:normal;font-weight:800;font-size:12px;letter-spacing:.2px;display:grid;place-items:center;font-family:var(--sans);line-height:1}
+.tabs{display:flex;gap:34px;margin-left:38px;height:100%}
+.tabs a{display:flex;align-items:center;height:100%;color:var(--txt2);font-size:14.5px;position:relative;padding:0 2px}
+.tabs a.on{color:var(--blue);font-weight:600}
+.tabs a.on::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--blue);border-radius:2px}
+.top-right{margin-left:auto;display:flex;align-items:center;gap:18px;color:var(--txt2);font-size:13px}
+.top-right .sep{color:var(--dim)}
+.top-right .bell{position:relative;display:grid;place-items:center;width:26px;height:26px}
+.top-right .bell b{position:absolute;top:-2px;right:-4px;background:#e02020;color:#fff;font-size:10px;font-weight:700;border-radius:999px;min-width:16px;height:16px;display:grid;place-items:center;padding:0 3px}
+.avatar{display:flex;align-items:center;gap:8px;color:var(--txt);font-size:13.5px}
+.avatar i{width:26px;height:26px;border-radius:50%;background:#dbe6f6;color:#3f6fc4;font-style:normal;font-size:12px;font-weight:700;display:grid;place-items:center}
+
+/* page */
+.page{position:relative;z-index:1;display:flex;min-height:calc(100vh - 56px)}
+.rail{width:46px;flex:none;background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:22px;padding-top:20px}
+.rail span{width:28px;height:28px;border-radius:6px;display:grid;place-items:center;color:var(--mut)}
+.rail span.on{background:var(--bluebg);color:var(--blue)}
+.rail svg{width:16px;height:16px}
+.main{flex:1;min-width:0;padding:16px 30px 60px}
+
+.crumb{font-size:12.5px;color:var(--mut);margin-bottom:8px}
+.crumb b{color:var(--txt2);font-weight:500}
+.crumb em{font-style:normal;margin:0 6px;color:var(--dim)}
+h1{font-size:25px;font-weight:700;letter-spacing:.2px;line-height:1.3}
+.subtitle{font-size:12.5px;color:var(--mut);margin-top:2px}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;box-shadow:0 1px 2px rgba(16,24,40,.04);margin-top:16px;padding:22px 26px 30px;min-height:600px}
+.card-title{font-size:16px;font-weight:700;margin-bottom:14px;letter-spacing:.2px}
+.search{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.search input{width:340px;max-width:100%;height:38px;border:1px solid #d7deea;border-radius:6px;padding:0 12px;font-size:14px;font-family:var(--mono);color:var(--txt);outline:none;background:#fff;transition:.15s}
+.search input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(63,111,196,.12)}
+.btn{height:38px;padding:0 20px;border:none;border-radius:6px;background:var(--blue);color:#fff;font-size:14px;font-family:var(--sans);cursor:pointer;transition:.15s}
+.btn:hover{background:#3562b4}
+.btn.ghost{background:#fff;color:var(--blue);border:1px solid #c9d8f0}
+.btn.ghost:hover{background:var(--bluebg)}
+.demos{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center;font-size:12px;color:var(--mut)}
+.demo{font-family:var(--mono);font-size:11.5px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:#f7f9fd;color:var(--txt2);cursor:pointer;transition:.15s}
+.demo:hover{border-color:#b9cdf0;color:var(--blue);background:var(--bluebg)}
+.demo.on{border-color:var(--blue);color:var(--blue);background:var(--bluebg);font-weight:600}
+.demo b{color:var(--red);font-weight:700}
+.err{display:none;margin-top:10px;font-size:12.5px;color:var(--red);background:var(--redbg);border:1px solid #f6c9c4;border-radius:6px;padding:8px 12px}
+
+.meta{display:grid;grid-template-columns:1fr 1fr;column-gap:60px;row-gap:8px;margin-top:22px;max-width:900px;font-size:13.5px}
+.meta .k{color:var(--mut);display:inline-block;min-width:104px}
+.meta .v{color:var(--txt);font-weight:600}
+.meta .v.mono{font-family:var(--mono);font-weight:700;letter-spacing:.2px}
+.meta .nok{color:var(--red);font-weight:800;font-family:var(--mono);font-size:15px}
+.meta .sub{color:var(--mut);font-weight:400;font-size:12px;margin-left:6px}
+
+.timeline{position:relative;margin-top:20px;padding-left:0}
+.timeline::before{content:"";position:absolute;left:16px;top:22px;bottom:36px;width:1px;background:linear-gradient(180deg,#dbe4f0,#e8eef6);z-index:0}
+.node{position:relative;display:flex;gap:14px;padding:9px 10px 9px 0;border-radius:8px;cursor:pointer;transition:background .15s;z-index:1}
+.node:hover{background:#f8fafd}
+.badge{width:33px;height:33px;border-radius:50%;flex:none;background:var(--bluebg);color:var(--blue);font-size:13px;font-weight:700;display:grid;place-items:center;box-shadow:0 0 0 3px #fff;z-index:1}
+.node.ng .badge{background:#fdeeee;color:var(--red)}
+.node.warn .badge{background:#fdf4e3;color:var(--amber)}
+.node-body{flex:1;min-width:0;padding-top:1px}
+.node-line{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.node-main{font-size:14.5px;font-weight:600;color:var(--txt);letter-spacing:.1px}
+.node-main.mono{font-family:var(--mono);font-size:14px}
+.node-sub{font-size:13px;color:var(--mut)}
+.node-status{font-size:12.5px;font-weight:700;font-family:var(--mono);margin-left:2px;white-space:nowrap}
+.node-status.ok{color:var(--green)} .node-status.ng{color:var(--red)} .node-status.warn{color:var(--amber)} .node-status.mut{color:var(--mut)}
+.node-arrow{margin-left:auto;color:var(--dim);font-size:11px;transition:transform .15s;flex:none;padding-top:5px}
+.node.open .node-arrow{transform:rotate(90deg)}
+.node-detail{display:none;margin-top:10px;background:#f8fafd;border:1px solid var(--line2);border-radius:8px;padding:12px 14px;cursor:default}
+.node.open .node-detail{display:block}
+.dt{width:100%;border-collapse:collapse;font-size:12.5px}
+.dt th{text-align:left;font-weight:600;color:var(--mut);font-size:11.5px;padding:6px 10px;background:#f1f5fb;border-bottom:1px solid var(--line);white-space:nowrap}
+.dt td{padding:7px 10px;border-bottom:1px solid var(--line2);color:var(--txt2);vertical-align:top}
+.dt tr:last-child td{border-bottom:none}
+.dt .ng{color:var(--red);font-weight:700}
+.dt .ok{color:var(--green);font-weight:600}
+.dt .mono{font-family:var(--mono);font-size:12px}
+.kv{display:grid;grid-template-columns:120px 1fr;row-gap:6px;column-gap:10px;font-size:12.5px}
+.kv dt{color:var(--mut)} .kv dd{color:var(--txt2)}
+.kv dd b{color:var(--txt)}
+.dt-note{font-size:11.5px;color:var(--mut);margin-top:8px;line-height:1.7}
+
+.foot{margin-top:18px;font-size:11.5px;color:var(--mut);line-height:1.8}
+.foot b{color:var(--txt2);font-weight:600}
+.pill{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;padding:1px 7px;border-radius:999px;border:1px solid transparent;line-height:1.6;white-space:nowrap}
+.pill.red{color:var(--red);background:var(--redbg);border-color:#f6c9c4}
+.pill.green{color:var(--green);background:var(--greenbg);border-color:#bfe6d1}
+.pill.amber{color:var(--amber);background:var(--amberbg);border-color:#f1d9ae}
+.pill.gray{color:var(--txt2);background:#f1f4f9;border-color:var(--line)}
+
+@media (max-width:860px){
+  .rail{display:none}
+  .main{padding:14px 14px 50px}
+  .card{padding:18px 16px 24px}
+  .meta{grid-template-columns:1fr;row-gap:6px}
+  .tabs{gap:18px;margin-left:14px}
+  .top-right .sep,.top-right .hide-s{display:none}
+  .node-line{gap:4px 8px}
+  .node-arrow{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="wm" id="wm" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="logo"><i>JAC</i></div>
+  <nav class="tabs">
+    <a href="javascript:void(0)">总览</a>
+    <a href="javascript:void(0)" class="on">质量</a>
+    <a href="javascript:void(0)">设备</a>
+  </nav>
+  <div class="top-right">
+    <span class="hide-s">中</span><span class="sep hide-s">|</span><span class="hide-s">EN</span>
+    <span class="mono hide-s" id="clock">2026-12-17 20:31:00</span>
+    <span class="bell" title="消息">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#5b6678" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
+      <b>4</b>
+    </span>
+    <span class="avatar"><i>演</i>演示管理员</span>
+  </div>
+</header>
+
+<div class="page">
+  <aside class="rail" aria-hidden="true">
+    <span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg></span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/></svg></span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3 1a7 7 0 0 0-2-1.2L14 3h-4l-.6 2.7a7 7 0 0 0-2 1.2l-2.3-1-2 3.4 2 1.5A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.5 2 3.4 2.3-1a7 7 0 0 0 2 1.2L10 21h4l.6-2.7a7 7 0 0 0 2-1.2l2.3 1 2-3.4-2-1.5c.1-.4.1-.8.1-1.2Z"/></svg></span>
+  </aside>
+
+  <main class="main">
+    <div class="crumb">首页 <em>/</em> <b>质量数据存证与追溯</b> <em>/</em> 反向追溯</div>
+    <h1>质量数据存证与追溯</h1>
+    <div class="subtitle">反向追溯</div>
+
+    <section class="card">
+      <div class="card-title">反向追溯（VIN → 物料 → 批次 → T1/T2/T3 → 设备）</div>
+      <div class="search">
+        <input id="vin" type="text" list="vinlist" placeholder="输入 VIN 或车身号，例如 LJ1H6B3U5TH105016" autocomplete="off" spellcheck="false">
+        <datalist id="vinlist"></datalist>
+        <button class="btn" id="btnQuery" type="button">查询</button>
+        <button class="btn ghost" id="btnReset" type="button">重置</button>
+      </div>
+      <div class="demos" id="demos"></div>
+      <div class="err" id="err"></div>
+
+      <div class="meta" id="meta"></div>
+      <div class="timeline" id="timeline"></div>
+
+      <div class="foot">
+        <b>样例说明：</b>本页为「质量数据存证与追溯 · 反向追溯」界面样例，数据结构与截图一致（车 → 批 → 供 → 备）。<b>车/批/供/备</b> 节点数据来自空间内 拧紧JMES数据.xlsx（6,801 条 / 2,262 VIN）、左前车门 BOM（4,869 行）、检验完成台账.xls（8,516 行）与三张 T1 月度指标；T2/T3 无系统字段，统一标注「待穿透」，未编造供应商名称。<br>
+        <b>交互：</b>输入或点选上方示例 VIN 后点「查询」；点击任意节点行可展开明细（拧紧记录 / 批次台账 / 供应商指标）。
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+const DATA = {"JTV0012841":{"vin":"LJ1H6B3U5TH105016","recs":[{"station":"SCR_FL_21L_002","desc":"(MPV)固定左门限位器到车身","job":11,"batch":12,"tmin":24.5,"tmax":45,"torque":29.12,"amin":17,"amax":23,"angle":20,"no":54686,"ok":true},{"station":"SCR_FL_22L_002","desc":"(MPV)固定铰链锁紧螺栓到车身（左）","job":11,"batch":11,"tmin":20,"tmax":26,"torque":23.84,"amin":10,"amax":250,"angle":73,"no":100765,"ok":true},{"station":"SCR_FL_22L_002","desc":"(MPV)固定铰链锁紧螺栓到车身（左）","job":11,"batch":11,"tmin":20,"tmax":26,"torque":12.4,"amin":10,"amax":250,"angle":2,"no":100766,"ok":false},{"station":"SCR_FL_22L_002","desc":"(MPV)固定铰链锁紧螺栓到车身（左）","job":11,"batch":11,"tmin":20,"tmax":26,"torque":5.15,"amin":10,"amax":250,"angle":0,"no":100767,"ok":false},{"station":"SCR_FL_22L_002","desc":"(MPV)固定铰链锁紧螺栓到车身（左）","job":11,"batch":11,"tmin":20,"tmax":26,"torque":23.87,"amin":10,"amax":250,"angle":61,"no":100769,"ok":true}]},"JTV0012948":{"vin":"LJ1H6B3U6TH105123","recs":[{"station":"SCR_FL_21L_002","desc":"(MPV)固定左门限位器到车身","job":11,"batch":12,"tmin":24.5,"tmax":45,"torque":7.61,"amin":0,"amax":0,"angle":0,"no":53932,"ok":false},{"station":"SCR_FL_21L_002","desc":"(MPV)固定左门限位器到车身","job":11,"batch":12,"tmin":24.5,"tmax":45,"torque":28.45,"amin":17,"amax":23,"angle":20,"no":53934,"ok":true},{"station":"SCR_FL_22L_002","desc":"(MPV)固定铰链锁紧螺栓到车身（左）","job":11,"batch":11,"tmin":20,"tmax":26,"torque":23.74,"amin":10,"amax":250,"angle":74,"no":99289,"ok":true},{"station":"SCR_FL_22L_002","desc":"(MPV)固定铰链锁紧螺栓到车身（左）","job":11,"batch":11,"tmin":20,"tmax":26,"torque":23.11,"amin":10,"amax":250,"angle":70,"no":99290,"ok":true}]},"JTV0012714":{"vin":"LJ1H6B3U4TH104889","recs":[{"station":"SCR_FL_21L_002","desc":"(MPV)固定左门限位器到车身","job":11,"batch":12,"tmin":0,"tmax":0,"torque":10.75,"amin":20,"amax":300,"angle":7,"no":53697,"ok":false},{"station":"SCR_FL_21L_002","desc":"(MPV)固定左门限位器到车身","job":11,"batch":12,"tmin":24.5,"tmax":45,"torque":28.68,"amin":17,"amax":23,"angle":20,"no":53698,"ok":true},{"station":"SCR_FL_22L_002","desc":"(MPV)固定铰链锁紧螺栓到车身（左）","job":11,"batch":11,"tmin":20,"tmax":26,"torque":23.02,"amin":10,"amax":250,"angle":57,"no":98838,"ok":true},{"station":"SCR_FL_22L_002","desc":"(MPV)固定铰链锁紧螺栓到车身（左）","job":11,"batch":11,"tmin":20,"tmax":26,"torque":23.03,"amin":10,"amax":250,"angle":79,"no":98839,"ok":true}]},"JTV0013109":{"vin":"LJ1H6B3U8TH105284","recs":[{"station":"SCR_FL_21L_002","desc":"(MPV)固定左门限位器到车身","job":11,"batch":12,"tmin":24.5,"tmax":45,"torque":27.21,"amin":17,"amax":23,"angle":15,"no":54147,"ok":false},{"station":"SCR_FL_21L_002","desc":"(MPV)固定左门限位器到车身","job":11,"batch":12,"tmin":24.5,"tmax":45,"torque":28.47,"amin":17,"amax":23,"angle":20,"no":54149,"ok":true},{"station":"SCR_FL_22L_002","desc":"(MPV)固定铰链锁紧螺栓到车身（左）","job":11,"batch":11,"tmin":20,"tmax":26,"torque":23.9,"amin":10,"amax":250,"angle":69,"no":99711,"ok":true},{"station":"SCR_FL_22L_002","desc":"(MPV)固定铰链锁紧螺栓到车身（左）","job":11,"batch":11,"tmin":20,"tmax":26,"torque":23.89,"amin":10,"amax":250,"angle":94,"no":99712,"ok":true}]},"JTV0014675":{"vin":"LJ1H6B3U7TH106605","recs":[{"station":"SCR_FL_21L_002","desc":"(MPV)固定左门限位器到车身","job":11,"batch":11,"tmin":0,"tmax":0,"torque":11.83,"amin":20,"amax":300,"angle":23,"no":56223,"ok":false},{"station":"SCR_FL_21L_002","desc":"(MPV)固定左门限位器到车身","job":11,"batch":11,"tmin":24.5,"tmax":45,"torque":26.97,"amin":17,"amax":23,"angle":20,"no":56224,"ok":true},{"station":"SCR_FL_22L_002","desc":"(MPV)固定铰链锁紧螺栓到车身（左）","job":11,"batch":11,"tmin":20,"tmax":26,"torque":23.01,"amin":10,"amax":250,"angle":75,"no":103788,"ok":true},{"station":"SCR_FL_22L_002","desc":"(MPV)固定铰链锁紧螺栓到车身（左）","job":11,"batch":11,"tmin":20,"tmax":26,"torque":23.01,"amin":10,"amax":250,"angle":63,"no":103789,"ok":true}]}};
+
+const DEMO_FIXED = {
+  hingeLot: {
+    main: '261C0000', label: '待 VIN—批次绑定',
+    sub: '物料批次 · 上/下铰链总成 6106100X8V0100 / 6106300X8V0100 · BOM L3 · 焊装',
+    status: 'NG 25/480', tone: 'ng'
+  },
+  hingeT1: {
+    main: '安徽爱德夏汽车零部件（T1）',
+    sub: '供应商 · T1 · HW0035 · 左前门上/下铰链总成',
+    status: 'PPM 21,927', tone: 'ng'
+  },
+  hingeT2: {
+    main: '页片冲压 / 销轴 / 螺纹孔加工（T2）',
+    sub: '供应商 · 二级 · 待穿透（按 T1 总成 BOM 拆解）',
+    status: '待穿透', tone: 'warn'
+  },
+  hingeT3: {
+    main: '钢材炉号 / 热处理 / 表面涂覆（T3）',
+    sub: '供应商 · 三级 · 待穿透',
+    status: '待穿透', tone: 'warn'
+  },
+  limLot: {
+    main: '49 批（26C72713 / 26C62712 等）', label: '待 VIN—批次绑定',
+    sub: '物料批次 · 6109100X8V010A 左前门限位器总成 · BOM L1 · 总装',
+    status: '0 / 8,935 NG', tone: 'ok'
+  },
+  limT1: {
+    main: '斯泰必鲁斯（浙江）（T1）',
+    sub: '供应商 · T1 · HW0129 · 左前门限位器总成',
+    status: '2026-12 批次 88.9%', tone: 'warn'
+  },
+  limT2: {
+    main: '限位器内部件（弹簧 / 壳体 / 臂）（T2）',
+    sub: '供应商 · 二级 · 待穿透',
+    status: '待穿透', tone: 'warn'
+  },
+  fastener: {
+    main: '6106103X8W0100 / Q1840820F62SM',
+    sub: '紧固件 · 来料台账 0 条 · 待补',
+    status: '数据缺失', tone: 'warn'
+  }
+};
+
+const DETAIL = {
+  hingeLot: `<dl class="kv">
+    <dt>物料编码</dt><dd><b>6106100X8V0100</b> 左前门上铰链总成 ｜ <b>6106300X8V0100</b> 左前门下铰链总成</dd>
+    <dt>台账批次</dt><dd><b>261C0000</b>（2026-02-11 ~ 2026-12-09，80 条台账，9,484 × 2 套；批次号粒度粗）</dd>
+    <dt>2026-08-10 抽检</dt><dd>报告 JHJY-20260810-0550：上铰链 8 / 240 NG（3.3%）；JHJY-20260810-0530：下铰链 17 / 240 NG（7.1%）；合计 <b style="color:#d93025">25 / 480 = 5.2%</b></dd>
+    <dt>全期 NG</dt><dd>26 件（另 2026-02-11 下铰链 1 / 92）；子串族合计 239 条 / 64,418 件 / 29 NG</dd>
+    <dt>绑定状态</dt><dd>JMES 无零件批次字段，台账无 VIN 字段 → <b>待 MES 扫码绑定确认</b></dd></dl>`,
+  hingeT1: `<dl class="kv">
+    <dt>供应商</dt><dd>安徽爱德夏汽车零部件有限公司 · <b>HW0035</b></dd>
+    <dt>PPM（2026）</dt><dd>08 月 5,454 → 09 月 <b style="color:#d93025">21,927</b>（18 个月峰值）→ 10~12 月 0</dd>
+    <dt>单件合格率</dt><dd>2026-08 99.7% ｜ 2026-09 97.6% ｜ 2026-10~12 100%</dd>
+    <dt>批次合格率</dt><dd>2026-08 91.1% ｜ 2026-09 94.7% ｜ 2026-10~12 100%</dd>
+    <dt>来源</dt><dd>月度指标 3 张（厂级，含该供应商全部物料）</dd></dl>`,
+  limLot: `<dl class="kv">
+    <dt>物料编码</dt><dd><b>6109100X8V010A</b> 左前门限位器总成（BOM L1 · 1 件 · 总装 · VPPS 55.01.05）</dd>
+    <dt>台账批次</dt><dd>49 个批次 / 94 行 / 8,935 件 / 0 NG（2026-02-12 ~ 2026-12-08）；2026-12 在库 480 件全合格</dd>
+    <dt>子串族</dt><dd>6109100* 132 行 / 12,821 件 / 1 NG（NG 在嘉兴敏惠 X8W 旧版 20250514 批）</dd>
+    <dt>绑定状态</dt><dd>JMES 的「批次号」11/12 为程序组号，非物料批次 → <b>待 MES 绑定</b></dd></dl>`,
+  limT1: `<dl class="kv">
+    <dt>供应商</dt><dd>斯泰必鲁斯（浙江）有限公司 · <b>HW0129</b></dd>
+    <dt>2026-12 指标</dt><dd>单件合格率 <b style="color:#c47b0a">94.8%</b>（-5.2pt）｜ 批次合格率 <b style="color:#c47b0a">88.9%</b>（-11.1pt）｜ PPM 0</dd>
+    <dt>物料级</dt><dd>限位器 6109100X8V010A 当月 480 件 0 NG → 厂级下滑来自其他物料，需按物料级展开</dd>
+    <dt>子串族</dt><dd>108 条 / 9,242 件 / 0 NG（含 X8X 旧版）</dd></dl>`,
+  fastener: `<dl class="kv">
+    <dt>铰链锁紧螺栓</dt><dd><b>6106103X8W0100</b> · BOM L1 · 2 件/车 · 总装 · FNA 6106-A0003（页片与车身页片连接）</dd>
+    <dt>标准件螺栓</dt><dd><b>Q1840820F62SM</b> · BOM 精确命中第 1618/1619 行（冷却模块：进水管18 1 颗/车、三通阀2 2 颗/车）</dd>
+    <dt>台账命中</dt><dd>全量 8,516 行：物料编码含 Q184 = 0、6106103 = 0；名称含 螺栓 / 标准件 = 0 → <b style="color:#d93025">紧固件未纳入外协件台账</b></dd>
+    <dt>待补</dt><dd>紧固件 T1、批次、质保书、摩擦系数、氢脆 / 通止规记录</dd></dl>`
+};
+
+const $ = s => document.querySelector(s);
+const fmt = n => (Math.round(n * 100) / 100).toString();
+
+function recTable(recs) {
+  const rows = recs.map(r => {
+    const specT = (r.tmin > 0 || r.tmax > 0) ? `${fmt(r.tmin)} – ${fmt(r.tmax)}` : '<span class="ng">0 / 0（规格缺失）</span>';
+    const specA = (r.amin > 0 || r.amax > 0) ? `${fmt(r.amin)} – ${fmt(r.amax)}` : '<span class="ng">0 / 0（规格缺失）</span>';
+    return `<tr>
+      <td class="mono">${r.station}</td>
+      <td class="mono">${r.no}</td>
+      <td class="mono">JOB ${r.job} · 程序组 ${r.batch}</td>
+      <td class="mono">${specT}</td>
+      <td class="mono ${r.ok ? '' : 'ng'}">${fmt(r.torque)}</td>
+      <td class="mono">${specA}</td>
+      <td class="mono ${r.ok ? '' : 'ng'}">${fmt(r.angle)}°</td>
+      <td>${r.ok ? '<span class="ok">合格</span>' : '<span class="ng">超规 / 待判定</span>'}</td>
+    </tr>`;
+  }).join('');
+  return `<table class="dt"><thead><tr><th>工位</th><th>拧紧号</th><th>JOB / 程序组</th><th>扭矩规格 N·m</th><th>扭矩</th><th>角度规格 °</th><th>角度</th><th>判定</th></tr></thead><tbody>${rows}</tbody></table>
+  <div class="dt-note">数据源：拧紧JMES数据.xlsx（原始行，未改动）；扭矩单位 N·m，角度单位 °；「程序组」即源表“批次号”字段（取值 11 / 12）。</div>`;
+}
+
+function stationRecs(recs, station) {
+  return recs.filter(r => r.station === station);
+}
+
+function buildNodes(key, recs) {
+  const hinge = stationRecs(recs, 'SCR_FL_22L_002');
+  const lim = stationRecs(recs, 'SCR_FL_21L_002');
+  const nH = hinge.filter(r => !r.ok).length, nL = lim.filter(r => !r.ok).length;
+  const nodes = [];
+
+  nodes.push({
+    badge: '车', tone: nH + nL > 0 ? 'ng' : '',
+    main: `${key} / ${DATA[key].vin}`, mainMono: true,
+    sub: `车辆 · VIN · 拧紧点 ${recs.length} 个`,
+    status: '', toneCls: '',
+    detail: recTable(recs)
+  });
+
+  // ---- 铰链分支 ----
+  nodes.push({
+    badge: '批', tone: DETAIL.hingeLot ? 'ng' : '', main: DEMO_FIXED.hingeLot.main,
+    label: DEMO_FIXED.hingeLot.label, mainMono: true,
+    sub: DEMO_FIXED.hingeLot.sub, status: DEMO_FIXED.hingeLot.status, toneCls: DEMO_FIXED.hingeLot.tone,
+    detail: DETAIL.hingeLot
+  });
+  nodes.push({ badge: '供', main: DEMO_FIXED.hingeT1.main, sub: DEMO_FIXED.hingeT1.sub, status: DEMO_FIXED.hingeT1.status, toneCls: DEMO_FIXED.hingeT1.tone, detail: DETAIL.hingeT1 });
+  nodes.push({ badge: '供', tone: 'warn', main: DEMO_FIXED.hingeT2.main, sub: DEMO_FIXED.hingeT2.sub, status: DEMO_FIXED.hingeT2.status, toneCls: DEMO_FIXED.hingeT2.tone, detail: `<dl class="kv"><dt>穿透方式</dt><dd>按 T1 总成的 BOM 拆解：页片冲压 / 销轴 / 衬套 / 螺纹孔加工</dd><dt>需索取</dt><dd>8D、真实生产批 / 炉号、尺寸 CPK、螺纹通止规、启闭力矩</dd><dt>状态</dt><dd>本批 4 份文件无 T2 字段 → 待穿透，不编造供应商名称</dd></dl>` });
+  nodes.push({ badge: '供', tone: 'warn', main: DEMO_FIXED.hingeT3.main, sub: DEMO_FIXED.hingeT3.sub, status: DEMO_FIXED.hingeT3.tone === 'warn' ? '待穿透' : '', toneCls: 'warn', detail: `<dl class="kv"><dt>穿透方式</dt><dd>盘条炉号 / 热处理曲线 / 涂覆工艺（按图纸）</dd><dt>需索取</dt><dd>材质证明、力学性能、硬度 / 金相、涂层膜厚、盐雾</dd><dt>状态</dt><dd>待穿透</dd></dl>` });
+  nodes.push({
+    badge: '备', tone: nH > 0 ? 'ng' : '',
+    main: `SCR_FL_22L_002 · JOB 11 · 程序组 ${[...new Set(hinge.map(r => r.batch))].join('/')}`, mainMono: true,
+    sub: '设备 · 固定铰链锁紧螺栓到车身（左）· 拧紧工位',
+    status: `${hinge.length} 点 / ${nH} NOK`, toneCls: nH > 0 ? 'ng' : 'ok',
+    detail: recTable(hinge)
+  });
+
+  // ---- 限位器分支 ----
+  nodes.push({
+    badge: '批', main: DEMO_FIXED.limLot.main,
+    label: DEMO_FIXED.limLot.label, mainMono: true,
+    sub: DEMO_FIXED.limLot.sub, status: DEMO_FIXED.limLot.status, toneCls: DEMO_FIXED.limLot.tone,
+    detail: DETAIL.limLot
+  });
+  nodes.push({ badge: '供', main: DEMO_FIXED.limT1.main, sub: DEMO_FIXED.limT1.sub, status: DEMO_FIXED.limT1.status, toneCls: DEMO_FIXED.limT1.tone, detail: DETAIL.limT1 });
+  nodes.push({ badge: '供', tone: 'warn', main: DEMO_FIXED.limT2.main, sub: DEMO_FIXED.limT2.sub, status: DEMO_FIXED.limT2.status, toneCls: DEMO_FIXED.limT2.tone, detail: `<dl class="kv"><dt>穿透方式</dt><dd>按限位器总成 BOM 拆解：内部弹簧 / 壳体 / 臂 / 铆接</dd><dt>需索取</dt><dd>弹簧力值 Cpk、壳体尺寸、铆接与润滑记录、8D</dd><dt>状态</dt><dd>本批文件无 T2 字段 → 待穿透</dd></dl>` });
+  nodes.push({
+    badge: '供', tone: 'warn', main: DEMO_FIXED.fastener.main, mainMono: true,
+    sub: DEMO_FIXED.fastener.sub, status: DEMO_FIXED.fastener.status, toneCls: DEMO_FIXED.fastener.tone,
+    detail: DETAIL.fastener
+  });
+  nodes.push({
+    badge: '备', tone: nL > 0 ? 'ng' : '',
+    main: `SCR_FL_21L_002 · JOB 11 · 程序组 ${[...new Set(lim.map(r => r.batch))].join('/')}`, mainMono: true,
+    sub: '设备 · 固定左门限位器到车身 · 拧紧工位',
+    status: `${lim.length} 点 / ${nL} NOK`, toneCls: nL > 0 ? 'ng' : 'ok',
+    detail: recTable(lim)
+  });
+
+  return nodes;
+}
+
+let current = 'JTV0012841';
+
+function render(key) {
+  const recs = DATA[key].recs;
+  const nok = recs.filter(r => !r.ok).length;
+  current = key;
+  $('#vin').value = DATA[key].vin;
+
+  // meta
+  $('#meta').innerHTML = `
+    <div><span class="k">VIN:</span><span class="v mono">${DATA[key].vin}</span><span class="sub">车身号 ${key}</span></div>
+    <div><span class="k">配置/颜色:</span><span class="v">M 车型 X6M · 左前门总成</span><span class="sub">源表无配置/颜色</span></div>
+    <div><span class="k">生产日期:</span><span class="v">—</span><span class="sub">JMES 无时间戳（快照 2026-12-10）</span></div>
+    <div><span class="k">NOK 记录:</span><span class="nok">${nok} / ${recs.length} 点</span></div>`;
+
+  // timeline
+  const nodes = buildNodes(key, recs);
+  const tl = $('#timeline');
+  tl.innerHTML = nodes.map((n, i) => {
+    const label = n.label ? ` <span class="pill gray">${n.label}</span>` : '';
+    const mainCls = n.mainMono ? 'node-main mono' : 'node-main';
+    const right = n.status ? `<span class="node-status ${n.toneCls || ''}">· ${n.status}</span>` : '';
+    return `<div class="node" data-i="${i}">
+      <div class="badge">${n.badge}</div>
+      <div class="node-body">
+        <div class="node-line">
+          <span class="${mainCls}">${n.main}</span>${label}
+          <span class="node-sub">${n.sub}</span>${right}
+        </div>
+        <div class="node-detail">${n.detail}</div>
+      </div>
+    </div>`;
+  }).join('');
+
+  // bind toggle
+  tl.querySelectorAll('.node').forEach(el => {
+    el.addEventListener('click', e => {
+      if (e.target.closest('.node-detail')) return;
+      el.classList.toggle('open');
+    });
+  });
+
+  // demos state
+  document.querySelectorAll('.demo').forEach(d => d.classList.toggle('on', d.dataset.k === key));
+  $('#err').style.display = 'none';
+}
+
+function query() {
+  const raw = $('#vin').value.trim().toUpperCase().replace(/\s+/g, '');
+  if (!raw) { $('#err').textContent = '请输入 VIN 或车身号'; $('#err').style.display = 'block'; return; }
+  let key = null;
+  for (const k in DATA) { if (k.toUpperCase() === raw || DATA[k].vin.toUpperCase() === raw) { key = k; break; } }
+  if (!key) {
+    const list = Object.keys(DATA).map(k => `${k}（${DATA[k].recs.filter(r => !r.ok).length} NOK）`).join('、');
+    $('#err').textContent = `样例仅内置 5 台异常 VIN，未找到「${raw}」。可查询：${list}`;
+    $('#err').style.display = 'block';
+    return;
+  }
+  render(key);
+}
+
+// init demo chips + datalist + clock + watermark
+(function init() {
+  const keys = Object.keys(DATA);
+  $('#demos').innerHTML = '<span>示例 VIN：</span>' + keys.map(k => {
+    const nok = DATA[k].recs.filter(r => !r.ok).length;
+    return `<span class="demo" data-k="${k}">${k} <b>${nok} NOK</b></span>`;
+  }).join('');
+  document.querySelectorAll('.demo').forEach(d => d.addEventListener('click', () => { $('#vin').value = DATA[d.dataset.k].vin; query(); }));
+  $('#vinlist').innerHTML = keys.map(k => `<option value="${DATA[k].vin}">${k} · ${DATA[k].recs.filter(r => !r.ok).length} NOK</option>`).join('') +
+    keys.map(k => `<option value="${k}"></option>`).join('');
+  $('#btnQuery').addEventListener('click', query);
+  $('#btnReset').addEventListener('click', () => { $('#vin').value = ''; $('#err').style.display = 'none'; render('JTV0012841'); });
+  $('#vin').addEventListener('keydown', e => { if (e.key === 'Enter') query(); });
+
+  // watermark rows
+  const wm = $('#wm');
+  const line = '演示管理员　质量数据存证与追溯　2026-12-17　产品样例　';
+  wm.innerHTML = Array.from({ length: 9 }).map(() => `<div>${Array.from({ length: 6 }).map(() => `<span>${line}</span>`).join('')}</div>`).join('');
+
+  // clock
+  const pad = n => String(n).padStart(2, '0');
+  const tick = () => {
+    const d = new Date();
+    $('#clock').textContent = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+  };
+  tick(); setInterval(tick, 1000);
+
+  render('JTV0012841');
+  $('.demo[data-k="JTV0012841"]').classList.add('on');
+})();
+</script>
+</body>
+</html>

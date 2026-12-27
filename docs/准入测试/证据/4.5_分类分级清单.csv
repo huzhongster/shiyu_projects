@@ -1,0 +1,129 @@
+﻿序号,数据域,数据项,类型,来源,数据分类,分级(1-4),是否个人敏感信息,个人/敏感字段,字典来源/覆盖,备注
+1,巡检告警,告警确认记录,MySQL,jac_paint_agent.jac_alarm_ack,巡检告警,3,是（个人信息）,operator(个人信息-姓名),DDL + 本次补充全量数据字典（原 dict/*.json 未含表字段级字典）,报警确认/静默
+2,巡检告警,告警/判异实例,MySQL,jac_paint_agent.jac_alarm_event,巡检告警,3,是（个人信息）,ack_by(个人信息-账号),DDL + 本次补充全量数据字典（原 dict/*.json 未含表字段级字典）,告警/判异实例（巡检产出，可确认静默派单关闭）
+3,知识库与附件,问答附件,MySQL,jac_paint_agent.jac_attachment,知识库与附件,3,否,,DDL + 本次补充全量数据字典（原 dict/*.json 未含表字段级字典）,问答附件（上传后解析，随会话分轮内联）
+4,工艺质量归档,过程能力指数,MySQL,jac_paint_agent.jac_capability_index,工艺质量归档,2,否,,DDL + 本次补充全量数据字典（原 dict/*.json 未含表字段级字典）,过程能力指数（Cpk/Ppk）计算结果
+5,用户认证,一次性图形验证码,MySQL,jac_paint_agent.jac_captcha,用户认证,4,否,code(认证凭据-验证码),DDL + 本次补充全量数据字典（原 dict/*.json 未含表字段级字典）,一次性图形验证码
+6,会话问答,会话索引,MySQL,jac_paint_agent.jac_conversation,会话问答,3,否,,DDL + 本次补充全量数据字典（原 dict/*.json 未含表字段级字典）,会话索引（一个 thread 一行）
+7,存证,区块链存证台账,MySQL,jac_paint_agent.jac_evidence,存证,3,否,,DDL + 本次补充全量数据字典（原 dict/*.json 未含表字段级字典）,存证哈希占位（docx 1.4.3.2）
+8,FMEA归档,PFMEA 审核审计台账,MySQL,jac_paint_agent.jac_fmea_audit,FMEA归档,3,是（个人信息）,actor(个人信息-账号),DDL + 本次补充全量数据字典（原 dict/*.json 未含表字段级字典）,PFMEA 增删改与审核审计台账
+9,FMEA归档,PFMEA 抽取候选草稿,MySQL,jac_paint_agent.jac_fmea_extract_candidate,FMEA归档,3,是（个人信息）,reviewed_by(个人信息-账号),DDL + 本次补充全量数据字典（原 dict/*.json 未含表字段级字典）,PFMEA 抽取候选草稿（待人工审核）
+10,FMEA归档,PFMEA 文档抽取任务,MySQL,jac_paint_agent.jac_fmea_extract_job,FMEA归档,3,是（个人信息）,operator(个人信息-姓名),DDL + 本次补充全量数据字典（原 dict/*.json 未含表字段级字典）,PFMEA 文档抽取任务
+11,FMEA归档,PFMEA 图谱同步 outbox,MySQL,jac_paint_agent.jac_fmea_graph_sync,FMEA归档,2,否,,DDL + 本次补充全量数据字典（原 dict/*.json 未含表字段级字典）,PFMEA 到 Neo4j 的同步 outbox
+12,设备归档,健康度日快照,MySQL,jac_paint_agent.jac_health_score_snapshot,设备归档,2,否,,DDL + 本次补充全量数据字典（原 dict/*.json 未含表字段级字典）,设备健康度 health-v1 日快照归档
+13,巡检,巡检执行批次,MySQL,jac_paint_agent.jac_inspect_run,巡检,2,否,,DDL + 本次补充全量数据字典（原 dict/*.json 未含表字段级字典）,巡检批次（幂等键 task_id + scheduled_at，多 worker 不重复执行）
+14,巡检,巡检计划,MySQL,jac_paint_agent.jac_inspect_task,巡检,2,否,,DDL + 本次补充全量数据字典（原 dict/*.json 未含表字段级字典）,巡检计划（调度真源，前端可改 cron/enabled/params）
+15,知识库与附件,知识库文档分片,MySQL,jac_paint_agent.jac_kb_chunk,知识库与附件,3,否,,DDL + 本次补充全量数据字典（原 dict/*.json 未含表字段级字典）,知识库分片（docx 1.5.2.3）
+16,知识库与附件,知识库文档元数据,MySQL,jac_paint_agent.jac_kb_document,知识库与附件,3,是（个人信息）,uploaded_by(个人信息-账号),DDL + 本次补充全量数据字典（原 dict/*.json 未含表字段级字典）,知识库文档元数据（docx 1.5.2.1）
+17,会话问答,LLM 调用用量,MySQL,jac_paint_agent.jac_llm_usage,会话问答,2,否,,DDL + 本次补充全量数据字典（原 dict/*.json 未含表字段级字典）,LLM 单次调用用量
+18,会话问答,会话消息流水,MySQL,jac_paint_agent.jac_message,会话问答,3,否,,DDL + 本次补充全量数据字典（原 dict/*.json 未含表字段级字典）,会话消息流水
+19,FMEA归档,PFMEA 本体事实表,MySQL,jac_paint_agent.jac_pfmea_record,FMEA归档,3,是（个人信息）,created_by(个人信息-账号); updated_by(个人信息-账号); deleted_by(个人信息-账号),DDL + 本次补充全量数据字典（原 dict/*.json 未含表字段级字典）,PFMEA 本体事实表（覆盖 MES 基线）
+20,整改闭环,整改工单时间线,MySQL,jac_paint_agent.jac_rectify_event,整改闭环,3,是（个人信息）,actor(个人信息-账号),DDL + 本次补充全量数据字典（原 dict/*.json 未含表字段级字典）,整改工单时间线
+21,整改闭环,运行期整改工单,MySQL,jac_paint_agent.jac_rectify_ticket,整改闭环,3,是（个人信息）,resp_person(个人信息-姓名),DDL + 本次补充全量数据字典（原 dict/*.json 未含表字段级字典）,运行期整改工单（可写）
+22,报告,分析报告登记,MySQL,jac_paint_agent.jac_report,报告,3,否,,DDL + 本次补充全量数据字典（原 dict/*.json 未含表字段级字典）,finalize_report 落盘登记
+23,会话问答,问答请求审计日志,MySQL,jac_paint_agent.jac_request_log,会话问答,3,否,,DDL + 本次补充全量数据字典（原 dict/*.json 未含表字段级字典）,一次 /chat 请求的审计行
+24,工艺质量归档,SPC 控制限,MySQL,jac_paint_agent.jac_spc_limits,工艺质量归档,2,否,,DDL + 本次补充全量数据字典（原 dict/*.json 未含表字段级字典）,SPC 控制限（可锁定为固定控制限）
+25,工艺质量归档,SPC 判异明细,MySQL,jac_paint_agent.jac_spc_violation,工艺质量归档,2,否,,DDL + 本次补充全量数据字典（原 dict/*.json 未含表字段级字典）,SPC 判异命中明细（可重复扫描，按 point+time+rule 幂等）
+26,供应商归档,供应商风险预警推送,MySQL,jac_paint_agent.jac_supplier_alert,供应商归档,3,是（个人信息）,target_person(个人信息-姓名),DDL + 本次补充全量数据字典（原 dict/*.json 未含表字段级字典）,供应商风险预警推送（docx 1.4.5.1）
+27,供应商归档,供应商画像六维明细,MySQL,jac_paint_agent.jac_supplier_dim_score,供应商归档,2,否,,DDL + 本次补充全量数据字典（原 dict/*.json 未含表字段级字典）,供应商画像六维明细（删卡同时删维，见 services/supplier_score.py）
+28,供应商归档,供应商质量画像评分卡,MySQL,jac_paint_agent.jac_supplier_scorecard,供应商归档,2,否,,DDL + 本次补充全量数据字典（原 dict/*.json 未含表字段级字典）,供应商质量画像算分结果（每快照每供应商一行，可重复复算覆盖）
+29,供应商归档,供应商过程特性控制限,MySQL,jac_paint_agent.jac_supplier_spc_limit,供应商归档,2,否,,DDL + 本次补充全量数据字典（原 dict/*.json 未含表字段级字典）,供应商过程特性控制限（基线冻结，避免限界跟着异常点一起漂）
+30,供应商归档,供应商过程特性判异明细,MySQL,jac_paint_agent.jac_supplier_spc_violation,供应商归档,2,否,,DDL + 本次补充全量数据字典（原 dict/*.json 未含表字段级字典）,供应商过程特性判异明细（R1..R8，指纹幂等，可确认/派单/关闭）
+31,供应商归档,T1 画像变更事件,MySQL,jac_paint_agent.jac_supplier_t1_change_event,供应商归档,2,否,,DDL + 本次补充全量数据字典（原 dict/*.json 未含表字段级字典）,T1 画像变更事件明细（复算覆盖，同一指纹只留一行）
+32,供应商归档,T1 画像索赔事件,MySQL,jac_paint_agent.jac_supplier_t1_claim_event,供应商归档,2,否,,DDL + 本次补充全量数据字典（原 dict/*.json 未含表字段级字典）,T1 画像索赔事件明细（退货批次 x 缺陷等级单价）
+33,供应商归档,T1 供应商质量画像,MySQL,jac_paint_agent.jac_supplier_t1_profile,供应商归档,2,否,,DDL + 本次补充全量数据字典（原 dict/*.json 未含表字段级字典）,T1 供应商质量画像（六维含变更频次与索赔，红黄绿分级）
+34,设备归档,时序异常段明细,MySQL,jac_paint_agent.jac_ts_anomaly_segment,设备归档,2,否,,DDL + 本次补充全量数据字典（原 dict/*.json 未含表字段级字典）,设备时序异常段/野值点明细
+35,设备归档,时序异常系列快照,MySQL,jac_paint_agent.jac_ts_anomaly_snapshot,设备归档,2,否,,DDL + 本次补充全量数据字典（原 dict/*.json 未含表字段级字典）,设备时序检测系列快照（正常系列也落行）
+36,设备归档,24h 测点异常密度快照,MySQL,jac_paint_agent.jac_ts_summary_snapshot,设备归档,2,否,,DDL + 本次补充全量数据字典（原 dict/*.json 未含表字段级字典）,PdM 24h 测点异常密度快照
+37,用户认证,用户账号,MySQL,jac_paint_agent.jac_user,用户认证,4,是（个人信息）,username(个人信息-账号); username_norm(个人信息-账号); password_hash(认证凭据-口令哈希); display_name(个人信息-姓名),DDL + 本次补充全量数据字典（原 dict/*.json 未含表字段级字典）,用户账号
+38,用户认证,用户登录会话,MySQL,jac_paint_agent.jac_user_session,用户认证,4,是（个人信息）,token_hash(认证凭据-会话令牌); ip(个人信息-登录IP); user_agent(个人信息-终端标识),DDL + 本次补充全量数据字典（原 dict/*.json 未含表字段级字典）,用户登录会话
+39,视觉检测,视觉图片/附件二进制存储,MySQL,jac_paint_agent.jac_vision_blob,视觉检测,3,否,,DDL + 本次补充全量数据字典（原 dict/*.json 未含表字段级字典）,视觉检测图片/附件二进制存储
+40,视觉检测,视觉检测单图结果,MySQL,jac_paint_agent.jac_vision_image,视觉检测,2,否,,DDL + 本次补充全量数据字典（原 dict/*.json 未含表字段级字典）,视觉检测单图结果
+41,视觉检测,视觉异常检测训练样本,MySQL,jac_paint_agent.jac_vision_sample,视觉检测,3,是（个人信息）,created_by(个人信息-账号); updated_by(个人信息-账号); deleted_by(个人信息-账号),DDL + 本次补充全量数据字典（原 dict/*.json 未含表字段级字典）,视觉异常检测训练样本
+42,视觉检测,视觉检测批量任务,MySQL,jac_paint_agent.jac_vision_task,视觉检测,3,是（个人信息）,operator(个人信息-姓名),DDL + 本次补充全量数据字典（原 dict/*.json 未含表字段级字典）,视觉检测批量任务
+43,工艺质量,涂装缺陷事件,MySQL,jac_paint_mes.mes_defect_event,工艺质量,2,否,,DDL + 本次补充全量数据字典（原 dict/*.json 未含表字段级字典）,涂装缺陷事件（模拟）
+44,设备,涂装设备台账,MySQL,jac_paint_mes.mes_equipment,设备,2,否,,DDL + 本次补充全量数据字典（原 dict/*.json 未含表字段级字典）,涂装设备台账（模拟）
+45,设备,设备健康度日快照,MySQL,jac_paint_mes.mes_equipment_health,设备,2,否,,DDL + 本次补充全量数据字典（原 dict/*.json 未含表字段级字典）,涂装设备健康度每日快照（模拟）
+46,设备/工艺,FMEA 失效模式,MySQL,jac_paint_mes.mes_fmea_failure_mode,设备/工艺,2,否,,DDL + 本次补充全量数据字典（原 dict/*.json 未含表字段级字典）,涂装 FMEA 失效模式（模拟）
+47,供应商,来料检验记录,MySQL,jac_paint_mes.mes_iqc_inspection,供应商,3,是（个人信息）,inspector(个人信息-姓名),DDL + 本次补充全量数据字典（原 dict/*.json 未含表字段级字典）,涂装物料来料检验（模拟）
+48,供应商,物料 BOM 与多级供货关系,MySQL,jac_paint_mes.mes_material_bom,供应商,2,否,,DDL + 本次补充全量数据字典（原 dict/*.json 未含表字段级字典）,涂装物料BOM与多级供货关系（模拟）
+49,工艺质量,涂装工艺曲线特征,MySQL,jac_paint_mes.mes_paint_curve_feature,工艺质量,2,否,,DDL + 本次补充全量数据字典（原 dict/*.json 未含表字段级字典）,涂装曲线特征（炉温/膜厚/黏度，模拟）
+50,工艺质量,涂装工艺参数测量结果,MySQL,jac_paint_mes.mes_paint_param_result,工艺质量,3,是（个人信息）,operator_id(个人信息-操作员工号),DDL + 本次补充全量数据字典（原 dict/*.json 未含表字段级字典）,涂装工艺参数测量结果（模拟，230048 行）
+51,工艺质量,涂装工艺参数规格,MySQL,jac_paint_mes.mes_paint_process_spec,工艺质量,2,否,,DDL + 本次补充全量数据字典（原 dict/*.json 未含表字段级字典）,涂装工艺参数规格（模拟，阈值取自手册JH-PNT-STD-002）
+52,整改闭环,整改工单,MySQL,jac_paint_mes.mes_rectify_order,整改闭环,3,是（个人信息）,resp_person(个人信息-姓名),DDL + 本次补充全量数据字典（原 dict/*.json 未含表字段级字典）,涂装整改工单（模拟）
+53,工艺质量,SPC 判异事件,MySQL,jac_paint_mes.mes_spc_event,工艺质量,2,否,,DDL + 本次补充全量数据字典（原 dict/*.json 未含表字段级字典）,涂装 SPC 判异事件（模拟）
+54,供应商,供应商主数据,MySQL,jac_paint_mes.mes_supplier,供应商,3,是（敏感个人信息）,contact(个人信息-姓名); contact_phone(敏感个人信息-手机号); buyer(个人信息-姓名); sqe(个人信息-姓名),DDL + 本次补充全量数据字典（原 dict/*.json 未含表字段级字典）,涂装物料供应商主数据（模拟）
+55,供应商,供应商审核记录,MySQL,jac_paint_mes.mes_supplier_audit,供应商,2,否,,DDL + 本次补充全量数据字典（原 dict/*.json 未含表字段级字典）,供应商审核记录（模拟）
+56,供应商,供应商交付记录,MySQL,jac_paint_mes.mes_supplier_delivery,供应商,2,否,,DDL + 本次补充全量数据字典（原 dict/*.json 未含表字段级字典）,供应商交付记录（模拟）
+57,供应商,供货物料关系,MySQL,jac_paint_mes.mes_supplier_material,供应商,2,否,,DDL + 本次补充全量数据字典（原 dict/*.json 未含表字段级字典）,供货物料关系（模拟）
+58,供应商,供应商过程特性规格,MySQL,jac_paint_mes.mes_supplier_metric_spec,供应商,2,否,,DDL + 本次补充全量数据字典（原 dict/*.json 未含表字段级字典）,供应商过程特性规格（模拟）
+59,供应商,供应商过程实测样本,MySQL,jac_paint_mes.mes_supplier_process_sample,供应商,3,是（个人信息）,operator(个人信息-姓名),DDL + 本次补充全量数据字典（原 dict/*.json 未含表字段级字典）,供应商过程实测值（模拟）
+60,供应商,供应商质量画像周快照,MySQL,jac_paint_mes.mes_supplier_profile,供应商,2,否,,DDL + 本次补充全量数据字典（原 dict/*.json 未含表字段级字典）,涂装供应商质量画像周快照（模拟）
+61,质量追溯,质量追溯链路,MySQL,jac_paint_mes.mes_trace_link,质量追溯,2,否,,DDL + 本次补充全量数据字典（原 dict/*.json 未含表字段级字典）,涂装质量追溯链路（模拟）
+62,生产制造,车身主数据（VIN）,MySQL,jac_paint_mes.mes_vehicle,生产制造,2,否,,DDL + 本次补充全量数据字典（原 dict/*.json 未含表字段级字典）,车身主数据（模拟）
+63,生产制造,涂装工单,MySQL,jac_paint_mes.mes_work_order,生产制造,2,否,,DDL + 本次补充全量数据字典（原 dict/*.json 未含表字段级字典）,涂装工单（模拟）
+64,POC验收,POC 验收指标,MySQL,jac_paint_mes.poc_acceptance_metric,POC验收,2,否,,DDL + 本次补充全量数据字典（原 dict/*.json 未含表字段级字典）,POC 验收指标（模拟）
+65,POC验收,POC 真值标注,MySQL,jac_paint_mes.poc_ground_truth,POC验收,2,否,,DDL + 本次补充全量数据字典（原 dict/*.json 未含表字段级字典）,POC 真值标注（模拟，接口需脱敏）
+66,POC验收,POC 测试用例,MySQL,jac_paint_mes.poc_test_case,POC验收,2,否,,DDL + 本次补充全量数据字典（原 dict/*.json 未含表字段级字典）,POC 测试用例（模拟）
+67,设备时序,paint_ts.st_alarm_event 设备时序超级表,TDengine,paint_ts,设备时序,2,否,,ts_dictionary.json 已覆盖,活体 TDengine 超级表（DDL 实测）
+68,设备时序,paint_ts.st_env_metric 设备时序超级表,TDengine,paint_ts,设备时序,2,否,,ts_dictionary.json 已覆盖,活体 TDengine 超级表（DDL 实测）
+69,设备时序,paint_ts.st_equip_metric 设备时序超级表,TDengine,paint_ts,设备时序,2,否,,ts_dictionary.json 已覆盖,活体 TDengine 超级表（DDL 实测）
+70,设备时序,paint_ts.st_src_quarantine 设备时序超级表,TDengine,paint_ts,设备时序,2,否,,ts_dictionary.json 缺失（本次补充清单已收录）,活体 TDengine 超级表（DDL 实测）
+71,设备时序,paint_ts_daily.st_equip_daily 设备时序超级表,TDengine,paint_ts_daily,设备时序,2,否,,ts_dictionary.json 已覆盖,活体 TDengine 超级表（DDL 实测）
+72,设备时序,paint_ts_hourly.st_equip_hourly 设备时序超级表,TDengine,paint_ts_hourly,设备时序,2,否,,ts_dictionary.json 已覆盖,活体 TDengine 超级表（DDL 实测）
+73,知识图谱,图谱节点 PaintArea,Neo4j标签,neo4j,知识图谱,2,否,,graph_dictionary.json（Paint* 12 标签覆盖）,"properties=['area_code', 'area_name']"
+74,知识图谱,图谱节点 PaintBatch,Neo4j标签,neo4j,知识图谱,2,否,,graph_dictionary.json（Paint* 12 标签覆盖）,"properties=['lot', 'material_no', 'quality_flag', 'supplier_code']"
+75,知识图谱,图谱节点 PaintDefect,Neo4j标签,neo4j,知识图谱,2,否,,graph_dictionary.json（Paint* 12 标签覆盖）,"properties=['code', 'desc', 'id', 'severity']"
+76,知识图谱,图谱节点 PaintEquipment,Neo4j标签,neo4j,知识图谱,2,否,,graph_dictionary.json（Paint* 12 标签覆盖）,"properties=['area_code', 'class', 'code', 'name', 'type', 'uid']"
+77,知识图谱,图谱节点 PaintFailureMode,Neo4j标签,neo4j,知识图谱,2,否,,graph_dictionary.json（Paint* 12 标签覆盖）,"properties=['dim', 'id', 'mode', 'rpn']"
+78,知识图谱,图谱节点 PaintMaterial,Neo4j标签,neo4j,知识图谱,2,否,,graph_dictionary.json（Paint* 12 标签覆盖）,"properties=['level', 'name', 'no']"
+79,知识图谱,图谱节点 PaintPoint,Neo4j标签,neo4j,知识图谱,2,否,,graph_dictionary.json（Paint* 12 标签覆盖）,"properties=['criticality', 'id', 'lsl', 'param', 'process', 'station', 'target', 'unit', 'usl']"
+80,知识图谱,图谱节点 PaintProcess,Neo4j标签,neo4j,知识图谱,2,否,,graph_dictionary.json（Paint* 12 标签覆盖）,"properties=['code', 'name', 'seq']"
+81,知识图谱,图谱节点 PaintStation,Neo4j标签,neo4j,知识图谱,2,否,,graph_dictionary.json（Paint* 12 标签覆盖）,"properties=['area_code', 'code', 'name', 'process_code']"
+82,知识图谱,图谱节点 PaintSupplier,Neo4j标签,neo4j,知识图谱,2,否,,graph_dictionary.json（Paint* 12 标签覆盖）,"properties=['code', 'level', 'name']"
+83,知识图谱,图谱节点 PaintSystem,Neo4j标签,neo4j,知识图谱,2,否,,graph_dictionary.json（Paint* 12 标签覆盖）,"properties=['area_code', 'system_code', 'system_kind']"
+84,知识图谱,图谱节点 PaintVehicle,Neo4j标签,neo4j,知识图谱,2,否,,graph_dictionary.json（Paint* 12 标签覆盖）,"properties=['color', 'config', 'model', 'produce_date', 'vin']"
+85,知识图谱,图谱关系 AFFECTS,Neo4j关系,neo4j,知识图谱,2,否,,graph_dictionary.json（13 关系覆盖）,node_pairs=['PaintFailureMode->PaintEquipment']
+86,知识图谱,图谱关系 CHILD_OF,Neo4j关系,neo4j,知识图谱,2,否,,graph_dictionary.json（13 关系覆盖）,node_pairs=['PaintMaterial->PaintMaterial']
+87,知识图谱,图谱关系 HAS_EQUIPMENT,Neo4j关系,neo4j,知识图谱,2,否,,graph_dictionary.json（13 关系覆盖）,node_pairs=['PaintSystem->PaintEquipment']
+88,知识图谱,图谱关系 HAS_STATION,Neo4j关系,neo4j,知识图谱,2,否,,graph_dictionary.json（13 关系覆盖）,node_pairs=['PaintProcess->PaintStation']
+89,知识图谱,图谱关系 HAS_SYSTEM,Neo4j关系,neo4j,知识图谱,2,否,,graph_dictionary.json（13 关系覆盖）,node_pairs=['PaintArea->PaintSystem']
+90,知识图谱,图谱关系 MEASURED_AT,Neo4j关系,neo4j,知识图谱,2,否,,graph_dictionary.json（13 关系覆盖）,node_pairs=['PaintPoint->PaintStation']
+91,知识图谱,图谱关系 MONITORED_BY,Neo4j关系,neo4j,知识图谱,2,否,,graph_dictionary.json（13 关系覆盖）,node_pairs=['PaintPoint->PaintEquipment']
+92,知识图谱,图谱关系 OCCURRED_ON,Neo4j关系,neo4j,知识图谱,2,否,,graph_dictionary.json（13 关系覆盖）,node_pairs=['PaintDefect->PaintVehicle']
+93,知识图谱,图谱关系 OF_MATERIAL,Neo4j关系,neo4j,知识图谱,2,否,,graph_dictionary.json（13 关系覆盖）,node_pairs=['PaintBatch->PaintMaterial']
+94,知识图谱,图谱关系 PAINTED_WITH,Neo4j关系,neo4j,知识图谱,2,否,,graph_dictionary.json（13 关系覆盖）,node_pairs=['PaintVehicle->PaintBatch']
+95,知识图谱,图谱关系 PRODUCED_BY,Neo4j关系,neo4j,知识图谱,2,否,,graph_dictionary.json（13 关系覆盖）,node_pairs=['PaintBatch->PaintSupplier']
+96,知识图谱,图谱关系 SUPPLIED_BY,Neo4j关系,neo4j,知识图谱,2,否,,graph_dictionary.json（13 关系覆盖）,node_pairs=['PaintMaterial->PaintSupplier']
+97,知识图谱,图谱关系 SUPPORTS_PROCESS,Neo4j关系,neo4j,知识图谱,2,否,,graph_dictionary.json（13 关系覆盖）,node_pairs=['PaintEquipment->PaintProcess']
+98,拧紧质量(ToolsNet),ACDC.ErrorInformation,ToolsNet白名单表,ACDC,拧紧质量数据,2,否,,docs/ToolsNet_正式环境数据库技术文档.md（逐列一致）,SQL Server 只读白名单表（31 张）
+99,拧紧质量(ToolsNet),ACDC.JobResult,ToolsNet白名单表,ACDC,拧紧质量数据,2,否,,docs/ToolsNet_正式环境数据库技术文档.md（逐列一致）,SQL Server 只读白名单表（31 张）
+100,拧紧质量(ToolsNet),ACDC.Position,ToolsNet白名单表,ACDC,拧紧质量数据,2,否,,docs/ToolsNet_正式环境数据库技术文档.md（逐列一致）,SQL Server 只读白名单表（31 张）
+101,拧紧质量(ToolsNet),ACDC.Program,ToolsNet白名单表,ACDC,拧紧质量数据,2,否,,docs/ToolsNet_正式环境数据库技术文档.md（逐列一致）,SQL Server 只读白名单表（31 张）
+102,拧紧质量(ToolsNet),ACDC.ProgramData,ToolsNet白名单表,ACDC,拧紧质量数据,2,否,,docs/ToolsNet_正式环境数据库技术文档.md（逐列一致）,SQL Server 只读白名单表（31 张）
+103,拧紧质量(ToolsNet),ACDC.ProgramParameter,ToolsNet白名单表,ACDC,拧紧质量数据,2,否,,docs/ToolsNet_正式环境数据库技术文档.md（逐列一致）,SQL Server 只读白名单表（31 张）
+104,拧紧质量(ToolsNet),ACDC.ProgramParameterType,ToolsNet白名单表,ACDC,拧紧质量数据,2,否,,docs/ToolsNet_正式环境数据库技术文档.md（逐列一致）,SQL Server 只读白名单表（31 张）
+105,拧紧质量(ToolsNet),ACDC.ProgramType,ToolsNet白名单表,ACDC,拧紧质量数据,2,否,,docs/ToolsNet_正式环境数据库技术文档.md（逐列一致）,SQL Server 只读白名单表（31 张）
+106,拧紧质量(ToolsNet),ACDC.Result,ToolsNet白名单表,ACDC,拧紧质量数据,2,否,,docs/ToolsNet_正式环境数据库技术文档.md（逐列一致）,SQL Server 只读白名单表（31 张）
+107,拧紧质量(ToolsNet),ACDC.ResultExtraInformation,ToolsNet白名单表,ACDC,拧紧质量数据,2,否,,docs/ToolsNet_正式环境数据库技术文档.md（逐列一致）,SQL Server 只读白名单表（31 张）
+108,拧紧质量(ToolsNet),ACDC.ResultIdentification,ToolsNet白名单表,ACDC,拧紧质量数据,2,否,,docs/ToolsNet_正式环境数据库技术文档.md（逐列一致）,SQL Server 只读白名单表（31 张）
+109,拧紧质量(ToolsNet),ACDC.ResultStatusType,ToolsNet白名单表,ACDC,拧紧质量数据,2,否,,docs/ToolsNet_正式环境数据库技术文档.md（逐列一致）,SQL Server 只读白名单表（31 张）
+110,拧紧质量(ToolsNet),ACDC.ResultStep,ToolsNet白名单表,ACDC,拧紧质量数据,2,否,,docs/ToolsNet_正式环境数据库技术文档.md（逐列一致）,SQL Server 只读白名单表（31 张）
+111,拧紧质量(ToolsNet),ACDC.ResultStepIndex,ToolsNet白名单表,ACDC,拧紧质量数据,2,否,,docs/ToolsNet_正式环境数据库技术文档.md（逐列一致）,SQL Server 只读白名单表（31 张）
+112,拧紧质量(ToolsNet),ACDC.ResultStepValueFloat,ToolsNet白名单表,ACDC,拧紧质量数据,2,否,,docs/ToolsNet_正式环境数据库技术文档.md（逐列一致）,SQL Server 只读白名单表（31 张）
+113,拧紧质量(ToolsNet),ACDC.ResultTightening,ToolsNet白名单表,ACDC,拧紧质量数据,2,否,,docs/ToolsNet_正式环境数据库技术文档.md（逐列一致）,SQL Server 只读白名单表（31 张）
+114,拧紧质量(ToolsNet),ACDC.ResultToErrorInformation,ToolsNet白名单表,ACDC,拧紧质量数据,2,否,,docs/ToolsNet_正式环境数据库技术文档.md（逐列一致）,SQL Server 只读白名单表（31 张）
+115,拧紧质量(ToolsNet),ACDC.ResultToJobResult,ToolsNet白名单表,ACDC,拧紧质量数据,2,否,,docs/ToolsNet_正式环境数据库技术文档.md（逐列一致）,SQL Server 只读白名单表（31 张）
+116,拧紧质量(ToolsNet),ACDC.ResultToResultExtraInformation,ToolsNet白名单表,ACDC,拧紧质量数据,2,否,,docs/ToolsNet_正式环境数据库技术文档.md（逐列一致）,SQL Server 只读白名单表（31 张）
+117,拧紧质量(ToolsNet),ACDC.ResultToResultIdentifier,ToolsNet白名单表,ACDC,拧紧质量数据,2,否,,docs/ToolsNet_正式环境数据库技术文档.md（逐列一致）,SQL Server 只读白名单表（31 张）
+118,拧紧质量(ToolsNet),ACDC.ResultToShift,ToolsNet白名单表,ACDC,拧紧质量数据,2,否,,docs/ToolsNet_正式环境数据库技术文档.md（逐列一致）,SQL Server 只读白名单表（31 张）
+119,拧紧质量(ToolsNet),ACDC.ResultToTool,ToolsNet白名单表,ACDC,拧紧质量数据,2,否,,docs/ToolsNet_正式环境数据库技术文档.md（逐列一致）,SQL Server 只读白名单表（31 张）
+120,拧紧质量(ToolsNet),ACDC.Shift,ToolsNet白名单表,ACDC,拧紧质量数据,2,否,,docs/ToolsNet_正式环境数据库技术文档.md（逐列一致）,SQL Server 只读白名单表（31 张）
+121,拧紧质量(ToolsNet),ACDC.ShiftGroup,ToolsNet白名单表,ACDC,拧紧质量数据,2,否,,docs/ToolsNet_正式环境数据库技术文档.md（逐列一致）,SQL Server 只读白名单表（31 张）
+122,拧紧质量(ToolsNet),ACDC.ShiftGroupStructure,ToolsNet白名单表,ACDC,拧紧质量数据,2,否,,docs/ToolsNet_正式环境数据库技术文档.md（逐列一致）,SQL Server 只读白名单表（31 张）
+123,拧紧质量(ToolsNet),ACDC.ShiftToShiftGroup,ToolsNet白名单表,ACDC,拧紧质量数据,2,否,,docs/ToolsNet_正式环境数据库技术文档.md（逐列一致）,SQL Server 只读白名单表（31 张）
+124,拧紧质量(ToolsNet),ACDC.Tool,ToolsNet白名单表,ACDC,拧紧质量数据,2,否,,docs/ToolsNet_正式环境数据库技术文档.md（逐列一致）,SQL Server 只读白名单表（31 张）
+125,拧紧质量(ToolsNet),ACDC.ToolToUnit,ToolsNet白名单表,ACDC,拧紧质量数据,2,否,,docs/ToolsNet_正式环境数据库技术文档.md（逐列一致）,SQL Server 只读白名单表（31 张）
+126,拧紧质量(ToolsNet),ACDC.ToolType,ToolsNet白名单表,ACDC,拧紧质量数据,2,否,,docs/ToolsNet_正式环境数据库技术文档.md（逐列一致）,SQL Server 只读白名单表（31 张）
+127,拧紧质量(ToolsNet),ACDC.Unit,ToolsNet白名单表,ACDC,拧紧质量数据,2,否,,docs/ToolsNet_正式环境数据库技术文档.md（逐列一致）,SQL Server 只读白名单表（31 张）
+128,拧紧质量(ToolsNet),ACDC.UnitToProgram,ToolsNet白名单表,ACDC,拧紧质量数据,2,否,,docs/ToolsNet_正式环境数据库技术文档.md（逐列一致）,SQL Server 只读白名单表（31 张）

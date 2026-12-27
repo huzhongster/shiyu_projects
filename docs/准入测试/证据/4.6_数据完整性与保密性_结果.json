@@ -1,0 +1,385 @@
+{
+  "name": "4.6 数据完整性与保密性",
+  "generated_at": "2026-12-17 14:03:58",
+  "base": "http://127.0.0.1:8012",
+  "meta": {
+    "generated_by": "tools/security/data_security.py",
+    "toolchain": "配置静态审查 + 本机端口探测 + MySQL 变量核查 + 临时账号越权用例 + 存证/护栏函数实测",
+    "not_verified": [
+      "生产网络/外部网关 TLS 终止与证书链（需现场 openssl/网关配置确认）：______",
+      "主机磁盘加密/云盘加密与数据库 TDE（测试环境未启用，生产以基础设施证明为准）：______",
+      "国密算法合规性（当前使用 SHA-256/HMAC-SHA256/PBKDF2，无 SM2/SM3/SM4）",
+      "第三方渗透/等保测评或密码应用安全性评估报告：______"
+    ],
+    "transport_configs": {
+      "config/db_config.json": {
+        "mysql": {
+          "dialect": "",
+          "host": "127.0.0.1",
+          "port": 3306,
+          "url": null,
+          "uri": null,
+          "encrypt": null,
+          "ssl": null,
+          "ssl_mode": null,
+          "sslmode": null
+        },
+        "archive_mysql": {
+          "dialect": "",
+          "host": "127.0.0.1",
+          "port": 3306,
+          "url": null,
+          "uri": null,
+          "encrypt": null,
+          "ssl": null,
+          "ssl_mode": null,
+          "sslmode": null
+        },
+        "etl_mysql": {
+          "dialect": "mysql",
+          "host": "127.0.0.1",
+          "port": 3306,
+          "url": null,
+          "uri": null,
+          "encrypt": null,
+          "ssl": null,
+          "ssl_mode": null,
+          "sslmode": null
+        },
+        "toolsnet": {
+          "dialect": "mssql",
+          "host": "127.0.0.1",
+          "port": 1433,
+          "url": null,
+          "uri": null,
+          "encrypt": "no",
+          "ssl": null,
+          "ssl_mode": null,
+          "sslmode": null
+        },
+        "tdengine": {
+          "dialect": "",
+          "host": null,
+          "port": null,
+          "url": "http://127.0.0.1:6041",
+          "uri": null,
+          "encrypt": null,
+          "ssl": null,
+          "ssl_mode": null,
+          "sslmode": null
+        },
+        "neo4j": {
+          "dialect": "",
+          "host": null,
+          "port": null,
+          "url": null,
+          "uri": "bolt://127.0.0.1:7687",
+          "encrypt": null,
+          "ssl": null,
+          "ssl_mode": null,
+          "sslmode": null
+        }
+      },
+      "config/env/prod/db_config.json": {
+        "mysql": {
+          "dialect": "gaussdb",
+          "host": "10.120.35.2",
+          "port": 8000,
+          "url": null,
+          "uri": null,
+          "encrypt": null,
+          "ssl": null,
+          "ssl_mode": null,
+          "sslmode": null
+        },
+        "archive_mysql": {
+          "dialect": "gaussdb",
+          "host": "10.120.35.2",
+          "port": 8000,
+          "url": null,
+          "uri": null,
+          "encrypt": null,
+          "ssl": null,
+          "ssl_mode": null,
+          "sslmode": null
+        },
+        "etl_mysql": {
+          "dialect": "gaussdb",
+          "host": "10.120.35.2",
+          "port": 8000,
+          "url": null,
+          "uri": null,
+          "encrypt": null,
+          "ssl": null,
+          "ssl_mode": null,
+          "sslmode": null
+        },
+        "toolsnet": {
+          "dialect": "mssql",
+          "host": "172.22.186.240",
+          "port": 1433,
+          "url": null,
+          "uri": null,
+          "encrypt": "no",
+          "ssl": null,
+          "ssl_mode": null,
+          "sslmode": null
+        },
+        "tdengine": {
+          "dialect": "",
+          "host": null,
+          "port": null,
+          "url": "http://10.120.35.182:6041",
+          "uri": null,
+          "encrypt": null,
+          "ssl": null,
+          "ssl_mode": null,
+          "sslmode": null
+        },
+        "neo4j": {
+          "dialect": "",
+          "host": null,
+          "port": null,
+          "url": null,
+          "uri": "bolt://10.120.35.182:7687",
+          "encrypt": null,
+          "ssl": null,
+          "ssl_mode": null,
+          "sslmode": null
+        }
+      },
+      "config/baas_config.json": {
+        "mode": "mock",
+        "base_url": "PROD_CHANGE_ME",
+        "encrypt_flag": 0
+      },
+      "config/env/prod/baas_config.json": {
+        "mode": "live",
+        "base_url": "http://192.168.190.112:4900/luc/api",
+        "encrypt_flag": 0
+      },
+      "config/llm_config.json": {
+        "llm_base_url": "https://api.deepseek.com/v1",
+        "mm_base_url": "https://api.deepseek.com/v1"
+      },
+      "config/env/prod/llm_config.json": {
+        "llm_base_url": "http://192.168.190.182:3000/v1",
+        "mm_base_url": "http://192.168.190.182:3000/v1"
+      }
+    },
+    "live_probes": {
+      "backend_http": {
+        "url": "http://127.0.0.1:8012/health",
+        "status": 200,
+        "error": ""
+      },
+      "backend_https": {
+        "url": "https://127.0.0.1:8012/health",
+        "status": 0,
+        "error": "URLError: <urlopen error [SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:1006)>"
+      },
+      "neo4j_http": {
+        "url": "http://127.0.0.1:7474",
+        "status": 200,
+        "error": ""
+      },
+      "neo4j_https": {
+        "url": "https://127.0.0.1:7474",
+        "status": 0,
+        "error": "URLError: <urlopen error [SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:1006)>"
+      },
+      "tdengine_http": {
+        "url": "http://127.0.0.1:6041/",
+        "status": 404,
+        "error": ""
+      },
+      "tcp_3306": true,
+      "tcp_7687": true,
+      "tcp_7474": true,
+      "tcp_1433": true,
+      "tcp_6041": true,
+      "prod_baas_tcp": {
+        "host": "192.168.190.112",
+        "port": 4900,
+        "tcp_open": false
+      },
+      "prod_llm_tcp": {
+        "host": "192.168.190.182",
+        "port": 3000,
+        "tcp_open": false
+      }
+    },
+    "mysql_ssl": {
+      "have_ssl": "YES",
+      "have_openssl": "YES",
+      "ssl_ca": "ca.pem",
+      "ssl_cert": "server-cert.pem",
+      "ssl_key": "server-key.pem",
+      "default_table_encryption": "OFF",
+      "account_ssl_type": [
+        {
+          "user": "root",
+          "host": "localhost",
+          "ssl_type": ""
+        }
+      ]
+    }
+  },
+  "counts": {
+    "WARN": 4,
+    "PASS": 10,
+    "FAIL": 1
+  },
+  "items": [
+    {
+      "id": "DS-TRANS-NGINX",
+      "title": "传输链路：nginx / 容器对外端口配置核查",
+      "method": "静态审查 docker/nginx.conf、docker/docker-compose.yml",
+      "target": "docker/nginx.conf、docker/docker-compose.yml",
+      "status": "WARN",
+      "detail": "nginx listen=['8080', '[::]:8080']；存在 TLS/ssl 指令=False；proxy_pass=['proxy_pass http://127.0.0.1:__BACKEND_PORT__;', 'proxy_pass http://127.0.0.1:__BACKEND_PORT__;']；compose 端口映射=[]。当前容器对外为纯 HTTP（无 443/证书配置），需确认生产是否由外部网关终止 TLS。",
+      "category": "传输加密",
+      "severity": "HIGH"
+    },
+    {
+      "id": "DS-TRANS-LIVE",
+      "title": "传输链路：本机服务与数据库/外部服务协议实测",
+      "method": "TCP/HTTP/HTTPS 探测 + 配置字段核查（不发送凭据）",
+      "target": "127.0.0.1:8012/7474/6041/3306/7687/1433 + 生产 BaaS/LLM 地址",
+      "status": "WARN",
+      "detail": "探测结果：backend_http=200，backend_https=0（URLError: <urlopen error [SSL: WRONG_VERSION_NUMBER] wrong v），neo4j_http=200，neo4j_https=0，tdengine_http=404，tcp(3306/7687/7474/1433/6041)=[True, True, True, True, True]；MySQL have_ssl=YES、ssl_ca=ca.pem、应用账号 ssl_type=[{'user': 'root', 'host': 'localhost', 'ssl_type': ''}]；明文链路：浏览器↔nginx（纯 HTTP，未见 TLS 配置）；nginx/后端 HTTPS 端口不可用（8012 仅 HTTP）；Neo4j 7474 仅 HTTP 可达，HTTPS 不可达；ToolsNet 配置 encrypt=no；生产 BaaS base_url 为 http://；生产 LLM base_url 为 http://；TDengine REST 配置为 http://。说明：MySQL 服务端具备 SSL 能力，但应用配置未启用/强制 TLS；生产外部网关是否终止 TLS 需现场证书与网关配置确认。",
+      "category": "传输加密",
+      "severity": "HIGH"
+    },
+    {
+      "id": "DS-ALGO",
+      "title": "密码算法审查：口令哈希 / 令牌 / 存证哈希",
+      "method": "代码核查 + 本地函数实测（不落盘明文）",
+      "target": "services/auth.py、services/evidence.py、core/baas_client.py",
+      "status": "PASS",
+      "detail": "口令哈希算法=PBKDF2-HMAC-SHA256，迭代次数=200000，盐长度=16 字节，格式前缀=pbkdf2_sha256；正确口令校验=True、错误口令拒绝=True；会话 Token 为随机串、数据库仅存 SHA-256（见 jac_user_session.token_hash）；存证哈希=SHA-256(canonical_json)，键序无关=True；BaaS 请求签名为 HmacSHA256(devId+ts, secretKey)。auth_config.json 实测值：pbkdf2_iterations=200000、session_ttl_seconds=604800、max_failed_attempts=5、lock_seconds=600。全部为通用 SHA-2/HMAC/PBKDF2 算法，未见国密 SM 系列。",
+      "category": "算法合规",
+      "severity": ""
+    },
+    {
+      "id": "DS-CHECKSUM",
+      "title": "完整性校验：备份文件与字典 sha256 逐个复算",
+      "method": "SHA-256 流式复算并与 .sha256 记录比对",
+      "target": "db_dump/jac_dump_20261209.tar.gz.sha256、dict/*.sha256",
+      "status": "PASS",
+      "detail": "共 6 个校验文件：匹配 6 个、不匹配 0 个、缺失 0 个；db_dump/jac_dump_20261209.tar.gz=True；dict/enum_dictionary.json=True；dict/equipment_dictionary.json=True；dict/graph_dictionary.json=True；dict/point_dictionary.json=True；dict/ts_dictionary.json=True",
+      "category": "完整性",
+      "severity": ""
+    },
+    {
+      "id": "DS-STORAGE",
+      "title": "存储加密：磁盘 / 数据库透明加密 / 四级数据保护核查",
+      "method": "lsblk + /proc/mounts + MySQL 变量 + 代码/表结构核查 + 4.5 分级清单",
+      "target": "主机磁盘、MySQL jac_paint_agent、data/uploads、四级数据项",
+      "status": "WARN",
+      "detail": "磁盘：root 挂载='/dev/nvme0n1p3 / ext4 rw,relatime 0 0'；crypt 挂载点=[]；cryptsetup 已安装=True（未启用磁盘加密）；MySQL default_table_encryption=OFF；四级数据项（4.5 分类分级清单）=[{'数据项': '一次性图形验证码', '来源': 'jac_paint_agent.jac_captcha', '数据分类': '用户认证', '是否个人敏感信息': '否'}, {'数据项': '用户账号', '来源': 'jac_paint_agent.jac_user', '数据分类': '用户认证', '是否个人敏感信息': '是（个人信息）'}, {'数据项': '用户登录会话', '来源': 'jac_paint_agent.jac_user_session', '数据分类': '用户认证', '是否个人敏感信息': '是（个人信息）'}]；验证码 jac_captcha 明文校验={'code_is_4digits_plain': True, 'code_length': 4, 'has_expires_at': True}；用户口令以 PBKDF2 哈希存储、会话令牌仅存 SHA-256（强于明文），但验证码 code 在有效期内明文存储，且主机/数据库未实施磁盘加密或 TDE；附件/上传文件与数据库备份未加密。",
+      "category": "存储加密",
+      "severity": "HIGH"
+    },
+    {
+      "id": "DS-PROD-CONFIG",
+      "title": "保密性：生产配置文件敏感字段与权限核查",
+      "method": "解析 config/env/prod/*.json（仅输出字段路径，不输出值）+ 文件权限检查",
+      "target": "config/env/prod/*.json、.env / .env.prod / .env.test",
+      "status": "WARN",
+      "detail": "生产配置中检测到非占位符明文字段：[{'file': 'config/env/prod/baas_config.json', 'mode': '0o644', 'plaintext_fields': ['baas.secret_key', 'baas.password']}, {'file': 'config/env/prod/db_config.json', 'mode': '0o644', 'plaintext_fields': ['toolsnet.password', 'neo4j.password']}]；环境文件权限：{'.env': '0o600', '.env.prod': '0o600', '.env.test': '0o644'}。docs/环境配置说明.md 约定口令与 Key 只放 .env.prod（600）；当前 config/env/prod/baas_config.json（含 secret_key/password）与 config/env/prod/db_config.json（含 toolsnet/neo4j 口令）为 644 且明文落文件，存在凭据泄露风险。",
+      "category": "配置保密",
+      "severity": "HIGH"
+    },
+    {
+      "id": "DS-AUTH-UNAUTH",
+      "title": "访问控制：未登录访问业务接口",
+      "method": "无 Token 请求 GET 业务接口",
+      "target": "GET /api/v1/conversations、GET /api/v1/attachments",
+      "status": "PASS",
+      "detail": "conversations → HTTP 401，code=40101；attachments → HTTP 401，code=40101；预期均为 401 UNAUTHORIZED。",
+      "category": "访问控制",
+      "severity": ""
+    },
+    {
+      "id": "DS-AUTH-STORAGE",
+      "title": "保密性：口令与会话令牌落库形态",
+      "method": "临时账号注册后直接核查 jac_user / jac_user_session 字段",
+      "target": "jac_user.password_hash、jac_user_session.token_hash",
+      "status": "PASS",
+      "detail": "password_hash 前缀=pbkdf2_sha256；token_hash 长度=64、为 64 位十六进制=True、等于明文 Token=False、等于 SHA-256(Token)=True；会话过期时间存在=True、已吊销=False。",
+      "category": "",
+      "severity": ""
+    },
+    {
+      "id": "DS-AUTH-RBAC",
+      "title": "访问控制：低权限角色访问受控写接口（RBAC）与 X-Role 伪造",
+      "method": "supplier 临时账号 POST /api/v1/fmea；并附加 X-Role: admin 复测",
+      "target": "POST /api/v1/fmea",
+      "status": "PASS",
+      "detail": "supplier 直接调用 → HTTP 403，code=40302；伪造 X-Role: admin → HTTP 403，code=40302；预期均 403 role_denied。",
+      "category": "访问控制",
+      "severity": ""
+    },
+    {
+      "id": "DS-AUTH-LOGOUT",
+      "title": "会话安全：退出登录后令牌立即失效",
+      "method": "POST /api/v1/auth/logout 后用原 Token 访问 /api/v1/auth/me",
+      "target": "POST /api/v1/auth/logout、GET /api/v1/auth/me",
+      "status": "PASS",
+      "detail": "logout → HTTP 200；复用已注销 Token → HTTP 401；预期 401。",
+      "category": "访问控制",
+      "severity": ""
+    },
+    {
+      "id": "DS-AUTH-OWNERSHIP",
+      "title": "访问控制：跨用户访问会话与附件（越权隔离）",
+      "method": "临时账号 A 创建临时会话并上传附件；临时账号 B 读取 A 的资源",
+      "target": "GET /api/v1/conversations/{tid}、GET /api/v1/attachments?thread_id=...、GET /api/v1/attachments/{aid}、/content",
+      "status": "FAIL",
+      "detail": "A 附件上传 HTTP 200、attachmentId 获取=True；B 读取 A 的附件列表 HTTP 200（返回 200=True），详情 HTTP 200（200=True），原文件 HTTP 200（读取到测试内容=True）；B 读取 A 的会话 HTTP 200（200=True）。根因：jac_conversation / jac_attachment 无 user_id/owner 列，会话与附件为全局共享，登录后任一用户可读/改/删他人资源。",
+      "category": "访问控制",
+      "severity": "HIGH"
+    },
+    {
+      "id": "DS-EVIDENCE-TAMPER",
+      "title": "完整性：存证 dataDetails 篡改后复算检测",
+      "method": "调用 services.evidence.canonical_json / sha256_hex / _compare 构造正常与篡改样例",
+      "target": "services/evidence.py（存证台账与链上 dataDetails 复算逻辑）",
+      "status": "PASS",
+      "detail": "原始 dataDetails → verify=ok、detailMatched=True；篡改后 → verify=detail_mismatch、detailMatched=False、recomputed=8e0e6fe1a864a2a1… vs local=b54bc2d628efb986…；篡改被判定为 detail_mismatch。",
+      "category": "完整性",
+      "severity": ""
+    },
+    {
+      "id": "DS-TOOL-GUARD",
+      "title": "访问控制：工具白名单 / SQL 与 Cypher 只读护栏",
+      "method": "直接调用 jac_db._assert_readonly、toolsnet_guard、jac_graph.validate 等",
+      "target": "skills/_shared/jac_db.py、tools/server_tools.py、skills/_shared/jac_graph.py、core/tool_guard.py",
+      "status": "PASS",
+      "detail": "工具清单（14 个）=['mes_sql', 'toolsnet_sql', 'list_points', 'describe_point', 'point_capability', 'ts_query', 'ts_profile', 'render_ts_chart', 'graph_trace', 'graph_overview', 'run_skill', 'attachment_read', 'supplier_t1_profile', 'finalize_report']；jac_db 允许 SELECT=True；jac_db 拦截 DELETE=True；jac_db 拦截多语句 DROP=True；toolsnet_guard 允许白名单表=True；toolsnet_guard 拒绝白名单外 schema/表=True；jac_graph 允许 MATCH/RETURN=True；jac_graph 拒绝 CREATE/MERGE/DELETE=True；Agent 工具集固定（无 shell/任意执行工具）=True；ToolBudgetMiddleware 存在（调用预算/重复熔断）=True；附件路径白名单拒绝穿越路径=True；HTTP /graph/query 不开放写 Cypher=True(HTTP 401)；说明：core/tool_guard.py 实为调用预算/重复熔断中间件（非工具白名单），工具白名单由 Agent 注册的 CUSTOM_TOOLS/TOOL_NAMES 固定。",
+      "category": "访问控制",
+      "severity": ""
+    },
+    {
+      "id": "DS-LOG-MASK",
+      "title": "保密性：日志脱敏规则实测",
+      "method": "调用 core.logging_setup.mask_text 对测试串脱敏",
+      "target": "core/logging_setup.py",
+      "status": "PASS",
+      "detail": "输入含 password/token/MySQL DSN/sk-Key/Bearer；输出=password=*** token=*** mysql://user:***@127.0.0.1:3306/db sk-*** Bearer ***；敏感值均已替换=***=True。",
+      "category": "",
+      "severity": ""
+    },
+    {
+      "id": "DS-POST-CLEANUP",
+      "title": "测试后清理核验：临时账号/会话残留",
+      "method": "统计 jac_user 中 sectest_ 前缀账号",
+      "target": "jac_user / jac_user_session / jac_conversation / jac_attachment",
+      "status": "PASS",
+      "detail": "清查后 sectest_ 前缀账号残留=0；临时会话与附件已按 thread_id/attachment_id 清理。",
+      "category": "测试管理",
+      "severity": ""
+    }
+  ]
+}

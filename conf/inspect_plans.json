@@ -1,0 +1,238 @@
+{
+  "_doc": "巡检计划种子。首次启动（或表为空时）由 services.inspect.init_inspect_tables() 写入 jac_inspect_task；之后 DB 是运行时真源，本文件不再覆盖已有配置。改频率请改 DB（前端 PATCH /inspect/plans/{task_id}）。",
+  "_doc_params": "params 是该任务的扫描阈值，scanner 逐项读取并给出默认值，缺项即用代码默认。",
+  "plans": [
+    {
+      "task_id": "INS-SPC-5M",
+      "kind": "spc",
+      "name": "SPC 判异巡检（Nelson R1-R8）",
+      "cron": "*/5 * * * *",
+      "enabled": 1,
+      "params": {
+        "points": null,
+        "window_points": 100,
+        "baseline_points": 50,
+        "min_points": 8,
+        "levels": {
+          "R1": "红灯",
+          "R2": "红灯",
+          "R3": "判异",
+          "R4": "预警",
+          "R5": "判异",
+          "R6": "判异",
+          "R7": "预警",
+          "R8": "预警"
+        }
+      }
+    },
+    {
+      "task_id": "INS-CPK-1H",
+      "kind": "cpk",
+      "name": "过程能力巡检（Cpk）",
+      "cron": "7 * * * *",
+      "enabled": 1,
+      "params": {
+        "days": 14,
+        "alarm_below": 1.0,
+        "judge_below": 1.33,
+        "warn_below": 1.67,
+        "min_n": 30
+      }
+    },
+    {
+      "task_id": "INS-EQ-10M",
+      "kind": "equipment",
+      "name": "设备健康度巡检",
+      "cron": "*/10 * * * *",
+      "enabled": 1,
+      "params": {
+        "judge_below": 70,
+        "warn_below": 80,
+        "exceeded_level": "红灯"
+      }
+    },
+    {
+      "task_id": "INS-HEALTH-DAILY",
+      "kind": "health_daily_etl",
+      "name": "设备健康度日快照",
+      "cron": "5 * * * *",
+      "enabled": 1,
+      "params": {
+        "target_date": null,
+        "agg": "max",
+        "trend_days": 7,
+        "ready_lag_minutes": 10,
+        "min_samples": 1,
+        "run_state": 1,
+        "nonprod_mask": true,
+        "exceeded_dwell_minutes": 10,
+        "exceedance_gap_minutes": 3,
+        "idle_metrics": [
+          "TMP",
+          "BRG"
+        ],
+        "idle_confidence_max": 0.6,
+        "preserve_ratio": 0.8,
+        "min_coverage": 0.8,
+        "retention_days": 30,
+        "maintain_window": "计划保养",
+        "device_metric_overrides": {
+          "SPMT02/SPMT02-RCP01-VSE01/EAU102FAN061_MA1": "BRG"
+        },
+        "threshold_overrides": {
+          "SPMT02/SPMT02-RCP01-VSE01/EAU102FAN061_MA1": {
+            "BRG": 75
+          }
+        }
+      }
+    },
+    {
+      "task_id": "INS-RW-DAY",
+      "kind": "rectify",
+      "name": "整改工单超期巡检",
+      "cron": "30 7 * * *",
+      "enabled": 1,
+      "params": {
+        "warn_days_ahead": 2
+      }
+    },
+    {
+      "task_id": "INS-SUP-DAY",
+      "kind": "supplier",
+      "name": "供应商风险巡检",
+      "cron": "45 7 * * *",
+      "enabled": 1,
+      "params": {
+        "high_level": "红灯",
+        "mid_level": "预警",
+        "push_high": true
+      }
+    },
+    {
+      "task_id": "INS-SUP-SPC-30M",
+      "kind": "supplier_spc",
+      "name": "供应商 SPC 判异巡检（R1-R8）",
+      "cron": "*/30 * * * *",
+      "enabled": 1,
+      "params": {
+        "levels": {
+          "R1": "红灯",
+          "R2": "红灯",
+          "R3": "判异",
+          "R4": "预警",
+          "R5": "判异",
+          "R6": "判异",
+          "R7": "预警",
+          "R8": "预警"
+        },
+        "window_hours": 0,
+        "only_open": 1,
+        "max_items": 200
+      }
+    },
+    {
+      "task_id": "INS-TS-LIMIT-5M",
+      "kind": "ts_limit",
+      "name": "设备时序越限巡检（温度/电流/转速/振动/不平衡/轴承）",
+      "cron": "*/5 * * * *",
+      "enabled": 1,
+      "params": {
+        "window_minutes": 60,
+        "baseline_hours": 24,
+        "metrics": [
+          "TMP",
+          "CUR",
+          "SPD",
+          "VIB",
+          "UNB",
+          "BRG"
+        ],
+        "run_state": 1,
+        "nonprod_mask": true,
+        "max_series": 1000,
+        "max_findings": 500
+      }
+    },
+    {
+      "task_id": "INS-TS-ANOMALY-15M",
+      "kind": "ts_anomaly",
+      "name": "设备时序异常巡检（抖动/异常抖动/野值/漂移/卡滞）",
+      "cron": "*/15 * * * *",
+      "enabled": 1,
+      "params": {
+        "window_minutes": 60,
+        "baseline_hours": 24,
+        "metrics": [
+          "TMP",
+          "CUR",
+          "SPD",
+          "VIB",
+          "UNB",
+          "BRG"
+        ],
+        "run_state": 1,
+        "nonprod_mask": true,
+        "methods": [
+          "jitter",
+          "ajit",
+          "outlier",
+          "drift",
+          "stuck"
+        ],
+        "max_series": 1000,
+        "max_findings": 200
+      }
+    },
+    {
+      "task_id": "INS-TS-SNAPSHOT-15M",
+      "kind": "ts_snapshot",
+      "name": "设备时序检测快照（15分钟）",
+      "cron": "2,17,32,47 * * * *",
+      "enabled": 1,
+      "params": {
+        "window_minutes": 60,
+        "baseline_hours": 24,
+        "metrics": [
+          "TMP",
+          "CUR",
+          "SPD",
+          "VIB",
+          "UNB",
+          "BRG"
+        ],
+        "methods": [
+          "limit",
+          "jitter",
+          "ajit",
+          "outlier",
+          "drift",
+          "stuck"
+        ],
+        "run_state": 1,
+        "nonprod_mask": true,
+        "max_series": 1000,
+        "max_findings": 200,
+        "include_series": 1,
+        "series_detail": 1
+      }
+    },
+    {
+      "task_id": "INS-TS-SUMMARY-1H",
+      "kind": "ts_summary",
+      "name": "设备时序24h异常汇总快照",
+      "cron": "5 * * * *",
+      "enabled": 1,
+      "params": {
+        "hours": 24,
+        "anchor": "data_end",
+        "methods": [
+          "limit"
+        ],
+        "run_state": 1,
+        "nonprod_mask": true,
+        "top": 20,
+        "max_series": 1000
+      }
+    }
+  ]
+}

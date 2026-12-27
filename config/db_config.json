@@ -1,0 +1,77 @@
+{
+  "_comment": "数据源连接配置（基础层，测试环境取值）。优先级：环境变量 JAC_DB_* / JAC_TDENGINE_* / JAC_NEO4J_* > config/env/{JAC_ENV}/*.json（环境覆盖层）> 本文件 > core/config_manager.py 内置默认值。JAC_ENV 取 test/prod，默认 test；本文件保留为无覆盖文件时的兜底。本文件可入库（不含生产密码）。",
+  "_doc_isolation": "涂装域与旧业务域物理隔离：mysql=jac_paint_mes（涂装业务，24 表），archive_mysql=jac_paint_agent（Agent 归档）；旧库 jac_poc_mes / jac_agent 保留在 legacy_mysql 仅作参考，服务不读写。Neo4j Community 单库，使用 Paint* 标签命名空间隔离。",
+  "_doc_archive": "archive_* 指向 Agent 自身归档库 jac_paint_agent，与 MES 库物理隔离。原因：poc_demo_data/sql/01_mysql_ddl.sql 含 DROP TABLE IF EXISTS，重灌 MES 数据会把同库的会话历史一起清掉。",
+  "mysql": {
+    "host": "127.0.0.1",
+    "port": 3306,
+    "user": "root",
+    "password": "123456",
+    "database": "jac_paint_mes",
+    "charset": "utf8mb4",
+    "connect_timeout": 10,
+    "read_timeout": 60
+  },
+  "archive_mysql": {
+    "host": "127.0.0.1",
+    "port": 3306,
+    "user": "root",
+    "password": "123456",
+    "database": "jac_paint_agent",
+    "charset": "utf8mb4",
+    "connect_timeout": 10,
+    "read_timeout": 60
+  },
+  "etl_mysql": {
+    "_comment": "health_daily_etl 专用写通道（mes_equipment_health 日快照）。与 mysql 只读通道隔离；生产必须换独立 jac_etl 账号。",
+    "dialect": "mysql",
+    "host": "127.0.0.1",
+    "port": 3306,
+    "user": "jac_etl",
+    "password": "CHANGE_ME",
+    "database": "jac_paint_mes",
+    "schema": "",
+    "charset": "utf8mb4",
+    "connect_timeout": 10,
+    "read_timeout": 60
+  },
+  "legacy_mysql": {
+    "_comment": "旧业务域库，只读保留用于对照/回滚；服务层不连接。",
+    "host": "127.0.0.1",
+    "port": 3306,
+    "user": "root",
+    "password": "123456",
+    "database": "jac_poc_mes",
+    "charset": "utf8mb4",
+    "connect_timeout": 10,
+    "read_timeout": 60
+  },
+  "toolsnet": {
+    "_comment": "ToolsNet（Atlas Copco 拧紧机）SQL Server 只读通道，仅拧紧质量分析使用。与 mysql/archive_mysql 完全独立（pyodbc + ODBC Driver 18），core/db_driver.py 不认识该方言。口令走 JAC_TOOLSNET_PASSWORD（.env.test / .env.prod 注入），不要在本文件写真实口令。",
+    "dialect": "mssql",
+    "host": "127.0.0.1",
+    "port": 1433,
+    "user": "sa",
+    "password": "",
+    "database": "AtlasCopco_ToolsNet_Database",
+    "schema": "ACDC",
+    "driver": "ODBC Driver 18 for SQL Server",
+    "encrypt": "no"
+  },
+  "tdengine": {
+    "url": "http://127.0.0.1:6041",
+    "user": "root",
+    "password": "taosdata",
+    "token": "",
+    "database": "paint_ts",
+    "timeout_ms": 30000
+  },
+  "_doc_tdengine": "本项目**唯一**的时序数据库。TDengine 3.4 REST 接口（6041 端口 /rest/sql），不装官方客户端也能跑，依赖 httpx。库/表设计见 poc_demo_data/docs/tdengine_design.md；服务层入口 services/ts_tdengine.py（source=equip）。token 非空时使用 Authorization: Taosd <token>，否则走 user/password Basic 认证。",
+  "neo4j": {
+    "uri": "bolt://127.0.0.1:7687",
+    "user": "neo4j",
+    "password": "poc123456",
+    "database": "neo4j",
+    "max_connection_pool_size": 32
+  }
+}

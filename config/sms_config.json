@@ -1,0 +1,18 @@
+{
+  "enabled": false,
+  "provider": "aliyun",
+  "endpoint": "dysmsapi.aliyuncs.com",
+  "access_key_id": "",
+  "access_key_secret": "",
+  "sign_name": "",
+  "template_code": "",
+  "template_param_key": "code",
+  "templates": {
+    "otp": {"template_code": "", "param_key": "code"},
+    "temp_password": {"template_code": "", "param_key": "password", "hours_key": "hours"}
+  },
+  "use_credential_client": false,
+  "timeout_seconds": 10,
+  "mock_when_unconfigured": true,
+  "description": "阿里云短信服务配置（系统级）。enabled 是短信服务总开关：告警短信需同时打开本开关与 config/notify_config.json 的 channels.sms.enabled；账号类短信（验证码/临时密码）只看本开关，且永不降级为 Mock。模板分两类：templates.otp 用于注册/找回密码验证码，templates.temp_password 用于管理员重置的临时密码；顶层 template_code/template_param_key 仅作为 templates.otp 的回退（环境变量 JAC_ALIBABA_TEMPLATE_CODE / JAC_ALIBABA_TEMPLATE_PARAM_KEY 同理）。真实凭据不要写进本文件：用环境变量 JAC_ALIBABA_ACCESS_KEY_ID / JAC_ALIBABA_ACCESS_KEY_SECRET 或 config/env/{env}/sms_config.json 注入。use_credential_client=true 时走 CredentialClient 无AK方式（需 ECS RAM 角色或凭据文件/环境变量）；false 时用 access_key_id / access_key_secret 直连。告警短信凭据缺失且 mock_when_unconfigured=true 时降级为 Mock（只写日志不真发）。"
+}

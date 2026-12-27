@@ -1,0 +1,27 @@
+{
+  "_comment": "视觉检测模块配置。环境变量优先：VISION_API_URL / VISION_API_THRESHOLD / VISION_API_TIMEOUT_S / VISION_API_VERIFY_TLS / VISION_APP_CODE / VISION_AUTH_TOKEN / VISION_FONT_PATH",
+  "api_url": "http://192.168.186.13:31003/82056bf6-415e-47b5-80ca-7a27fa7c0b60/",
+  "threshold": 0.5,
+  "timeout_s": 120,
+  "connect_timeout_s": 5,
+  "verify_tls": true,
+  "headers": {},
+  "ok_keywords": ["OK", "PASS", "NORMAL", "GOOD"],
+  "ng_keywords": ["NG", "DEFECT", "FAIL", "ABNORMAL", "BAD"],
+  "draw": {
+    "font_path": "",
+    "font_size": 18,
+    "line_width": 9,
+    "ok_color": [0, 255, 0],
+    "ng_color": [255, 0, 0],
+    "thumb_max_side": 320
+  },
+  "limits": {
+    "max_detect_files": 50,
+    "max_sample_files": 200,
+    "max_image_mb": 10,
+    "max_annotation_mb": 2,
+    "allowed_image_exts": ["jpg", "jpeg", "png", "bmp", "webp"],
+    "allowed_annotation_exts": ["xml", "json"]
+  }
+}

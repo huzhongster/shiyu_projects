@@ -1,0 +1,42 @@
+{
+  "_comment": [
+    "区块链存证（BaaS 2.3.8 / 中科晶格）配置。基础层只放结构与占位符（mock 兜底），",
+    "真实凭据写在 .env.test / .env.prod 的 JAC_BAAS_* 以及 config/env/prod/baas_config.json（shell 环境变量优先）。",
+    "BASE_URL 要带 /luc/api；mode=mock 时不发起任何外部请求。",
+    "凭据与联调状态见 docs/区块链存证对接待办.md。"
+  ],
+  "baas": {
+    "enabled": true,
+    "mode": "mock",
+    "base_url": "PROD_CHANGE_ME",
+    "node_id": "ZLTC4:4",
+    "chain_id": null,
+    "dev_id": "PROD_CHANGE_ME",
+    "secret_key": "PROD_CHANGE_ME",
+    "uri": "PROD_CHANGE_ME",
+    "password": "PROD_CHANGE_ME",
+    "business_addr": "PROD_CHANGE_ME",
+    "encrypt_flag": 0,
+    "timeout_ms": 15000,
+    "batch_size": 30,
+    "max_retries": 2,
+    "verify_batch_size": 200,
+    "_字段说明": {
+      "mode": "mock 本地模拟链 / live 真实网关",
+      "chain_id": "留空则从 node_id 的 ZLTC<chainId>:<node> 解析",
+      "encrypt_flag": "本期固定 0（明文摘要上链），其它值直接报错",
+      "batch_size": "batchUpChain 分片大小，20-50",
+      "verify_batch_size": "traceInfoList 分片大小，<=1000"
+    }
+  },
+  "evidence": {
+    "enabled": true,
+    "auto_compensate": null,
+    "compensate_limit": 20,
+    "max_attempts": 3,
+    "compensate_window_days": 7,
+    "_字段说明": {
+      "auto_compensate": "null = 按环境推断（prod 开 / test 与 pytest 关）"
+    }
+  }
+}

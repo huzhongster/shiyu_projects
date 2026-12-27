@@ -1,0 +1,9 @@
+{
+  "_meta": {
+    "kind": "nonprod_golden_set",
+    "version": 1,
+    "description": "PF-01 离线回放人工标注集：windows[] 中每项为 {date, equipment, expected: non_production|true_fault}；上线 enforce 前由业务补齐历史 1-3 个月样本。",
+    "reviewed": false
+  },
+  "windows": []
+}

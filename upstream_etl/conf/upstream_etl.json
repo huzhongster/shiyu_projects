@@ -1,0 +1,111 @@
+{
+  "_meta": {
+    "name": "upstream_etl",
+    "description": "上下游系统 8 接口例行采集配置（每 20 分钟由外部 cron/systemd 触发）",
+    "source_doc": "docs/数转项目_上下游系统场景接口文档.md",
+    "version": "1.0.0"
+  },
+  "schema": "jac_paint_agent",
+  "http": {
+    "timeout_seconds": 30,
+    "max_retries": 3,
+    "backoff_base": 0.5,
+    "backoff_max": 5.0
+  },
+  "sync": {
+    "overlap_minutes": 5,
+    "initial_backfill_days": 1,
+    "insert_chunk_size": 200,
+    "max_error_len": 900
+  },
+  "apis": [
+    {
+      "key": "srm_process_param",
+      "name": "SRM供应商过程参数",
+      "path": "/jac_ipaas/dehoop_out/DT_SRM_ProcessParam_to_CMQCS",
+      "table": "ods_srm_process_param",
+      "body_style": "pageSize",
+      "resp_style": "rows",
+      "time_format": "datetime",
+      "page_size": 100,
+      "token_env": "JAC_UPSTREAM_TOKEN_GROUP_A"
+    },
+    {
+      "key": "srm_process_param_detail",
+      "name": "SRM供应商过程参数明细",
+      "path": "/jac_ipaas/dehoop_out/DT_SRM_ProcessParamDetail_to_CMQCS",
+      "table": "ods_srm_process_param_detail",
+      "body_style": "pageSize",
+      "resp_style": "rows",
+      "time_format": "datetime",
+      "page_size": 100,
+      "token_env": "JAC_UPSTREAM_TOKEN_GROUP_A"
+    },
+    {
+      "key": "srm_quality_issue",
+      "name": "SRM质量改进问题数据",
+      "path": "/jac_ipaas/dehoop_out/DT_SRM_QualityIssue_to_CMQCS",
+      "table": "ods_srm_quality_issue",
+      "body_style": "pageSize",
+      "resp_style": "rows",
+      "time_format": "datetime",
+      "page_size": 100,
+      "token_env": "JAC_UPSTREAM_TOKEN_GROUP_A"
+    },
+    {
+      "key": "qms_incoming_record",
+      "name": "QMS来料检验记录数据",
+      "path": "/jac_ipaas/dehoop_out/DT_QMS_IncomingRecord_to_CMQCS",
+      "table": "ods_qms_incoming_record",
+      "body_style": "pageSize",
+      "resp_style": "rows",
+      "time_format": "datetime",
+      "page_size": 100,
+      "token_env": "JAC_UPSTREAM_TOKEN_GROUP_A"
+    },
+    {
+      "key": "qms_incoming_badness",
+      "name": "QMS来料检验不良记录数据",
+      "path": "/jac_ipaas/dehoop_out/dt_qms_incoming_badness_to_cmqcs",
+      "table": "ods_qms_incoming_badness",
+      "body_style": "page_size",
+      "resp_style": "list",
+      "time_format": "date",
+      "page_size": 100,
+      "token_env": "JAC_UPSTREAM_TOKEN_GROUP_B"
+    },
+    {
+      "key": "qms_allquestlist",
+      "name": "QMS问题单台账数据",
+      "path": "/jac_ipaas/dehoop_out/dt_qms_allquestlist_to_cmqcs",
+      "table": "ods_qms_allquestlist",
+      "body_style": "page_size",
+      "resp_style": "list",
+      "time_format": "date",
+      "page_size": 100,
+      "token_env": "JAC_UPSTREAM_TOKEN_GROUP_B"
+    },
+    {
+      "key": "qms_reject_disposition",
+      "name": "QMS不合格品处置数据",
+      "path": "/jac_ipaas/dehoop_out/dt_qms_reject_disposition_to_cmqcs",
+      "table": "ods_qms_reject_disposition",
+      "body_style": "page_size",
+      "resp_style": "list",
+      "time_format": "date",
+      "page_size": 100,
+      "token_env": "JAC_UPSTREAM_TOKEN_GROUP_B"
+    },
+    {
+      "key": "qms_incoming_inspection",
+      "name": "QMS来料检验数据",
+      "path": "/jac_ipaas/dehoop_out/dt_qms_incoming_inspection_to_cmqcs",
+      "table": "ods_qms_incoming_inspection",
+      "body_style": "page_size",
+      "resp_style": "list",
+      "time_format": "date",
+      "page_size": 100,
+      "token_env": "JAC_UPSTREAM_TOKEN_GROUP_B"
+    }
+  ]
+}

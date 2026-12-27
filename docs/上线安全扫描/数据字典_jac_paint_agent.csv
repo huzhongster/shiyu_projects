@@ -1,0 +1,1145 @@
+﻿数据库名,Schema名,表名,表注释,字段名,字段注释,字段类型,是否可空,主键/索引,字段序号
+jac_paint_agent,jac_paint_mes,mes_defect_event,涂装缺陷事件（模拟）,event_id,缺陷事件号,varchar(32),NO,PRI,1
+jac_paint_agent,jac_paint_mes,mes_defect_event,涂装缺陷事件（模拟）,vin,VIN,varchar(32),YES,MUL,2
+jac_paint_agent,jac_paint_mes,mes_defect_event,涂装缺陷事件（模拟）,station_code,工位,varchar(32),YES,,3
+jac_paint_agent,jac_paint_mes,mes_defect_event,涂装缺陷事件（模拟）,defect_part,缺陷部位（工序/零件）,varchar(64),YES,,4
+jac_paint_agent,jac_paint_mes,mes_defect_event,涂装缺陷事件（模拟）,defect_particle,缺陷粒子/参数,varchar(64),YES,,5
+jac_paint_agent,jac_paint_mes,mes_defect_event,涂装缺陷事件（模拟）,defect_code,缺陷码：D-PRT/D-ORO/D-SAG/D-COL/D-CRA/D-PIN/D-BLM/D-ADH/D-GLS/D-SEAL,varchar(16),YES,MUL,6
+jac_paint_agent,jac_paint_mes,mes_defect_event,涂装缺陷事件（模拟）,defect_desc,缺陷描述,varchar(255),YES,,7
+jac_paint_agent,jac_paint_mes,mes_defect_event,涂装缺陷事件（模拟）,detect_method,检出方式,varchar(32),YES,,8
+jac_paint_agent,jac_paint_mes,mes_defect_event,涂装缺陷事件（模拟）,severity,严重度,varchar(8),YES,,9
+jac_paint_agent,jac_paint_mes,mes_defect_event,涂装缺陷事件（模拟）,detect_time,检出时间,datetime,YES,MUL,10
+jac_paint_agent,jac_paint_mes,mes_defect_event,涂装缺陷事件（模拟）,disposition,处置,varchar(32),YES,,11
+jac_paint_agent,jac_paint_mes,mes_defect_event,涂装缺陷事件（模拟）,rework_order,返修单号,varchar(32),YES,,12
+jac_paint_agent,jac_paint_mes,mes_defect_event,涂装缺陷事件（模拟）,status,状态,varchar(16),YES,,13
+jac_paint_agent,jac_paint_mes,mes_equipment,涂装设备台账（模拟）,equipment_id,设备唯一键：区域/系统/设备（手册2.6）,varchar(160),NO,PRI,1
+jac_paint_agent,jac_paint_mes,mes_equipment,涂装设备台账（模拟）,device_code,设备码（可跨区域复用，不能单独作主键）,varchar(64),NO,MUL,2
+jac_paint_agent,jac_paint_mes,mes_equipment,涂装设备台账（模拟）,device_name,设备名称,varchar(128),YES,,3
+jac_paint_agent,jac_paint_mes,mes_equipment,涂装设备台账（模拟）,area_code,区域代码，如 SPMT02,varchar(24),YES,MUL,4
+jac_paint_agent,jac_paint_mes,mes_equipment,涂装设备台账（模拟）,area_name,区域名称,varchar(64),YES,,5
+jac_paint_agent,jac_paint_mes,mes_equipment,涂装设备台账（模拟）,system_code,系统代码,varchar(64),YES,MUL,6
+jac_paint_agent,jac_paint_mes,mes_equipment,涂装设备台账（模拟）,system_kind,系统类型：SUPPLY/EXHAUST/OVEN/PRETREAT/TREAT/PAINT/PROCESS,varchar(16),YES,,7
+jac_paint_agent,jac_paint_mes,mes_equipment,涂装设备台账（模拟）,device_class,设备类型：ASU/EAU/ARU/EA/EW/OE/PE/M12/M16/BWD/STATION,varchar(16),YES,MUL,8
+jac_paint_agent,jac_paint_mes,mes_equipment,涂装设备台账（模拟）,resource_type,资源类型：设备/工位,varchar(16),YES,,9
+jac_paint_agent,jac_paint_mes,mes_equipment,涂装设备台账（模拟）,line_name,产线,varchar(32),YES,,10
+jac_paint_agent,jac_paint_mes,mes_equipment,涂装设备台账（模拟）,model,型号,varchar(64),YES,,11
+jac_paint_agent,jac_paint_mes,mes_equipment,涂装设备台账（模拟）,measure_range,量程,varchar(64),YES,,12
+jac_paint_agent,jac_paint_mes,mes_equipment,涂装设备台账（模拟）,commission_date,投用日期,date,YES,,13
+jac_paint_agent,jac_paint_mes,mes_equipment,涂装设备台账（模拟）,calib_cycle_days,标定周期（天）,int,YES,,14
+jac_paint_agent,jac_paint_mes,mes_equipment,涂装设备台账（模拟）,last_calib_date,最近标定日期,date,YES,,15
+jac_paint_agent,jac_paint_mes,mes_equipment,涂装设备台账（模拟）,status,状态,varchar(16),YES,,16
+jac_paint_agent,jac_paint_mes,mes_equipment_health,涂装设备健康度每日快照（模拟）,id,,bigint,NO,PRI,1
+jac_paint_agent,jac_paint_mes,mes_equipment_health,涂装设备健康度每日快照（模拟）,equipment_id,设备唯一键,varchar(160),NO,MUL,2
+jac_paint_agent,jac_paint_mes,mes_equipment_health,涂装设备健康度每日快照（模拟）,health_score,健康度评分,"decimal(5,1)",YES,,3
+jac_paint_agent,jac_paint_mes,mes_equipment_health,涂装设备健康度每日快照（模拟）,degrade_metric,退化指标，如 轴承温度 ℃/振动 mm/s,varchar(32),YES,,4
+jac_paint_agent,jac_paint_mes,mes_equipment_health,涂装设备健康度每日快照（模拟）,current_value,当前值,"decimal(12,4)",YES,,5
+jac_paint_agent,jac_paint_mes,mes_equipment_health,涂装设备健康度每日快照（模拟）,threshold_value,阈值,"decimal(12,4)",YES,,6
+jac_paint_agent,jac_paint_mes,mes_equipment_health,涂装设备健康度每日快照（模拟）,failure_window,故障窗口,varchar(64),YES,,7
+jac_paint_agent,jac_paint_mes,mes_equipment_health,涂装设备健康度每日快照（模拟）,maintain_window,维护窗口,varchar(64),YES,,8
+jac_paint_agent,jac_paint_mes,mes_equipment_health,涂装设备健康度每日快照（模拟）,root_cause_cat,根因分类：设备磨损/叶轮积漆/过滤器堵塞/润滑不良/电气故障/计划保养,varchar(32),YES,,9
+jac_paint_agent,jac_paint_mes,mes_equipment_health,涂装设备健康度每日快照（模拟）,confidence,置信度,"decimal(4,2)",YES,,10
+jac_paint_agent,jac_paint_mes,mes_equipment_health,涂装设备健康度每日快照（模拟）,snapshot_date,快照日期,date,YES,,11
+jac_paint_agent,jac_paint_mes,mes_equipment_health,涂装设备健康度每日快照（模拟）,score_legacy,health-v1 之前的旧分（审计用）,"decimal(5,1)",YES,,12
+jac_paint_agent,jac_paint_mes,mes_equipment_health,涂装设备健康度每日快照（模拟）,score_margin,阈值余量分（0-100，权重0.60）,"decimal(5,1)",YES,,13
+jac_paint_agent,jac_paint_mes,mes_equipment_health,涂装设备健康度每日快照（模拟）,score_trend,趋势分（0-100，权重0.25）,"decimal(5,1)",YES,,14
+jac_paint_agent,jac_paint_mes,mes_equipment_health,涂装设备健康度每日快照（模拟）,score_version,评分模型版本，如 health-v1,varchar(16),YES,,15
+jac_paint_agent,jac_paint_mes,mes_equipment_health,涂装设备健康度每日快照（模拟）,score_window,故障窗口分（0-100，权重0.15）,"decimal(5,1)",YES,,16
+jac_paint_agent,jac_paint_mes,mes_fmea_failure_mode,涂装 FMEA 失效模式（模拟）,fm_id,FMEA 编号,varchar(16),NO,PRI,1
+jac_paint_agent,jac_paint_mes,mes_fmea_failure_mode,涂装 FMEA 失效模式（模拟）,process_name,工序名称,varchar(64),YES,,2
+jac_paint_agent,jac_paint_mes,mes_fmea_failure_mode,涂装 FMEA 失效模式（模拟）,equipment_id,关联设备,varchar(160),YES,MUL,3
+jac_paint_agent,jac_paint_mes,mes_fmea_failure_mode,涂装 FMEA 失效模式（模拟）,failure_mode,失效模式,varchar(128),YES,,4
+jac_paint_agent,jac_paint_mes,mes_fmea_failure_mode,涂装 FMEA 失效模式（模拟）,failure_cause,失效原因,varchar(255),YES,,5
+jac_paint_agent,jac_paint_mes,mes_fmea_failure_mode,涂装 FMEA 失效模式（模拟）,dim_category,维度：参数层/硬件层/工况层/运维层,varchar(16),YES,MUL,6
+jac_paint_agent,jac_paint_mes,mes_fmea_failure_mode,涂装 FMEA 失效模式（模拟）,effect,影响,varchar(255),YES,,7
+jac_paint_agent,jac_paint_mes,mes_fmea_failure_mode,涂装 FMEA 失效模式（模拟）,severity_s,严重度 S,int,YES,,8
+jac_paint_agent,jac_paint_mes,mes_fmea_failure_mode,涂装 FMEA 失效模式（模拟）,occurrence_o,发生度 O,int,YES,,9
+jac_paint_agent,jac_paint_mes,mes_fmea_failure_mode,涂装 FMEA 失效模式（模拟）,detection_d,探测度 D,int,YES,,10
+jac_paint_agent,jac_paint_mes,mes_fmea_failure_mode,涂装 FMEA 失效模式（模拟）,rpn,RPN,int,YES,,11
+jac_paint_agent,jac_paint_mes,mes_fmea_failure_mode,涂装 FMEA 失效模式（模拟）,detect_method,探测方法,varchar(128),YES,,12
+jac_paint_agent,jac_paint_mes,mes_fmea_failure_mode,涂装 FMEA 失效模式（模拟）,control_measure,控制措施,varchar(255),YES,,13
+jac_paint_agent,jac_paint_mes,mes_fmea_failure_mode,涂装 FMEA 失效模式（模拟）,history_freq,历史频次,int,YES,,14
+jac_paint_agent,jac_paint_mes,mes_iqc_inspection,涂装物料来料检验（模拟）,inspect_no,检验单号,varchar(32),NO,PRI,1
+jac_paint_agent,jac_paint_mes,mes_iqc_inspection,涂装物料来料检验（模拟）,supplier_code,供应商编码,varchar(32),YES,MUL,2
+jac_paint_agent,jac_paint_mes,mes_iqc_inspection,涂装物料来料检验（模拟）,material_no,物料号,varchar(32),YES,MUL,3
+jac_paint_agent,jac_paint_mes,mes_iqc_inspection,涂装物料来料检验（模拟）,material_name,物料名称,varchar(128),YES,,4
+jac_paint_agent,jac_paint_mes,mes_iqc_inspection,涂装物料来料检验（模拟）,batch_no,批次号,varchar(32),YES,MUL,5
+jac_paint_agent,jac_paint_mes,mes_iqc_inspection,涂装物料来料检验（模拟）,supplier_name,供应商名称,varchar(128),YES,,6
+jac_paint_agent,jac_paint_mes,mes_iqc_inspection,涂装物料来料检验（模拟）,inspect_item,检验项目,varchar(64),YES,,7
+jac_paint_agent,jac_paint_mes,mes_iqc_inspection,涂装物料来料检验（模拟）,inspect_type,检验类型：来料/加严,varchar(16),YES,,8
+jac_paint_agent,jac_paint_mes,mes_iqc_inspection,涂装物料来料检验（模拟）,lot_size,批量,int,YES,,9
+jac_paint_agent,jac_paint_mes,mes_iqc_inspection,涂装物料来料检验（模拟）,sample_size,抽样数,int,YES,,10
+jac_paint_agent,jac_paint_mes,mes_iqc_inspection,涂装物料来料检验（模拟）,defect_qty,不良数,int,YES,,11
+jac_paint_agent,jac_paint_mes,mes_iqc_inspection,涂装物料来料检验（模拟）,defect_level,缺陷等级,varchar(8),YES,,12
+jac_paint_agent,jac_paint_mes,mes_iqc_inspection,涂装物料来料检验（模拟）,aql,AQL,varchar(32),YES,,13
+jac_paint_agent,jac_paint_mes,mes_iqc_inspection,涂装物料来料检验（模拟）,standard_val,标准值,varchar(64),YES,,14
+jac_paint_agent,jac_paint_mes,mes_iqc_inspection,涂装物料来料检验（模拟）,lower_limit,下限,"decimal(12,4)",YES,,15
+jac_paint_agent,jac_paint_mes,mes_iqc_inspection,涂装物料来料检验（模拟）,upper_limit,上限,"decimal(12,4)",YES,,16
+jac_paint_agent,jac_paint_mes,mes_iqc_inspection,涂装物料来料检验（模拟）,actual_val,实测值,varchar(64),YES,,17
+jac_paint_agent,jac_paint_mes,mes_iqc_inspection,涂装物料来料检验（模拟）,judge_result,判定：合格/不合格,varchar(8),YES,,18
+jac_paint_agent,jac_paint_mes,mes_iqc_inspection,涂装物料来料检验（模拟）,disposition,处置：接收/退货/让步接收,varchar(16),YES,,19
+jac_paint_agent,jac_paint_mes,mes_iqc_inspection,涂装物料来料检验（模拟）,repeat_flag,是否重复不合格,tinyint,YES,,20
+jac_paint_agent,jac_paint_mes,mes_iqc_inspection,涂装物料来料检验（模拟）,inspector,检验员,varchar(32),YES,,21
+jac_paint_agent,jac_paint_mes,mes_iqc_inspection,涂装物料来料检验（模拟）,inspect_date,检验日期,date,YES,,22
+jac_paint_agent,jac_paint_mes,mes_material_bom,涂装物料BOM与多级供货关系（模拟）,id,自增主键,bigint,NO,PRI,1
+jac_paint_agent,jac_paint_mes,mes_material_bom,涂装物料BOM与多级供货关系（模拟）,material_no,物料号，如 BOM-MQ-001,varchar(32),NO,UNI,2
+jac_paint_agent,jac_paint_mes,mes_material_bom,涂装物料BOM与多级供货关系（模拟）,material_name,物料名称,varchar(128),NO,,3
+jac_paint_agent,jac_paint_mes,mes_material_bom,涂装物料BOM与多级供货关系（模拟）,level_code,层级：T1/T2/T3,varchar(8),NO,,4
+jac_paint_agent,jac_paint_mes,mes_material_bom,涂装物料BOM与多级供货关系（模拟）,parent_no,上级物料号（根节点为 NULL）,varchar(32),YES,MUL,5
+jac_paint_agent,jac_paint_mes,mes_material_bom,涂装物料BOM与多级供货关系（模拟）,supplier_code,供应商编码,varchar(32),YES,MUL,6
+jac_paint_agent,jac_paint_mes,mes_material_bom,涂装物料BOM与多级供货关系（模拟）,supplier_name,供应商名称,varchar(128),YES,,7
+jac_paint_agent,jac_paint_mes,mes_material_bom,涂装物料BOM与多级供货关系（模拟）,usage_per_car,单车用量,"decimal(10,4)",YES,,8
+jac_paint_agent,jac_paint_mes,mes_material_bom,涂装物料BOM与多级供货关系（模拟）,version,BOM 版本,varchar(16),YES,,9
+jac_paint_agent,jac_paint_mes,mes_material_bom,涂装物料BOM与多级供货关系（模拟）,effective_date,生效日期,date,YES,,10
+jac_paint_agent,jac_paint_mes,mes_paint_curve_feature,涂装曲线特征（炉温/膜厚/黏度，模拟）,curve_id,曲线号,varchar(48),NO,PRI,1
+jac_paint_agent,jac_paint_mes,mes_paint_curve_feature,涂装曲线特征（炉温/膜厚/黏度，模拟）,record_id,参数记录号,varchar(32),NO,MUL,2
+jac_paint_agent,jac_paint_mes,mes_paint_curve_feature,涂装曲线特征（炉温/膜厚/黏度，模拟）,curve_type,曲线类型：OVEN_PMT/FILM_THICKNESS/VISCOSITY/PROCESS,varchar(24),YES,MUL,3
+jac_paint_agent,jac_paint_mes,mes_paint_curve_feature,涂装曲线特征（炉温/膜厚/黏度，模拟）,pmt_peak_c,PMT 峰值 ℃,"decimal(10,3)",YES,,4
+jac_paint_agent,jac_paint_mes,mes_paint_curve_feature,涂装曲线特征（炉温/膜厚/黏度，模拟）,pmt_soak_min,保温时间 min,"decimal(10,3)",YES,,5
+jac_paint_agent,jac_paint_mes,mes_paint_curve_feature,涂装曲线特征（炉温/膜厚/黏度，模拟）,heating_rate,升温速率 ℃/min,"decimal(10,3)",YES,,6
+jac_paint_agent,jac_paint_mes,mes_paint_curve_feature,涂装曲线特征（炉温/膜厚/黏度，模拟）,uniformity_c,炉温均匀性 ±℃,"decimal(10,3)",YES,,7
+jac_paint_agent,jac_paint_mes,mes_paint_curve_feature,涂装曲线特征（炉温/膜厚/黏度，模拟）,film_mean,膜厚均值 μm,"decimal(10,3)",YES,,8
+jac_paint_agent,jac_paint_mes,mes_paint_curve_feature,涂装曲线特征（炉温/膜厚/黏度，模拟）,film_range,膜厚极差 μm,"decimal(10,3)",YES,,9
+jac_paint_agent,jac_paint_mes,mes_paint_curve_feature,涂装曲线特征（炉温/膜厚/黏度，模拟）,duration_ms,曲线时长 ms,bigint,YES,,10
+jac_paint_agent,jac_paint_mes,mes_paint_curve_feature,涂装曲线特征（炉温/膜厚/黏度，模拟）,scatter_6sigma,6σ 散布,"decimal(10,3)",YES,,11
+jac_paint_agent,jac_paint_mes,mes_paint_curve_feature,涂装曲线特征（炉温/膜厚/黏度，模拟）,judge_result,判定结果,varchar(32),YES,,12
+jac_paint_agent,jac_paint_mes,mes_paint_param_result,涂装工艺参数测量结果（模拟，230048 行）,record_id,记录号,varchar(32),NO,PRI,1
+jac_paint_agent,jac_paint_mes,mes_paint_param_result,涂装工艺参数测量结果（模拟，230048 行）,vin,VIN,varchar(32),NO,MUL,2
+jac_paint_agent,jac_paint_mes,mes_paint_param_result,涂装工艺参数测量结果（模拟，230048 行）,order_no,工单号,varchar(32),YES,,3
+jac_paint_agent,jac_paint_mes,mes_paint_param_result,涂装工艺参数测量结果（模拟，230048 行）,process_code,工序代码,varchar(8),NO,MUL,4
+jac_paint_agent,jac_paint_mes,mes_paint_param_result,涂装工艺参数测量结果（模拟，230048 行）,process_name,工序名称,varchar(32),YES,,5
+jac_paint_agent,jac_paint_mes,mes_paint_param_result,涂装工艺参数测量结果（模拟，230048 行）,station_code,工位代码,varchar(32),YES,,6
+jac_paint_agent,jac_paint_mes,mes_paint_param_result,涂装工艺参数测量结果（模拟，230048 行）,point_id,参数点号,varchar(16),NO,MUL,7
+jac_paint_agent,jac_paint_mes,mes_paint_param_result,涂装工艺参数测量结果（模拟，230048 行）,param_name,参数名称,varchar(64),YES,,8
+jac_paint_agent,jac_paint_mes,mes_paint_param_result,涂装工艺参数测量结果（模拟，230048 行）,equipment_id,责任设备/工位,varchar(160),YES,,9
+jac_paint_agent,jac_paint_mes,mes_paint_param_result,涂装工艺参数测量结果（模拟，230048 行）,ts,测量时间,datetime,NO,MUL,10
+jac_paint_agent,jac_paint_mes,mes_paint_param_result,涂装工艺参数测量结果（模拟，230048 行）,measure_value,实测值,"decimal(12,4)",YES,,11
+jac_paint_agent,jac_paint_mes,mes_paint_param_result,涂装工艺参数测量结果（模拟，230048 行）,target_value,目标值,"decimal(12,4)",YES,,12
+jac_paint_agent,jac_paint_mes,mes_paint_param_result,涂装工艺参数测量结果（模拟，230048 行）,lower_limit,下限 LSL,"decimal(12,4)",YES,,13
+jac_paint_agent,jac_paint_mes,mes_paint_param_result,涂装工艺参数测量结果（模拟，230048 行）,upper_limit,上限 USL,"decimal(12,4)",YES,,14
+jac_paint_agent,jac_paint_mes,mes_paint_param_result,涂装工艺参数测量结果（模拟，230048 行）,unit,单位,varchar(16),YES,,15
+jac_paint_agent,jac_paint_mes,mes_paint_param_result,涂装工艺参数测量结果（模拟，230048 行）,status_code,判定 OK/NOK,varchar(8),NO,MUL,16
+jac_paint_agent,jac_paint_mes,mes_paint_param_result,涂装工艺参数测量结果（模拟，230048 行）,error_code,异常码 E-LOW/E-HIGH/E-DEV/E-MISS,varchar(16),YES,,17
+jac_paint_agent,jac_paint_mes,mes_paint_param_result,涂装工艺参数测量结果（模拟，230048 行）,sample_seq,工序内采样序号,int,YES,,18
+jac_paint_agent,jac_paint_mes,mes_paint_param_result,涂装工艺参数测量结果（模拟，230048 行）,operator_id,操作员,varchar(32),YES,,19
+jac_paint_agent,jac_paint_mes,mes_paint_param_result,涂装工艺参数测量结果（模拟，230048 行）,shift,班次,varchar(4),YES,,20
+jac_paint_agent,jac_paint_mes,mes_paint_param_result,涂装工艺参数测量结果（模拟，230048 行）,curve_id,曲线号（抽样子集）,varchar(48),YES,,21
+jac_paint_agent,jac_paint_mes,mes_paint_param_result,涂装工艺参数测量结果（模拟，230048 行）,batch_no,涂料批次,varchar(32),YES,MUL,22
+jac_paint_agent,jac_paint_mes,mes_paint_process_spec,涂装工艺参数规格（模拟，阈值取自手册JH-PNT-STD-002）,point_id,参数点号，如 MQ-03,varchar(16),NO,PRI,1
+jac_paint_agent,jac_paint_mes,mes_paint_process_spec,涂装工艺参数规格（模拟，阈值取自手册JH-PNT-STD-002）,process_code,工序代码：PT/ED/OV/ZT/MQ/TS/RW/QC/SJ/SS,varchar(8),NO,MUL,2
+jac_paint_agent,jac_paint_mes,mes_paint_process_spec,涂装工艺参数规格（模拟，阈值取自手册JH-PNT-STD-002）,process_name,工序名称,varchar(32),NO,,3
+jac_paint_agent,jac_paint_mes,mes_paint_process_spec,涂装工艺参数规格（模拟，阈值取自手册JH-PNT-STD-002）,station_code,工位代码,varchar(32),YES,MUL,4
+jac_paint_agent,jac_paint_mes,mes_paint_process_spec,涂装工艺参数规格（模拟，阈值取自手册JH-PNT-STD-002）,param_name,参数名称，如 色差ΔE,varchar(64),NO,,5
+jac_paint_agent,jac_paint_mes,mes_paint_process_spec,涂装工艺参数规格（模拟，阈值取自手册JH-PNT-STD-002）,unit,单位,varchar(16),YES,,6
+jac_paint_agent,jac_paint_mes,mes_paint_process_spec,涂装工艺参数规格（模拟，阈值取自手册JH-PNT-STD-002）,target_value,目标值,"decimal(12,4)",YES,,7
+jac_paint_agent,jac_paint_mes,mes_paint_process_spec,涂装工艺参数规格（模拟，阈值取自手册JH-PNT-STD-002）,lower_limit,下限 LSL,"decimal(12,4)",YES,,8
+jac_paint_agent,jac_paint_mes,mes_paint_process_spec,涂装工艺参数规格（模拟，阈值取自手册JH-PNT-STD-002）,upper_limit,上限 USL,"decimal(12,4)",YES,,9
+jac_paint_agent,jac_paint_mes,mes_paint_process_spec,涂装工艺参数规格（模拟，阈值取自手册JH-PNT-STD-002）,criticality,关键度 A/B/C,varchar(4),YES,,10
+jac_paint_agent,jac_paint_mes,mes_paint_process_spec,涂装工艺参数规格（模拟，阈值取自手册JH-PNT-STD-002）,nature,指标性质：设计/建议/实测,varchar(8),YES,,11
+jac_paint_agent,jac_paint_mes,mes_paint_process_spec,涂装工艺参数规格（模拟，阈值取自手册JH-PNT-STD-002）,standard_ref,标准出处，如 手册9.5,varchar(64),YES,,12
+jac_paint_agent,jac_paint_mes,mes_paint_process_spec,涂装工艺参数规格（模拟，阈值取自手册JH-PNT-STD-002）,equipment_id,责任设备/工位,varchar(160),YES,,13
+jac_paint_agent,jac_paint_mes,mes_paint_process_spec,涂装工艺参数规格（模拟，阈值取自手册JH-PNT-STD-002）,remark,备注,varchar(255),YES,,14
+jac_paint_agent,jac_paint_mes,mes_rectify_order,涂装整改工单（模拟）,rw_no,整改单号,varchar(16),NO,PRI,1
+jac_paint_agent,jac_paint_mes,mes_rectify_order,涂装整改工单（模拟）,source,来源：SPC判异/缺陷/预测维护/供应商,varchar(16),YES,,2
+jac_paint_agent,jac_paint_mes,mes_rectify_order,涂装整改工单（模拟）,problem_desc,问题描述,varchar(512),YES,,3
+jac_paint_agent,jac_paint_mes,mes_rectify_order,涂装整改工单（模拟）,resp_dept,责任部门,varchar(32),YES,,4
+jac_paint_agent,jac_paint_mes,mes_rectify_order,涂装整改工单（模拟）,resp_person,责任人,varchar(32),YES,,5
+jac_paint_agent,jac_paint_mes,mes_rectify_order,涂装整改工单（模拟）,supplier_code,供应商编码,varchar(32),YES,MUL,6
+jac_paint_agent,jac_paint_mes,mes_rectify_order,涂装整改工单（模拟）,owner_type,责任类型：内部/供应商,varchar(16),YES,,7
+jac_paint_agent,jac_paint_mes,mes_rectify_order,涂装整改工单（模拟）,d8_stage,8D 阶段,varchar(8),YES,,8
+jac_paint_agent,jac_paint_mes,mes_rectify_order,涂装整改工单（模拟）,d8_due,8D 到期日,date,YES,,9
+jac_paint_agent,jac_paint_mes,mes_rectify_order,涂装整改工单（模拟）,create_time,创建时间,datetime,YES,,10
+jac_paint_agent,jac_paint_mes,mes_rectify_order,涂装整改工单（模拟）,measure,措施,varchar(512),YES,,11
+jac_paint_agent,jac_paint_mes,mes_rectify_order,涂装整改工单（模拟）,plan_finish,计划完成,date,YES,,12
+jac_paint_agent,jac_paint_mes,mes_rectify_order,涂装整改工单（模拟）,actual_finish,实际完成,date,YES,,13
+jac_paint_agent,jac_paint_mes,mes_rectify_order,涂装整改工单（模拟）,status,状态,varchar(16),YES,MUL,14
+jac_paint_agent,jac_paint_mes,mes_rectify_order,涂装整改工单（模拟）,verify_result,验证结果,varchar(255),YES,,15
+jac_paint_agent,jac_paint_mes,mes_rectify_order,涂装整改工单（模拟）,feedback_kb,是否回流知识库,varchar(8),YES,,16
+jac_paint_agent,jac_paint_mes,mes_spc_event,涂装 SPC 判异事件（模拟）,spc_id,SPC 事件号,varchar(32),NO,PRI,1
+jac_paint_agent,jac_paint_mes,mes_spc_event,涂装 SPC 判异事件（模拟）,point_id,参数点号,varchar(16),NO,MUL,2
+jac_paint_agent,jac_paint_mes,mes_spc_event,涂装 SPC 判异事件（模拟）,monitor_param,监控参数，如 色差ΔE/膜厚/PMT,varchar(64),YES,,3
+jac_paint_agent,jac_paint_mes,mes_spc_event,涂装 SPC 判异事件（模拟）,chart_type,控制图类型,varchar(16),YES,,4
+jac_paint_agent,jac_paint_mes,mes_spc_event,涂装 SPC 判异事件（模拟）,rule_name,判异规则,varchar(64),YES,,5
+jac_paint_agent,jac_paint_mes,mes_spc_event,涂装 SPC 判异事件（模拟）,trigger_time,触发时间,datetime,YES,MUL,6
+jac_paint_agent,jac_paint_mes,mes_spc_event,涂装 SPC 判异事件（模拟）,actual_value,实际值,"decimal(12,4)",YES,,7
+jac_paint_agent,jac_paint_mes,mes_spc_event,涂装 SPC 判异事件（模拟）,lcl,控制下限,"decimal(12,4)",YES,,8
+jac_paint_agent,jac_paint_mes,mes_spc_event,涂装 SPC 判异事件（模拟）,cl,中心线,"decimal(12,4)",YES,,9
+jac_paint_agent,jac_paint_mes,mes_spc_event,涂装 SPC 判异事件（模拟）,ucl,控制上限,"decimal(12,4)",YES,,10
+jac_paint_agent,jac_paint_mes,mes_spc_event,涂装 SPC 判异事件（模拟）,alarm_level,等级：预警/红灯/判异,varchar(8),YES,,11
+jac_paint_agent,jac_paint_mes,mes_spc_event,涂装 SPC 判异事件（模拟）,vin,关联 VIN,varchar(32),YES,,12
+jac_paint_agent,jac_paint_mes,mes_spc_event,涂装 SPC 判异事件（模拟）,disposition,处置,varchar(64),YES,,13
+jac_paint_agent,jac_paint_mes,mes_supplier,涂装物料供应商主数据（模拟）,supplier_code,供应商编码,varchar(32),NO,PRI,1
+jac_paint_agent,jac_paint_mes,mes_supplier,涂装物料供应商主数据（模拟）,supplier_name,供应商全称,varchar(128),NO,,2
+jac_paint_agent,jac_paint_mes,mes_supplier,涂装物料供应商主数据（模拟）,short_name,简称,varchar(64),YES,,3
+jac_paint_agent,jac_paint_mes,mes_supplier,涂装物料供应商主数据（模拟）,level_code,层级：T1/T2/T3,varchar(8),NO,MUL,4
+jac_paint_agent,jac_paint_mes,mes_supplier,涂装物料供应商主数据（模拟）,parent_supplier_code,上级供应商,varchar(32),YES,,5
+jac_paint_agent,jac_paint_mes,mes_supplier,涂装物料供应商主数据（模拟）,supply_cat,供货类别：电泳漆/中涂漆/色漆/清漆/树脂/颜料/助剂/溶剂,varchar(64),YES,MUL,6
+jac_paint_agent,jac_paint_mes,mes_supplier,涂装物料供应商主数据（模拟）,material_scope,供货范围,varchar(255),YES,,7
+jac_paint_agent,jac_paint_mes,mes_supplier,涂装物料供应商主数据（模拟）,is_critical,是否关键供应商,tinyint,YES,,8
+jac_paint_agent,jac_paint_mes,mes_supplier,涂装物料供应商主数据（模拟）,location,所在地,varchar(64),YES,,9
+jac_paint_agent,jac_paint_mes,mes_supplier,涂装物料供应商主数据（模拟）,region,区域,varchar(32),YES,,10
+jac_paint_agent,jac_paint_mes,mes_supplier,涂装物料供应商主数据（模拟）,certification,体系认证,varchar(64),YES,,11
+jac_paint_agent,jac_paint_mes,mes_supplier,涂装物料供应商主数据（模拟）,cert_no,证书编号,varchar(64),YES,,12
+jac_paint_agent,jac_paint_mes,mes_supplier,涂装物料供应商主数据（模拟）,cert_expiry,证书有效期,date,YES,,13
+jac_paint_agent,jac_paint_mes,mes_supplier,涂装物料供应商主数据（模拟）,access_status,准入状态,varchar(16),YES,,14
+jac_paint_agent,jac_paint_mes,mes_supplier,涂装物料供应商主数据（模拟）,access_level,准入级别,varchar(16),YES,,15
+jac_paint_agent,jac_paint_mes,mes_supplier,涂装物料供应商主数据（模拟）,annual_score,年度评分,"decimal(5,1)",YES,,16
+jac_paint_agent,jac_paint_mes,mes_supplier,涂装物料供应商主数据（模拟）,audit_score,最近审核得分,"decimal(5,1)",YES,,17
+jac_paint_agent,jac_paint_mes,mes_supplier,涂装物料供应商主数据（模拟）,last_audit_date,最近审核日期,date,YES,,18
+jac_paint_agent,jac_paint_mes,mes_supplier,涂装物料供应商主数据（模拟）,cooperation_years,合作年限,"decimal(4,1)",YES,,19
+jac_paint_agent,jac_paint_mes,mes_supplier,涂装物料供应商主数据（模拟）,employee_count,员工数,int,YES,,20
+jac_paint_agent,jac_paint_mes,mes_supplier,涂装物料供应商主数据（模拟）,annual_capacity,年产能,varchar(64),YES,,21
+jac_paint_agent,jac_paint_mes,mes_supplier,涂装物料供应商主数据（模拟）,established_date,成立日期,date,YES,,22
+jac_paint_agent,jac_paint_mes,mes_supplier,涂装物料供应商主数据（模拟）,payment_terms,账期,varchar(64),YES,,23
+jac_paint_agent,jac_paint_mes,mes_supplier,涂装物料供应商主数据（模拟）,coop_status,合作状态,varchar(16),YES,,24
+jac_paint_agent,jac_paint_mes,mes_supplier,涂装物料供应商主数据（模拟）,credit_code,统一社会信用代码,varchar(64),YES,,25
+jac_paint_agent,jac_paint_mes,mes_supplier,涂装物料供应商主数据（模拟）,contact,接口人,varchar(32),YES,,26
+jac_paint_agent,jac_paint_mes,mes_supplier,涂装物料供应商主数据（模拟）,contact_phone,联系电话,varchar(32),YES,,27
+jac_paint_agent,jac_paint_mes,mes_supplier,涂装物料供应商主数据（模拟）,buyer,采购员,varchar(32),YES,,28
+jac_paint_agent,jac_paint_mes,mes_supplier,涂装物料供应商主数据（模拟）,sqe,SQE,varchar(32),YES,,29
+jac_paint_agent,jac_paint_mes,mes_supplier,涂装物料供应商主数据（模拟）,created_at,创建时间,datetime,YES,,30
+jac_paint_agent,jac_paint_mes,mes_supplier,涂装物料供应商主数据（模拟）,updated_at,更新时间,datetime,YES,,31
+jac_paint_agent,jac_paint_mes,mes_supplier_audit,供应商审核记录（模拟）,audit_id,审核编号,varchar(32),NO,PRI,1
+jac_paint_agent,jac_paint_mes,mes_supplier_audit,供应商审核记录（模拟）,supplier_code,供应商编码,varchar(32),NO,MUL,2
+jac_paint_agent,jac_paint_mes,mes_supplier_audit,供应商审核记录（模拟）,audit_type,审核类型,varchar(16),YES,,3
+jac_paint_agent,jac_paint_mes,mes_supplier_audit,供应商审核记录（模拟）,audit_standard,审核标准,varchar(32),YES,,4
+jac_paint_agent,jac_paint_mes,mes_supplier_audit,供应商审核记录（模拟）,audit_date,审核日期,date,YES,,5
+jac_paint_agent,jac_paint_mes,mes_supplier_audit,供应商审核记录（模拟）,auditor,审核员,varchar(32),YES,,6
+jac_paint_agent,jac_paint_mes,mes_supplier_audit,供应商审核记录（模拟）,score,得分,"decimal(5,1)",YES,,7
+jac_paint_agent,jac_paint_mes,mes_supplier_audit,供应商审核记录（模拟）,grade,等级,varchar(4),YES,,8
+jac_paint_agent,jac_paint_mes,mes_supplier_audit,供应商审核记录（模拟）,major_nc,重大不符合项,int,YES,,9
+jac_paint_agent,jac_paint_mes,mes_supplier_audit,供应商审核记录（模拟）,minor_nc,一般不符合项,int,YES,,10
+jac_paint_agent,jac_paint_mes,mes_supplier_audit,供应商审核记录（模拟）,finding_desc,审核发现,varchar(512),YES,,11
+jac_paint_agent,jac_paint_mes,mes_supplier_audit,供应商审核记录（模拟）,conclusion,结论,varchar(32),YES,,12
+jac_paint_agent,jac_paint_mes,mes_supplier_audit,供应商审核记录（模拟）,corrective_due,纠正措施到期日,date,YES,,13
+jac_paint_agent,jac_paint_mes,mes_supplier_delivery,供应商交付记录（模拟）,delivery_no,交付单号,varchar(32),NO,PRI,1
+jac_paint_agent,jac_paint_mes,mes_supplier_delivery,供应商交付记录（模拟）,supplier_code,供应商编码,varchar(32),NO,MUL,2
+jac_paint_agent,jac_paint_mes,mes_supplier_delivery,供应商交付记录（模拟）,material_no,物料号,varchar(32),NO,,3
+jac_paint_agent,jac_paint_mes,mes_supplier_delivery,供应商交付记录（模拟）,batch_no,批次号,varchar(32),YES,,4
+jac_paint_agent,jac_paint_mes,mes_supplier_delivery,供应商交付记录（模拟）,order_no,订单号,varchar(32),YES,,5
+jac_paint_agent,jac_paint_mes,mes_supplier_delivery,供应商交付记录（模拟）,order_qty,订单数量,int,YES,,6
+jac_paint_agent,jac_paint_mes,mes_supplier_delivery,供应商交付记录（模拟）,received_qty,实收数量,int,YES,,7
+jac_paint_agent,jac_paint_mes,mes_supplier_delivery,供应商交付记录（模拟）,promised_date,承诺日期,date,YES,MUL,8
+jac_paint_agent,jac_paint_mes,mes_supplier_delivery,供应商交付记录（模拟）,actual_date,实际日期,date,YES,,9
+jac_paint_agent,jac_paint_mes,mes_supplier_delivery,供应商交付记录（模拟）,delay_days,延迟天数,int,YES,,10
+jac_paint_agent,jac_paint_mes,mes_supplier_delivery,供应商交付记录（模拟）,shortage_qty,短缺数量,int,YES,,11
+jac_paint_agent,jac_paint_mes,mes_supplier_delivery,供应商交付记录（模拟）,transport_mode,运输方式,varchar(16),YES,,12
+jac_paint_agent,jac_paint_mes,mes_supplier_delivery,供应商交付记录（模拟）,premium_freight,加急运费,"decimal(10,2)",YES,,13
+jac_paint_agent,jac_paint_mes,mes_supplier_delivery,供应商交付记录（模拟）,status,状态,varchar(16),YES,,14
+jac_paint_agent,jac_paint_mes,mes_supplier_material,供货物料关系（模拟）,id,,bigint,NO,PRI,1
+jac_paint_agent,jac_paint_mes,mes_supplier_material,供货物料关系（模拟）,supplier_code,供应商编码,varchar(32),NO,MUL,2
+jac_paint_agent,jac_paint_mes,mes_supplier_material,供货物料关系（模拟）,material_no,物料号,varchar(32),NO,MUL,3
+jac_paint_agent,jac_paint_mes,mes_supplier_material,供货物料关系（模拟）,material_name,物料名称,varchar(128),NO,,4
+jac_paint_agent,jac_paint_mes,mes_supplier_material,供货物料关系（模拟）,part_category,物料类别,varchar(64),YES,,5
+jac_paint_agent,jac_paint_mes,mes_supplier_material,供货物料关系（模拟）,criticality,关键度 A/B/C,varchar(8),YES,,6
+jac_paint_agent,jac_paint_mes,mes_supplier_material,供货物料关系（模拟）,parent_material_no,上级物料号,varchar(32),YES,,7
+jac_paint_agent,jac_paint_mes,mes_supplier_material,供货物料关系（模拟）,share_pct,供货份额 %,"decimal(5,2)",YES,,8
+jac_paint_agent,jac_paint_mes,mes_supplier_material,供货物料关系（模拟）,annual_usage_qty,年用量,"decimal(14,2)",YES,,9
+jac_paint_agent,jac_paint_mes,mes_supplier_material,供货物料关系（模拟）,spec_no,规格号,varchar(32),YES,,10
+jac_paint_agent,jac_paint_mes,mes_supplier_material,供货物料关系（模拟）,drawing_no,图号,varchar(32),YES,,11
+jac_paint_agent,jac_paint_mes,mes_supplier_material,供货物料关系（模拟）,is_dual_source,是否双源,tinyint,YES,,12
+jac_paint_agent,jac_paint_mes,mes_supplier_material,供货物料关系（模拟）,sop_date,SOP 日期,date,YES,,13
+jac_paint_agent,jac_paint_mes,mes_supplier_material,供货物料关系（模拟）,eop_date,EOP 日期,date,YES,,14
+jac_paint_agent,jac_paint_mes,mes_supplier_metric_spec,供应商过程特性规格（模拟）,id,,bigint,NO,PRI,1
+jac_paint_agent,jac_paint_mes,mes_supplier_metric_spec,供应商过程特性规格（模拟）,material_no,物料号,varchar(32),NO,MUL,2
+jac_paint_agent,jac_paint_mes,mes_supplier_metric_spec,供应商过程特性规格（模拟）,metric_code,特性代码：VISCOSITY/SOLID/FINENESS/...,varchar(32),NO,,3
+jac_paint_agent,jac_paint_mes,mes_supplier_metric_spec,供应商过程特性规格（模拟）,metric_name,特性名称,varchar(64),NO,,4
+jac_paint_agent,jac_paint_mes,mes_supplier_metric_spec,供应商过程特性规格（模拟）,unit,单位,varchar(16),YES,,5
+jac_paint_agent,jac_paint_mes,mes_supplier_metric_spec,供应商过程特性规格（模拟）,chart_type,控制图类型,varchar(16),YES,,6
+jac_paint_agent,jac_paint_mes,mes_supplier_metric_spec,供应商过程特性规格（模拟）,lsl,规格下限,"decimal(12,4)",YES,,7
+jac_paint_agent,jac_paint_mes,mes_supplier_metric_spec,供应商过程特性规格（模拟）,usl,规格上限,"decimal(12,4)",YES,,8
+jac_paint_agent,jac_paint_mes,mes_supplier_metric_spec,供应商过程特性规格（模拟）,target,目标值,"decimal(12,4)",YES,,9
+jac_paint_agent,jac_paint_mes,mes_supplier_metric_spec,供应商过程特性规格（模拟）,criticality,关键度,varchar(8),YES,,10
+jac_paint_agent,jac_paint_mes,mes_supplier_metric_spec,供应商过程特性规格（模拟）,subgroup_n,子组大小,int,YES,,11
+jac_paint_agent,jac_paint_mes,mes_supplier_metric_spec,供应商过程特性规格（模拟）,sampling_freq,抽样频次,varchar(32),YES,,12
+jac_paint_agent,jac_paint_mes,mes_supplier_metric_spec,供应商过程特性规格（模拟）,valid_from,,date,YES,,13
+jac_paint_agent,jac_paint_mes,mes_supplier_metric_spec,供应商过程特性规格（模拟）,valid_to,,date,YES,,14
+jac_paint_agent,jac_paint_mes,mes_supplier_process_sample,供应商过程实测值（模拟）,sample_id,样本号,varchar(32),NO,PRI,1
+jac_paint_agent,jac_paint_mes,mes_supplier_process_sample,供应商过程实测值（模拟）,supplier_code,供应商编码,varchar(32),NO,MUL,2
+jac_paint_agent,jac_paint_mes,mes_supplier_process_sample,供应商过程实测值（模拟）,material_no,物料号,varchar(32),NO,,3
+jac_paint_agent,jac_paint_mes,mes_supplier_process_sample,供应商过程实测值（模拟）,batch_no,批次号,varchar(32),YES,,4
+jac_paint_agent,jac_paint_mes,mes_supplier_process_sample,供应商过程实测值（模拟）,metric_code,特性代码,varchar(32),NO,,5
+jac_paint_agent,jac_paint_mes,mes_supplier_process_sample,供应商过程实测值（模拟）,subgroup_no,子组号,int,YES,,6
+jac_paint_agent,jac_paint_mes,mes_supplier_process_sample,供应商过程实测值（模拟）,sample_seq,样本序号,int,YES,,7
+jac_paint_agent,jac_paint_mes,mes_supplier_process_sample,供应商过程实测值（模拟）,sample_value,实测值,"decimal(12,4)",YES,,8
+jac_paint_agent,jac_paint_mes,mes_supplier_process_sample,供应商过程实测值（模拟）,measured_at,测量时间,datetime,YES,MUL,9
+jac_paint_agent,jac_paint_mes,mes_supplier_process_sample,供应商过程实测值（模拟）,equipment_id,测量设备,varchar(128),YES,,10
+jac_paint_agent,jac_paint_mes,mes_supplier_process_sample,供应商过程实测值（模拟）,operator,测量员,varchar(32),YES,,11
+jac_paint_agent,jac_paint_mes,mes_supplier_process_sample,供应商过程实测值（模拟）,remark,备注,varchar(255),YES,,12
+jac_paint_agent,jac_paint_mes,mes_supplier_profile,涂装供应商质量画像周快照（模拟）,id,,bigint,NO,PRI,1
+jac_paint_agent,jac_paint_mes,mes_supplier_profile,涂装供应商质量画像周快照（模拟）,supplier_code,供应商编码,varchar(32),NO,MUL,2
+jac_paint_agent,jac_paint_mes,mes_supplier_profile,涂装供应商质量画像周快照（模拟）,supplier_name,供应商名称,varchar(128),YES,,3
+jac_paint_agent,jac_paint_mes,mes_supplier_profile,涂装供应商质量画像周快照（模拟）,level_code,层级,varchar(8),YES,,4
+jac_paint_agent,jac_paint_mes,mes_supplier_profile,涂装供应商质量画像周快照（模拟）,abnormal_freq,异常频次,int,YES,,5
+jac_paint_agent,jac_paint_mes,mes_supplier_profile,涂装供应商质量画像周快照（模拟）,spc_rel_count,SPC 关联次数,int,YES,,6
+jac_paint_agent,jac_paint_mes,mes_supplier_profile,涂装供应商质量画像周快照（模拟）,vin_count,影响车辆数,int,YES,,7
+jac_paint_agent,jac_paint_mes,mes_supplier_profile,涂装供应商质量画像周快照（模拟）,unplanned_stop_min,非计划停机分钟,int,YES,,8
+jac_paint_agent,jac_paint_mes,mes_supplier_profile,涂装供应商质量画像周快照（模拟）,rpn_avg,平均 RPN,"decimal(6,2)",YES,,9
+jac_paint_agent,jac_paint_mes,mes_supplier_profile,涂装供应商质量画像周快照（模拟）,quality_score,质量评分,"decimal(5,1)",YES,,10
+jac_paint_agent,jac_paint_mes,mes_supplier_profile,涂装供应商质量画像周快照（模拟）,risk_level,风险等级,varchar(8),YES,,11
+jac_paint_agent,jac_paint_mes,mes_supplier_profile,涂装供应商质量画像周快照（模拟）,snapshot_date,快照日期,date,YES,,12
+jac_paint_agent,jac_paint_mes,mes_trace_link,涂装质量追溯链路（模拟）,trace_id,追溯编号,varchar(32),NO,PRI,1
+jac_paint_agent,jac_paint_mes,mes_trace_link,涂装质量追溯链路（模拟）,direction,方向：正向/反向,varchar(8),YES,,2
+jac_paint_agent,jac_paint_mes,mes_trace_link,涂装质量追溯链路（模拟）,trace_start,追溯起点（VIN 或现象）,varchar(64),YES,,3
+jac_paint_agent,jac_paint_mes,mes_trace_link,涂装质量追溯链路（模拟）,part_name,零件/材料名称,varchar(64),YES,,4
+jac_paint_agent,jac_paint_mes,mes_trace_link,涂装质量追溯链路（模拟）,material_lot,涂料批次,varchar(32),YES,,5
+jac_paint_agent,jac_paint_mes,mes_trace_link,涂装质量追溯链路（模拟）,t1_supplier,T1 供应商,varchar(128),YES,,6
+jac_paint_agent,jac_paint_mes,mes_trace_link,涂装质量追溯链路（模拟）,t2_supplier,T2 供应商,varchar(128),YES,,7
+jac_paint_agent,jac_paint_mes,mes_trace_link,涂装质量追溯链路（模拟）,t3_supplier,T3 供应商,varchar(128),YES,,8
+jac_paint_agent,jac_paint_mes,mes_trace_link,涂装质量追溯链路（模拟）,rel_equipment,关联设备,varchar(160),YES,,9
+jac_paint_agent,jac_paint_mes,mes_trace_link,涂装质量追溯链路（模拟）,rel_abnormal,关联异常,varchar(128),YES,,10
+jac_paint_agent,jac_paint_mes,mes_trace_link,涂装质量追溯链路（模拟）,conclusion,结论（验收答案，接口需脱敏）,varchar(512),YES,,11
+jac_paint_agent,jac_paint_mes,mes_trace_link,涂装质量追溯链路（模拟）,status,状态,varchar(16),YES,,12
+jac_paint_agent,jac_paint_mes,mes_vehicle,车身主数据（模拟）,vin,VIN,varchar(32),NO,PRI,1
+jac_paint_agent,jac_paint_mes,mes_vehicle,车身主数据（模拟）,order_no,工单号,varchar(32),YES,MUL,2
+jac_paint_agent,jac_paint_mes,mes_vehicle,车身主数据（模拟）,vehicle_model,车型,varchar(32),YES,,3
+jac_paint_agent,jac_paint_mes,mes_vehicle,车身主数据（模拟）,config_name,配置,varchar(32),YES,,4
+jac_paint_agent,jac_paint_mes,mes_vehicle,车身主数据（模拟）,color,颜色,varchar(32),YES,,5
+jac_paint_agent,jac_paint_mes,mes_vehicle,车身主数据（模拟）,produce_date,生产日期,date,YES,MUL,6
+jac_paint_agent,jac_paint_mes,mes_vehicle,车身主数据（模拟）,shift,班次,varchar(4),YES,,7
+jac_paint_agent,jac_paint_mes,mes_vehicle,车身主数据（模拟）,paint_start_time,涂装进线时间,datetime,YES,,8
+jac_paint_agent,jac_paint_mes,mes_vehicle,车身主数据（模拟）,paint_end_time,涂装下线时间,datetime,YES,,9
+jac_paint_agent,jac_paint_mes,mes_vehicle,车身主数据（模拟）,vehicle_status,状态,varchar(16),YES,,10
+jac_paint_agent,jac_paint_mes,mes_work_order,涂装工单（模拟）,order_no,工单号,varchar(32),NO,PRI,1
+jac_paint_agent,jac_paint_mes,mes_work_order,涂装工单（模拟）,vehicle_model,车型,varchar(32),YES,,2
+jac_paint_agent,jac_paint_mes,mes_work_order,涂装工单（模拟）,plan_date,计划日期,date,YES,MUL,3
+jac_paint_agent,jac_paint_mes,mes_work_order,涂装工单（模拟）,plan_qty,计划数量,int,YES,,4
+jac_paint_agent,jac_paint_mes,mes_work_order,涂装工单（模拟）,shift,班次 A/B,varchar(4),NO,PRI,5
+jac_paint_agent,jac_paint_mes,mes_work_order,涂装工单（模拟）,line_name,产线,varchar(32),YES,,6
+jac_paint_agent,jac_paint_mes,mes_work_order,涂装工单（模拟）,status,状态,varchar(16),YES,,7
+jac_paint_agent,jac_paint_mes,poc_acceptance_metric,POC 验收指标（模拟）,metric_id,指标编号,varchar(16),NO,PRI,1
+jac_paint_agent,jac_paint_mes,poc_acceptance_metric,POC 验收指标（模拟）,domain,能力域,varchar(32),YES,,2
+jac_paint_agent,jac_paint_mes,poc_acceptance_metric,POC 验收指标（模拟）,metric_name,指标名称,varchar(128),YES,,3
+jac_paint_agent,jac_paint_mes,poc_acceptance_metric,POC 验收指标（模拟）,target_value,目标值,varchar(32),YES,,4
+jac_paint_agent,jac_paint_mes,poc_acceptance_metric,POC 验收指标（模拟）,actual_value,实际值,varchar(32),YES,,5
+jac_paint_agent,jac_paint_mes,poc_acceptance_metric,POC 验收指标（模拟）,pass_flag,是否达标,varchar(8),YES,,6
+jac_paint_agent,jac_paint_mes,poc_acceptance_metric,POC 验收指标（模拟）,remark,备注,varchar(255),YES,,7
+jac_paint_agent,jac_paint_mes,poc_ground_truth,POC 真值标注（模拟，接口需脱敏）,gt_id,真值编号,varchar(16),NO,PRI,1
+jac_paint_agent,jac_paint_mes,poc_ground_truth,POC 真值标注（模拟，接口需脱敏）,rel_record,关联记录 ID,text,YES,,2
+jac_paint_agent,jac_paint_mes,poc_ground_truth,POC 真值标注（模拟，接口需脱敏）,abnormal_desc,异常现象,varchar(255),YES,,3
+jac_paint_agent,jac_paint_mes,poc_ground_truth,POC 真值标注（模拟，接口需脱敏）,truth_dim,真值维度：参数层/硬件层/工况层/运维层,varchar(16),YES,,4
+jac_paint_agent,jac_paint_mes,poc_ground_truth,POC 真值标注（模拟，接口需脱敏）,truth_cause,真值根因,varchar(512),YES,,5
+jac_paint_agent,jac_paint_mes,poc_ground_truth,POC 真值标注（模拟，接口需脱敏）,resp_supplier,责任供应商/部门,varchar(128),YES,,6
+jac_paint_agent,jac_paint_mes,poc_ground_truth,POC 真值标注（模拟，接口需脱敏）,level_code,层级：本厂/T2,varchar(8),YES,,7
+jac_paint_agent,jac_paint_mes,poc_ground_truth,POC 真值标注（模拟，接口需脱敏）,certainty,确定度,varchar(8),YES,,8
+jac_paint_agent,jac_paint_mes,poc_ground_truth,POC 真值标注（模拟，接口需脱敏）,evidence,证据,varchar(255),YES,,9
+jac_paint_agent,jac_paint_mes,poc_test_case,POC 测试用例（模拟）,case_id,用例编号,varchar(16),NO,PRI,1
+jac_paint_agent,jac_paint_mes,poc_test_case,POC 测试用例（模拟）,domain,能力域,varchar(32),YES,,2
+jac_paint_agent,jac_paint_mes,poc_test_case,POC 测试用例（模拟）,scenario,场景,varchar(128),YES,,3
+jac_paint_agent,jac_paint_mes,poc_test_case,POC 测试用例（模拟）,input_action,输入/操作,varchar(255),YES,,4
+jac_paint_agent,jac_paint_mes,poc_test_case,POC 测试用例（模拟）,expected,预期,varchar(255),YES,,5
+jac_paint_agent,jac_paint_mes,poc_test_case,POC 测试用例（模拟）,criteria,验收标准,varchar(255),YES,,6
+jac_paint_agent,jac_paint_mes,poc_test_case,POC 测试用例（模拟）,rel_tables,关联表/章节,varchar(64),YES,,7
+jac_paint_agent,jac_paint_mes,poc_test_case,POC 测试用例（模拟）,priority,优先级,varchar(8),YES,,8
+jac_paint_agent,jac_paint_agent,jac_alarm_ack,报警确认/静默,id,,bigint,NO,PRI,1
+jac_paint_agent,jac_paint_agent,jac_alarm_ack,报警确认/静默,alarm_id,与 /alarm/list 的 id 一致（ALM-<spcId> 等）,varchar(64),NO,UNI,2
+jac_paint_agent,jac_paint_agent,jac_alarm_ack,报警确认/静默,operator,确认人,varchar(64),YES,,3
+jac_paint_agent,jac_paint_agent,jac_alarm_ack,报警确认/静默,note,确认说明,varchar(512),YES,,4
+jac_paint_agent,jac_paint_agent,jac_alarm_ack,报警确认/静默,mute_until,静默至（期间不再推送）,datetime(3),YES,MUL,5
+jac_paint_agent,jac_paint_agent,jac_alarm_ack,报警确认/静默,acked_at,,datetime(3),NO,MUL,6
+jac_paint_agent,jac_paint_agent,jac_alarm_event,告警/判异实例（巡检产出，可确认静默派单关闭）,id,,bigint,NO,PRI,1
+jac_paint_agent,jac_paint_agent,jac_alarm_event,告警/判异实例（巡检产出，可确认静默派单关闭）,alarm_id,对外单号，如 ALM-SPC-1a2b3c4d5e,varchar(64),NO,UNI,2
+jac_paint_agent,jac_paint_agent,jac_alarm_event,告警/判异实例（巡检产出，可确认静默派单关闭）,fingerprint,kind|subject|rule|window_bucket 的 SHA1，去重根,char(40),NO,UNI,3
+jac_paint_agent,jac_paint_agent,jac_alarm_event,告警/判异实例（巡检产出，可确认静默派单关闭）,kind,spc / cpk / equipment / rectify / supplier,varchar(16),NO,MUL,4
+jac_paint_agent,jac_paint_agent,jac_alarm_event,告警/判异实例（巡检产出，可确认静默派单关闭）,level,红灯 / 判异 / 预警（与既有三档一致）,varchar(8),NO,,5
+jac_paint_agent,jac_paint_agent,jac_alarm_event,告警/判异实例（巡检产出，可确认静默派单关闭）,source,SPC判异 / 能力不足 / 预测维护 / 整改超期 / 供应商风险,varchar(32),NO,,6
+jac_paint_agent,jac_paint_agent,jac_alarm_event,告警/判异实例（巡检产出，可确认静默派单关闭）,subject,点位 / 设备号 / 工单号 / 供应商代码,varchar(64),NO,MUL,7
+jac_paint_agent,jac_paint_agent,jac_alarm_event,告警/判异实例（巡检产出，可确认静默派单关闭）,title,,varchar(255),NO,,8
+jac_paint_agent,jac_paint_agent,jac_alarm_event,告警/判异实例（巡检产出，可确认静默派单关闭）,detail,触发指标与阈值的人类可读说明,varchar(1024),NO,,9
+jac_paint_agent,jac_paint_agent,jac_alarm_event,告警/判异实例（巡检产出，可确认静默派单关闭）,rule_code,R1..R8；供应商 SPC 用带前缀的 SUP-SPC-R1,varchar(32),NO,,10
+jac_paint_agent,jac_paint_agent,jac_alarm_event,告警/判异实例（巡检产出，可确认静默派单关闭）,rule_name,,varchar(64),NO,,11
+jac_paint_agent,jac_paint_agent,jac_alarm_event,告警/判异实例（巡检产出，可确认静默派单关闭）,metric,torque / cpk / health_score / overdue_days,varchar(32),NO,,12
+jac_paint_agent,jac_paint_agent,jac_alarm_event,告警/判异实例（巡检产出，可确认静默派单关闭）,value,实测值,"decimal(12,4)",YES,,13
+jac_paint_agent,jac_paint_agent,jac_alarm_event,告警/判异实例（巡检产出，可确认静默派单关闭）,threshold,触发阈值,"decimal(12,4)",YES,,14
+jac_paint_agent,jac_paint_agent,jac_alarm_event,告警/判异实例（巡检产出，可确认静默派单关闭）,first_seen_at,,datetime(3),NO,,15
+jac_paint_agent,jac_paint_agent,jac_alarm_event,告警/判异实例（巡检产出，可确认静默派单关闭）,last_seen_at,,datetime(3),NO,,16
+jac_paint_agent,jac_paint_agent,jac_alarm_event,告警/判异实例（巡检产出，可确认静默派单关闭）,occur_count,累计出现轮次,int,NO,,17
+jac_paint_agent,jac_paint_agent,jac_alarm_event,告警/判异实例（巡检产出，可确认静默派单关闭）,miss_count,连续未命中轮次（用于自动恢复）,int,NO,,18
+jac_paint_agent,jac_paint_agent,jac_alarm_event,告警/判异实例（巡检产出，可确认静默派单关闭）,status,待处理 / 已确认 / 已静默 / 已派单 / 已闭环,varchar(16),NO,MUL,19
+jac_paint_agent,jac_paint_agent,jac_alarm_event,告警/判异实例（巡检产出，可确认静默派单关闭）,ack_by,,varchar(64),YES,,20
+jac_paint_agent,jac_paint_agent,jac_alarm_event,告警/判异实例（巡检产出，可确认静默派单关闭）,ack_note,,varchar(512),YES,,21
+jac_paint_agent,jac_paint_agent,jac_alarm_event,告警/判异实例（巡检产出，可确认静默派单关闭）,ack_at,,datetime(3),YES,,22
+jac_paint_agent,jac_paint_agent,jac_alarm_event,告警/判异实例（巡检产出，可确认静默派单关闭）,mute_until,静默截止时间，期间不再推送,datetime(3),YES,MUL,23
+jac_paint_agent,jac_paint_agent,jac_alarm_event,告警/判异实例（巡检产出，可确认静默派单关闭）,rw_no,关联整改工单号,varchar(32),YES,,24
+jac_paint_agent,jac_paint_agent,jac_alarm_event,告警/判异实例（巡检产出，可确认静默派单关闭）,closed_at,,datetime(3),YES,,25
+jac_paint_agent,jac_paint_agent,jac_alarm_event,告警/判异实例（巡检产出，可确认静默派单关闭）,run_id,最近一次命中它的批次号,varchar(48),YES,,26
+jac_paint_agent,jac_paint_agent,jac_alarm_event,告警/判异实例（巡检产出，可确认静默派单关闭）,payload,原始判异/扫描上下文,json,YES,,27
+jac_paint_agent,jac_paint_agent,jac_attachment,问答附件（上传后解析，随会话分轮内联）,id,,bigint,NO,PRI,1
+jac_paint_agent,jac_paint_agent,jac_attachment,问答附件（上传后解析，随会话分轮内联）,attachment_id,对外 ID（att-xxxxxxxx）,varchar(40),NO,UNI,2
+jac_paint_agent,jac_paint_agent,jac_attachment,问答附件（上传后解析，随会话分轮内联）,thread_id,所属会话,varchar(64),NO,MUL,3
+jac_paint_agent,jac_paint_agent,jac_attachment,问答附件（上传后解析，随会话分轮内联）,kind,image / document,varchar(16),NO,,4
+jac_paint_agent,jac_paint_agent,jac_attachment,问答附件（上传后解析，随会话分轮内联）,filename,原始文件名（已清洗）,varchar(255),NO,,5
+jac_paint_agent,jac_paint_agent,jac_attachment,问答附件（上传后解析，随会话分轮内联）,ext,小写后缀，含点,varchar(16),NO,,6
+jac_paint_agent,jac_paint_agent,jac_attachment,问答附件（上传后解析，随会话分轮内联）,mime,,varchar(128),NO,,7
+jac_paint_agent,jac_paint_agent,jac_attachment,问答附件（上传后解析，随会话分轮内联）,bytes,,bigint,NO,,8
+jac_paint_agent,jac_paint_agent,jac_attachment,问答附件（上传后解析，随会话分轮内联）,sha256,,char(64),NO,MUL,9
+jac_paint_agent,jac_paint_agent,jac_attachment,问答附件（上传后解析，随会话分轮内联）,stored_path,相对项目根，如 data/uploads/<tid>/<aid>__x.xlsx,varchar(512),NO,,10
+jac_paint_agent,jac_paint_agent,jac_attachment,问答附件（上传后解析，随会话分轮内联）,status,ready / failed,varchar(16),NO,,11
+jac_paint_agent,jac_paint_agent,jac_attachment,问答附件（上传后解析，随会话分轮内联）,parse_format,text / markdown / csv / json / docx / xlsx / pdf / image,varchar(32),NO,,12
+jac_paint_agent,jac_paint_agent,jac_attachment,问答附件（上传后解析，随会话分轮内联）,pages,,int,NO,,13
+jac_paint_agent,jac_paint_agent,jac_attachment,问答附件（上传后解析，随会话分轮内联）,sheets,,int,NO,,14
+jac_paint_agent,jac_paint_agent,jac_attachment,问答附件（上传后解析，随会话分轮内联）,rows,,int,NO,,15
+jac_paint_agent,jac_paint_agent,jac_attachment,问答附件（上传后解析，随会话分轮内联）,chars,,int,NO,,16
+jac_paint_agent,jac_paint_agent,jac_attachment,问答附件（上传后解析，随会话分轮内联）,summary,内联进 Prompt 的解析摘要,mediumtext,YES,,17
+jac_paint_agent,jac_paint_agent,jac_attachment,问答附件（上传后解析，随会话分轮内联）,mm_text,图片的多模态理解结果,mediumtext,YES,,18
+jac_paint_agent,jac_paint_agent,jac_attachment,问答附件（上传后解析，随会话分轮内联）,error,解析失败原因,varchar(512),YES,,19
+jac_paint_agent,jac_paint_agent,jac_attachment,问答附件（上传后解析，随会话分轮内联）,created_at,,datetime(3),NO,MUL,20
+jac_paint_agent,jac_paint_agent,jac_attachment,问答附件（上传后解析，随会话分轮内联）,file_id,,varchar(48),NO,,21
+jac_paint_agent,jac_paint_agent,jac_audit_anchor,审计日志哈希链锚点,id,,bigint,NO,PRI,1
+jac_paint_agent,jac_paint_agent,jac_audit_anchor,审计日志哈希链锚点,stream_id,审计日志流标识,varchar(64),NO,MUL,2
+jac_paint_agent,jac_paint_agent,jac_audit_anchor,审计日志哈希链锚点,day,UTC 日期 YYYYMMDD,char(8),NO,MUL,3
+jac_paint_agent,jac_paint_agent,jac_audit_anchor,审计日志哈希链锚点,seq,链序号,bigint,NO,,4
+jac_paint_agent,jac_paint_agent,jac_audit_anchor,审计日志哈希链锚点,hash,记录 HMAC,char(64),NO,,5
+jac_paint_agent,jac_paint_agent,jac_audit_anchor,审计日志哈希链锚点,key_id,,varchar(32),NO,,6
+jac_paint_agent,jac_paint_agent,jac_audit_anchor,审计日志哈希链锚点,created_at,,datetime(3),NO,,7
+jac_paint_agent,jac_paint_agent,jac_auth_action_token,短时一次性动作令牌,token_hash,,char(64),NO,PRI,1
+jac_paint_agent,jac_paint_agent,jac_auth_action_token,短时一次性动作令牌,user_id,,bigint,YES,MUL,2
+jac_paint_agent,jac_paint_agent,jac_auth_action_token,短时一次性动作令牌,purpose,reset_password / register,varchar(32),NO,,3
+jac_paint_agent,jac_paint_agent,jac_auth_action_token,短时一次性动作令牌,context,,mediumtext,YES,,4
+jac_paint_agent,jac_paint_agent,jac_auth_action_token,短时一次性动作令牌,expires_at,,datetime,NO,MUL,5
+jac_paint_agent,jac_paint_agent,jac_auth_action_token,短时一次性动作令牌,used_at,,datetime,YES,,6
+jac_paint_agent,jac_paint_agent,jac_auth_action_token,短时一次性动作令牌,created_at,,datetime,NO,,7
+jac_paint_agent,jac_paint_agent,jac_auth_audit,认证安全审计,id,,bigint,NO,PRI,1
+jac_paint_agent,jac_paint_agent,jac_auth_audit,认证安全审计,user_id,,bigint,YES,MUL,2
+jac_paint_agent,jac_paint_agent,jac_auth_audit,认证安全审计,username,,varchar(64),NO,,3
+jac_paint_agent,jac_paint_agent,jac_auth_audit,认证安全审计,event,,varchar(64),NO,,4
+jac_paint_agent,jac_paint_agent,jac_auth_audit,认证安全审计,ip,,varchar(64),NO,,5
+jac_paint_agent,jac_paint_agent,jac_auth_audit,认证安全审计,detail,,varchar(255),NO,,6
+jac_paint_agent,jac_paint_agent,jac_auth_audit,认证安全审计,created_at,,datetime,NO,MUL,7
+jac_paint_agent,jac_paint_agent,jac_auth_captcha,一次性图形验证码（摘要存储）,id,验证码 ID,varchar(64),NO,PRI,1
+jac_paint_agent,jac_paint_agent,jac_auth_captcha,一次性图形验证码（摘要存储）,code_hash,带服务端密钥的验证码摘要,char(64),NO,,2
+jac_paint_agent,jac_paint_agent,jac_auth_captcha,一次性图形验证码（摘要存储）,expires_at,过期时间（UTC）,datetime,NO,MUL,3
+jac_paint_agent,jac_paint_agent,jac_auth_captcha,一次性图形验证码（摘要存储）,used_at,使用/作废时间（UTC）,datetime,YES,,4
+jac_paint_agent,jac_paint_agent,jac_auth_captcha,一次性图形验证码（摘要存储）,created_at,,datetime,NO,,5
+jac_paint_agent,jac_paint_agent,jac_auth_config_state,认证安全配置基线（变更审计）,id,,int,NO,PRI,1
+jac_paint_agent,jac_paint_agent,jac_auth_config_state,认证安全配置基线（变更审计）,config_hash,,char(64),NO,,2
+jac_paint_agent,jac_paint_agent,jac_auth_config_state,认证安全配置基线（变更审计）,config_snapshot,,mediumtext,NO,,3
+jac_paint_agent,jac_paint_agent,jac_auth_config_state,认证安全配置基线（变更审计）,updated_at,,datetime(3),NO,,4
+jac_paint_agent,jac_paint_agent,jac_auth_device,用户设备公钥,id,,bigint,NO,PRI,1
+jac_paint_agent,jac_paint_agent,jac_auth_device,用户设备公钥,device_id,浏览器生成的不透明设备标识,varchar(64),NO,MUL,2
+jac_paint_agent,jac_paint_agent,jac_auth_device,用户设备公钥,user_id,jac_user.id,bigint,NO,MUL,3
+jac_paint_agent,jac_paint_agent,jac_auth_device,用户设备公钥,public_key,WebCrypto ECDSA P-256 公钥 JWK,text,NO,,4
+jac_paint_agent,jac_paint_agent,jac_auth_device,用户设备公钥,status,pending/active/revoked,varchar(16),NO,,5
+jac_paint_agent,jac_paint_agent,jac_auth_device,用户设备公钥,label,设备说明,varchar(128),NO,,6
+jac_paint_agent,jac_paint_agent,jac_auth_device,用户设备公钥,created_at,,datetime,NO,,7
+jac_paint_agent,jac_paint_agent,jac_auth_device,用户设备公钥,activated_at,,datetime,YES,,8
+jac_paint_agent,jac_paint_agent,jac_auth_device,用户设备公钥,revoked_at,,datetime,YES,,9
+jac_paint_agent,jac_paint_agent,jac_auth_device,用户设备公钥,last_seen_at,,datetime,YES,,10
+jac_paint_agent,jac_paint_agent,jac_auth_global_lock,会话全局并发容量锁,id,,tinyint,NO,PRI,1
+jac_paint_agent,jac_paint_agent,jac_auth_global_lock,会话全局并发容量锁,updated_at,会话容量并发锁行,datetime(3),NO,,2
+jac_paint_agent,jac_paint_agent,jac_auth_nonce,请求防重放序号,device_id,,varchar(64),NO,PRI,1
+jac_paint_agent,jac_paint_agent,jac_auth_nonce,请求防重放序号,nonce,,varchar(128),NO,PRI,2
+jac_paint_agent,jac_paint_agent,jac_auth_nonce,请求防重放序号,expires_at,,datetime,NO,MUL,3
+jac_paint_agent,jac_paint_agent,jac_auth_otp,一次性邮箱/短信验证码,id,一次性验证码 ID,varchar(64),NO,PRI,1
+jac_paint_agent,jac_paint_agent,jac_auth_otp,一次性邮箱/短信验证码,user_id,关联用户（注册前可为空）,bigint,YES,MUL,2
+jac_paint_agent,jac_paint_agent,jac_auth_otp,一次性邮箱/短信验证码,purpose,register / reset_password / bind_contact,varchar(32),NO,,3
+jac_paint_agent,jac_paint_agent,jac_auth_otp,一次性邮箱/短信验证码,channel,email / sms,varchar(16),NO,,4
+jac_paint_agent,jac_paint_agent,jac_auth_otp,一次性邮箱/短信验证码,destination_hash,联系方式 HMAC，不存明文,char(64),NO,,5
+jac_paint_agent,jac_paint_agent,jac_auth_otp,一次性邮箱/短信验证码,code_hash,验证码 HMAC,char(64),NO,,6
+jac_paint_agent,jac_paint_agent,jac_auth_otp,一次性邮箱/短信验证码,context,注册等流程的待处理上下文（仅存密码哈希，不存明文密码）,mediumtext,YES,,7
+jac_paint_agent,jac_paint_agent,jac_auth_otp,一次性邮箱/短信验证码,expires_at,,datetime,NO,MUL,8
+jac_paint_agent,jac_paint_agent,jac_auth_otp,一次性邮箱/短信验证码,attempts,,int,NO,,9
+jac_paint_agent,jac_paint_agent,jac_auth_otp,一次性邮箱/短信验证码,max_attempts,,int,NO,,10
+jac_paint_agent,jac_paint_agent,jac_auth_otp,一次性邮箱/短信验证码,used_at,,datetime,YES,,11
+jac_paint_agent,jac_paint_agent,jac_auth_otp,一次性邮箱/短信验证码,created_at,,datetime,NO,,12
+jac_paint_agent,jac_paint_agent,jac_auth_remember,自动登录轮换令牌,id,,bigint,NO,PRI,1
+jac_paint_agent,jac_paint_agent,jac_auth_remember,自动登录轮换令牌,token_hash,自动登录令牌 SHA-256,char(64),NO,UNI,2
+jac_paint_agent,jac_paint_agent,jac_auth_remember,自动登录轮换令牌,family_id,轮换族；重用即整族作废,varchar(64),NO,MUL,3
+jac_paint_agent,jac_paint_agent,jac_auth_remember,自动登录轮换令牌,user_id,,bigint,NO,MUL,4
+jac_paint_agent,jac_paint_agent,jac_auth_remember,自动登录轮换令牌,device_id,,varchar(64),NO,,5
+jac_paint_agent,jac_paint_agent,jac_auth_remember,自动登录轮换令牌,expires_at,,datetime,NO,MUL,6
+jac_paint_agent,jac_paint_agent,jac_auth_remember,自动登录轮换令牌,used_at,,datetime,YES,,7
+jac_paint_agent,jac_paint_agent,jac_auth_remember,自动登录轮换令牌,revoked_at,,datetime,YES,,8
+jac_paint_agent,jac_paint_agent,jac_auth_remember,自动登录轮换令牌,replaced_by_hash,,char(64),YES,,9
+jac_paint_agent,jac_paint_agent,jac_auth_remember,自动登录轮换令牌,created_at,,datetime,NO,,10
+jac_paint_agent,jac_paint_agent,jac_auth_session,服务端认证会话,id,,bigint,NO,PRI,1
+jac_paint_agent,jac_paint_agent,jac_auth_session,服务端认证会话,session_hash,Cookie 会话标识的 SHA-256,char(64),NO,UNI,2
+jac_paint_agent,jac_paint_agent,jac_auth_session,服务端认证会话,user_id,,bigint,NO,MUL,3
+jac_paint_agent,jac_paint_agent,jac_auth_session,服务端认证会话,device_id,,varchar(64),NO,MUL,4
+jac_paint_agent,jac_paint_agent,jac_auth_session,服务端认证会话,epoch,签发时的 jac_user.session_epoch,bigint,NO,,5
+jac_paint_agent,jac_paint_agent,jac_auth_session,服务端认证会话,activated_at,完成设备证明后激活；NULL 为待激活,datetime,YES,,6
+jac_paint_agent,jac_paint_agent,jac_auth_session,服务端认证会话,remember_requested,登录时是否勾选保持登录,tinyint,NO,,7
+jac_paint_agent,jac_paint_agent,jac_auth_session,服务端认证会话,scheme,签发通道,varchar(8),NO,,8
+jac_paint_agent,jac_paint_agent,jac_auth_session,服务端认证会话,idle_expires_at,,datetime,NO,MUL,9
+jac_paint_agent,jac_paint_agent,jac_auth_session,服务端认证会话,absolute_expires_at,,datetime,NO,MUL,10
+jac_paint_agent,jac_paint_agent,jac_auth_session,服务端认证会话,revoked_at,,datetime,YES,,11
+jac_paint_agent,jac_paint_agent,jac_auth_session,服务端认证会话,ip,,varchar(64),NO,,12
+jac_paint_agent,jac_paint_agent,jac_auth_session,服务端认证会话,user_agent,,varchar(255),NO,,13
+jac_paint_agent,jac_paint_agent,jac_auth_session,服务端认证会话,created_at,,datetime,NO,,14
+jac_paint_agent,jac_paint_agent,jac_auth_session,服务端认证会话,last_seen_at,,datetime,YES,,15
+jac_paint_agent,jac_paint_agent,jac_auth_session,服务端认证会话,revoke_reason,,varchar(32),YES,,16
+jac_paint_agent,jac_paint_agent,jac_auth_throttle,登录与签名失败限流,key_hash,账号/IP 伪名摘要,char(64),NO,PRI,1
+jac_paint_agent,jac_paint_agent,jac_auth_throttle,登录与签名失败限流,scope,user/ip/signature,varchar(16),NO,,2
+jac_paint_agent,jac_paint_agent,jac_auth_throttle,登录与签名失败限流,failures,,int,NO,,3
+jac_paint_agent,jac_paint_agent,jac_auth_throttle,登录与签名失败限流,first_failed_at,,datetime,NO,,4
+jac_paint_agent,jac_paint_agent,jac_auth_throttle,登录与签名失败限流,locked_until,,datetime,YES,MUL,5
+jac_paint_agent,jac_paint_agent,jac_auth_throttle,登录与签名失败限流,updated_at,,datetime,NO,,6
+jac_paint_agent,jac_paint_agent,jac_auth_throttle,登录与签名失败限流,lock_count,,int,NO,,7
+jac_paint_agent,jac_paint_agent,jac_capability_index,过程能力指数（Cpk/Ppk）计算结果,id,,bigint,NO,PRI,1
+jac_paint_agent,jac_paint_agent,jac_capability_index,过程能力指数（Cpk/Ppk）计算结果,point_id,拧紧点位 ID，如 LH-09,varchar(16),NO,MUL,2
+jac_paint_agent,jac_paint_agent,jac_capability_index,过程能力指数（Cpk/Ppk）计算结果,param_name,torque / angle,varchar(32),NO,,3
+jac_paint_agent,jac_paint_agent,jac_capability_index,过程能力指数（Cpk/Ppk）计算结果,index_type,CP / CPK / PP / PPK,varchar(8),NO,,4
+jac_paint_agent,jac_paint_agent,jac_capability_index,过程能力指数（Cpk/Ppk）计算结果,value,,"decimal(10,4)",YES,,5
+jac_paint_agent,jac_paint_agent,jac_capability_index,过程能力指数（Cpk/Ppk）计算结果,mean_value,,"decimal(12,4)",YES,,6
+jac_paint_agent,jac_paint_agent,jac_capability_index,过程能力指数（Cpk/Ppk）计算结果,sigma,CPK 用组内 σ(Rbar/d2)，PPK 用总体 σ,"decimal(12,6)",YES,,7
+jac_paint_agent,jac_paint_agent,jac_capability_index,过程能力指数（Cpk/Ppk）计算结果,lsl,来自 mes_process_route.lower_torque,"decimal(12,4)",YES,,8
+jac_paint_agent,jac_paint_agent,jac_capability_index,过程能力指数（Cpk/Ppk）计算结果,usl,来自 mes_process_route.upper_torque,"decimal(12,4)",YES,,9
+jac_paint_agent,jac_paint_agent,jac_capability_index,过程能力指数（Cpk/Ppk）计算结果,target,,"decimal(12,4)",YES,,10
+jac_paint_agent,jac_paint_agent,jac_capability_index,过程能力指数（Cpk/Ppk）计算结果,sample_n,参与计算的样本数（去重后）,int,NO,,11
+jac_paint_agent,jac_paint_agent,jac_capability_index,过程能力指数（Cpk/Ppk）计算结果,excluded_n,被排除的样本数（返拧/待机/异常）,int,NO,,12
+jac_paint_agent,jac_paint_agent,jac_capability_index,过程能力指数（Cpk/Ppk）计算结果,window_start,,datetime(3),YES,,13
+jac_paint_agent,jac_paint_agent,jac_capability_index,过程能力指数（Cpk/Ppk）计算结果,window_stop,,datetime(3),YES,,14
+jac_paint_agent,jac_paint_agent,jac_capability_index,过程能力指数（Cpk/Ppk）计算结果,verdict,excellent/good/marginal/poor/unknown,varchar(16),NO,MUL,15
+jac_paint_agent,jac_paint_agent,jac_capability_index,过程能力指数（Cpk/Ppk）计算结果,spec_source,规格限来源，便于审计,varchar(64),NO,,16
+jac_paint_agent,jac_paint_agent,jac_capability_index,过程能力指数（Cpk/Ppk）计算结果,computed_at,,datetime(3),NO,MUL,17
+jac_paint_agent,jac_paint_agent,jac_captcha,一次性图形验证码,id,验证码 ID（UUID）,varchar(64),NO,PRI,1
+jac_paint_agent,jac_paint_agent,jac_captcha,一次性图形验证码,code,4 位数字答案,char(4),NO,,2
+jac_paint_agent,jac_paint_agent,jac_captcha,一次性图形验证码,expires_at,过期时间（UTC）,datetime,NO,MUL,3
+jac_paint_agent,jac_paint_agent,jac_captcha,一次性图形验证码,used_at,使用/作废时间（UTC）,datetime,YES,,4
+jac_paint_agent,jac_paint_agent,jac_captcha,一次性图形验证码,created_at,,datetime,NO,,5
+jac_paint_agent,jac_paint_agent,jac_conversation,会话索引（一个 thread 一行）,id,,bigint,NO,PRI,1
+jac_paint_agent,jac_paint_agent,jac_conversation,会话索引（一个 thread 一行）,thread_id,LangGraph thread_id（UUID）,varchar(64),NO,UNI,2
+jac_paint_agent,jac_paint_agent,jac_conversation,会话索引（一个 thread 一行）,title,首轮问题截断，可由用户改名,varchar(255),NO,,3
+jac_paint_agent,jac_paint_agent,jac_conversation,会话索引（一个 thread 一行）,message_count,,int,NO,,4
+jac_paint_agent,jac_paint_agent,jac_conversation,会话索引（一个 thread 一行）,turn_count,,int,NO,,5
+jac_paint_agent,jac_paint_agent,jac_conversation,会话索引（一个 thread 一行）,last_status,ok / error / running,varchar(16),NO,,6
+jac_paint_agent,jac_paint_agent,jac_conversation,会话索引（一个 thread 一行）,is_deleted,1 = 软删（列表不展示，消息保留）,tinyint,NO,MUL,7
+jac_paint_agent,jac_paint_agent,jac_conversation,会话索引（一个 thread 一行）,created_at,,datetime(3),NO,,8
+jac_paint_agent,jac_paint_agent,jac_conversation,会话索引（一个 thread 一行）,updated_at,,datetime(3),NO,MUL,9
+jac_paint_agent,jac_paint_agent,jac_evidence,存证哈希占位（docx 1.4.3.2）,id,,bigint,NO,PRI,1
+jac_paint_agent,jac_paint_agent,jac_evidence,存证哈希占位（docx 1.4.3.2）,kind,trace / spc / rca / rectify,varchar(16),NO,MUL,2
+jac_paint_agent,jac_paint_agent,jac_evidence,存证哈希占位（docx 1.4.3.2）,ref_id,被存证对象的业务 ID,varchar(64),NO,,3
+jac_paint_agent,jac_paint_agent,jac_evidence,存证哈希占位（docx 1.4.3.2）,sha256,规范化 JSON 的 SHA-256,char(64),NO,,4
+jac_paint_agent,jac_paint_agent,jac_evidence,存证哈希占位（docx 1.4.3.2）,payload,被存证内容（规范化 JSON，便于复算哈希）,mediumtext,YES,,5
+jac_paint_agent,jac_paint_agent,jac_evidence,存证哈希占位（docx 1.4.3.2）,mode,local_hash = 本地哈希占位，未真正上链,varchar(16),NO,,6
+jac_paint_agent,jac_paint_agent,jac_evidence,存证哈希占位（docx 1.4.3.2）,chained_at,,datetime(3),NO,MUL,7
+jac_paint_agent,jac_paint_agent,jac_evidence,存证哈希占位（docx 1.4.3.2）,summary,,varchar(512),NO,,8
+jac_paint_agent,jac_paint_agent,jac_evidence,存证哈希占位（docx 1.4.3.2）,occurred_at,,datetime(3),YES,,9
+jac_paint_agent,jac_paint_agent,jac_evidence,存证哈希占位（docx 1.4.3.2）,encrypt_flag,,tinyint,NO,,10
+jac_paint_agent,jac_paint_agent,jac_evidence,存证哈希占位（docx 1.4.3.2）,data_id,,varchar(80),YES,,11
+jac_paint_agent,jac_paint_agent,jac_evidence,存证哈希占位（docx 1.4.3.2）,chain_hash,,varchar(80),YES,,12
+jac_paint_agent,jac_paint_agent,jac_evidence,存证哈希占位（docx 1.4.3.2）,block_number,,bigint,YES,,13
+jac_paint_agent,jac_paint_agent,jac_evidence,存证哈希占位（docx 1.4.3.2）,chain_time,,datetime(3),YES,,14
+jac_paint_agent,jac_paint_agent,jac_evidence,存证哈希占位（docx 1.4.3.2）,account,,varchar(64),YES,,15
+jac_paint_agent,jac_paint_agent,jac_evidence,存证哈希占位（docx 1.4.3.2）,status,,varchar(16),NO,,16
+jac_paint_agent,jac_paint_agent,jac_evidence,存证哈希占位（docx 1.4.3.2）,attempts,,int,NO,,17
+jac_paint_agent,jac_paint_agent,jac_evidence,存证哈希占位（docx 1.4.3.2）,last_error,,varchar(512),YES,,18
+jac_paint_agent,jac_paint_agent,jac_evidence,存证哈希占位（docx 1.4.3.2）,batch_id,,varchar(48),YES,,19
+jac_paint_agent,jac_paint_agent,jac_evidence,存证哈希占位（docx 1.4.3.2）,verified_at,,datetime(3),YES,,20
+jac_paint_agent,jac_paint_agent,jac_evidence,存证哈希占位（docx 1.4.3.2）,verify_result,,varchar(32),YES,,21
+jac_paint_agent,jac_paint_agent,jac_file,服务端文件登记与白名单,file_id,服务端文件 ID（fil-...）,varchar(48),NO,PRI,1
+jac_paint_agent,jac_paint_agent,jac_file,服务端文件登记与白名单,purpose,attachment / kb / report / vision_image / vision_annotation,varchar(24),NO,MUL,2
+jac_paint_agent,jac_paint_agent,jac_file,服务端文件登记与白名单,filename,清洗后的展示文件名，不参与寻址,varchar(255),NO,,3
+jac_paint_agent,jac_paint_agent,jac_file,服务端文件登记与白名单,ext,小写扩展名，含点,varchar(16),NO,,4
+jac_paint_agent,jac_paint_agent,jac_file,服务端文件登记与白名单,mime,服务端校验后确定的 MIME,varchar(128),NO,,5
+jac_paint_agent,jac_paint_agent,jac_file,服务端文件登记与白名单,bytes,,bigint,NO,,6
+jac_paint_agent,jac_paint_agent,jac_file,服务端文件登记与白名单,sha256,,char(64),NO,MUL,7
+jac_paint_agent,jac_paint_agent,jac_file,服务端文件登记与白名单,chunk_count,,int,NO,,8
+jac_paint_agent,jac_paint_agent,jac_file,服务端文件登记与白名单,status,ready / rejected,varchar(16),NO,,9
+jac_paint_agent,jac_paint_agent,jac_file,服务端文件登记与白名单,created_at,,datetime(3),NO,MUL,10
+jac_paint_agent,jac_paint_agent,jac_file_chunk,数据库文件内容分块,file_id,jac_file.file_id,varchar(48),NO,PRI,1
+jac_paint_agent,jac_paint_agent,jac_file_chunk,数据库文件内容分块,seq,从 0 开始的块序号,int,NO,PRI,2
+jac_paint_agent,jac_paint_agent,jac_file_chunk,数据库文件内容分块,data,Base64 编码的文件块,longtext,NO,,3
+jac_paint_agent,jac_paint_agent,jac_file_chunk,数据库文件内容分块,bytes,解码后的字节数,int,NO,,4
+jac_paint_agent,jac_paint_agent,jac_fmea_audit,PFMEA 增删改与审核审计台账,id,,bigint,NO,PRI,1
+jac_paint_agent,jac_paint_agent,jac_fmea_audit,PFMEA 增删改与审核审计台账,audit_id,对外审计 ID（aud-xxxxxxxx）,varchar(48),NO,UNI,2
+jac_paint_agent,jac_paint_agent,jac_fmea_audit,PFMEA 增删改与审核审计台账,entity_type,pfmea/candidate/extract_job/document,varchar(24),NO,MUL,3
+jac_paint_agent,jac_paint_agent,jac_fmea_audit,PFMEA 增删改与审核审计台账,entity_id,,varchar(64),NO,,4
+jac_paint_agent,jac_paint_agent,jac_fmea_audit,PFMEA 增删改与审核审计台账,action,create/update/delete/restore/approve/reject/upload/extract,varchar(32),NO,,5
+jac_paint_agent,jac_paint_agent,jac_fmea_audit,PFMEA 增删改与审核审计台账,before_json,,json,YES,,6
+jac_paint_agent,jac_paint_agent,jac_fmea_audit,PFMEA 增删改与审核审计台账,after_json,,json,YES,,7
+jac_paint_agent,jac_paint_agent,jac_fmea_audit,PFMEA 增删改与审核审计台账,actor,,varchar(64),NO,,8
+jac_paint_agent,jac_paint_agent,jac_fmea_audit,PFMEA 增删改与审核审计台账,role,,varchar(32),NO,,9
+jac_paint_agent,jac_paint_agent,jac_fmea_audit,PFMEA 增删改与审核审计台账,source,api/manual/extract/system,varchar(32),NO,,10
+jac_paint_agent,jac_paint_agent,jac_fmea_audit,PFMEA 增删改与审核审计台账,created_at,,datetime(3),NO,MUL,11
+jac_paint_agent,jac_paint_agent,jac_fmea_extract_candidate,PFMEA 抽取候选草稿（待人工审核）,id,,bigint,NO,PRI,1
+jac_paint_agent,jac_paint_agent,jac_fmea_extract_candidate,PFMEA 抽取候选草稿（待人工审核）,candidate_id,对外候选 ID（cand-xxxxxxxx）,varchar(48),NO,UNI,2
+jac_paint_agent,jac_paint_agent,jac_fmea_extract_candidate,PFMEA 抽取候选草稿（待人工审核）,job_id,,varchar(48),NO,MUL,3
+jac_paint_agent,jac_paint_agent,jac_fmea_extract_candidate,PFMEA 抽取候选草稿（待人工审核）,doc_id,,varchar(40),NO,MUL,4
+jac_paint_agent,jac_paint_agent,jac_fmea_extract_candidate,PFMEA 抽取候选草稿（待人工审核）,chunk_id,,bigint,YES,,5
+jac_paint_agent,jac_paint_agent,jac_fmea_extract_candidate,PFMEA 抽取候选草稿（待人工审核）,chunk_seq,,int,NO,,6
+jac_paint_agent,jac_paint_agent,jac_fmea_extract_candidate,PFMEA 抽取候选草稿（待人工审核）,process_name,,varchar(128),NO,,7
+jac_paint_agent,jac_paint_agent,jac_fmea_extract_candidate,PFMEA 抽取候选草稿（待人工审核）,equipment_id,,varchar(64),NO,,8
+jac_paint_agent,jac_paint_agent,jac_fmea_extract_candidate,PFMEA 抽取候选草稿（待人工审核）,failure_mode,,varchar(512),NO,,9
+jac_paint_agent,jac_paint_agent,jac_fmea_extract_candidate,PFMEA 抽取候选草稿（待人工审核）,failure_cause,,varchar(1000),NO,,10
+jac_paint_agent,jac_paint_agent,jac_fmea_extract_candidate,PFMEA 抽取候选草稿（待人工审核）,dim_category,,varchar(32),NO,,11
+jac_paint_agent,jac_paint_agent,jac_fmea_extract_candidate,PFMEA 抽取候选草稿（待人工审核）,effect,,varchar(512),NO,,12
+jac_paint_agent,jac_paint_agent,jac_fmea_extract_candidate,PFMEA 抽取候选草稿（待人工审核）,effect_target,,varchar(64),NO,,13
+jac_paint_agent,jac_paint_agent,jac_fmea_extract_candidate,PFMEA 抽取候选草稿（待人工审核）,severity_s,,int,NO,,14
+jac_paint_agent,jac_paint_agent,jac_fmea_extract_candidate,PFMEA 抽取候选草稿（待人工审核）,occurrence_o,,int,NO,,15
+jac_paint_agent,jac_paint_agent,jac_fmea_extract_candidate,PFMEA 抽取候选草稿（待人工审核）,detection_d,,int,NO,,16
+jac_paint_agent,jac_paint_agent,jac_fmea_extract_candidate,PFMEA 抽取候选草稿（待人工审核）,rpn,,int,NO,,17
+jac_paint_agent,jac_paint_agent,jac_fmea_extract_candidate,PFMEA 抽取候选草稿（待人工审核）,detect_method,,varchar(512),NO,,18
+jac_paint_agent,jac_paint_agent,jac_fmea_extract_candidate,PFMEA 抽取候选草稿（待人工审核）,control_measure,,varchar(1000),NO,,19
+jac_paint_agent,jac_paint_agent,jac_fmea_extract_candidate,PFMEA 抽取候选草稿（待人工审核）,history_freq,,int,NO,,20
+jac_paint_agent,jac_paint_agent,jac_fmea_extract_candidate,PFMEA 抽取候选草稿（待人工审核）,source_excerpt,,text,YES,,21
+jac_paint_agent,jac_paint_agent,jac_fmea_extract_candidate,PFMEA 抽取候选草稿（待人工审核）,confidence,,"decimal(5,4)",YES,,22
+jac_paint_agent,jac_paint_agent,jac_fmea_extract_candidate,PFMEA 抽取候选草稿（待人工审核）,normalized_key,归一化去重键,varchar(255),NO,MUL,23
+jac_paint_agent,jac_paint_agent,jac_fmea_extract_candidate,PFMEA 抽取候选草稿（待人工审核）,suggested_action,create/update/duplicate,varchar(16),NO,,24
+jac_paint_agent,jac_paint_agent,jac_fmea_extract_candidate,PFMEA 抽取候选草稿（待人工审核）,matched_fm_id,匹配到的既有失效模式,varchar(48),YES,,25
+jac_paint_agent,jac_paint_agent,jac_fmea_extract_candidate,PFMEA 抽取候选草稿（待人工审核）,status,pending_review/approved/rejected/merged,varchar(16),NO,MUL,26
+jac_paint_agent,jac_paint_agent,jac_fmea_extract_candidate,PFMEA 抽取候选草稿（待人工审核）,review_note,,varchar(512),YES,,27
+jac_paint_agent,jac_paint_agent,jac_fmea_extract_candidate,PFMEA 抽取候选草稿（待人工审核）,reviewed_by,,varchar(64),YES,,28
+jac_paint_agent,jac_paint_agent,jac_fmea_extract_candidate,PFMEA 抽取候选草稿（待人工审核）,reviewed_at,,datetime(3),YES,,29
+jac_paint_agent,jac_paint_agent,jac_fmea_extract_candidate,PFMEA 抽取候选草稿（待人工审核）,created_fm_id,审核通过后写入的 fm_id,varchar(48),YES,,30
+jac_paint_agent,jac_paint_agent,jac_fmea_extract_candidate,PFMEA 抽取候选草稿（待人工审核）,created_at,,datetime(3),NO,,31
+jac_paint_agent,jac_paint_agent,jac_fmea_extract_job,PFMEA 文档抽取任务,id,,bigint,NO,PRI,1
+jac_paint_agent,jac_paint_agent,jac_fmea_extract_job,PFMEA 文档抽取任务,job_id,对外任务 ID（exj-xxxxxxxx）,varchar(48),NO,UNI,2
+jac_paint_agent,jac_paint_agent,jac_fmea_extract_job,PFMEA 文档抽取任务,doc_id,来源文档 ID,varchar(40),NO,MUL,3
+jac_paint_agent,jac_paint_agent,jac_fmea_extract_job,PFMEA 文档抽取任务,status,queued/running/review_ready/failed/cancelled,varchar(16),NO,MUL,4
+jac_paint_agent,jac_paint_agent,jac_fmea_extract_job,PFMEA 文档抽取任务,chunk_total,,int,NO,,5
+jac_paint_agent,jac_paint_agent,jac_fmea_extract_job,PFMEA 文档抽取任务,chunk_done,,int,NO,,6
+jac_paint_agent,jac_paint_agent,jac_fmea_extract_job,PFMEA 文档抽取任务,candidate_count,,int,NO,,7
+jac_paint_agent,jac_paint_agent,jac_fmea_extract_job,PFMEA 文档抽取任务,error,,varchar(512),YES,,8
+jac_paint_agent,jac_paint_agent,jac_fmea_extract_job,PFMEA 文档抽取任务,operator,,varchar(64),YES,,9
+jac_paint_agent,jac_paint_agent,jac_fmea_extract_job,PFMEA 文档抽取任务,created_at,,datetime(3),NO,MUL,10
+jac_paint_agent,jac_paint_agent,jac_fmea_extract_job,PFMEA 文档抽取任务,started_at,,datetime(3),YES,,11
+jac_paint_agent,jac_paint_agent,jac_fmea_extract_job,PFMEA 文档抽取任务,finished_at,,datetime(3),YES,,12
+jac_paint_agent,jac_paint_agent,jac_fmea_graph_sync,PFMEA 到 Neo4j 的同步 outbox,id,,bigint,NO,PRI,1
+jac_paint_agent,jac_paint_agent,jac_fmea_graph_sync,PFMEA 到 Neo4j 的同步 outbox,fm_id,,varchar(48),NO,UNI,2
+jac_paint_agent,jac_paint_agent,jac_fmea_graph_sync,PFMEA 到 Neo4j 的同步 outbox,desired_op,upsert/delete,varchar(16),NO,,3
+jac_paint_agent,jac_paint_agent,jac_fmea_graph_sync,PFMEA 到 Neo4j 的同步 outbox,status,pending/running/done/failed,varchar(16),NO,MUL,4
+jac_paint_agent,jac_paint_agent,jac_fmea_graph_sync,PFMEA 到 Neo4j 的同步 outbox,attempts,,int,NO,,5
+jac_paint_agent,jac_paint_agent,jac_fmea_graph_sync,PFMEA 到 Neo4j 的同步 outbox,last_error,,varchar(512),YES,,6
+jac_paint_agent,jac_paint_agent,jac_fmea_graph_sync,PFMEA 到 Neo4j 的同步 outbox,created_at,,datetime(3),NO,,7
+jac_paint_agent,jac_paint_agent,jac_fmea_graph_sync,PFMEA 到 Neo4j 的同步 outbox,updated_at,,datetime(3),NO,,8
+jac_paint_agent,jac_paint_agent,jac_fmea_graph_sync,PFMEA 到 Neo4j 的同步 outbox,synced_at,,datetime(3),YES,,9
+jac_paint_agent,jac_paint_agent,jac_health_score_snapshot,设备健康度 health-v1 日快照归档,id,,bigint,NO,PRI,1
+jac_paint_agent,jac_paint_agent,jac_health_score_snapshot,设备健康度 health-v1 日快照归档,snapshot_date,,date,NO,MUL,2
+jac_paint_agent,jac_paint_agent,jac_health_score_snapshot,设备健康度 health-v1 日快照归档,equipment_id,,varchar(160),NO,MUL,3
+jac_paint_agent,jac_paint_agent,jac_health_score_snapshot,设备健康度 health-v1 日快照归档,health_score,,"decimal(5,1)",YES,,4
+jac_paint_agent,jac_paint_agent,jac_health_score_snapshot,设备健康度 health-v1 日快照归档,score_margin,,"decimal(5,1)",YES,,5
+jac_paint_agent,jac_paint_agent,jac_health_score_snapshot,设备健康度 health-v1 日快照归档,score_trend,,"decimal(5,1)",YES,,6
+jac_paint_agent,jac_paint_agent,jac_health_score_snapshot,设备健康度 health-v1 日快照归档,score_window,,"decimal(5,1)",YES,,7
+jac_paint_agent,jac_paint_agent,jac_health_score_snapshot,设备健康度 health-v1 日快照归档,score_legacy,,"decimal(5,1)",YES,,8
+jac_paint_agent,jac_paint_agent,jac_health_score_snapshot,设备健康度 health-v1 日快照归档,score_version,,varchar(16),NO,,9
+jac_paint_agent,jac_paint_agent,jac_health_score_snapshot,设备健康度 health-v1 日快照归档,degrade_metric,,varchar(32),YES,,10
+jac_paint_agent,jac_paint_agent,jac_health_score_snapshot,设备健康度 health-v1 日快照归档,current_value,,"decimal(12,4)",YES,,11
+jac_paint_agent,jac_paint_agent,jac_health_score_snapshot,设备健康度 health-v1 日快照归档,threshold_value,,"decimal(12,4)",YES,,12
+jac_paint_agent,jac_paint_agent,jac_health_score_snapshot,设备健康度 health-v1 日快照归档,failure_window,,varchar(64),YES,,13
+jac_paint_agent,jac_paint_agent,jac_health_score_snapshot,设备健康度 health-v1 日快照归档,maintain_window,,varchar(64),YES,,14
+jac_paint_agent,jac_paint_agent,jac_health_score_snapshot,设备健康度 health-v1 日快照归档,root_cause_cat,,varchar(32),YES,,15
+jac_paint_agent,jac_paint_agent,jac_health_score_snapshot,设备健康度 health-v1 日快照归档,confidence,,"decimal(4,2)",YES,,16
+jac_paint_agent,jac_paint_agent,jac_health_score_snapshot,设备健康度 health-v1 日快照归档,breakdown,,json,YES,,17
+jac_paint_agent,jac_paint_agent,jac_health_score_snapshot,设备健康度 health-v1 日快照归档,source_snapshot_date,,date,YES,,18
+jac_paint_agent,jac_paint_agent,jac_health_score_snapshot,设备健康度 health-v1 日快照归档,source,,varchar(16),NO,,19
+jac_paint_agent,jac_paint_agent,jac_health_score_snapshot,设备健康度 health-v1 日快照归档,run_id,,varchar(48),YES,,20
+jac_paint_agent,jac_paint_agent,jac_health_score_snapshot,设备健康度 health-v1 日快照归档,computed_at,,datetime(3),NO,,21
+jac_paint_agent,jac_paint_agent,jac_inspect_run,巡检批次（幂等键 task_id + scheduled_at，多 worker 不重复执行）,id,,bigint,NO,PRI,1
+jac_paint_agent,jac_paint_agent,jac_inspect_run,巡检批次（幂等键 task_id + scheduled_at，多 worker 不重复执行）,run_id,批次号，如 RUN-20261115T0930-SPC,varchar(48),NO,,2
+jac_paint_agent,jac_paint_agent,jac_inspect_run,巡检批次（幂等键 task_id + scheduled_at，多 worker 不重复执行）,task_id,,varchar(32),NO,MUL,3
+jac_paint_agent,jac_paint_agent,jac_inspect_run,巡检批次（幂等键 task_id + scheduled_at，多 worker 不重复执行）,kind,,varchar(16),NO,,4
+jac_paint_agent,jac_paint_agent,jac_inspect_run,巡检批次（幂等键 task_id + scheduled_at，多 worker 不重复执行）,trigger_mode,cron / manual / backfill,varchar(8),NO,,5
+jac_paint_agent,jac_paint_agent,jac_inspect_run,巡检批次（幂等键 task_id + scheduled_at，多 worker 不重复执行）,scheduled_at,本次执行所属时间槽（必须按 cron 粒度对齐）,datetime(3),NO,,6
+jac_paint_agent,jac_paint_agent,jac_inspect_run,巡检批次（幂等键 task_id + scheduled_at，多 worker 不重复执行）,started_at,,datetime(3),NO,MUL,7
+jac_paint_agent,jac_paint_agent,jac_inspect_run,巡检批次（幂等键 task_id + scheduled_at，多 worker 不重复执行）,finished_at,,datetime(3),YES,,8
+jac_paint_agent,jac_paint_agent,jac_inspect_run,巡检批次（幂等键 task_id + scheduled_at，多 worker 不重复执行）,duration_ms,,int,NO,,9
+jac_paint_agent,jac_paint_agent,jac_inspect_run,巡检批次（幂等键 task_id + scheduled_at，多 worker 不重复执行）,status,running / ok / failed / skipped,varchar(16),NO,MUL,10
+jac_paint_agent,jac_paint_agent,jac_inspect_run,巡检批次（幂等键 task_id + scheduled_at，多 worker 不重复执行）,scanned,扫描样本量,int,NO,,11
+jac_paint_agent,jac_paint_agent,jac_inspect_run,巡检批次（幂等键 task_id + scheduled_at，多 worker 不重复执行）,hits,命中条数（含重复出现）,int,NO,,12
+jac_paint_agent,jac_paint_agent,jac_inspect_run,巡检批次（幂等键 task_id + scheduled_at，多 worker 不重复执行）,new_hits,本轮新增告警实例数,int,NO,,13
+jac_paint_agent,jac_paint_agent,jac_inspect_run,巡检批次（幂等键 task_id + scheduled_at，多 worker 不重复执行）,error_text,,varchar(512),YES,,14
+jac_paint_agent,jac_paint_agent,jac_inspect_run,巡检批次（幂等键 task_id + scheduled_at，多 worker 不重复执行）,meta,各点位扫描明细/水位线前后值等,json,YES,,15
+jac_paint_agent,jac_paint_agent,jac_inspect_task,巡检计划（调度真源，前端可改 cron/enabled/params）,id,,bigint,NO,PRI,1
+jac_paint_agent,jac_paint_agent,jac_inspect_task,巡检计划（调度真源，前端可改 cron/enabled/params）,task_id,业务键，如 INS-SPC-5M,varchar(32),NO,UNI,2
+jac_paint_agent,jac_paint_agent,jac_inspect_task,巡检计划（调度真源，前端可改 cron/enabled/params）,kind,spc / cpk / equipment / rectify / supplier,varchar(16),NO,MUL,3
+jac_paint_agent,jac_paint_agent,jac_inspect_task,巡检计划（调度真源，前端可改 cron/enabled/params）,name,中文名，前端直接展示,varchar(128),NO,,4
+jac_paint_agent,jac_paint_agent,jac_inspect_task,巡检计划（调度真源，前端可改 cron/enabled/params）,cron,标准 5 段 cron，时区 Asia/Shanghai,varchar(64),NO,,5
+jac_paint_agent,jac_paint_agent,jac_inspect_task,巡检计划（调度真源，前端可改 cron/enabled/params）,enabled,1=参与调度，0=暂停,tinyint(1),NO,MUL,6
+jac_paint_agent,jac_paint_agent,jac_inspect_task,巡检计划（调度真源，前端可改 cron/enabled/params）,params,阈值/窗口/点位范围，缺省见 conf/inspect_plans.json,json,YES,,7
+jac_paint_agent,jac_paint_agent,jac_inspect_task,巡检计划（调度真源，前端可改 cron/enabled/params）,last_run_at,最近一次执行开始时间,datetime(3),YES,,8
+jac_paint_agent,jac_paint_agent,jac_inspect_task,巡检计划（调度真源，前端可改 cron/enabled/params）,last_status,ok / failed / skipped,varchar(16),NO,,9
+jac_paint_agent,jac_paint_agent,jac_inspect_task,巡检计划（调度真源，前端可改 cron/enabled/params）,last_ms,最近一次耗时(ms),int,NO,,10
+jac_paint_agent,jac_paint_agent,jac_inspect_task,巡检计划（调度真源，前端可改 cron/enabled/params）,last_hits,最近一次命中条数,int,NO,,11
+jac_paint_agent,jac_paint_agent,jac_inspect_task,巡检计划（调度真源，前端可改 cron/enabled/params）,last_watermark,增量水位线：只扫描 ts 大于该值的样本,datetime(3),YES,,12
+jac_paint_agent,jac_paint_agent,jac_inspect_task,巡检计划（调度真源，前端可改 cron/enabled/params）,updated_at,,datetime(3),NO,,13
+jac_paint_agent,jac_paint_agent,jac_kb_chunk,知识库分片（docx 1.5.2.3）,id,,bigint,NO,PRI,1
+jac_paint_agent,jac_paint_agent,jac_kb_chunk,知识库分片（docx 1.5.2.3）,doc_id,,varchar(40),NO,MUL,2
+jac_paint_agent,jac_paint_agent,jac_kb_chunk,知识库分片（docx 1.5.2.3）,seq,片序（从 1 起，同文档内唯一）,int,NO,,3
+jac_paint_agent,jac_paint_agent,jac_kb_chunk,知识库分片（docx 1.5.2.3）,section_path,"章节层级，如 ""1. 装配工艺 > 1.2 锁体扭矩""",varchar(512),NO,,4
+jac_paint_agent,jac_paint_agent,jac_kb_chunk,知识库分片（docx 1.5.2.3）,content,分片正文（默认 500-1000 字）,mediumtext,NO,MUL,5
+jac_paint_agent,jac_paint_agent,jac_kb_chunk,知识库分片（docx 1.5.2.3）,chars,正文字符数（用于检索排序与前端展示）,int,NO,,6
+jac_paint_agent,jac_paint_agent,jac_kb_chunk,知识库分片（docx 1.5.2.3）,embedding,向量占位（本期不写入，mode=vector 返回 501）,json,YES,,7
+jac_paint_agent,jac_paint_agent,jac_kb_chunk,知识库分片（docx 1.5.2.3）,created_at,,datetime(3),NO,,8
+jac_paint_agent,jac_paint_agent,jac_kb_document,知识库文档元数据（docx 1.5.2.1）,id,,bigint,NO,PRI,1
+jac_paint_agent,jac_paint_agent,jac_kb_document,知识库文档元数据（docx 1.5.2.1）,doc_id,业务 ID，如 KB-20261112-0001,varchar(40),NO,UNI,2
+jac_paint_agent,jac_paint_agent,jac_kb_document,知识库文档元数据（docx 1.5.2.1）,title,文档标题（缺省取文件名）,varchar(255),NO,,3
+jac_paint_agent,jac_paint_agent,jac_kb_document,知识库文档元数据（docx 1.5.2.1）,doc_type,md / html / pdf / docx / txt,varchar(16),NO,,4
+jac_paint_agent,jac_paint_agent,jac_kb_document,知识库文档元数据（docx 1.5.2.1）,category,工艺规范/失效案例/整改案例/标准作业/供应商资料,varchar(64),NO,MUL,5
+jac_paint_agent,jac_paint_agent,jac_kb_document,知识库文档元数据（docx 1.5.2.1）,version,版本号，同 title 多版本共存,varchar(32),NO,,6
+jac_paint_agent,jac_paint_agent,jac_kb_document,知识库文档元数据（docx 1.5.2.1）,sha256,文件内容哈希（幂等键）,char(64),NO,MUL,7
+jac_paint_agent,jac_paint_agent,jac_kb_document,知识库文档元数据（docx 1.5.2.1）,bytes,,bigint,NO,,8
+jac_paint_agent,jac_paint_agent,jac_kb_document,知识库文档元数据（docx 1.5.2.1）,stored_path,相对项目根，如 data/kb/<doc_id>.md,varchar(512),NO,,9
+jac_paint_agent,jac_paint_agent,jac_kb_document,知识库文档元数据（docx 1.5.2.1）,parse_status,pending/parsed/chunked/failed/unsupported,varchar(16),NO,,10
+jac_paint_agent,jac_paint_agent,jac_kb_document,知识库文档元数据（docx 1.5.2.1）,parse_msg,解析失败或降级原因,varchar(512),YES,,11
+jac_paint_agent,jac_paint_agent,jac_kb_document,知识库文档元数据（docx 1.5.2.1）,chunk_count,,int,NO,,12
+jac_paint_agent,jac_paint_agent,jac_kb_document,知识库文档元数据（docx 1.5.2.1）,uploaded_by,,varchar(64),YES,,13
+jac_paint_agent,jac_paint_agent,jac_kb_document,知识库文档元数据（docx 1.5.2.1）,uploaded_at,,datetime(3),NO,MUL,14
+jac_paint_agent,jac_paint_agent,jac_kb_document,知识库文档元数据（docx 1.5.2.1）,parsed_at,,datetime(3),YES,,15
+jac_paint_agent,jac_paint_agent,jac_kb_document,知识库文档元数据（docx 1.5.2.1）,file_id,,varchar(48),NO,,16
+jac_paint_agent,jac_paint_agent,jac_llm_usage,LLM 单次调用用量,id,,bigint,NO,PRI,1
+jac_paint_agent,jac_paint_agent,jac_llm_usage,LLM 单次调用用量,thread_id,,varchar(64),NO,MUL,2
+jac_paint_agent,jac_paint_agent,jac_llm_usage,LLM 单次调用用量,request_id,一次 /chat 请求内多次 LLM 调用共享,varchar(64),YES,MUL,3
+jac_paint_agent,jac_paint_agent,jac_llm_usage,LLM 单次调用用量,model,,varchar(64),NO,MUL,4
+jac_paint_agent,jac_paint_agent,jac_llm_usage,LLM 单次调用用量,prompt_tokens,,int,NO,,5
+jac_paint_agent,jac_paint_agent,jac_llm_usage,LLM 单次调用用量,completion_tokens,,int,NO,,6
+jac_paint_agent,jac_paint_agent,jac_llm_usage,LLM 单次调用用量,total_tokens,,int,NO,,7
+jac_paint_agent,jac_paint_agent,jac_llm_usage,LLM 单次调用用量,cached_tokens,,int,NO,,8
+jac_paint_agent,jac_paint_agent,jac_llm_usage,LLM 单次调用用量,latency_ms,,int,NO,,9
+jac_paint_agent,jac_paint_agent,jac_llm_usage,LLM 单次调用用量,finish_reason,,varchar(32),YES,,10
+jac_paint_agent,jac_paint_agent,jac_llm_usage,LLM 单次调用用量,created_at,,datetime(3),NO,MUL,11
+jac_paint_agent,jac_paint_agent,jac_message,会话消息流水,id,,bigint,NO,PRI,1
+jac_paint_agent,jac_paint_agent,jac_message,会话消息流水,thread_id,,varchar(64),NO,MUL,2
+jac_paint_agent,jac_paint_agent,jac_message,会话消息流水,role,user / assistant / system / tool,varchar(16),NO,MUL,3
+jac_paint_agent,jac_paint_agent,jac_message,会话消息流水,content,,mediumtext,YES,,4
+jac_paint_agent,jac_paint_agent,jac_message,会话消息流水,tool_calls,本轮工具调用精简记录,json,YES,,5
+jac_paint_agent,jac_paint_agent,jac_message,会话消息流水,subagents,本轮触发的子 Agent 名称,json,YES,,6
+jac_paint_agent,jac_paint_agent,jac_message,会话消息流水,created_at,,datetime(3),NO,,7
+jac_paint_agent,jac_paint_agent,jac_message,会话消息流水,attachments,本轮附件 DTO 快照,json,YES,,8
+jac_paint_agent,jac_paint_agent,jac_message,会话消息流水,trace,执行过程步骤快照,json,YES,,9
+jac_paint_agent,jac_paint_agent,jac_message,会话消息流水,usage,本轮 token 用量,json,YES,,10
+jac_paint_agent,jac_paint_agent,jac_message,会话消息流水,elapsed_ms,本轮总耗时毫秒,int,YES,,11
+jac_paint_agent,jac_paint_agent,jac_message,会话消息流水,feedback,1 = 有用 0 = 无用 NULL = 未评价,tinyint,YES,,12
+jac_paint_agent,jac_paint_agent,jac_message,会话消息流水,feedback_note,反馈原因,varchar(255),YES,,13
+jac_paint_agent,jac_paint_agent,jac_message,会话消息流水,artifacts,本轮报告/图表产物,json,YES,,14
+jac_paint_agent,jac_paint_agent,jac_pfmea_record,PFMEA 本体事实表（覆盖 MES 基线）,id,,bigint,NO,PRI,1
+jac_paint_agent,jac_paint_agent,jac_pfmea_record,PFMEA 本体事实表（覆盖 MES 基线）,fm_id,业务 ID，如 FM001 / FM-M-XXXX,varchar(48),NO,UNI,2
+jac_paint_agent,jac_paint_agent,jac_pfmea_record,PFMEA 本体事实表（覆盖 MES 基线）,origin,mes / manual / extract,varchar(16),NO,MUL,3
+jac_paint_agent,jac_paint_agent,jac_pfmea_record,PFMEA 本体事实表（覆盖 MES 基线）,process_name,工序,varchar(128),NO,MUL,4
+jac_paint_agent,jac_paint_agent,jac_pfmea_record,PFMEA 本体事实表（覆盖 MES 基线）,equipment_id,设备/工位编码,varchar(64),NO,MUL,5
+jac_paint_agent,jac_paint_agent,jac_pfmea_record,PFMEA 本体事实表（覆盖 MES 基线）,failure_mode,失效模式,varchar(512),NO,,6
+jac_paint_agent,jac_paint_agent,jac_pfmea_record,PFMEA 本体事实表（覆盖 MES 基线）,failure_cause,失效原因,varchar(1000),NO,,7
+jac_paint_agent,jac_paint_agent,jac_pfmea_record,PFMEA 本体事实表（覆盖 MES 基线）,dim_category,四维：工况层/运维层/参数层/硬件层,varchar(32),NO,MUL,8
+jac_paint_agent,jac_paint_agent,jac_pfmea_record,PFMEA 本体事实表（覆盖 MES 基线）,effect,失效影响,varchar(512),NO,,9
+jac_paint_agent,jac_paint_agent,jac_pfmea_record,PFMEA 本体事实表（覆盖 MES 基线）,effect_target,影响对象：安全/质量/交付/设备,varchar(64),NO,,10
+jac_paint_agent,jac_paint_agent,jac_pfmea_record,PFMEA 本体事实表（覆盖 MES 基线）,severity_s,严重度 1-10,int,NO,,11
+jac_paint_agent,jac_paint_agent,jac_pfmea_record,PFMEA 本体事实表（覆盖 MES 基线）,occurrence_o,发生度 1-10,int,NO,,12
+jac_paint_agent,jac_paint_agent,jac_pfmea_record,PFMEA 本体事实表（覆盖 MES 基线）,detection_d,探测度 1-10,int,NO,,13
+jac_paint_agent,jac_paint_agent,jac_pfmea_record,PFMEA 本体事实表（覆盖 MES 基线）,rpn,S x O x D,int,NO,MUL,14
+jac_paint_agent,jac_paint_agent,jac_pfmea_record,PFMEA 本体事实表（覆盖 MES 基线）,detect_method,检测方法,varchar(512),NO,,15
+jac_paint_agent,jac_paint_agent,jac_pfmea_record,PFMEA 本体事实表（覆盖 MES 基线）,control_measure,控制措施,varchar(1000),NO,,16
+jac_paint_agent,jac_paint_agent,jac_pfmea_record,PFMEA 本体事实表（覆盖 MES 基线）,history_freq,历史发生频次,int,NO,,17
+jac_paint_agent,jac_paint_agent,jac_pfmea_record,PFMEA 本体事实表（覆盖 MES 基线）,source_doc_id,来源文档 ID,varchar(40),YES,,18
+jac_paint_agent,jac_paint_agent,jac_pfmea_record,PFMEA 本体事实表（覆盖 MES 基线）,source_chunk_id,来源分片 ID,bigint,YES,,19
+jac_paint_agent,jac_paint_agent,jac_pfmea_record,PFMEA 本体事实表（覆盖 MES 基线）,source_excerpt,来源原文摘录,text,YES,,20
+jac_paint_agent,jac_paint_agent,jac_pfmea_record,PFMEA 本体事实表（覆盖 MES 基线）,confidence,抽取置信度 0-1,"decimal(5,4)",YES,,21
+jac_paint_agent,jac_paint_agent,jac_pfmea_record,PFMEA 本体事实表（覆盖 MES 基线）,is_deleted,1 = 软删,tinyint,NO,MUL,22
+jac_paint_agent,jac_paint_agent,jac_pfmea_record,PFMEA 本体事实表（覆盖 MES 基线）,version,乐观版本号,int,NO,,23
+jac_paint_agent,jac_paint_agent,jac_pfmea_record,PFMEA 本体事实表（覆盖 MES 基线）,created_by,,varchar(64),YES,,24
+jac_paint_agent,jac_paint_agent,jac_pfmea_record,PFMEA 本体事实表（覆盖 MES 基线）,updated_by,,varchar(64),YES,,25
+jac_paint_agent,jac_paint_agent,jac_pfmea_record,PFMEA 本体事实表（覆盖 MES 基线）,created_at,,datetime(3),NO,,26
+jac_paint_agent,jac_paint_agent,jac_pfmea_record,PFMEA 本体事实表（覆盖 MES 基线）,updated_at,,datetime(3),NO,,27
+jac_paint_agent,jac_paint_agent,jac_pfmea_record,PFMEA 本体事实表（覆盖 MES 基线）,deleted_by,,varchar(64),YES,,28
+jac_paint_agent,jac_paint_agent,jac_pfmea_record,PFMEA 本体事实表（覆盖 MES 基线）,deleted_at,,datetime(3),YES,,29
+jac_paint_agent,jac_paint_agent,jac_rectify_event,整改工单时间线,id,,bigint,NO,PRI,1
+jac_paint_agent,jac_paint_agent,jac_rectify_event,整改工单时间线,rw_no,工单号,varchar(32),NO,MUL,2
+jac_paint_agent,jac_paint_agent,jac_rectify_event,整改工单时间线,at,,datetime(3),NO,,3
+jac_paint_agent,jac_paint_agent,jac_rectify_event,整改工单时间线,action,created/assigned/feedback/verified/closed/updated,varchar(16),NO,MUL,4
+jac_paint_agent,jac_paint_agent,jac_rectify_event,整改工单时间线,actor,操作人,varchar(64),YES,,5
+jac_paint_agent,jac_paint_agent,jac_rectify_event,整改工单时间线,note,说明（反馈内容 / 验证结论 / 变更字段）,varchar(1024),YES,,6
+jac_paint_agent,jac_paint_agent,jac_rectify_event,整改工单时间线,payload,结构化附加信息（前后对比数值等）,json,YES,,7
+jac_paint_agent,jac_paint_agent,jac_rectify_ticket,运行期整改工单（可写）,id,,bigint,NO,PRI,1
+jac_paint_agent,jac_paint_agent,jac_rectify_ticket,运行期整改工单（可写）,rw_no,工单号，续接两表 MAX + 1，如 RW009,varchar(32),NO,UNI,2
+jac_paint_agent,jac_paint_agent,jac_rectify_ticket,运行期整改工单（可写）,source,SPC判异 / 缺陷 / 预测维护,varchar(32),NO,,3
+jac_paint_agent,jac_paint_agent,jac_rectify_ticket,运行期整改工单（可写）,problem_desc,问题描述,varchar(1024),NO,,4
+jac_paint_agent,jac_paint_agent,jac_rectify_ticket,运行期整改工单（可写）,resp_dept,责任部门,varchar(64),NO,,5
+jac_paint_agent,jac_paint_agent,jac_rectify_ticket,运行期整改工单（可写）,resp_person,责任人,varchar(64),NO,,6
+jac_paint_agent,jac_paint_agent,jac_rectify_ticket,运行期整改工单（可写）,create_time,,datetime(3),NO,MUL,7
+jac_paint_agent,jac_paint_agent,jac_rectify_ticket,运行期整改工单（可写）,measure,整改措施,varchar(1024),YES,,8
+jac_paint_agent,jac_paint_agent,jac_rectify_ticket,运行期整改工单（可写）,plan_finish,计划完成时间,datetime(3),YES,,9
+jac_paint_agent,jac_paint_agent,jac_rectify_ticket,运行期整改工单（可写）,actual_finish,实际完成时间,datetime(3),YES,,10
+jac_paint_agent,jac_paint_agent,jac_rectify_ticket,运行期整改工单（可写）,status,待分派/进行中/待验证/已闭环/已挂起,varchar(16),NO,MUL,11
+jac_paint_agent,jac_paint_agent,jac_rectify_ticket,运行期整改工单（可写）,verify_result,验证结论（cpk/nok_rate 前后对比摘要）,varchar(512),YES,,12
+jac_paint_agent,jac_paint_agent,jac_rectify_ticket,运行期整改工单（可写）,feedback_kb,是否回流知识库：是/否,varchar(8),NO,,13
+jac_paint_agent,jac_paint_agent,jac_rectify_ticket,运行期整改工单（可写）,link_type,关联对象类型：alarm / spc / trace / equipment,varchar(16),YES,MUL,14
+jac_paint_agent,jac_paint_agent,jac_rectify_ticket,运行期整改工单（可写）,link_ref,关联对象 ID,varchar(64),YES,,15
+jac_paint_agent,jac_paint_agent,jac_rectify_ticket,运行期整改工单（可写）,thread_id,产生该工单的对话 thread_id（人工建单为空）,varchar(64),YES,MUL,16
+jac_paint_agent,jac_paint_agent,jac_rectify_ticket,运行期整改工单（可写）,updated_at,,datetime(3),NO,,17
+jac_paint_agent,jac_paint_agent,jac_rectify_ticket,运行期整改工单（可写）,supplier_code,责任供应商,varchar(32),YES,,18
+jac_paint_agent,jac_paint_agent,jac_rectify_ticket,运行期整改工单（可写）,owner_type,责任方 内部/供应商,varchar(8),NO,,19
+jac_paint_agent,jac_paint_agent,jac_rectify_ticket,运行期整改工单（可写）,d8_stage,8D 阶段 D1-D8,varchar(4),YES,,20
+jac_paint_agent,jac_paint_agent,jac_rectify_ticket,运行期整改工单（可写）,d8_due,8D 计划完成日,date,YES,,21
+jac_paint_agent,jac_paint_agent,jac_rectify_ticket,运行期整改工单（可写）,verify_passed,,tinyint,YES,,22
+jac_paint_agent,jac_paint_agent,jac_rectify_ticket,运行期整改工单（可写）,verified_at,,datetime(3),YES,,23
+jac_paint_agent,jac_paint_agent,jac_rectify_ticket,运行期整改工单（可写）,verified_by,,varchar(64),YES,,24
+jac_paint_agent,jac_paint_agent,jac_rectify_ticket,运行期整改工单（可写）,kb_doc_id,,varchar(40),YES,,25
+jac_paint_agent,jac_paint_agent,jac_rectify_ticket,运行期整改工单（可写）,updated_by,,varchar(64),YES,,26
+jac_paint_agent,jac_paint_agent,jac_rectify_ticket,运行期整改工单（可写）,version,,int,NO,,27
+jac_paint_agent,jac_paint_agent,jac_report,finalize_report 落盘登记,id,,bigint,NO,PRI,1
+jac_paint_agent,jac_paint_agent,jac_report,finalize_report 落盘登记,thread_id,,varchar(64),NO,MUL,2
+jac_paint_agent,jac_paint_agent,jac_report,finalize_report 落盘登记,title,,varchar(255),NO,,3
+jac_paint_agent,jac_paint_agent,jac_report,finalize_report 落盘登记,md_path,相对项目根，如 log/output/<tid>/xxx.md,varchar(512),NO,,4
+jac_paint_agent,jac_paint_agent,jac_report,finalize_report 落盘登记,html_path,,varchar(512),YES,,5
+jac_paint_agent,jac_paint_agent,jac_report,finalize_report 落盘登记,bytes,,bigint,NO,,6
+jac_paint_agent,jac_paint_agent,jac_report,finalize_report 落盘登记,created_at,,datetime(3),NO,MUL,7
+jac_paint_agent,jac_paint_agent,jac_report,finalize_report 落盘登记,file_id,,varchar(48),NO,,8
+jac_paint_agent,jac_paint_agent,jac_request_log,一次 /chat 请求的审计行,id,,bigint,NO,PRI,1
+jac_paint_agent,jac_paint_agent,jac_request_log,一次 /chat 请求的审计行,thread_id,,varchar(64),NO,MUL,2
+jac_paint_agent,jac_paint_agent,jac_request_log,一次 /chat 请求的审计行,request_id,,varchar(64),NO,UNI,3
+jac_paint_agent,jac_paint_agent,jac_request_log,一次 /chat 请求的审计行,question,用户原始问题（截断 2000 字）,text,YES,,4
+jac_paint_agent,jac_paint_agent,jac_request_log,一次 /chat 请求的审计行,answer_chars,,int,NO,,5
+jac_paint_agent,jac_paint_agent,jac_request_log,一次 /chat 请求的审计行,tool_calls,,int,NO,,6
+jac_paint_agent,jac_paint_agent,jac_request_log,一次 /chat 请求的审计行,skill_reads,"read_file(""/skills/..."") 次数",int,NO,,7
+jac_paint_agent,jac_paint_agent,jac_request_log,一次 /chat 请求的审计行,subagents,本轮触发的子 Agent 名与次数,json,YES,,8
+jac_paint_agent,jac_paint_agent,jac_request_log,一次 /chat 请求的审计行,duration_ms,,int,NO,,9
+jac_paint_agent,jac_paint_agent,jac_request_log,一次 /chat 请求的审计行,status,ok / error / abort,varchar(16),NO,MUL,10
+jac_paint_agent,jac_paint_agent,jac_request_log,一次 /chat 请求的审计行,error,,varchar(512),YES,,11
+jac_paint_agent,jac_paint_agent,jac_request_log,一次 /chat 请求的审计行,created_at,,datetime(3),NO,,12
+jac_paint_agent,jac_paint_agent,jac_request_log,一次 /chat 请求的审计行,path,,varchar(255),NO,,13
+jac_paint_agent,jac_paint_agent,jac_resource_quota,账号资源配额,user_id,,bigint,NO,PRI,1
+jac_paint_agent,jac_paint_agent,jac_resource_quota,账号资源配额,min_concurrent_requests,,int,NO,,2
+jac_paint_agent,jac_paint_agent,jac_resource_quota,账号资源配额,max_concurrent_requests,,int,NO,,3
+jac_paint_agent,jac_paint_agent,jac_resource_quota,账号资源配额,min_requests_per_minute,,int,NO,,4
+jac_paint_agent,jac_paint_agent,jac_resource_quota,账号资源配额,max_requests_per_minute,,int,NO,,5
+jac_paint_agent,jac_paint_agent,jac_resource_quota,账号资源配额,min_upload_bytes_per_day,,bigint,NO,,6
+jac_paint_agent,jac_paint_agent,jac_resource_quota,账号资源配额,max_upload_bytes_per_day,,bigint,NO,,7
+jac_paint_agent,jac_paint_agent,jac_resource_quota,账号资源配额,max_sessions,,int,NO,,8
+jac_paint_agent,jac_paint_agent,jac_resource_quota,账号资源配额,max_request_body_bytes,,bigint,NO,,9
+jac_paint_agent,jac_paint_agent,jac_resource_quota,账号资源配额,updated_by,,varchar(64),NO,,10
+jac_paint_agent,jac_paint_agent,jac_resource_quota,账号资源配额,updated_at,,datetime(3),NO,,11
+jac_paint_agent,jac_paint_agent,jac_resource_usage,账号每日资源用量,user_id,,bigint,NO,PRI,1
+jac_paint_agent,jac_paint_agent,jac_resource_usage,账号每日资源用量,day,UTC 日期 YYYYMMDD,char(8),NO,PRI,2
+jac_paint_agent,jac_paint_agent,jac_resource_usage,账号每日资源用量,request_bytes,,bigint,NO,,3
+jac_paint_agent,jac_paint_agent,jac_resource_usage,账号每日资源用量,request_count,,bigint,NO,,4
+jac_paint_agent,jac_paint_agent,jac_resource_usage,账号每日资源用量,updated_at,,datetime(3),NO,,5
+jac_paint_agent,jac_paint_agent,jac_spc_limits,SPC 控制限（可锁定为固定控制限）,id,,bigint,NO,PRI,1
+jac_paint_agent,jac_paint_agent,jac_spc_limits,SPC 控制限（可锁定为固定控制限）,point_id,,varchar(16),NO,MUL,2
+jac_paint_agent,jac_paint_agent,jac_spc_limits,SPC 控制限（可锁定为固定控制限）,param_name,,varchar(32),NO,,3
+jac_paint_agent,jac_paint_agent,jac_spc_limits,SPC 控制限（可锁定为固定控制限）,chart_type,XBAR / R / S / I-MR,varchar(8),NO,,4
+jac_paint_agent,jac_paint_agent,jac_spc_limits,SPC 控制限（可锁定为固定控制限）,cl,中心线,"decimal(12,4)",YES,,5
+jac_paint_agent,jac_paint_agent,jac_spc_limits,SPC 控制限（可锁定为固定控制限）,ucl,,"decimal(12,4)",YES,,6
+jac_paint_agent,jac_paint_agent,jac_spc_limits,SPC 控制限（可锁定为固定控制限）,lcl,,"decimal(12,4)",YES,,7
+jac_paint_agent,jac_paint_agent,jac_spc_limits,SPC 控制限（可锁定为固定控制限）,rbar,,"decimal(12,4)",YES,,8
+jac_paint_agent,jac_paint_agent,jac_spc_limits,SPC 控制限（可锁定为固定控制限）,sigma,,"decimal(12,6)",YES,,9
+jac_paint_agent,jac_paint_agent,jac_spc_limits,SPC 控制限（可锁定为固定控制限）,k_sigma,控制限倍数，默认 3σ,"decimal(4,2)",NO,,10
+jac_paint_agent,jac_paint_agent,jac_spc_limits,SPC 控制限（可锁定为固定控制限）,sample_n,,int,NO,,11
+jac_paint_agent,jac_paint_agent,jac_spc_limits,SPC 控制限（可锁定为固定控制限）,subgroup_n,子组大小,int,NO,,12
+jac_paint_agent,jac_paint_agent,jac_spc_limits,SPC 控制限（可锁定为固定控制限）,window_start,,datetime(3),YES,,13
+jac_paint_agent,jac_paint_agent,jac_spc_limits,SPC 控制限（可锁定为固定控制限）,window_stop,,datetime(3),YES,,14
+jac_paint_agent,jac_paint_agent,jac_spc_limits,SPC 控制限（可锁定为固定控制限）,is_locked,1=现场确认过的固定控制限，重算不覆盖,tinyint(1),NO,,15
+jac_paint_agent,jac_paint_agent,jac_spc_limits,SPC 控制限（可锁定为固定控制限）,computed_at,,datetime(3),NO,,16
+jac_paint_agent,jac_paint_agent,jac_spc_violation,SPC 判异命中明细（可重复扫描，按 point+time+rule 幂等）,id,,bigint,NO,PRI,1
+jac_paint_agent,jac_paint_agent,jac_spc_violation,SPC 判异命中明细（可重复扫描，按 point+time+rule 幂等）,point_id,,varchar(16),NO,MUL,2
+jac_paint_agent,jac_paint_agent,jac_spc_violation,SPC 判异命中明细（可重复扫描，按 point+time+rule 幂等）,param_name,,varchar(32),NO,,3
+jac_paint_agent,jac_paint_agent,jac_spc_violation,SPC 判异命中明细（可重复扫描，按 point+time+rule 幂等）,rule_code,R1..R8（Nelson 八条判异）,varchar(8),NO,MUL,4
+jac_paint_agent,jac_paint_agent,jac_spc_violation,SPC 判异命中明细（可重复扫描，按 point+time+rule 幂等）,rule_name,,varchar(64),NO,,5
+jac_paint_agent,jac_paint_agent,jac_spc_violation,SPC 判异命中明细（可重复扫描，按 point+time+rule 幂等）,occurred_at,触发点的时间,datetime(3),NO,,6
+jac_paint_agent,jac_paint_agent,jac_spc_violation,SPC 判异命中明细（可重复扫描，按 point+time+rule 幂等）,sample_value,,"decimal(12,4)",YES,,7
+jac_paint_agent,jac_paint_agent,jac_spc_violation,SPC 判异命中明细（可重复扫描，按 point+time+rule 幂等）,severity,warn / alarm,varchar(16),NO,,8
+jac_paint_agent,jac_paint_agent,jac_spc_violation,SPC 判异命中明细（可重复扫描，按 point+time+rule 幂等）,detail,,varchar(512),YES,,9
+jac_paint_agent,jac_paint_agent,jac_spc_violation,SPC 判异命中明细（可重复扫描，按 point+time+rule 幂等）,detected_at,,datetime(3),NO,MUL,10
+jac_paint_agent,jac_paint_agent,jac_supplier_alert,供应商风险预警推送（docx 1.4.5.1）,id,,bigint,NO,PRI,1
+jac_paint_agent,jac_paint_agent,jac_supplier_alert,供应商风险预警推送（docx 1.4.5.1）,alert_id,业务键，如 SAL-20261109-NBJG,varchar(64),NO,UNI,2
+jac_paint_agent,jac_paint_agent,jac_supplier_alert,供应商风险预警推送（docx 1.4.5.1）,target_dept,推送目标部门（质量/采购）,varchar(64),NO,,3
+jac_paint_agent,jac_paint_agent,jac_supplier_alert,供应商风险预警推送（docx 1.4.5.1）,target_person,推送目标责任人,varchar(64),NO,,4
+jac_paint_agent,jac_paint_agent,jac_supplier_alert,供应商风险预警推送（docx 1.4.5.1）,supplier_code,,varchar(32),NO,MUL,5
+jac_paint_agent,jac_paint_agent,jac_supplier_alert,供应商风险预警推送（docx 1.4.5.1）,supplier_name,,varchar(128),NO,,6
+jac_paint_agent,jac_paint_agent,jac_supplier_alert,供应商风险预警推送（docx 1.4.5.1）,title,,varchar(255),NO,,7
+jac_paint_agent,jac_paint_agent,jac_supplier_alert,供应商风险预警推送（docx 1.4.5.1）,content,预警正文（含触发指标与阈值）,varchar(2048),NO,,8
+jac_paint_agent,jac_paint_agent,jac_supplier_alert,供应商风险预警推送（docx 1.4.5.1）,level,高/中/低,varchar(8),NO,MUL,9
+jac_paint_agent,jac_paint_agent,jac_supplier_alert,供应商风险预警推送（docx 1.4.5.1）,action_rw,联动生成的整改工单号,varchar(32),YES,,10
+jac_paint_agent,jac_paint_agent,jac_supplier_alert,供应商风险预警推送（docx 1.4.5.1）,snapshot_date,来源 mes_supplier_profile.snapshot_date,date,YES,,11
+jac_paint_agent,jac_paint_agent,jac_supplier_alert,供应商风险预警推送（docx 1.4.5.1）,pushed_at,,datetime(3),NO,,12
+jac_paint_agent,jac_paint_agent,jac_supplier_alert,供应商风险预警推送（docx 1.4.5.1）,grade,画像评级 A/B/C/D/E,varchar(2),YES,,13
+jac_paint_agent,jac_paint_agent,jac_supplier_alert,供应商风险预警推送（docx 1.4.5.1）,risk_score,风险分 0-100,"decimal(6,2)",YES,,14
+jac_paint_agent,jac_paint_agent,jac_supplier_alert,供应商风险预警推送（docx 1.4.5.1）,alarm_level,红灯/判异/预警,varchar(8),YES,,15
+jac_paint_agent,jac_paint_agent,jac_supplier_alert,供应商风险预警推送（docx 1.4.5.1）,rule_code,触发规则码,varchar(32),YES,,16
+jac_paint_agent,jac_paint_agent,jac_supplier_alert,供应商风险预警推送（docx 1.4.5.1）,rule_name,触发规则中文名,varchar(64),YES,,17
+jac_paint_agent,jac_paint_agent,jac_supplier_alert,供应商风险预警推送（docx 1.4.5.1）,dim_code,所属维度码,varchar(16),YES,,18
+jac_paint_agent,jac_paint_agent,jac_supplier_alert,供应商风险预警推送（docx 1.4.5.1）,metric_key,触发指标键,varchar(32),YES,,19
+jac_paint_agent,jac_paint_agent,jac_supplier_alert,供应商风险预警推送（docx 1.4.5.1）,metric_value,指标实际值,"decimal(14,4)",YES,,20
+jac_paint_agent,jac_paint_agent,jac_supplier_alert,供应商风险预警推送（docx 1.4.5.1）,threshold_value,阈值,"decimal(14,4)",YES,,21
+jac_paint_agent,jac_paint_agent,jac_supplier_alert,供应商风险预警推送（docx 1.4.5.1）,score_delta,较上快照的分差,"decimal(6,2)",YES,,22
+jac_paint_agent,jac_paint_agent,jac_supplier_alert,供应商风险预警推送（docx 1.4.5.1）,status,open/acked/dispatched/closed,varchar(16),NO,,23
+jac_paint_agent,jac_paint_agent,jac_supplier_alert,供应商风险预警推送（docx 1.4.5.1）,fingerprint,幂等指纹,varchar(48),YES,,24
+jac_paint_agent,jac_paint_agent,jac_supplier_alert,供应商风险预警推送（docx 1.4.5.1）,closed_at,关闭时间,datetime(3),YES,,25
+jac_paint_agent,jac_paint_agent,jac_supplier_dim_score,供应商画像六维明细（删卡同时删维，见 services/supplier_score.py）,id,,bigint,NO,PRI,1
+jac_paint_agent,jac_paint_agent,jac_supplier_dim_score,供应商画像六维明细（删卡同时删维，见 services/supplier_score.py）,scorecard_id,jac_supplier_scorecard.id,bigint,NO,MUL,2
+jac_paint_agent,jac_paint_agent,jac_supplier_dim_score,供应商画像六维明细（删卡同时删维，见 services/supplier_score.py）,snapshot_date,,date,NO,MUL,3
+jac_paint_agent,jac_paint_agent,jac_supplier_dim_score,供应商画像六维明细（删卡同时删维，见 services/supplier_score.py）,supplier_code,,varchar(32),NO,MUL,4
+jac_paint_agent,jac_paint_agent,jac_supplier_dim_score,供应商画像六维明细（删卡同时删维，见 services/supplier_score.py）,dim_code,incoming / process / delivery / impact / rectify / system,varchar(16),NO,,5
+jac_paint_agent,jac_paint_agent,jac_supplier_dim_score,供应商画像六维明细（删卡同时删维，见 services/supplier_score.py）,dim_name,来料质量 / 过程能力 / 交付表现 / 异常影响 / 整改闭环 / 体系准入,varchar(32),NO,,6
+jac_paint_agent,jac_paint_agent,jac_supplier_dim_score,供应商画像六维明细（删卡同时删维，见 services/supplier_score.py）,weight,维度权重（百分比）,"decimal(5,2)",NO,,7
+jac_paint_agent,jac_paint_agent,jac_supplier_dim_score,供应商画像六维明细（删卡同时删维，见 services/supplier_score.py）,score,维度得分 0-100（指标缺失时按剩余权重归一）,"decimal(6,2)",NO,,8
+jac_paint_agent,jac_paint_agent,jac_supplier_dim_score,供应商画像六维明细（删卡同时删维，见 services/supplier_score.py）,contribution,对总分的贡献 = score * weight / 100,"decimal(6,2)",NO,,9
+jac_paint_agent,jac_paint_agent,jac_supplier_dim_score,供应商画像六维明细（删卡同时删维，见 services/supplier_score.py）,indicators,指标明细：key/name/unit/value/score/weight,json,YES,,10
+jac_paint_agent,jac_paint_agent,jac_supplier_scorecard,供应商质量画像算分结果（每快照每供应商一行，可重复复算覆盖）,id,,bigint,NO,PRI,1
+jac_paint_agent,jac_paint_agent,jac_supplier_scorecard,供应商质量画像算分结果（每快照每供应商一行，可重复复算覆盖）,snapshot_date,快照日（MES 画像周期，周快照）,date,NO,MUL,2
+jac_paint_agent,jac_paint_agent,jac_supplier_scorecard,供应商质量画像算分结果（每快照每供应商一行，可重复复算覆盖）,supplier_code,,varchar(32),NO,MUL,3
+jac_paint_agent,jac_paint_agent,jac_supplier_scorecard,供应商质量画像算分结果（每快照每供应商一行，可重复复算覆盖）,supplier_name,,varchar(128),NO,,4
+jac_paint_agent,jac_paint_agent,jac_supplier_scorecard,供应商质量画像算分结果（每快照每供应商一行，可重复复算覆盖）,level_code,T1 / T2 / T3,varchar(8),NO,,5
+jac_paint_agent,jac_paint_agent,jac_supplier_scorecard,供应商质量画像算分结果（每快照每供应商一行，可重复复算覆盖）,access_level,战略 / 优选 / 合格 / 观察 / 淘汰,varchar(16),NO,,6
+jac_paint_agent,jac_paint_agent,jac_supplier_scorecard,供应商质量画像算分结果（每快照每供应商一行，可重复复算覆盖）,total_score,六维加权总分 0-100,"decimal(6,2)",NO,,7
+jac_paint_agent,jac_paint_agent,jac_supplier_scorecard,供应商质量画像算分结果（每快照每供应商一行，可重复复算覆盖）,own_score,本家自身分（不含穿透）,"decimal(6,2)",NO,,8
+jac_paint_agent,jac_paint_agent,jac_supplier_scorecard,供应商质量画像算分结果（每快照每供应商一行，可重复复算覆盖）,child_score_avg,直接下级平均分，无下级为 NULL,"decimal(6,2)",YES,,9
+jac_paint_agent,jac_paint_agent,jac_supplier_scorecard,供应商质量画像算分结果（每快照每供应商一行，可重复复算覆盖）,penetration_score,穿透后有效分 0.75*自身+0.25*下级,"decimal(6,2)",NO,,10
+jac_paint_agent,jac_paint_agent,jac_supplier_scorecard,供应商质量画像算分结果（每快照每供应商一行，可重复复算覆盖）,grade,A 优秀 / B 良好 / C 合格 / D 预警 / E 淘汰,varchar(2),NO,MUL,11
+jac_paint_agent,jac_paint_agent,jac_supplier_scorecard,供应商质量画像算分结果（每快照每供应商一行，可重复复算覆盖）,grade_label,评级中文名,varchar(16),NO,,12
+jac_paint_agent,jac_paint_agent,jac_supplier_scorecard,供应商质量画像算分结果（每快照每供应商一行，可重复复算覆盖）,risk_level,高 / 中 / 低，由评级派生,varchar(8),NO,MUL,13
+jac_paint_agent,jac_paint_agent,jac_supplier_scorecard,供应商质量画像算分结果（每快照每供应商一行，可重复复算覆盖）,risk_score,风险分 0-100，越高越紧急,"decimal(6,2)",NO,,14
+jac_paint_agent,jac_paint_agent,jac_supplier_scorecard,供应商质量画像算分结果（每快照每供应商一行，可重复复算覆盖）,veto_flag,1=触发一票否决,tinyint(1),NO,,15
+jac_paint_agent,jac_paint_agent,jac_supplier_scorecard,供应商质量画像算分结果（每快照每供应商一行，可重复复算覆盖）,veto_reason,否决原因（人可读）,varchar(255),NO,,16
+jac_paint_agent,jac_paint_agent,jac_supplier_scorecard,供应商质量画像算分结果（每快照每供应商一行，可重复复算覆盖）,open_red_cnt,未关闭红灯数,int,NO,,17
+jac_paint_agent,jac_paint_agent,jac_supplier_scorecard,供应商质量画像算分结果（每快照每供应商一行，可重复复算覆盖）,metrics,参与算分的指标原值，便于复算与审计,json,YES,,18
+jac_paint_agent,jac_paint_agent,jac_supplier_scorecard,供应商质量画像算分结果（每快照每供应商一行，可重复复算覆盖）,engine_version,评分配置版本，配置改了要能看出来,varchar(16),NO,,19
+jac_paint_agent,jac_paint_agent,jac_supplier_scorecard,供应商质量画像算分结果（每快照每供应商一行，可重复复算覆盖）,computed_at,,datetime(3),NO,,20
+jac_paint_agent,jac_paint_agent,jac_supplier_spc_limit,供应商过程特性控制限（基线冻结，避免限界跟着异常点一起漂）,id,,bigint,NO,PRI,1
+jac_paint_agent,jac_paint_agent,jac_supplier_spc_limit,供应商过程特性控制限（基线冻结，避免限界跟着异常点一起漂）,supplier_code,,varchar(32),NO,MUL,2
+jac_paint_agent,jac_paint_agent,jac_supplier_spc_limit,供应商过程特性控制限（基线冻结，避免限界跟着异常点一起漂）,material_no,,varchar(64),NO,,3
+jac_paint_agent,jac_paint_agent,jac_supplier_spc_limit,供应商过程特性控制限（基线冻结，避免限界跟着异常点一起漂）,metric_code,,varchar(32),NO,,4
+jac_paint_agent,jac_paint_agent,jac_supplier_spc_limit,供应商过程特性控制限（基线冻结，避免限界跟着异常点一起漂）,chart_type,I-MR / XBAR-R / P / U,varchar(16),NO,,5
+jac_paint_agent,jac_paint_agent,jac_supplier_spc_limit,供应商过程特性控制限（基线冻结，避免限界跟着异常点一起漂）,lsl,规格下限（来自 mes_supplier_metric_spec）,"decimal(12,4)",YES,,6
+jac_paint_agent,jac_paint_agent,jac_supplier_spc_limit,供应商过程特性控制限（基线冻结，避免限界跟着异常点一起漂）,usl,,"decimal(12,4)",YES,,7
+jac_paint_agent,jac_paint_agent,jac_supplier_spc_limit,供应商过程特性控制限（基线冻结，避免限界跟着异常点一起漂）,target,,"decimal(12,4)",YES,,8
+jac_paint_agent,jac_paint_agent,jac_supplier_spc_limit,供应商过程特性控制限（基线冻结，避免限界跟着异常点一起漂）,cl,中心线（基线均值）,"decimal(12,4)",NO,,9
+jac_paint_agent,jac_paint_agent,jac_supplier_spc_limit,供应商过程特性控制限（基线冻结，避免限界跟着异常点一起漂）,ucl,控制上限,"decimal(12,4)",NO,,10
+jac_paint_agent,jac_paint_agent,jac_supplier_spc_limit,供应商过程特性控制限（基线冻结，避免限界跟着异常点一起漂）,lcl,控制下限,"decimal(12,4)",NO,,11
+jac_paint_agent,jac_paint_agent,jac_supplier_spc_limit,供应商过程特性控制限（基线冻结，避免限界跟着异常点一起漂）,sigma,过程标准差（组内或整体，见 sigma_method）,"decimal(12,6)",NO,,12
+jac_paint_agent,jac_paint_agent,jac_supplier_spc_limit,供应商过程特性控制限（基线冻结，避免限界跟着异常点一起漂）,sigma_method,within=MR均值/d2，overall=样本标准差,varchar(16),NO,,13
+jac_paint_agent,jac_paint_agent,jac_supplier_spc_limit,供应商过程特性控制限（基线冻结，避免限界跟着异常点一起漂）,subgroup_n,子组大小，I-MR 为 1,int,NO,,14
+jac_paint_agent,jac_paint_agent,jac_supplier_spc_limit,供应商过程特性控制限（基线冻结，避免限界跟着异常点一起漂）,baseline_start,基线窗口起（含）,date,NO,,15
+jac_paint_agent,jac_paint_agent,jac_supplier_spc_limit,供应商过程特性控制限（基线冻结，避免限界跟着异常点一起漂）,baseline_end,基线窗口止（含）,date,NO,,16
+jac_paint_agent,jac_paint_agent,jac_supplier_spc_limit,供应商过程特性控制限（基线冻结，避免限界跟着异常点一起漂）,sample_n,基线样本点数,int,NO,,17
+jac_paint_agent,jac_paint_agent,jac_supplier_spc_limit,供应商过程特性控制限（基线冻结，避免限界跟着异常点一起漂）,is_locked,1=已冻结，存在未关闭判异时不重算,tinyint(1),NO,MUL,18
+jac_paint_agent,jac_paint_agent,jac_supplier_spc_limit,供应商过程特性控制限（基线冻结，避免限界跟着异常点一起漂）,locked_at,,datetime(3),YES,,19
+jac_paint_agent,jac_paint_agent,jac_supplier_spc_limit,供应商过程特性控制限（基线冻结，避免限界跟着异常点一起漂）,updated_at,,datetime(3),NO,,20
+jac_paint_agent,jac_paint_agent,jac_supplier_spc_violation,供应商过程特性判异明细（R1..R8，指纹幂等，可确认/派单/关闭）,id,,bigint,NO,PRI,1
+jac_paint_agent,jac_paint_agent,jac_supplier_spc_violation,供应商过程特性判异明细（R1..R8，指纹幂等，可确认/派单/关闭）,violation_id,指纹幂等键，如 SV-热点串,varchar(48),NO,UNI,2
+jac_paint_agent,jac_paint_agent,jac_supplier_spc_violation,供应商过程特性判异明细（R1..R8，指纹幂等，可确认/派单/关闭）,supplier_code,,varchar(32),NO,MUL,3
+jac_paint_agent,jac_paint_agent,jac_supplier_spc_violation,供应商过程特性判异明细（R1..R8，指纹幂等，可确认/派单/关闭）,material_no,,varchar(64),NO,,4
+jac_paint_agent,jac_paint_agent,jac_supplier_spc_violation,供应商过程特性判异明细（R1..R8，指纹幂等，可确认/派单/关闭）,metric_code,,varchar(32),NO,,5
+jac_paint_agent,jac_paint_agent,jac_supplier_spc_violation,供应商过程特性判异明细（R1..R8，指纹幂等，可确认/派单/关闭）,batch_no,,varchar(64),NO,,6
+jac_paint_agent,jac_paint_agent,jac_supplier_spc_violation,供应商过程特性判异明细（R1..R8，指纹幂等，可确认/派单/关闭）,chart_type,,varchar(16),NO,,7
+jac_paint_agent,jac_paint_agent,jac_supplier_spc_violation,供应商过程特性判异明细（R1..R8，指纹幂等，可确认/派单/关闭）,rule_code,Nelson R1..R8,varchar(8),NO,,8
+jac_paint_agent,jac_paint_agent,jac_supplier_spc_violation,供应商过程特性判异明细（R1..R8，指纹幂等，可确认/派单/关闭）,rule_name,判异规则中文名,varchar(64),NO,,9
+jac_paint_agent,jac_paint_agent,jac_supplier_spc_violation,供应商过程特性判异明细（R1..R8，指纹幂等，可确认/派单/关闭）,occurred_at,越限点时刻,datetime,NO,,10
+jac_paint_agent,jac_paint_agent,jac_supplier_spc_violation,供应商过程特性判异明细（R1..R8，指纹幂等，可确认/派单/关闭）,actual_value,,"decimal(14,4)",NO,,11
+jac_paint_agent,jac_paint_agent,jac_supplier_spc_violation,供应商过程特性判异明细（R1..R8，指纹幂等，可确认/派单/关闭）,cl,,"decimal(12,4)",NO,,12
+jac_paint_agent,jac_paint_agent,jac_supplier_spc_violation,供应商过程特性判异明细（R1..R8，指纹幂等，可确认/派单/关闭）,ucl,,"decimal(12,4)",NO,,13
+jac_paint_agent,jac_paint_agent,jac_supplier_spc_violation,供应商过程特性判异明细（R1..R8，指纹幂等，可确认/派单/关闭）,lcl,,"decimal(12,4)",NO,,14
+jac_paint_agent,jac_paint_agent,jac_supplier_spc_violation,供应商过程特性判异明细（R1..R8，指纹幂等，可确认/派单/关闭）,alarm_level,红灯 / 判异 / 预警,varchar(8),NO,MUL,15
+jac_paint_agent,jac_paint_agent,jac_supplier_spc_violation,供应商过程特性判异明细（R1..R8，指纹幂等，可确认/派单/关闭）,status,open / acked / dispatched / closed,varchar(16),NO,MUL,16
+jac_paint_agent,jac_paint_agent,jac_supplier_spc_violation,供应商过程特性判异明细（R1..R8，指纹幂等，可确认/派单/关闭）,alarm_id,派单后关联 jac_alarm_event.alarm_id,varchar(48),NO,,17
+jac_paint_agent,jac_paint_agent,jac_supplier_spc_violation,供应商过程特性判异明细（R1..R8，指纹幂等，可确认/派单/关闭）,created_at,,datetime(3),NO,,18
+jac_paint_agent,jac_paint_agent,jac_supplier_t1_change_event,T1 画像变更事件明细（复算覆盖，同一指纹只留一行）,id,,bigint,NO,PRI,1
+jac_paint_agent,jac_paint_agent,jac_supplier_t1_change_event,T1 画像变更事件明细（复算覆盖，同一指纹只留一行）,snapshot_date,,date,NO,MUL,2
+jac_paint_agent,jac_paint_agent,jac_supplier_t1_change_event,T1 画像变更事件明细（复算覆盖，同一指纹只留一行）,supplier_code,,varchar(32),NO,MUL,3
+jac_paint_agent,jac_paint_agent,jac_supplier_t1_change_event,T1 画像变更事件明细（复算覆盖，同一指纹只留一行）,event_no,幂等指纹（来源 + 单号）,varchar(64),NO,,4
+jac_paint_agent,jac_paint_agent,jac_supplier_t1_change_event,T1 画像变更事件明细（复算覆盖，同一指纹只留一行）,source,iqc = 让步接收批次 / rectify = 工程变更整改单,varchar(24),NO,,5
+jac_paint_agent,jac_paint_agent,jac_supplier_t1_change_event,T1 画像变更事件明细（复算覆盖，同一指纹只留一行）,ref_no,批次号或整改单号,varchar(64),NO,,6
+jac_paint_agent,jac_paint_agent,jac_supplier_t1_change_event,T1 画像变更事件明细（复算覆盖，同一指纹只留一行）,material_no,,varchar(64),NO,,7
+jac_paint_agent,jac_paint_agent,jac_supplier_t1_change_event,T1 画像变更事件明细（复算覆盖，同一指纹只留一行）,material_name,,varchar(128),NO,,8
+jac_paint_agent,jac_paint_agent,jac_supplier_t1_change_event,T1 画像变更事件明细（复算覆盖，同一指纹只留一行）,occurred_on,发生日期,date,YES,,9
+jac_paint_agent,jac_paint_agent,jac_supplier_t1_change_event,T1 画像变更事件明细（复算覆盖，同一指纹只留一行）,qty,数量（不合格件数，未知为 0）,"decimal(14,2)",NO,,10
+jac_paint_agent,jac_paint_agent,jac_supplier_t1_change_event,T1 画像变更事件明细（复算覆盖，同一指纹只留一行）,reason,变更原因 / 处置说明,varchar(255),NO,,11
+jac_paint_agent,jac_paint_agent,jac_supplier_t1_change_event,T1 画像变更事件明细（复算覆盖，同一指纹只留一行）,created_at,,datetime(3),NO,,12
+jac_paint_agent,jac_paint_agent,jac_supplier_t1_claim_event,T1 画像索赔事件明细（退货批次 x 缺陷等级单价）,id,,bigint,NO,PRI,1
+jac_paint_agent,jac_paint_agent,jac_supplier_t1_claim_event,T1 画像索赔事件明细（退货批次 x 缺陷等级单价）,snapshot_date,,date,NO,MUL,2
+jac_paint_agent,jac_paint_agent,jac_supplier_t1_claim_event,T1 画像索赔事件明细（退货批次 x 缺陷等级单价）,supplier_code,,varchar(32),NO,MUL,3
+jac_paint_agent,jac_paint_agent,jac_supplier_t1_claim_event,T1 画像索赔事件明细（退货批次 x 缺陷等级单价）,event_no,幂等指纹（批次号 + 物料 + 缺陷等级）,varchar(64),NO,,4
+jac_paint_agent,jac_paint_agent,jac_supplier_t1_claim_event,T1 画像索赔事件明细（退货批次 x 缺陷等级单价）,batch_no,,varchar(64),NO,,5
+jac_paint_agent,jac_paint_agent,jac_supplier_t1_claim_event,T1 画像索赔事件明细（退货批次 x 缺陷等级单价）,material_no,,varchar(64),NO,,6
+jac_paint_agent,jac_paint_agent,jac_supplier_t1_claim_event,T1 画像索赔事件明细（退货批次 x 缺陷等级单价）,material_name,,varchar(128),NO,,7
+jac_paint_agent,jac_paint_agent,jac_supplier_t1_claim_event,T1 画像索赔事件明细（退货批次 x 缺陷等级单价）,defect_level,致命 / 严重 / 轻微,varchar(16),NO,,8
+jac_paint_agent,jac_paint_agent,jac_supplier_t1_claim_event,T1 画像索赔事件明细（退货批次 x 缺陷等级单价）,defect_qty,,"decimal(14,2)",NO,,9
+jac_paint_agent,jac_paint_agent,jac_supplier_t1_claim_event,T1 画像索赔事件明细（退货批次 x 缺陷等级单价）,unit_amount,单件索赔金额（元）,"decimal(12,2)",NO,,10
+jac_paint_agent,jac_paint_agent,jac_supplier_t1_claim_event,T1 画像索赔事件明细（退货批次 x 缺陷等级单价）,amount,索赔金额（元）,"decimal(14,2)",NO,,11
+jac_paint_agent,jac_paint_agent,jac_supplier_t1_claim_event,T1 画像索赔事件明细（退货批次 x 缺陷等级单价）,occurred_on,检验日期,date,YES,,12
+jac_paint_agent,jac_paint_agent,jac_supplier_t1_claim_event,T1 画像索赔事件明细（退货批次 x 缺陷等级单价）,created_at,,datetime(3),NO,,13
+jac_paint_agent,jac_paint_agent,jac_supplier_t1_profile,T1 供应商质量画像（六维含变更频次与索赔，红黄绿分级）,id,,bigint,NO,PRI,1
+jac_paint_agent,jac_paint_agent,jac_supplier_t1_profile,T1 供应商质量画像（六维含变更频次与索赔，红黄绿分级）,snapshot_date,快照日（28 天窗口的截止日）,date,NO,MUL,2
+jac_paint_agent,jac_paint_agent,jac_supplier_t1_profile,T1 供应商质量画像（六维含变更频次与索赔，红黄绿分级）,supplier_code,,varchar(32),NO,MUL,3
+jac_paint_agent,jac_paint_agent,jac_supplier_t1_profile,T1 供应商质量画像（六维含变更频次与索赔，红黄绿分级）,supplier_name,,varchar(128),NO,,4
+jac_paint_agent,jac_paint_agent,jac_supplier_t1_profile,T1 供应商质量画像（六维含变更频次与索赔，红黄绿分级）,level_code,画像只覆盖 T1 级,varchar(8),NO,MUL,5
+jac_paint_agent,jac_paint_agent,jac_supplier_t1_profile,T1 供应商质量画像（六维含变更频次与索赔，红黄绿分级）,total_score,六维加权总分 0-100,"decimal(6,2)",NO,,6
+jac_paint_agent,jac_paint_agent,jac_supplier_t1_profile,T1 供应商质量画像（六维含变更频次与索赔，红黄绿分级）,grade,A 优秀 / B 良好 / C 合格 / D 预警 / E 淘汰,varchar(2),NO,,7
+jac_paint_agent,jac_paint_agent,jac_supplier_t1_profile,T1 供应商质量画像（六维含变更频次与索赔，红黄绿分级）,grade_label,评级中文名,varchar(16),NO,,8
+jac_paint_agent,jac_paint_agent,jac_supplier_t1_profile,T1 供应商质量画像（六维含变更频次与索赔，红黄绿分级）,band,"红 / 黄 / 绿 风险等级（A,B 绿 C 黄 D,E 红，一票否决强制红）",varchar(8),NO,MUL,9
+jac_paint_agent,jac_paint_agent,jac_supplier_t1_profile,T1 供应商质量画像（六维含变更频次与索赔，红黄绿分级）,risk_level,高 / 中 / 低，继承既有 scorecard 口径，不被 band 覆盖,varchar(8),NO,MUL,10
+jac_paint_agent,jac_paint_agent,jac_supplier_t1_profile,T1 供应商质量画像（六维含变更频次与索赔，红黄绿分级）,risk_score,风险分 0-100，越高越紧急,"decimal(6,2)",NO,,11
+jac_paint_agent,jac_paint_agent,jac_supplier_t1_profile,T1 供应商质量画像（六维含变更频次与索赔，红黄绿分级）,veto_flag,1 = 触发一票否决,tinyint(1),NO,,12
+jac_paint_agent,jac_paint_agent,jac_supplier_t1_profile,T1 供应商质量画像（六维含变更频次与索赔，红黄绿分级）,veto_reason,否决原因（人可读）,varchar(255),NO,,13
+jac_paint_agent,jac_paint_agent,jac_supplier_t1_profile,T1 供应商质量画像（六维含变更频次与索赔，红黄绿分级）,dims,六维明细：code/name/weight/score/contribution/indicators,json,YES,,14
+jac_paint_agent,jac_paint_agent,jac_supplier_t1_profile,T1 供应商质量画像（六维含变更频次与索赔，红黄绿分级）,metrics,参与算分的指标原值，便于复算与审计,json,YES,,15
+jac_paint_agent,jac_paint_agent,jac_supplier_t1_profile,T1 供应商质量画像（六维含变更频次与索赔，红黄绿分级）,engine_version,评分配置版本,varchar(16),NO,,16
+jac_paint_agent,jac_paint_agent,jac_supplier_t1_profile,T1 供应商质量画像（六维含变更频次与索赔，红黄绿分级）,computed_at,,datetime(3),NO,,17
+jac_paint_agent,jac_paint_agent,jac_ts_anomaly_segment,设备时序异常段/野值点明细,id,,bigint,NO,PRI,1
+jac_paint_agent,jac_paint_agent,jac_ts_anomaly_segment,设备时序异常段/野值点明细,segment_key,,char(40),NO,UNI,2
+jac_paint_agent,jac_paint_agent,jac_ts_anomaly_segment,设备时序异常段/野值点明细,snapshot_key,,char(40),NO,MUL,3
+jac_paint_agent,jac_paint_agent,jac_ts_anomaly_segment,设备时序异常段/野值点明细,run_id,,varchar(48),YES,MUL,4
+jac_paint_agent,jac_paint_agent,jac_ts_anomaly_segment,设备时序异常段/野值点明细,entity,,varchar(96),NO,MUL,5
+jac_paint_agent,jac_paint_agent,jac_ts_anomaly_segment,设备时序异常段/野值点明细,uid,,varchar(160),NO,,6
+jac_paint_agent,jac_paint_agent,jac_ts_anomaly_segment,设备时序异常段/野值点明细,param,,varchar(32),NO,,7
+jac_paint_agent,jac_paint_agent,jac_ts_anomaly_segment,设备时序异常段/野值点明细,metric_code,,varchar(16),NO,,8
+jac_paint_agent,jac_paint_agent,jac_ts_anomaly_segment,设备时序异常段/野值点明细,rule_code,,varchar(32),NO,,9
+jac_paint_agent,jac_paint_agent,jac_ts_anomaly_segment,设备时序异常段/野值点明细,rule_name,,varchar(64),NO,,10
+jac_paint_agent,jac_paint_agent,jac_ts_anomaly_segment,设备时序异常段/野值点明细,segment_type,,varchar(24),NO,,11
+jac_paint_agent,jac_paint_agent,jac_ts_anomaly_segment,设备时序异常段/野值点明细,level,,varchar(8),NO,MUL,12
+jac_paint_agent,jac_paint_agent,jac_ts_anomaly_segment,设备时序异常段/野值点明细,start_at,,datetime(3),NO,,13
+jac_paint_agent,jac_paint_agent,jac_ts_anomaly_segment,设备时序异常段/野值点明细,end_at,,datetime(3),NO,,14
+jac_paint_agent,jac_paint_agent,jac_ts_anomaly_segment,设备时序异常段/野值点明细,start_ms,,bigint,NO,,15
+jac_paint_agent,jac_paint_agent,jac_ts_anomaly_segment,设备时序异常段/野值点明细,end_ms,,bigint,NO,,16
+jac_paint_agent,jac_paint_agent,jac_ts_anomaly_segment,设备时序异常段/野值点明细,duration_min,,"decimal(10,2)",YES,,17
+jac_paint_agent,jac_paint_agent,jac_ts_anomaly_segment,设备时序异常段/野值点明细,n,,int,NO,,18
+jac_paint_agent,jac_paint_agent,jac_ts_anomaly_segment,设备时序异常段/野值点明细,peak,,"decimal(14,4)",YES,,19
+jac_paint_agent,jac_paint_agent,jac_ts_anomaly_segment,设备时序异常段/野值点明细,mean,,"decimal(14,4)",YES,,20
+jac_paint_agent,jac_paint_agent,jac_ts_anomaly_segment,设备时序异常段/野值点明细,sigma,,"decimal(14,4)",YES,,21
+jac_paint_agent,jac_paint_agent,jac_ts_anomaly_segment,设备时序异常段/野值点明细,detail,,varchar(512),YES,,22
+jac_paint_agent,jac_paint_agent,jac_ts_anomaly_segment,设备时序异常段/野值点明细,payload,,json,YES,,23
+jac_paint_agent,jac_paint_agent,jac_ts_anomaly_segment,设备时序异常段/野值点明细,created_at,,datetime(3),NO,,24
+jac_paint_agent,jac_paint_agent,jac_ts_anomaly_snapshot,设备时序检测系列快照（正常系列也落行）,id,,bigint,NO,PRI,1
+jac_paint_agent,jac_paint_agent,jac_ts_anomaly_snapshot,设备时序检测系列快照（正常系列也落行）,snapshot_key,窗口/系列/方法/版本指纹,char(40),NO,UNI,2
+jac_paint_agent,jac_paint_agent,jac_ts_anomaly_snapshot,设备时序检测系列快照（正常系列也落行）,run_id,jac_inspect_run.run_id,varchar(48),YES,MUL,3
+jac_paint_agent,jac_paint_agent,jac_ts_anomaly_snapshot,设备时序检测系列快照（正常系列也落行）,snapshot_at,本轮快照所属时间槽,datetime(3),NO,MUL,4
+jac_paint_agent,jac_paint_agent,jac_ts_anomaly_snapshot,设备时序检测系列快照（正常系列也落行）,snapshot_kind,ts_snapshot,varchar(16),NO,,5
+jac_paint_agent,jac_paint_agent,jac_ts_anomaly_snapshot,设备时序检测系列快照（正常系列也落行）,source,cron / manual / backfill,varchar(16),NO,,6
+jac_paint_agent,jac_paint_agent,jac_ts_anomaly_snapshot,设备时序检测系列快照（正常系列也落行）,entity,TDengine 子表名 tbname,varchar(96),NO,MUL,7
+jac_paint_agent,jac_paint_agent,jac_ts_anomaly_snapshot,设备时序检测系列快照（正常系列也落行）,uid,区域/系统/设备 uid,varchar(160),NO,,8
+jac_paint_agent,jac_paint_agent,jac_ts_anomaly_snapshot,设备时序检测系列快照（正常系列也落行）,device_code,,varchar(64),YES,,9
+jac_paint_agent,jac_paint_agent,jac_ts_anomaly_snapshot,设备时序检测系列快照（正常系列也落行）,device_name,,varchar(128),YES,,10
+jac_paint_agent,jac_paint_agent,jac_ts_anomaly_snapshot,设备时序检测系列快照（正常系列也落行）,area_name,,varchar(64),YES,,11
+jac_paint_agent,jac_paint_agent,jac_ts_anomaly_snapshot,设备时序检测系列快照（正常系列也落行）,param,TDengine 列名,varchar(32),NO,,12
+jac_paint_agent,jac_paint_agent,jac_ts_anomaly_snapshot,设备时序检测系列快照（正常系列也落行）,metric_code,,varchar(16),NO,,13
+jac_paint_agent,jac_paint_agent,jac_ts_anomaly_snapshot,设备时序检测系列快照（正常系列也落行）,unit,,varchar(16),YES,,14
+jac_paint_agent,jac_paint_agent,jac_ts_anomaly_snapshot,设备时序检测系列快照（正常系列也落行）,methods_key,排序后的方法 CSV,varchar(128),NO,,15
+jac_paint_agent,jac_paint_agent,jac_ts_anomaly_snapshot,设备时序检测系列快照（正常系列也落行）,run_state,,tinyint,YES,,16
+jac_paint_agent,jac_paint_agent,jac_ts_anomaly_snapshot,设备时序检测系列快照（正常系列也落行）,granularity,,varchar(8),NO,,17
+jac_paint_agent,jac_paint_agent,jac_ts_anomaly_snapshot,设备时序检测系列快照（正常系列也落行）,window_start,,datetime(3),NO,,18
+jac_paint_agent,jac_paint_agent,jac_ts_anomaly_snapshot,设备时序检测系列快照（正常系列也落行）,window_stop,,datetime(3),NO,,19
+jac_paint_agent,jac_paint_agent,jac_ts_anomaly_snapshot,设备时序检测系列快照（正常系列也落行）,window_start_ms,,bigint,NO,,20
+jac_paint_agent,jac_paint_agent,jac_ts_anomaly_snapshot,设备时序检测系列快照（正常系列也落行）,window_stop_ms,,bigint,NO,,21
+jac_paint_agent,jac_paint_agent,jac_ts_anomaly_snapshot,设备时序检测系列快照（正常系列也落行）,data_end,TDengine 最后样本,datetime(3),YES,,22
+jac_paint_agent,jac_paint_agent,jac_ts_anomaly_snapshot,设备时序检测系列快照（正常系列也落行）,data_end_run,TDengine 最后运行样本,datetime(3),YES,,23
+jac_paint_agent,jac_paint_agent,jac_ts_anomaly_snapshot,设备时序检测系列快照（正常系列也落行）,verdict,,varchar(16),NO,MUL,24
+jac_paint_agent,jac_paint_agent,jac_ts_anomaly_snapshot,设备时序检测系列快照（正常系列也落行）,insufficient,,tinyint(1),NO,,25
+jac_paint_agent,jac_paint_agent,jac_ts_anomaly_snapshot,设备时序检测系列快照（正常系列也落行）,sample_n,,int,NO,,26
+jac_paint_agent,jac_paint_agent,jac_ts_anomaly_snapshot,设备时序检测系列快照（正常系列也落行）,counts,,json,YES,,27
+jac_paint_agent,jac_paint_agent,jac_ts_anomaly_snapshot,设备时序检测系列快照（正常系列也落行）,summary,,json,YES,,28
+jac_paint_agent,jac_paint_agent,jac_ts_anomaly_snapshot,设备时序检测系列快照（正常系列也落行）,baseline,,json,YES,,29
+jac_paint_agent,jac_paint_agent,jac_ts_anomaly_snapshot,设备时序检测系列快照（正常系列也落行）,detectors,,json,YES,,30
+jac_paint_agent,jac_paint_agent,jac_ts_anomaly_snapshot,设备时序检测系列快照（正常系列也落行）,notes,,varchar(512),YES,,31
+jac_paint_agent,jac_paint_agent,jac_ts_anomaly_snapshot,设备时序检测系列快照（正常系列也落行）,algorithm_version,,varchar(16),NO,,32
+jac_paint_agent,jac_paint_agent,jac_ts_anomaly_snapshot,设备时序检测系列快照（正常系列也落行）,rules_version,,varchar(16),NO,,33
+jac_paint_agent,jac_paint_agent,jac_ts_anomaly_snapshot,设备时序检测系列快照（正常系列也落行）,rules_hash,,char(64),YES,,34
+jac_paint_agent,jac_paint_agent,jac_ts_anomaly_snapshot,设备时序检测系列快照（正常系列也落行）,generated_at,,datetime(3),NO,,35
+jac_paint_agent,jac_paint_agent,jac_ts_anomaly_snapshot,设备时序检测系列快照（正常系列也落行）,written_at,,datetime(3),NO,,36
+jac_paint_agent,jac_paint_agent,jac_ts_summary_snapshot,PdM 24h 测点异常密度快照,id,,bigint,NO,PRI,1
+jac_paint_agent,jac_paint_agent,jac_ts_summary_snapshot,PdM 24h 测点异常密度快照,snapshot_key,,char(40),NO,UNI,2
+jac_paint_agent,jac_paint_agent,jac_ts_summary_snapshot,PdM 24h 测点异常密度快照,run_id,,varchar(48),YES,MUL,3
+jac_paint_agent,jac_paint_agent,jac_ts_summary_snapshot,PdM 24h 测点异常密度快照,snapshot_at,,datetime(3),NO,MUL,4
+jac_paint_agent,jac_paint_agent,jac_ts_summary_snapshot,PdM 24h 测点异常密度快照,hours,,int,NO,,5
+jac_paint_agent,jac_paint_agent,jac_ts_summary_snapshot,PdM 24h 测点异常密度快照,window_start,,datetime(3),NO,,6
+jac_paint_agent,jac_paint_agent,jac_ts_summary_snapshot,PdM 24h 测点异常密度快照,window_stop,,datetime(3),NO,,7
+jac_paint_agent,jac_paint_agent,jac_ts_summary_snapshot,PdM 24h 测点异常密度快照,data_end,,datetime(3),YES,,8
+jac_paint_agent,jac_paint_agent,jac_ts_summary_snapshot,PdM 24h 测点异常密度快照,data_end_run,,datetime(3),YES,,9
+jac_paint_agent,jac_paint_agent,jac_ts_summary_snapshot,PdM 24h 测点异常密度快照,methods_key,,varchar(128),NO,,10
+jac_paint_agent,jac_paint_agent,jac_ts_summary_snapshot,PdM 24h 测点异常密度快照,algorithm_version,,varchar(16),NO,,11
+jac_paint_agent,jac_paint_agent,jac_ts_summary_snapshot,PdM 24h 测点异常密度快照,rules_version,,varchar(16),NO,,12
+jac_paint_agent,jac_paint_agent,jac_ts_summary_snapshot,PdM 24h 测点异常密度快照,payload,,json,NO,,13
+jac_paint_agent,jac_paint_agent,jac_ts_summary_snapshot,PdM 24h 测点异常密度快照,generated_at,,datetime(3),NO,,14
+jac_paint_agent,jac_paint_agent,jac_ts_summary_snapshot,PdM 24h 测点异常密度快照,written_at,,datetime(3),NO,,15
+jac_paint_agent,jac_paint_agent,jac_user,用户账号,id,,bigint,NO,PRI,1
+jac_paint_agent,jac_paint_agent,jac_user,用户账号,username,用户名（展示用原始大小写）,varchar(64),NO,,2
+jac_paint_agent,jac_paint_agent,jac_user,用户账号,username_norm,小写归一用户名（唯一键，兼容大小写敏感库）,varchar(64),NO,UNI,3
+jac_paint_agent,jac_paint_agent,jac_user,用户账号,password_hash,PBKDF2-HMAC-SHA256 哈希,varchar(255),NO,,4
+jac_paint_agent,jac_paint_agent,jac_user,用户账号,display_name,显示名,varchar(64),NO,,5
+jac_paint_agent,jac_paint_agent,jac_user,用户账号,role,角色：admin/quality/process/engineer/supplier,varchar(32),NO,MUL,6
+jac_paint_agent,jac_paint_agent,jac_user,用户账号,status,1 启用 0 禁用,tinyint,NO,,7
+jac_paint_agent,jac_paint_agent,jac_user,用户账号,failed_attempts,连续登录失败次数,int,NO,,8
+jac_paint_agent,jac_paint_agent,jac_user,用户账号,locked_until,锁定截止时间（UTC）,datetime,YES,,9
+jac_paint_agent,jac_paint_agent,jac_user,用户账号,last_login_at,最近登录时间（UTC）,datetime,YES,,10
+jac_paint_agent,jac_paint_agent,jac_user,用户账号,created_at,,datetime,NO,MUL,11
+jac_paint_agent,jac_paint_agent,jac_user,用户账号,updated_at,,datetime,NO,,12
+jac_paint_agent,jac_paint_agent,jac_user,用户账号,session_epoch,,bigint,NO,,13
+jac_paint_agent,jac_paint_agent,jac_user,用户账号,user_uid,,varchar(64),YES,UNI,14
+jac_paint_agent,jac_paint_agent,jac_user,用户账号,account_expires_at,,datetime,YES,,15
+jac_paint_agent,jac_paint_agent,jac_user,用户账号,must_change_password,,tinyint,NO,,16
+jac_paint_agent,jac_paint_agent,jac_user,用户账号,temp_password_expires_at,,datetime,YES,,17
+jac_paint_agent,jac_paint_agent,jac_user,用户账号,password_changed_at,,datetime,YES,,18
+jac_paint_agent,jac_paint_agent,jac_user,用户账号,password_expires_at,,datetime,YES,,19
+jac_paint_agent,jac_paint_agent,jac_user,用户账号,email,,varchar(128),YES,,20
+jac_paint_agent,jac_paint_agent,jac_user,用户账号,phone,,varchar(32),YES,,21
+jac_paint_agent,jac_paint_agent,jac_user,用户账号,birthday,,date,YES,,22
+jac_paint_agent,jac_paint_agent,jac_user_password_history,密码历史（禁止复用）,id,,bigint,NO,PRI,1
+jac_paint_agent,jac_paint_agent,jac_user_password_history,密码历史（禁止复用）,user_id,jac_user.id,bigint,NO,MUL,2
+jac_paint_agent,jac_paint_agent,jac_user_password_history,密码历史（禁止复用）,password_hash,,varchar(255),NO,,3
+jac_paint_agent,jac_paint_agent,jac_user_password_history,密码历史（禁止复用）,changed_at,,datetime(3),NO,,4
+jac_paint_agent,jac_paint_agent,jac_user_session,用户登录会话,id,,bigint,NO,PRI,1
+jac_paint_agent,jac_paint_agent,jac_user_session,用户登录会话,user_id,jac_user.id,bigint,NO,MUL,2
+jac_paint_agent,jac_paint_agent,jac_user_session,用户登录会话,token_hash,Bearer Token 的 SHA-256,char(64),NO,UNI,3
+jac_paint_agent,jac_paint_agent,jac_user_session,用户登录会话,expires_at,过期时间（UTC）,datetime,NO,MUL,4
+jac_paint_agent,jac_paint_agent,jac_user_session,用户登录会话,revoked_at,吊销时间（UTC）,datetime,YES,,5
+jac_paint_agent,jac_paint_agent,jac_user_session,用户登录会话,ip,,varchar(64),NO,,6
+jac_paint_agent,jac_paint_agent,jac_user_session,用户登录会话,user_agent,,varchar(255),NO,,7
+jac_paint_agent,jac_paint_agent,jac_user_session,用户登录会话,created_at,,datetime,NO,,8
+jac_paint_agent,jac_paint_agent,jac_user_session,用户登录会话,last_seen_at,,datetime,YES,,9
+jac_paint_agent,jac_paint_agent,jac_vision_blob,视觉检测图片/附件二进制存储,id,,bigint,NO,PRI,1
+jac_paint_agent,jac_paint_agent,jac_vision_blob,视觉检测图片/附件二进制存储,owner_type,归属类型：task_image / sample,varchar(16),NO,MUL,2
+jac_paint_agent,jac_paint_agent,jac_vision_blob,视觉检测图片/附件二进制存储,owner_id,归属编号：image_id 或 sample_id,varchar(48),NO,MUL,3
+jac_paint_agent,jac_paint_agent,jac_vision_blob,视觉检测图片/附件二进制存储,kind,内容类型：original/annotated/image/annotation,varchar(16),NO,,4
+jac_paint_agent,jac_paint_agent,jac_vision_blob,视觉检测图片/附件二进制存储,mime,MIME 类型,varchar(64),NO,,5
+jac_paint_agent,jac_paint_agent,jac_vision_blob,视觉检测图片/附件二进制存储,bytes,内容字节数,bigint,NO,,6
+jac_paint_agent,jac_paint_agent,jac_vision_blob,视觉检测图片/附件二进制存储,sha256,内容 SHA-256,char(64),YES,,7
+jac_paint_agent,jac_paint_agent,jac_vision_blob,视觉检测图片/附件二进制存储,data,二进制内容（GaussDB 为 BYTEA）,longblob,NO,,8
+jac_paint_agent,jac_paint_agent,jac_vision_blob,视觉检测图片/附件二进制存储,created_at,,datetime(3),NO,,9
+jac_paint_agent,jac_paint_agent,jac_vision_blob,视觉检测图片/附件二进制存储,updated_at,,datetime(3),NO,,10
+jac_paint_agent,jac_paint_agent,jac_vision_image,视觉检测单图结果,id,,bigint,NO,PRI,1
+jac_paint_agent,jac_paint_agent,jac_vision_image,视觉检测单图结果,image_id,图片记录编号,varchar(48),NO,UNI,2
+jac_paint_agent,jac_paint_agent,jac_vision_image,视觉检测单图结果,task_id,所属任务编号,varchar(48),NO,MUL,3
+jac_paint_agent,jac_paint_agent,jac_vision_image,视觉检测单图结果,seq,任务内序号,int,NO,,4
+jac_paint_agent,jac_paint_agent,jac_vision_image,视觉检测单图结果,filename,原始文件名,varchar(255),NO,,5
+jac_paint_agent,jac_paint_agent,jac_vision_image,视觉检测单图结果,stored_path,原图相对项目根路径,varchar(512),NO,,6
+jac_paint_agent,jac_paint_agent,jac_vision_image,视觉检测单图结果,annotated_path,标注图相对项目根路径,varchar(512),YES,,7
+jac_paint_agent,jac_paint_agent,jac_vision_image,视觉检测单图结果,sha256,原图 SHA-256,char(64),YES,,8
+jac_paint_agent,jac_paint_agent,jac_vision_image,视觉检测单图结果,bytes,文件字节数,bigint,NO,,9
+jac_paint_agent,jac_paint_agent,jac_vision_image,视觉检测单图结果,width,图片宽,int,YES,,10
+jac_paint_agent,jac_paint_agent,jac_vision_image,视觉检测单图结果,height,图片高,int,YES,,11
+jac_paint_agent,jac_paint_agent,jac_vision_image,视觉检测单图结果,status,queued/running/success/failed,varchar(16),NO,MUL,12
+jac_paint_agent,jac_paint_agent,jac_vision_image,视觉检测单图结果,verdict,OK / NG,varchar(8),YES,MUL,13
+jac_paint_agent,jac_paint_agent,jac_vision_image,视觉检测单图结果,boxes_json,检测框列表,json,YES,,14
+jac_paint_agent,jac_paint_agent,jac_vision_image,视觉检测单图结果,box_count,检测框数,int,NO,,15
+jac_paint_agent,jac_paint_agent,jac_vision_image,视觉检测单图结果,max_score,最高置信度,"decimal(6,4)",YES,,16
+jac_paint_agent,jac_paint_agent,jac_vision_image,视觉检测单图结果,labels,标签 CSV,varchar(512),YES,,17
+jac_paint_agent,jac_paint_agent,jac_vision_image,视觉检测单图结果,cost_ms,推理耗时毫秒,int,YES,,18
+jac_paint_agent,jac_paint_agent,jac_vision_image,视觉检测单图结果,error,单图错误信息,varchar(512),YES,,19
+jac_paint_agent,jac_paint_agent,jac_vision_image,视觉检测单图结果,created_at,,datetime(3),NO,,20
+jac_paint_agent,jac_paint_agent,jac_vision_image,视觉检测单图结果,finished_at,,datetime(3),YES,,21
+jac_paint_agent,jac_paint_agent,jac_vision_image,视觉检测单图结果,annotated_error,,varchar(512),YES,,22
+jac_paint_agent,jac_paint_agent,jac_vision_sample,视觉异常检测训练样本,id,,bigint,NO,PRI,1
+jac_paint_agent,jac_paint_agent,jac_vision_sample,视觉异常检测训练样本,sample_id,样本编号,varchar(48),NO,UNI,2
+jac_paint_agent,jac_paint_agent,jac_vision_sample,视觉异常检测训练样本,sample_type,normal / abnormal,varchar(8),NO,MUL,3
+jac_paint_agent,jac_paint_agent,jac_vision_sample,视觉异常检测训练样本,label,缺陷或类别标签,varchar(128),YES,MUL,4
+jac_paint_agent,jac_paint_agent,jac_vision_sample,视觉异常检测训练样本,filename,原始文件名,varchar(255),NO,,5
+jac_paint_agent,jac_paint_agent,jac_vision_sample,视觉异常检测训练样本,stored_path,图片相对项目根路径,varchar(512),NO,,6
+jac_paint_agent,jac_paint_agent,jac_vision_sample,视觉异常检测训练样本,annotation_path,标注文件相对项目根路径,varchar(512),YES,,7
+jac_paint_agent,jac_paint_agent,jac_vision_sample,视觉异常检测训练样本,annotation_json,归一化后的标注框,json,YES,,8
+jac_paint_agent,jac_paint_agent,jac_vision_sample,视觉异常检测训练样本,box_count,标注框数,int,NO,,9
+jac_paint_agent,jac_paint_agent,jac_vision_sample,视觉异常检测训练样本,labels,标签 CSV,varchar(512),YES,,10
+jac_paint_agent,jac_paint_agent,jac_vision_sample,视觉异常检测训练样本,sha256,图片 SHA-256,char(64),YES,MUL,11
+jac_paint_agent,jac_paint_agent,jac_vision_sample,视觉异常检测训练样本,bytes,图片字节数,bigint,NO,,12
+jac_paint_agent,jac_paint_agent,jac_vision_sample,视觉异常检测训练样本,width,图片宽,int,YES,,13
+jac_paint_agent,jac_paint_agent,jac_vision_sample,视觉异常检测训练样本,height,图片高,int,YES,,14
+jac_paint_agent,jac_paint_agent,jac_vision_sample,视觉异常检测训练样本,batch_id,上传批次号,varchar(48),YES,MUL,15
+jac_paint_agent,jac_paint_agent,jac_vision_sample,视觉异常检测训练样本,source,来源,varchar(32),NO,,16
+jac_paint_agent,jac_paint_agent,jac_vision_sample,视觉异常检测训练样本,remark,备注,varchar(512),YES,,17
+jac_paint_agent,jac_paint_agent,jac_vision_sample,视觉异常检测训练样本,is_deleted,1 = 软删,tinyint,NO,,18
+jac_paint_agent,jac_paint_agent,jac_vision_sample,视觉异常检测训练样本,version,乐观版本号,int,NO,,19
+jac_paint_agent,jac_paint_agent,jac_vision_sample,视觉异常检测训练样本,created_by,,varchar(64),YES,,20
+jac_paint_agent,jac_paint_agent,jac_vision_sample,视觉异常检测训练样本,updated_by,,varchar(64),YES,,21
+jac_paint_agent,jac_paint_agent,jac_vision_sample,视觉异常检测训练样本,created_at,,datetime(3),NO,MUL,22
+jac_paint_agent,jac_paint_agent,jac_vision_sample,视觉异常检测训练样本,updated_at,,datetime(3),NO,,23
+jac_paint_agent,jac_paint_agent,jac_vision_sample,视觉异常检测训练样本,deleted_by,,varchar(64),YES,,24
+jac_paint_agent,jac_paint_agent,jac_vision_sample,视觉异常检测训练样本,deleted_at,,datetime(3),YES,,25
+jac_paint_agent,jac_paint_agent,jac_vision_task,视觉检测批量任务,id,,bigint,NO,PRI,1
+jac_paint_agent,jac_paint_agent,jac_vision_task,视觉检测批量任务,task_id,任务编号 VT-YYYYMMDD-NNNN,varchar(48),NO,UNI,2
+jac_paint_agent,jac_paint_agent,jac_vision_task,视觉检测批量任务,status,queued/running/completed/partial/failed/cancelled,varchar(16),NO,MUL,3
+jac_paint_agent,jac_paint_agent,jac_vision_task,视觉检测批量任务,total,图片总数,int,NO,,4
+jac_paint_agent,jac_paint_agent,jac_vision_task,视觉检测批量任务,done,已处理数,int,NO,,5
+jac_paint_agent,jac_paint_agent,jac_vision_task,视觉检测批量任务,ok_count,判定 OK 数,int,NO,,6
+jac_paint_agent,jac_paint_agent,jac_vision_task,视觉检测批量任务,ng_count,判定 NG 数,int,NO,,7
+jac_paint_agent,jac_paint_agent,jac_vision_task,视觉检测批量任务,failed_count,失败数,int,NO,,8
+jac_paint_agent,jac_paint_agent,jac_vision_task,视觉检测批量任务,threshold,置信度阈值,"decimal(5,4)",NO,,9
+jac_paint_agent,jac_paint_agent,jac_vision_task,视觉检测批量任务,operator,操作人,varchar(64),YES,,10
+jac_paint_agent,jac_paint_agent,jac_vision_task,视觉检测批量任务,error,任务级错误信息,varchar(512),YES,,11
+jac_paint_agent,jac_paint_agent,jac_vision_task,视觉检测批量任务,created_at,,datetime(3),NO,MUL,12
+jac_paint_agent,jac_paint_agent,jac_vision_task,视觉检测批量任务,started_at,,datetime(3),YES,,13
+jac_paint_agent,jac_paint_agent,jac_vision_task,视觉检测批量任务,finished_at,,datetime(3),YES,,14

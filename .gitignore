@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+
+# 环境变量：生产配置、测试凭据与本地私有配置不入库
+.env
+.env.prod
+.env.*.local
+.env.test
+!.env.example
+
+# 日志与运行期产物
+logs/
+log/
+data/log/
+data/uploads/
+large_tool_results/
+prod_acceptance_reports/
+
+# 数据库导出中转目录（--dump-dir 产物，体积大且含业务数据，不入库）
+db_dump/
+dump_*/
+
+# 前端
+fronted/**/node_modules/
+fronted/**/dist/
+fronted/**/.vite/
+
+# 编辑器
+.vscode/
+.idea/
+.DS_Store
+
+# 私有化迁移数据快照（含账号哈希/会话消息/存证等敏感数据，禁止入库或外发）
+tools/init_features_gaussdb_data.py

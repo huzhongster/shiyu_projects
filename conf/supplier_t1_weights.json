@@ -1,0 +1,223 @@
+{
+  "version": "1.0",
+  "_comment": "T1 级供应商质量画像六维评分配置（可评审常量）。前 4 维（incoming/process/delivery/rectify）的指标与 anchors 与 conf/supplier_score_weights.json 完全一致——同一套指标口径，只是维度权重按 T1 画像要求重新分配；change（变更频次）与 claim（索赔）两维为本画像新增，由归档库从 mes_iqc_inspection 的处置结论与 mes_rectify_order 的来源推导，不新增 MES 表。anchors 为升序 [[x, y], ...]，段间线性插值，两端 clamp。window.snapshot_days 必须与 services/supplier_score.py::WINDOW_DAYS 一致。",
+  "window": {
+    "snapshot_days": 28
+  },
+  "scope": {
+    "level_code": "T1",
+    "_comment": "只对 T1 级供应商建模；T2/T3 通过既有 scorecard 的穿透分体现"
+  },
+  "dims": [
+    {
+      "code": "incoming",
+      "name": "来料合格率",
+      "weight": 28,
+      "indicators": [
+        {
+          "key": "iqc_pass_rate",
+          "name": "批次合格率",
+          "weight": 40,
+          "unit": "%",
+          "anchors": [[80, 0], [85, 40], [90, 60], [95, 80], [98, 95], [99.5, 100], [100, 100]]
+        },
+        {
+          "key": "iqc_ppm",
+          "name": "不合格 PPM",
+          "weight": 30,
+          "unit": "ppm",
+          "anchors": [[0, 100], [500, 100], [2000, 80], [5000, 50], [10000, 0]]
+        },
+        {
+          "key": "iqc_critical_cnt",
+          "name": "致命缺陷数",
+          "weight": 20,
+          "unit": "件",
+          "anchors": [[0, 100], [1, 0]]
+        },
+        {
+          "key": "iqc_repeat_rate",
+          "name": "重复不合格率",
+          "weight": 10,
+          "unit": "%",
+          "anchors": [[0, 100], [5, 80], [10, 60], [20, 30], [30, 0]]
+        }
+      ]
+    },
+    {
+      "code": "process",
+      "name": "过程能力",
+      "weight": 28,
+      "indicators": [
+        {
+          "key": "cpk_min",
+          "name": "最小 Cpk",
+          "weight": 40,
+          "unit": "",
+          "anchors": [[0, 0], [0.5, 0], [0.67, 40], [1.0, 70], [1.33, 90], [1.67, 100], [2.0, 100]]
+        },
+        {
+          "key": "spc_red",
+          "name": "SPC 红灯数",
+          "weight": 30,
+          "unit": "次",
+          "anchors": [[0, 100], [1, 85], [2, 70], [3, 50], [5, 20], [10, 0]]
+        },
+        {
+          "key": "spc_judge",
+          "name": "判异次数",
+          "weight": 20,
+          "unit": "次",
+          "anchors": [[0, 100], [1, 90], [3, 70], [6, 40], [10, 0]]
+        },
+        {
+          "key": "cpk_ok_pct",
+          "name": "Cpk 达标特性占比",
+          "weight": 10,
+          "unit": "%",
+          "anchors": [[0, 0], [50, 40], [80, 70], [90, 85], [95, 95], [100, 100]]
+        }
+      ]
+    },
+    {
+      "code": "delivery",
+      "name": "交付履约",
+      "weight": 14,
+      "indicators": [
+        {
+          "key": "otd_rate",
+          "name": "准时交付率",
+          "weight": 60,
+          "unit": "%",
+          "anchors": [[70, 0], [80, 35], [90, 65], [95, 85], [99, 100], [100, 100]]
+        },
+        {
+          "key": "avg_delay_days",
+          "name": "平均延迟天数",
+          "weight": 25,
+          "unit": "天",
+          "anchors": [[0, 100], [1, 85], [2, 70], [3, 50], [5, 20], [7, 0]]
+        },
+        {
+          "key": "shortage_rate",
+          "name": "缺件率",
+          "weight": 15,
+          "unit": "%",
+          "anchors": [[0, 100], [1, 85], [3, 60], [5, 40], [10, 0]]
+        }
+      ]
+    },
+    {
+      "code": "rectify",
+      "name": "整改及时率",
+      "weight": 10,
+      "indicators": [
+        {
+          "key": "rw_close_rate",
+          "name": "闭环率",
+          "weight": 35,
+          "unit": "%",
+          "anchors": [[40, 0], [60, 55], [80, 80], [95, 95], [100, 100]]
+        },
+        {
+          "key": "rw_overdue",
+          "name": "超期工单数",
+          "weight": 30,
+          "unit": "张",
+          "anchors": [[0, 100], [1, 80], [3, 50], [5, 20], [8, 0]]
+        },
+        {
+          "key": "rw_8d_ontime_rate",
+          "name": "8D 及时率",
+          "weight": 20,
+          "unit": "%",
+          "anchors": [[50, 45], [70, 75], [90, 95], [95, 100], [100, 100]]
+        },
+        {
+          "key": "rw_recurrence",
+          "name": "复发次数",
+          "weight": 15,
+          "unit": "次",
+          "anchors": [[0, 100], [1, 85], [2, 70], [3, 50], [5, 20]]
+        }
+      ]
+    },
+    {
+      "code": "change",
+      "name": "变更频次",
+      "weight": 10,
+      "_comment": "已批准的规格偏离（IQC 判定不合格但让步接收）+ 工程变更类整改单。变更越多，过程稳定性越差。",
+      "indicators": [
+        {
+          "key": "chg_cnt",
+          "name": "变更/让步接收批次",
+          "weight": 70,
+          "unit": "批",
+          "anchors": [[0, 100], [1, 90], [2, 78], [3, 62], [5, 40], [8, 0]]
+        },
+        {
+          "key": "chg_material_cnt",
+          "name": "涉及物料种类",
+          "weight": 30,
+          "unit": "种",
+          "anchors": [[0, 100], [1, 90], [2, 72], [3, 50], [5, 0]]
+        }
+      ]
+    },
+    {
+      "code": "claim",
+      "name": "索赔",
+      "weight": 10,
+      "_comment": "供应商责任退运（IQC 判定不合格且处置为退货）的批次与质量损失金额。金额 = Σ 不良件数 x 缺陷等级单价。",
+      "indicators": [
+        {
+          "key": "claim_cnt",
+          "name": "退货批次",
+          "weight": 60,
+          "unit": "批",
+          "anchors": [[0, 100], [1, 85], [2, 70], [4, 45], [8, 0]]
+        },
+        {
+          "key": "claim_amount",
+          "name": "质量损失金额",
+          "weight": 40,
+          "unit": "万元",
+          "anchors": [[0, 100], [0.5, 90], [1, 80], [2, 65], [4, 40], [8, 0]]
+        }
+      ]
+    }
+  ],
+  "grades": [
+    { "grade": "A", "label": "优秀", "min": 90 },
+    { "grade": "B", "label": "良好", "min": 80 },
+    { "grade": "C", "label": "合格", "min": 70 },
+    { "grade": "D", "label": "预警", "min": 60 },
+    { "grade": "E", "label": "淘汰", "min": 0 }
+  ],
+  "bands": {
+    "_comment": "红/黄/绿风险等级：与既有 risk_level（高/中/低）并存，只用于展示与过滤，不回写 risk_level",
+    "by_grade": { "A": "绿", "B": "绿", "C": "黄", "D": "红", "E": "红" },
+    "codes": { "绿": "green", "黄": "yellow", "红": "red" },
+    "veto_band": "红",
+    "order": ["红", "黄", "绿"]
+  },
+  "risk_by_grade": { "A": "低", "B": "低", "C": "中", "D": "高", "E": "高" },
+  "veto": { "cap_grade": "D", "risk": "高" },
+  "penetration": { "own": 0.75, "child": 0.25 },
+  "risk_score": { "base": 100, "open_red": 2, "rw_overdue": 3, "veto": 5 },
+  "access_levels": { "战略": 100, "优选": 95, "合格": 85, "观察": 60, "淘汰": 0 },
+  "penalty_cap": 100,
+  "derivation": {
+    "_comment": "变更/索赔的数据来源口径，改这里即可切换推导方式，无需改代码",
+    "change": {
+      "iqc_dispositions": ["让步接收"],
+      "rectify_sources": ["变更", "工程变更", "ECN", "ECR"]
+    },
+    "claim": {
+      "iqc_dispositions": ["退货"],
+      "unit_amount_by_level": { "致命": 800, "严重": 200, "轻微": 50 },
+      "default_unit_amount": 50,
+      "currency_unit": "元"
+    }
+  }
+}

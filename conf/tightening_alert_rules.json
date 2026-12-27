@@ -1,0 +1,66 @@
+{
+  "description": "拧紧异常检测与通知规则。规格阈值复用 conf/tightening_limits.json，这里只管告警策略。",
+  "enabled": true,
+  "windowHours": 720,
+  "minPoints": 8,
+  "aggregateMinutes": 60,
+  "rules": {
+    "R1": {
+      "enabled": true,
+      "level": "红灯"
+    },
+    "R2": {
+      "enabled": true,
+      "level": "预警"
+    },
+    "R3": {
+      "enabled": true,
+      "level": "预警"
+    },
+    "R4": {
+      "enabled": true,
+      "level": "判异"
+    },
+    "R5": {
+      "enabled": true,
+      "level": "预警"
+    },
+    "R6": {
+      "enabled": true,
+      "level": "判异"
+    },
+    "R7": {
+      "enabled": true,
+      "level": "预警"
+    },
+    "R8": {
+      "enabled": true,
+      "level": "预警"
+    },
+    "SPEC-HIGH": {
+      "enabled": true,
+      "level": "判异"
+    },
+    "SPEC-LOW": {
+      "enabled": true,
+      "level": "判异"
+    }
+  },
+  "suppression": {
+    "_comment": "临时抑制窗口：命中时段只落异常事件，不建单、不推送。",
+    "windows": []
+  },
+  "escalation": {
+    "enabled": true,
+    "t1Minutes": 30,
+    "t2Minutes": 120,
+    "t1Group": "ops",
+    "t2Group": "quality"
+  },
+  "notify": {
+    "enabled": true,
+    "primaryChannel": "feishu_app",
+    "fallbackChannel": "feishu_webhook"
+  },
+  "publicBaseUrl": "https://121.196.159.135:5174"
+}

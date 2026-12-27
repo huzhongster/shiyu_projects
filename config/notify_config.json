@@ -1,0 +1,47 @@
+{
+  "enabled": true,
+  "channels": {
+    "email": {
+      "enabled": false,
+      "smtp_host": "",
+      "smtp_port": 465,
+      "use_ssl": true,
+      "use_starttls": false,
+      "sender": "",
+      "sender_name": "江淮涂装质量平台",
+      "username": "",
+      "timeout_seconds": 10
+    },
+    "sms": {
+      "enabled": false,
+      "sign_name": "",
+      "template_code": "",
+      "template_params": ["code"]
+    },
+    "webhook": {
+      "enabled": false,
+      "url": "",
+      "type": "dingtalk",
+      "timeout_seconds": 10
+    }
+  },
+  "recipients": {
+    "ops": {
+      "emails": [],
+      "phones": []
+    },
+    "oncall": {
+      "emails": [],
+      "phones": []
+    }
+  },
+  "routing": {
+    "warning": {"channels": ["email"], "groups": ["ops"]},
+    "major": {"channels": ["email", "sms"], "groups": ["ops", "oncall"]},
+    "severe": {"channels": ["email", "sms", "webhook"], "groups": ["ops", "oncall"]},
+    "critical": {"channels": ["email", "sms", "webhook"], "groups": ["ops", "oncall"]}
+  },
+  "throttle_seconds": 1800,
+  "mock_when_unconfigured": true,
+  "description": "统一通知配置（系统级）。账号类通知（注册/找回密码验证码、管理员重置临时密码）也复用本文件的 channels.email（SMTP）与 config/sms_config.json 的签名/凭据，但只看 channels.email.enabled 与 sms_config.enabled，不看 channels.sms.enabled，且永不降级为 Mock（未配置或发送失败直接报错）。告警短信需同时打开 config/sms_config.json 的 enabled（短信服务总开关）与本文件的 channels.sms.enabled。email 密码只走环境变量 JAC_NOTIFY_SMTP_PASSWORD（兼容旧名 SMTP_PASSWORD），不落盘；sms 未填 sign_name/template_code 时回退 config/sms_config.json；webhook 支持钉钉/飞书机器人（默认禁用）。routing 按级别路由渠道与收件人组；throttle_seconds 内同一 dedup_key 只发一次。"
+}

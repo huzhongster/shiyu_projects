@@ -1,0 +1,1335 @@
+﻿来源类型,来源,表/实体,列/属性,数据类型,可空,键,注释,数据分类,分级(1-4),个人信息/敏感
+MySQL,jac_paint_agent.jac_alarm_ack,jac_alarm_ack,id,bigint,否,PRI,,巡检告警,2,否
+MySQL,jac_paint_agent.jac_alarm_ack,jac_alarm_ack,alarm_id,varchar(64),否,UNI,与 /alarm/list 的 id 一致（ALM-<spcId> 等）,巡检告警,2,否
+MySQL,jac_paint_agent.jac_alarm_ack,jac_alarm_ack,operator,varchar(64),是,,确认人,巡检告警,3,个人信息-姓名
+MySQL,jac_paint_agent.jac_alarm_ack,jac_alarm_ack,note,varchar(512),是,,确认说明,巡检告警,2,否
+MySQL,jac_paint_agent.jac_alarm_ack,jac_alarm_ack,mute_until,datetime(3),是,MUL,静默至（期间不再推送）,巡检告警,2,否
+MySQL,jac_paint_agent.jac_alarm_ack,jac_alarm_ack,acked_at,datetime(3),否,MUL,,巡检告警,2,否
+MySQL,jac_paint_agent.jac_alarm_event,jac_alarm_event,id,bigint,否,PRI,,巡检告警,2,否
+MySQL,jac_paint_agent.jac_alarm_event,jac_alarm_event,alarm_id,varchar(64),否,UNI,对外单号，如 ALM-SPC-1a2b3c4d5e,巡检告警,2,否
+MySQL,jac_paint_agent.jac_alarm_event,jac_alarm_event,fingerprint,char(40),否,UNI,kind|subject|rule|window_bucket 的 SHA1，去重根,巡检告警,2,否
+MySQL,jac_paint_agent.jac_alarm_event,jac_alarm_event,kind,varchar(16),否,MUL,spc / cpk / equipment / rectify / supplier,巡检告警,2,否
+MySQL,jac_paint_agent.jac_alarm_event,jac_alarm_event,level,varchar(8),否,,红灯 / 判异 / 预警（与既有三档一致）,巡检告警,2,否
+MySQL,jac_paint_agent.jac_alarm_event,jac_alarm_event,source,varchar(32),否,,SPC判异 / 能力不足 / 预测维护 / 整改超期 / 供应商风险,巡检告警,2,否
+MySQL,jac_paint_agent.jac_alarm_event,jac_alarm_event,subject,varchar(64),否,MUL,点位 / 设备号 / 工单号 / 供应商代码,巡检告警,2,否
+MySQL,jac_paint_agent.jac_alarm_event,jac_alarm_event,title,varchar(255),否,,,巡检告警,2,否
+MySQL,jac_paint_agent.jac_alarm_event,jac_alarm_event,detail,varchar(1024),否,,触发指标与阈值的人类可读说明,巡检告警,2,否
+MySQL,jac_paint_agent.jac_alarm_event,jac_alarm_event,rule_code,varchar(32),否,,R1..R8；供应商 SPC 用带前缀的 SUP-SPC-R1,巡检告警,2,否
+MySQL,jac_paint_agent.jac_alarm_event,jac_alarm_event,rule_name,varchar(64),否,,,巡检告警,2,否
+MySQL,jac_paint_agent.jac_alarm_event,jac_alarm_event,metric,varchar(32),否,,torque / cpk / health_score / overdue_days,巡检告警,2,否
+MySQL,jac_paint_agent.jac_alarm_event,jac_alarm_event,value,"decimal(12,4)",是,,实测值,巡检告警,2,否
+MySQL,jac_paint_agent.jac_alarm_event,jac_alarm_event,threshold,"decimal(12,4)",是,,触发阈值,巡检告警,2,否
+MySQL,jac_paint_agent.jac_alarm_event,jac_alarm_event,first_seen_at,datetime(3),否,,,巡检告警,2,否
+MySQL,jac_paint_agent.jac_alarm_event,jac_alarm_event,last_seen_at,datetime(3),否,,,巡检告警,2,否
+MySQL,jac_paint_agent.jac_alarm_event,jac_alarm_event,occur_count,int,否,,累计出现轮次,巡检告警,2,否
+MySQL,jac_paint_agent.jac_alarm_event,jac_alarm_event,miss_count,int,否,,连续未命中轮次（用于自动恢复）,巡检告警,2,否
+MySQL,jac_paint_agent.jac_alarm_event,jac_alarm_event,status,varchar(16),否,MUL,待处理 / 已确认 / 已静默 / 已派单 / 已闭环,巡检告警,2,否
+MySQL,jac_paint_agent.jac_alarm_event,jac_alarm_event,ack_by,varchar(64),是,,,巡检告警,3,个人信息-账号
+MySQL,jac_paint_agent.jac_alarm_event,jac_alarm_event,ack_note,varchar(512),是,,,巡检告警,2,否
+MySQL,jac_paint_agent.jac_alarm_event,jac_alarm_event,ack_at,datetime(3),是,,,巡检告警,2,否
+MySQL,jac_paint_agent.jac_alarm_event,jac_alarm_event,mute_until,datetime(3),是,MUL,静默截止时间，期间不再推送,巡检告警,2,否
+MySQL,jac_paint_agent.jac_alarm_event,jac_alarm_event,rw_no,varchar(32),是,,关联整改工单号,巡检告警,2,否
+MySQL,jac_paint_agent.jac_alarm_event,jac_alarm_event,closed_at,datetime(3),是,,,巡检告警,2,否
+MySQL,jac_paint_agent.jac_alarm_event,jac_alarm_event,run_id,varchar(48),是,,最近一次命中它的批次号,巡检告警,2,否
+MySQL,jac_paint_agent.jac_alarm_event,jac_alarm_event,payload,json,是,,原始判异/扫描上下文,巡检告警,2,否
+MySQL,jac_paint_agent.jac_attachment,jac_attachment,id,bigint,否,PRI,,知识库与附件,3,否
+MySQL,jac_paint_agent.jac_attachment,jac_attachment,attachment_id,varchar(40),否,UNI,对外 ID（att-xxxxxxxx）,知识库与附件,3,否
+MySQL,jac_paint_agent.jac_attachment,jac_attachment,thread_id,varchar(64),否,MUL,所属会话,知识库与附件,3,否
+MySQL,jac_paint_agent.jac_attachment,jac_attachment,kind,varchar(16),否,,image / document,知识库与附件,3,否
+MySQL,jac_paint_agent.jac_attachment,jac_attachment,filename,varchar(255),否,,原始文件名（已清洗）,知识库与附件,3,否
+MySQL,jac_paint_agent.jac_attachment,jac_attachment,ext,varchar(16),否,,小写后缀，含点,知识库与附件,3,否
+MySQL,jac_paint_agent.jac_attachment,jac_attachment,mime,varchar(128),否,,,知识库与附件,3,否
+MySQL,jac_paint_agent.jac_attachment,jac_attachment,bytes,bigint,否,,,知识库与附件,3,否
+MySQL,jac_paint_agent.jac_attachment,jac_attachment,sha256,char(64),否,MUL,,知识库与附件,3,否
+MySQL,jac_paint_agent.jac_attachment,jac_attachment,stored_path,varchar(512),否,,相对项目根，如 data/uploads/<tid>/<aid>__x.xlsx,知识库与附件,3,否
+MySQL,jac_paint_agent.jac_attachment,jac_attachment,status,varchar(16),否,,ready / failed,知识库与附件,3,否
+MySQL,jac_paint_agent.jac_attachment,jac_attachment,parse_format,varchar(32),否,,text / markdown / csv / json / docx / xlsx / pdf / image,知识库与附件,3,否
+MySQL,jac_paint_agent.jac_attachment,jac_attachment,pages,int,否,,,知识库与附件,3,否
+MySQL,jac_paint_agent.jac_attachment,jac_attachment,sheets,int,否,,,知识库与附件,3,否
+MySQL,jac_paint_agent.jac_attachment,jac_attachment,rows,int,否,,,知识库与附件,3,否
+MySQL,jac_paint_agent.jac_attachment,jac_attachment,chars,int,否,,,知识库与附件,3,否
+MySQL,jac_paint_agent.jac_attachment,jac_attachment,summary,mediumtext,是,,内联进 Prompt 的解析摘要,知识库与附件,3,否
+MySQL,jac_paint_agent.jac_attachment,jac_attachment,mm_text,mediumtext,是,,图片的多模态理解结果,知识库与附件,3,否
+MySQL,jac_paint_agent.jac_attachment,jac_attachment,error,varchar(512),是,,解析失败原因,知识库与附件,3,否
+MySQL,jac_paint_agent.jac_attachment,jac_attachment,created_at,datetime(3),否,MUL,,知识库与附件,3,否
+MySQL,jac_paint_agent.jac_capability_index,jac_capability_index,id,bigint,否,PRI,,工艺质量归档,2,否
+MySQL,jac_paint_agent.jac_capability_index,jac_capability_index,point_id,varchar(16),否,MUL,拧紧点位 ID，如 LH-09,工艺质量归档,2,否
+MySQL,jac_paint_agent.jac_capability_index,jac_capability_index,param_name,varchar(32),否,,torque / angle,工艺质量归档,2,否
+MySQL,jac_paint_agent.jac_capability_index,jac_capability_index,index_type,varchar(8),否,,CP / CPK / PP / PPK,工艺质量归档,2,否
+MySQL,jac_paint_agent.jac_capability_index,jac_capability_index,value,"decimal(10,4)",是,,,工艺质量归档,2,否
+MySQL,jac_paint_agent.jac_capability_index,jac_capability_index,mean_value,"decimal(12,4)",是,,,工艺质量归档,2,否
+MySQL,jac_paint_agent.jac_capability_index,jac_capability_index,sigma,"decimal(12,6)",是,,CPK 用组内 σ(Rbar/d2)，PPK 用总体 σ,工艺质量归档,2,否
+MySQL,jac_paint_agent.jac_capability_index,jac_capability_index,lsl,"decimal(12,4)",是,,来自 mes_process_route.lower_torque,工艺质量归档,2,否
+MySQL,jac_paint_agent.jac_capability_index,jac_capability_index,usl,"decimal(12,4)",是,,来自 mes_process_route.upper_torque,工艺质量归档,2,否
+MySQL,jac_paint_agent.jac_capability_index,jac_capability_index,target,"decimal(12,4)",是,,,工艺质量归档,2,否
+MySQL,jac_paint_agent.jac_capability_index,jac_capability_index,sample_n,int,否,,参与计算的样本数（去重后）,工艺质量归档,2,否
+MySQL,jac_paint_agent.jac_capability_index,jac_capability_index,excluded_n,int,否,,被排除的样本数（返拧/待机/异常）,工艺质量归档,2,否
+MySQL,jac_paint_agent.jac_capability_index,jac_capability_index,window_start,datetime(3),是,,,工艺质量归档,2,否
+MySQL,jac_paint_agent.jac_capability_index,jac_capability_index,window_stop,datetime(3),是,,,工艺质量归档,2,否
+MySQL,jac_paint_agent.jac_capability_index,jac_capability_index,verdict,varchar(16),否,MUL,excellent/good/marginal/poor/unknown,工艺质量归档,2,否
+MySQL,jac_paint_agent.jac_capability_index,jac_capability_index,spec_source,varchar(64),否,,规格限来源，便于审计,工艺质量归档,2,否
+MySQL,jac_paint_agent.jac_capability_index,jac_capability_index,computed_at,datetime(3),否,MUL,,工艺质量归档,2,否
+MySQL,jac_paint_agent.jac_captcha,jac_captcha,id,varchar(64),否,PRI,验证码 ID（UUID）,用户认证,3,否
+MySQL,jac_paint_agent.jac_captcha,jac_captcha,code,char(4),否,,4 位数字答案,用户认证,4,认证凭据-验证码
+MySQL,jac_paint_agent.jac_captcha,jac_captcha,expires_at,datetime,否,MUL,过期时间（UTC）,用户认证,3,否
+MySQL,jac_paint_agent.jac_captcha,jac_captcha,used_at,datetime,是,,使用/作废时间（UTC）,用户认证,3,否
+MySQL,jac_paint_agent.jac_captcha,jac_captcha,created_at,datetime,否,,,用户认证,3,否
+MySQL,jac_paint_agent.jac_conversation,jac_conversation,id,bigint,否,PRI,,会话问答,3,否
+MySQL,jac_paint_agent.jac_conversation,jac_conversation,thread_id,varchar(64),否,UNI,LangGraph thread_id（UUID）,会话问答,3,否
+MySQL,jac_paint_agent.jac_conversation,jac_conversation,title,varchar(255),否,,首轮问题截断，可由用户改名,会话问答,3,否
+MySQL,jac_paint_agent.jac_conversation,jac_conversation,message_count,int,否,,,会话问答,3,否
+MySQL,jac_paint_agent.jac_conversation,jac_conversation,turn_count,int,否,,,会话问答,3,否
+MySQL,jac_paint_agent.jac_conversation,jac_conversation,last_status,varchar(16),否,,ok / error / running,会话问答,3,否
+MySQL,jac_paint_agent.jac_conversation,jac_conversation,is_deleted,tinyint,否,MUL,1 = 软删（列表不展示，消息保留）,会话问答,3,否
+MySQL,jac_paint_agent.jac_conversation,jac_conversation,created_at,datetime(3),否,,,会话问答,3,否
+MySQL,jac_paint_agent.jac_conversation,jac_conversation,updated_at,datetime(3),否,MUL,,会话问答,3,否
+MySQL,jac_paint_agent.jac_evidence,jac_evidence,id,bigint,否,PRI,,存证,3,否
+MySQL,jac_paint_agent.jac_evidence,jac_evidence,kind,varchar(16),否,MUL,trace / spc / rca / rectify,存证,3,否
+MySQL,jac_paint_agent.jac_evidence,jac_evidence,ref_id,varchar(64),否,,被存证对象的业务 ID,存证,3,否
+MySQL,jac_paint_agent.jac_evidence,jac_evidence,sha256,char(64),否,,规范化 JSON 的 SHA-256,存证,3,否
+MySQL,jac_paint_agent.jac_evidence,jac_evidence,payload,mediumtext,是,,被存证内容（规范化 JSON，便于复算哈希）,存证,3,否
+MySQL,jac_paint_agent.jac_evidence,jac_evidence,mode,varchar(16),否,,local_hash = 本地哈希占位，未真正上链,存证,3,否
+MySQL,jac_paint_agent.jac_evidence,jac_evidence,chained_at,datetime(3),否,MUL,,存证,3,否
+MySQL,jac_paint_agent.jac_evidence,jac_evidence,summary,varchar(512),否,,,存证,3,否
+MySQL,jac_paint_agent.jac_evidence,jac_evidence,occurred_at,datetime(3),是,,,存证,3,否
+MySQL,jac_paint_agent.jac_evidence,jac_evidence,encrypt_flag,tinyint,否,,,存证,3,否
+MySQL,jac_paint_agent.jac_evidence,jac_evidence,data_id,varchar(80),是,,,存证,3,否
+MySQL,jac_paint_agent.jac_evidence,jac_evidence,chain_hash,varchar(80),是,,,存证,3,否
+MySQL,jac_paint_agent.jac_evidence,jac_evidence,block_number,bigint,是,,,存证,3,否
+MySQL,jac_paint_agent.jac_evidence,jac_evidence,chain_time,datetime(3),是,,,存证,3,否
+MySQL,jac_paint_agent.jac_evidence,jac_evidence,account,varchar(64),是,,,存证,3,否
+MySQL,jac_paint_agent.jac_evidence,jac_evidence,status,varchar(16),否,,,存证,3,否
+MySQL,jac_paint_agent.jac_evidence,jac_evidence,attempts,int,否,,,存证,3,否
+MySQL,jac_paint_agent.jac_evidence,jac_evidence,last_error,varchar(512),是,,,存证,3,否
+MySQL,jac_paint_agent.jac_evidence,jac_evidence,batch_id,varchar(48),是,,,存证,3,否
+MySQL,jac_paint_agent.jac_evidence,jac_evidence,verified_at,datetime(3),是,,,存证,3,否
+MySQL,jac_paint_agent.jac_evidence,jac_evidence,verify_result,varchar(32),是,,,存证,3,否
+MySQL,jac_paint_agent.jac_fmea_audit,jac_fmea_audit,id,bigint,否,PRI,,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_fmea_audit,jac_fmea_audit,audit_id,varchar(48),否,UNI,对外审计 ID（aud-xxxxxxxx）,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_fmea_audit,jac_fmea_audit,entity_type,varchar(24),否,MUL,pfmea/candidate/extract_job/document,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_fmea_audit,jac_fmea_audit,entity_id,varchar(64),否,,,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_fmea_audit,jac_fmea_audit,action,varchar(32),否,,create/update/delete/restore/approve/reject/upload/extract,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_fmea_audit,jac_fmea_audit,before_json,json,是,,,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_fmea_audit,jac_fmea_audit,after_json,json,是,,,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_fmea_audit,jac_fmea_audit,actor,varchar(64),否,,,FMEA归档,3,个人信息-账号
+MySQL,jac_paint_agent.jac_fmea_audit,jac_fmea_audit,role,varchar(32),否,,,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_fmea_audit,jac_fmea_audit,source,varchar(32),否,,api/manual/extract/system,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_fmea_audit,jac_fmea_audit,created_at,datetime(3),否,MUL,,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_fmea_extract_candidate,jac_fmea_extract_candidate,id,bigint,否,PRI,,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_fmea_extract_candidate,jac_fmea_extract_candidate,candidate_id,varchar(48),否,UNI,对外候选 ID（cand-xxxxxxxx）,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_fmea_extract_candidate,jac_fmea_extract_candidate,job_id,varchar(48),否,MUL,,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_fmea_extract_candidate,jac_fmea_extract_candidate,doc_id,varchar(40),否,MUL,,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_fmea_extract_candidate,jac_fmea_extract_candidate,chunk_id,bigint,是,,,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_fmea_extract_candidate,jac_fmea_extract_candidate,chunk_seq,int,否,,,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_fmea_extract_candidate,jac_fmea_extract_candidate,process_name,varchar(128),否,,,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_fmea_extract_candidate,jac_fmea_extract_candidate,equipment_id,varchar(64),否,,,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_fmea_extract_candidate,jac_fmea_extract_candidate,failure_mode,varchar(512),否,,,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_fmea_extract_candidate,jac_fmea_extract_candidate,failure_cause,varchar(1000),否,,,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_fmea_extract_candidate,jac_fmea_extract_candidate,dim_category,varchar(32),否,,,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_fmea_extract_candidate,jac_fmea_extract_candidate,effect,varchar(512),否,,,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_fmea_extract_candidate,jac_fmea_extract_candidate,effect_target,varchar(64),否,,,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_fmea_extract_candidate,jac_fmea_extract_candidate,severity_s,int,否,,,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_fmea_extract_candidate,jac_fmea_extract_candidate,occurrence_o,int,否,,,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_fmea_extract_candidate,jac_fmea_extract_candidate,detection_d,int,否,,,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_fmea_extract_candidate,jac_fmea_extract_candidate,rpn,int,否,,,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_fmea_extract_candidate,jac_fmea_extract_candidate,detect_method,varchar(512),否,,,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_fmea_extract_candidate,jac_fmea_extract_candidate,control_measure,varchar(1000),否,,,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_fmea_extract_candidate,jac_fmea_extract_candidate,history_freq,int,否,,,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_fmea_extract_candidate,jac_fmea_extract_candidate,source_excerpt,text,是,,,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_fmea_extract_candidate,jac_fmea_extract_candidate,confidence,"decimal(5,4)",是,,,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_fmea_extract_candidate,jac_fmea_extract_candidate,normalized_key,varchar(255),否,MUL,归一化去重键,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_fmea_extract_candidate,jac_fmea_extract_candidate,suggested_action,varchar(16),否,,create/update/duplicate,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_fmea_extract_candidate,jac_fmea_extract_candidate,matched_fm_id,varchar(48),是,,匹配到的既有失效模式,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_fmea_extract_candidate,jac_fmea_extract_candidate,status,varchar(16),否,MUL,pending_review/approved/rejected/merged,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_fmea_extract_candidate,jac_fmea_extract_candidate,review_note,varchar(512),是,,,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_fmea_extract_candidate,jac_fmea_extract_candidate,reviewed_by,varchar(64),是,,,FMEA归档,3,个人信息-账号
+MySQL,jac_paint_agent.jac_fmea_extract_candidate,jac_fmea_extract_candidate,reviewed_at,datetime(3),是,,,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_fmea_extract_candidate,jac_fmea_extract_candidate,created_fm_id,varchar(48),是,,审核通过后写入的 fm_id,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_fmea_extract_candidate,jac_fmea_extract_candidate,created_at,datetime(3),否,,,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_fmea_extract_job,jac_fmea_extract_job,id,bigint,否,PRI,,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_fmea_extract_job,jac_fmea_extract_job,job_id,varchar(48),否,UNI,对外任务 ID（exj-xxxxxxxx）,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_fmea_extract_job,jac_fmea_extract_job,doc_id,varchar(40),否,MUL,来源文档 ID,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_fmea_extract_job,jac_fmea_extract_job,status,varchar(16),否,MUL,queued/running/review_ready/failed/cancelled,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_fmea_extract_job,jac_fmea_extract_job,chunk_total,int,否,,,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_fmea_extract_job,jac_fmea_extract_job,chunk_done,int,否,,,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_fmea_extract_job,jac_fmea_extract_job,candidate_count,int,否,,,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_fmea_extract_job,jac_fmea_extract_job,error,varchar(512),是,,,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_fmea_extract_job,jac_fmea_extract_job,operator,varchar(64),是,,,FMEA归档,3,个人信息-姓名
+MySQL,jac_paint_agent.jac_fmea_extract_job,jac_fmea_extract_job,created_at,datetime(3),否,MUL,,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_fmea_extract_job,jac_fmea_extract_job,started_at,datetime(3),是,,,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_fmea_extract_job,jac_fmea_extract_job,finished_at,datetime(3),是,,,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_fmea_graph_sync,jac_fmea_graph_sync,id,bigint,否,PRI,,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_fmea_graph_sync,jac_fmea_graph_sync,fm_id,varchar(48),否,UNI,,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_fmea_graph_sync,jac_fmea_graph_sync,desired_op,varchar(16),否,,upsert/delete,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_fmea_graph_sync,jac_fmea_graph_sync,status,varchar(16),否,MUL,pending/running/done/failed,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_fmea_graph_sync,jac_fmea_graph_sync,attempts,int,否,,,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_fmea_graph_sync,jac_fmea_graph_sync,last_error,varchar(512),是,,,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_fmea_graph_sync,jac_fmea_graph_sync,created_at,datetime(3),否,,,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_fmea_graph_sync,jac_fmea_graph_sync,updated_at,datetime(3),否,,,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_fmea_graph_sync,jac_fmea_graph_sync,synced_at,datetime(3),是,,,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_health_score_snapshot,jac_health_score_snapshot,id,bigint,否,PRI,,设备归档,2,否
+MySQL,jac_paint_agent.jac_health_score_snapshot,jac_health_score_snapshot,snapshot_date,date,否,MUL,,设备归档,2,否
+MySQL,jac_paint_agent.jac_health_score_snapshot,jac_health_score_snapshot,equipment_id,varchar(160),否,MUL,,设备归档,2,否
+MySQL,jac_paint_agent.jac_health_score_snapshot,jac_health_score_snapshot,health_score,"decimal(5,1)",是,,,设备归档,2,否
+MySQL,jac_paint_agent.jac_health_score_snapshot,jac_health_score_snapshot,score_margin,"decimal(5,1)",是,,,设备归档,2,否
+MySQL,jac_paint_agent.jac_health_score_snapshot,jac_health_score_snapshot,score_trend,"decimal(5,1)",是,,,设备归档,2,否
+MySQL,jac_paint_agent.jac_health_score_snapshot,jac_health_score_snapshot,score_window,"decimal(5,1)",是,,,设备归档,2,否
+MySQL,jac_paint_agent.jac_health_score_snapshot,jac_health_score_snapshot,score_legacy,"decimal(5,1)",是,,,设备归档,2,否
+MySQL,jac_paint_agent.jac_health_score_snapshot,jac_health_score_snapshot,score_version,varchar(16),否,,,设备归档,2,否
+MySQL,jac_paint_agent.jac_health_score_snapshot,jac_health_score_snapshot,degrade_metric,varchar(32),是,,,设备归档,2,否
+MySQL,jac_paint_agent.jac_health_score_snapshot,jac_health_score_snapshot,current_value,"decimal(12,4)",是,,,设备归档,2,否
+MySQL,jac_paint_agent.jac_health_score_snapshot,jac_health_score_snapshot,threshold_value,"decimal(12,4)",是,,,设备归档,2,否
+MySQL,jac_paint_agent.jac_health_score_snapshot,jac_health_score_snapshot,failure_window,varchar(64),是,,,设备归档,2,否
+MySQL,jac_paint_agent.jac_health_score_snapshot,jac_health_score_snapshot,maintain_window,varchar(64),是,,,设备归档,2,否
+MySQL,jac_paint_agent.jac_health_score_snapshot,jac_health_score_snapshot,root_cause_cat,varchar(32),是,,,设备归档,2,否
+MySQL,jac_paint_agent.jac_health_score_snapshot,jac_health_score_snapshot,confidence,"decimal(4,2)",是,,,设备归档,2,否
+MySQL,jac_paint_agent.jac_health_score_snapshot,jac_health_score_snapshot,breakdown,json,是,,,设备归档,2,否
+MySQL,jac_paint_agent.jac_health_score_snapshot,jac_health_score_snapshot,source_snapshot_date,date,是,,,设备归档,2,否
+MySQL,jac_paint_agent.jac_health_score_snapshot,jac_health_score_snapshot,source,varchar(16),否,,,设备归档,2,否
+MySQL,jac_paint_agent.jac_health_score_snapshot,jac_health_score_snapshot,run_id,varchar(48),是,,,设备归档,2,否
+MySQL,jac_paint_agent.jac_health_score_snapshot,jac_health_score_snapshot,computed_at,datetime(3),否,,,设备归档,2,否
+MySQL,jac_paint_agent.jac_inspect_run,jac_inspect_run,id,bigint,否,PRI,,巡检,2,否
+MySQL,jac_paint_agent.jac_inspect_run,jac_inspect_run,run_id,varchar(48),否,,批次号，如 RUN-20261115T0930-SPC,巡检,2,否
+MySQL,jac_paint_agent.jac_inspect_run,jac_inspect_run,task_id,varchar(32),否,MUL,,巡检,2,否
+MySQL,jac_paint_agent.jac_inspect_run,jac_inspect_run,kind,varchar(16),否,,,巡检,2,否
+MySQL,jac_paint_agent.jac_inspect_run,jac_inspect_run,trigger_mode,varchar(8),否,,cron / manual / backfill,巡检,2,否
+MySQL,jac_paint_agent.jac_inspect_run,jac_inspect_run,scheduled_at,datetime(3),否,,本次执行所属时间槽（必须按 cron 粒度对齐）,巡检,2,否
+MySQL,jac_paint_agent.jac_inspect_run,jac_inspect_run,started_at,datetime(3),否,MUL,,巡检,2,否
+MySQL,jac_paint_agent.jac_inspect_run,jac_inspect_run,finished_at,datetime(3),是,,,巡检,2,否
+MySQL,jac_paint_agent.jac_inspect_run,jac_inspect_run,duration_ms,int,否,,,巡检,2,否
+MySQL,jac_paint_agent.jac_inspect_run,jac_inspect_run,status,varchar(16),否,MUL,running / ok / failed / skipped,巡检,2,否
+MySQL,jac_paint_agent.jac_inspect_run,jac_inspect_run,scanned,int,否,,扫描样本量,巡检,2,否
+MySQL,jac_paint_agent.jac_inspect_run,jac_inspect_run,hits,int,否,,命中条数（含重复出现）,巡检,2,否
+MySQL,jac_paint_agent.jac_inspect_run,jac_inspect_run,new_hits,int,否,,本轮新增告警实例数,巡检,2,否
+MySQL,jac_paint_agent.jac_inspect_run,jac_inspect_run,error_text,varchar(512),是,,,巡检,2,否
+MySQL,jac_paint_agent.jac_inspect_run,jac_inspect_run,meta,json,是,,各点位扫描明细/水位线前后值等,巡检,2,否
+MySQL,jac_paint_agent.jac_inspect_task,jac_inspect_task,id,bigint,否,PRI,,巡检,2,否
+MySQL,jac_paint_agent.jac_inspect_task,jac_inspect_task,task_id,varchar(32),否,UNI,业务键，如 INS-SPC-5M,巡检,2,否
+MySQL,jac_paint_agent.jac_inspect_task,jac_inspect_task,kind,varchar(16),否,MUL,spc / cpk / equipment / rectify / supplier,巡检,2,否
+MySQL,jac_paint_agent.jac_inspect_task,jac_inspect_task,name,varchar(128),否,,中文名，前端直接展示,巡检,2,否
+MySQL,jac_paint_agent.jac_inspect_task,jac_inspect_task,cron,varchar(64),否,,标准 5 段 cron，时区 Asia/Shanghai,巡检,2,否
+MySQL,jac_paint_agent.jac_inspect_task,jac_inspect_task,enabled,tinyint(1),否,MUL,1=参与调度，0=暂停,巡检,2,否
+MySQL,jac_paint_agent.jac_inspect_task,jac_inspect_task,params,json,是,,阈值/窗口/点位范围，缺省见 conf/inspect_plans.json,巡检,2,否
+MySQL,jac_paint_agent.jac_inspect_task,jac_inspect_task,last_run_at,datetime(3),是,,最近一次执行开始时间,巡检,2,否
+MySQL,jac_paint_agent.jac_inspect_task,jac_inspect_task,last_status,varchar(16),否,,ok / failed / skipped,巡检,2,否
+MySQL,jac_paint_agent.jac_inspect_task,jac_inspect_task,last_ms,int,否,,最近一次耗时(ms),巡检,2,否
+MySQL,jac_paint_agent.jac_inspect_task,jac_inspect_task,last_hits,int,否,,最近一次命中条数,巡检,2,否
+MySQL,jac_paint_agent.jac_inspect_task,jac_inspect_task,last_watermark,datetime(3),是,,增量水位线：只扫描 ts 大于该值的样本,巡检,2,否
+MySQL,jac_paint_agent.jac_inspect_task,jac_inspect_task,updated_at,datetime(3),否,,,巡检,2,否
+MySQL,jac_paint_agent.jac_kb_chunk,jac_kb_chunk,id,bigint,否,PRI,,知识库与附件,3,否
+MySQL,jac_paint_agent.jac_kb_chunk,jac_kb_chunk,doc_id,varchar(40),否,MUL,,知识库与附件,3,否
+MySQL,jac_paint_agent.jac_kb_chunk,jac_kb_chunk,seq,int,否,,片序（从 1 起，同文档内唯一）,知识库与附件,3,否
+MySQL,jac_paint_agent.jac_kb_chunk,jac_kb_chunk,section_path,varchar(512),否,,"章节层级，如 ""1. 装配工艺 > 1.2 锁体扭矩""",知识库与附件,3,否
+MySQL,jac_paint_agent.jac_kb_chunk,jac_kb_chunk,content,mediumtext,否,MUL,分片正文（默认 500-1000 字）,知识库与附件,3,否
+MySQL,jac_paint_agent.jac_kb_chunk,jac_kb_chunk,chars,int,否,,正文字符数（用于检索排序与前端展示）,知识库与附件,3,否
+MySQL,jac_paint_agent.jac_kb_chunk,jac_kb_chunk,embedding,json,是,,向量占位（本期不写入，mode=vector 返回 501）,知识库与附件,3,否
+MySQL,jac_paint_agent.jac_kb_chunk,jac_kb_chunk,created_at,datetime(3),否,,,知识库与附件,3,否
+MySQL,jac_paint_agent.jac_kb_document,jac_kb_document,id,bigint,否,PRI,,知识库与附件,3,否
+MySQL,jac_paint_agent.jac_kb_document,jac_kb_document,doc_id,varchar(40),否,UNI,业务 ID，如 KB-20261112-0001,知识库与附件,3,否
+MySQL,jac_paint_agent.jac_kb_document,jac_kb_document,title,varchar(255),否,,文档标题（缺省取文件名）,知识库与附件,3,否
+MySQL,jac_paint_agent.jac_kb_document,jac_kb_document,doc_type,varchar(16),否,,md / html / pdf / docx / txt,知识库与附件,3,否
+MySQL,jac_paint_agent.jac_kb_document,jac_kb_document,category,varchar(64),否,MUL,工艺规范/失效案例/整改案例/标准作业/供应商资料,知识库与附件,3,否
+MySQL,jac_paint_agent.jac_kb_document,jac_kb_document,version,varchar(32),否,,版本号，同 title 多版本共存,知识库与附件,3,否
+MySQL,jac_paint_agent.jac_kb_document,jac_kb_document,sha256,char(64),否,MUL,文件内容哈希（幂等键）,知识库与附件,3,否
+MySQL,jac_paint_agent.jac_kb_document,jac_kb_document,bytes,bigint,否,,,知识库与附件,3,否
+MySQL,jac_paint_agent.jac_kb_document,jac_kb_document,stored_path,varchar(512),否,,相对项目根，如 data/kb/<doc_id>.md,知识库与附件,3,否
+MySQL,jac_paint_agent.jac_kb_document,jac_kb_document,parse_status,varchar(16),否,,pending/parsed/chunked/failed/unsupported,知识库与附件,3,否
+MySQL,jac_paint_agent.jac_kb_document,jac_kb_document,parse_msg,varchar(512),是,,解析失败或降级原因,知识库与附件,3,否
+MySQL,jac_paint_agent.jac_kb_document,jac_kb_document,chunk_count,int,否,,,知识库与附件,3,否
+MySQL,jac_paint_agent.jac_kb_document,jac_kb_document,uploaded_by,varchar(64),是,,,知识库与附件,3,个人信息-账号
+MySQL,jac_paint_agent.jac_kb_document,jac_kb_document,uploaded_at,datetime(3),否,MUL,,知识库与附件,3,否
+MySQL,jac_paint_agent.jac_kb_document,jac_kb_document,parsed_at,datetime(3),是,,,知识库与附件,3,否
+MySQL,jac_paint_agent.jac_llm_usage,jac_llm_usage,id,bigint,否,PRI,,会话问答,2,否
+MySQL,jac_paint_agent.jac_llm_usage,jac_llm_usage,thread_id,varchar(64),否,MUL,,会话问答,2,否
+MySQL,jac_paint_agent.jac_llm_usage,jac_llm_usage,request_id,varchar(64),是,MUL,一次 /chat 请求内多次 LLM 调用共享,会话问答,2,否
+MySQL,jac_paint_agent.jac_llm_usage,jac_llm_usage,model,varchar(64),否,MUL,,会话问答,2,否
+MySQL,jac_paint_agent.jac_llm_usage,jac_llm_usage,prompt_tokens,int,否,,,会话问答,2,否
+MySQL,jac_paint_agent.jac_llm_usage,jac_llm_usage,completion_tokens,int,否,,,会话问答,2,否
+MySQL,jac_paint_agent.jac_llm_usage,jac_llm_usage,total_tokens,int,否,,,会话问答,2,否
+MySQL,jac_paint_agent.jac_llm_usage,jac_llm_usage,cached_tokens,int,否,,,会话问答,2,否
+MySQL,jac_paint_agent.jac_llm_usage,jac_llm_usage,latency_ms,int,否,,,会话问答,2,否
+MySQL,jac_paint_agent.jac_llm_usage,jac_llm_usage,finish_reason,varchar(32),是,,,会话问答,2,否
+MySQL,jac_paint_agent.jac_llm_usage,jac_llm_usage,created_at,datetime(3),否,MUL,,会话问答,2,否
+MySQL,jac_paint_agent.jac_message,jac_message,id,bigint,否,PRI,,会话问答,3,否
+MySQL,jac_paint_agent.jac_message,jac_message,thread_id,varchar(64),否,MUL,,会话问答,3,否
+MySQL,jac_paint_agent.jac_message,jac_message,role,varchar(16),否,MUL,user / assistant / system / tool,会话问答,3,否
+MySQL,jac_paint_agent.jac_message,jac_message,content,mediumtext,是,,,会话问答,3,否
+MySQL,jac_paint_agent.jac_message,jac_message,tool_calls,json,是,,本轮工具调用精简记录,会话问答,3,否
+MySQL,jac_paint_agent.jac_message,jac_message,subagents,json,是,,本轮触发的子 Agent 名称,会话问答,3,否
+MySQL,jac_paint_agent.jac_message,jac_message,created_at,datetime(3),否,,,会话问答,3,否
+MySQL,jac_paint_agent.jac_message,jac_message,attachments,json,是,,本轮附件 DTO 快照,会话问答,3,否
+MySQL,jac_paint_agent.jac_message,jac_message,trace,json,是,,执行过程步骤快照,会话问答,3,否
+MySQL,jac_paint_agent.jac_message,jac_message,usage,json,是,,本轮 token 用量,会话问答,3,否
+MySQL,jac_paint_agent.jac_message,jac_message,elapsed_ms,int,是,,本轮总耗时毫秒,会话问答,3,否
+MySQL,jac_paint_agent.jac_message,jac_message,feedback,tinyint,是,,1 = 有用 0 = 无用 NULL = 未评价,会话问答,3,否
+MySQL,jac_paint_agent.jac_message,jac_message,feedback_note,varchar(255),是,,反馈原因,会话问答,3,否
+MySQL,jac_paint_agent.jac_message,jac_message,artifacts,json,是,,本轮报告/图表产物,会话问答,3,否
+MySQL,jac_paint_agent.jac_pfmea_record,jac_pfmea_record,id,bigint,否,PRI,,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_pfmea_record,jac_pfmea_record,fm_id,varchar(48),否,UNI,业务 ID，如 FM001 / FM-M-XXXX,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_pfmea_record,jac_pfmea_record,origin,varchar(16),否,MUL,mes / manual / extract,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_pfmea_record,jac_pfmea_record,process_name,varchar(128),否,MUL,工序,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_pfmea_record,jac_pfmea_record,equipment_id,varchar(64),否,MUL,设备/工位编码,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_pfmea_record,jac_pfmea_record,failure_mode,varchar(512),否,,失效模式,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_pfmea_record,jac_pfmea_record,failure_cause,varchar(1000),否,,失效原因,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_pfmea_record,jac_pfmea_record,dim_category,varchar(32),否,MUL,四维：工况层/运维层/参数层/硬件层,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_pfmea_record,jac_pfmea_record,effect,varchar(512),否,,失效影响,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_pfmea_record,jac_pfmea_record,effect_target,varchar(64),否,,影响对象：安全/质量/交付/设备,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_pfmea_record,jac_pfmea_record,severity_s,int,否,,严重度 1-10,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_pfmea_record,jac_pfmea_record,occurrence_o,int,否,,发生度 1-10,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_pfmea_record,jac_pfmea_record,detection_d,int,否,,探测度 1-10,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_pfmea_record,jac_pfmea_record,rpn,int,否,MUL,S x O x D,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_pfmea_record,jac_pfmea_record,detect_method,varchar(512),否,,检测方法,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_pfmea_record,jac_pfmea_record,control_measure,varchar(1000),否,,控制措施,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_pfmea_record,jac_pfmea_record,history_freq,int,否,,历史发生频次,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_pfmea_record,jac_pfmea_record,source_doc_id,varchar(40),是,,来源文档 ID,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_pfmea_record,jac_pfmea_record,source_chunk_id,bigint,是,,来源分片 ID,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_pfmea_record,jac_pfmea_record,source_excerpt,text,是,,来源原文摘录,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_pfmea_record,jac_pfmea_record,confidence,"decimal(5,4)",是,,抽取置信度 0-1,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_pfmea_record,jac_pfmea_record,is_deleted,tinyint,否,MUL,1 = 软删,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_pfmea_record,jac_pfmea_record,version,int,否,,乐观版本号,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_pfmea_record,jac_pfmea_record,created_by,varchar(64),是,,,FMEA归档,3,个人信息-账号
+MySQL,jac_paint_agent.jac_pfmea_record,jac_pfmea_record,updated_by,varchar(64),是,,,FMEA归档,3,个人信息-账号
+MySQL,jac_paint_agent.jac_pfmea_record,jac_pfmea_record,created_at,datetime(3),否,,,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_pfmea_record,jac_pfmea_record,updated_at,datetime(3),否,,,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_pfmea_record,jac_pfmea_record,deleted_by,varchar(64),是,,,FMEA归档,3,个人信息-账号
+MySQL,jac_paint_agent.jac_pfmea_record,jac_pfmea_record,deleted_at,datetime(3),是,,,FMEA归档,2,否
+MySQL,jac_paint_agent.jac_rectify_event,jac_rectify_event,id,bigint,否,PRI,,整改闭环,2,否
+MySQL,jac_paint_agent.jac_rectify_event,jac_rectify_event,rw_no,varchar(32),否,MUL,工单号,整改闭环,2,否
+MySQL,jac_paint_agent.jac_rectify_event,jac_rectify_event,at,datetime(3),否,,,整改闭环,2,否
+MySQL,jac_paint_agent.jac_rectify_event,jac_rectify_event,action,varchar(16),否,MUL,created/assigned/feedback/verified/closed/updated,整改闭环,2,否
+MySQL,jac_paint_agent.jac_rectify_event,jac_rectify_event,actor,varchar(64),是,,操作人,整改闭环,3,个人信息-账号
+MySQL,jac_paint_agent.jac_rectify_event,jac_rectify_event,note,varchar(1024),是,,说明（反馈内容 / 验证结论 / 变更字段）,整改闭环,2,否
+MySQL,jac_paint_agent.jac_rectify_event,jac_rectify_event,payload,json,是,,结构化附加信息（前后对比数值等）,整改闭环,2,否
+MySQL,jac_paint_agent.jac_rectify_ticket,jac_rectify_ticket,id,bigint,否,PRI,,整改闭环,2,否
+MySQL,jac_paint_agent.jac_rectify_ticket,jac_rectify_ticket,rw_no,varchar(32),否,UNI,工单号，续接两表 MAX + 1，如 RW009,整改闭环,2,否
+MySQL,jac_paint_agent.jac_rectify_ticket,jac_rectify_ticket,source,varchar(32),否,,SPC判异 / 缺陷 / 预测维护,整改闭环,2,否
+MySQL,jac_paint_agent.jac_rectify_ticket,jac_rectify_ticket,problem_desc,varchar(1024),否,,问题描述,整改闭环,2,否
+MySQL,jac_paint_agent.jac_rectify_ticket,jac_rectify_ticket,resp_dept,varchar(64),否,,责任部门,整改闭环,2,否
+MySQL,jac_paint_agent.jac_rectify_ticket,jac_rectify_ticket,resp_person,varchar(64),否,,责任人,整改闭环,3,个人信息-姓名
+MySQL,jac_paint_agent.jac_rectify_ticket,jac_rectify_ticket,create_time,datetime(3),否,MUL,,整改闭环,2,否
+MySQL,jac_paint_agent.jac_rectify_ticket,jac_rectify_ticket,measure,varchar(1024),是,,整改措施,整改闭环,2,否
+MySQL,jac_paint_agent.jac_rectify_ticket,jac_rectify_ticket,plan_finish,datetime(3),是,,计划完成时间,整改闭环,2,否
+MySQL,jac_paint_agent.jac_rectify_ticket,jac_rectify_ticket,actual_finish,datetime(3),是,,实际完成时间,整改闭环,2,否
+MySQL,jac_paint_agent.jac_rectify_ticket,jac_rectify_ticket,status,varchar(16),否,MUL,待分派/进行中/待验证/已闭环/已挂起,整改闭环,2,否
+MySQL,jac_paint_agent.jac_rectify_ticket,jac_rectify_ticket,verify_result,varchar(512),是,,验证结论（cpk/nok_rate 前后对比摘要）,整改闭环,2,否
+MySQL,jac_paint_agent.jac_rectify_ticket,jac_rectify_ticket,feedback_kb,varchar(8),否,,是否回流知识库：是/否,整改闭环,2,否
+MySQL,jac_paint_agent.jac_rectify_ticket,jac_rectify_ticket,link_type,varchar(16),是,MUL,关联对象类型：alarm / spc / trace / equipment,整改闭环,2,否
+MySQL,jac_paint_agent.jac_rectify_ticket,jac_rectify_ticket,link_ref,varchar(64),是,,关联对象 ID,整改闭环,2,否
+MySQL,jac_paint_agent.jac_rectify_ticket,jac_rectify_ticket,thread_id,varchar(64),是,MUL,产生该工单的对话 thread_id（人工建单为空）,整改闭环,2,否
+MySQL,jac_paint_agent.jac_rectify_ticket,jac_rectify_ticket,updated_at,datetime(3),否,,,整改闭环,2,否
+MySQL,jac_paint_agent.jac_rectify_ticket,jac_rectify_ticket,supplier_code,varchar(32),是,,责任供应商,整改闭环,2,否
+MySQL,jac_paint_agent.jac_rectify_ticket,jac_rectify_ticket,owner_type,varchar(8),否,,责任方 内部/供应商,整改闭环,2,否
+MySQL,jac_paint_agent.jac_rectify_ticket,jac_rectify_ticket,d8_stage,varchar(4),是,,8D 阶段 D1-D8,整改闭环,2,否
+MySQL,jac_paint_agent.jac_rectify_ticket,jac_rectify_ticket,d8_due,date,是,,8D 计划完成日,整改闭环,2,否
+MySQL,jac_paint_agent.jac_report,jac_report,id,bigint,否,PRI,,报告,3,否
+MySQL,jac_paint_agent.jac_report,jac_report,thread_id,varchar(64),否,MUL,,报告,3,否
+MySQL,jac_paint_agent.jac_report,jac_report,title,varchar(255),否,,,报告,3,否
+MySQL,jac_paint_agent.jac_report,jac_report,md_path,varchar(512),否,,相对项目根，如 log/output/<tid>/xxx.md,报告,3,否
+MySQL,jac_paint_agent.jac_report,jac_report,html_path,varchar(512),是,,,报告,3,否
+MySQL,jac_paint_agent.jac_report,jac_report,bytes,bigint,否,,,报告,3,否
+MySQL,jac_paint_agent.jac_report,jac_report,created_at,datetime(3),否,MUL,,报告,3,否
+MySQL,jac_paint_agent.jac_request_log,jac_request_log,id,bigint,否,PRI,,会话问答,3,否
+MySQL,jac_paint_agent.jac_request_log,jac_request_log,thread_id,varchar(64),否,MUL,,会话问答,3,否
+MySQL,jac_paint_agent.jac_request_log,jac_request_log,request_id,varchar(64),否,UNI,,会话问答,3,否
+MySQL,jac_paint_agent.jac_request_log,jac_request_log,question,text,是,,用户原始问题（截断 2000 字）,会话问答,3,否
+MySQL,jac_paint_agent.jac_request_log,jac_request_log,answer_chars,int,否,,,会话问答,3,否
+MySQL,jac_paint_agent.jac_request_log,jac_request_log,tool_calls,int,否,,,会话问答,3,否
+MySQL,jac_paint_agent.jac_request_log,jac_request_log,skill_reads,int,否,,"read_file(""/skills/..."") 次数",会话问答,3,否
+MySQL,jac_paint_agent.jac_request_log,jac_request_log,subagents,json,是,,本轮触发的子 Agent 名与次数,会话问答,3,否
+MySQL,jac_paint_agent.jac_request_log,jac_request_log,duration_ms,int,否,,,会话问答,3,否
+MySQL,jac_paint_agent.jac_request_log,jac_request_log,status,varchar(16),否,MUL,ok / error / abort,会话问答,3,否
+MySQL,jac_paint_agent.jac_request_log,jac_request_log,error,varchar(512),是,,,会话问答,3,否
+MySQL,jac_paint_agent.jac_request_log,jac_request_log,created_at,datetime(3),否,,,会话问答,3,否
+MySQL,jac_paint_agent.jac_request_log,jac_request_log,path,varchar(255),否,,,会话问答,3,否
+MySQL,jac_paint_agent.jac_spc_limits,jac_spc_limits,id,bigint,否,PRI,,工艺质量归档,2,否
+MySQL,jac_paint_agent.jac_spc_limits,jac_spc_limits,point_id,varchar(16),否,MUL,,工艺质量归档,2,否
+MySQL,jac_paint_agent.jac_spc_limits,jac_spc_limits,param_name,varchar(32),否,,,工艺质量归档,2,否
+MySQL,jac_paint_agent.jac_spc_limits,jac_spc_limits,chart_type,varchar(8),否,,XBAR / R / S / I-MR,工艺质量归档,2,否
+MySQL,jac_paint_agent.jac_spc_limits,jac_spc_limits,cl,"decimal(12,4)",是,,中心线,工艺质量归档,2,否
+MySQL,jac_paint_agent.jac_spc_limits,jac_spc_limits,ucl,"decimal(12,4)",是,,,工艺质量归档,2,否
+MySQL,jac_paint_agent.jac_spc_limits,jac_spc_limits,lcl,"decimal(12,4)",是,,,工艺质量归档,2,否
+MySQL,jac_paint_agent.jac_spc_limits,jac_spc_limits,rbar,"decimal(12,4)",是,,,工艺质量归档,2,否
+MySQL,jac_paint_agent.jac_spc_limits,jac_spc_limits,sigma,"decimal(12,6)",是,,,工艺质量归档,2,否
+MySQL,jac_paint_agent.jac_spc_limits,jac_spc_limits,k_sigma,"decimal(4,2)",否,,控制限倍数，默认 3σ,工艺质量归档,2,否
+MySQL,jac_paint_agent.jac_spc_limits,jac_spc_limits,sample_n,int,否,,,工艺质量归档,2,否
+MySQL,jac_paint_agent.jac_spc_limits,jac_spc_limits,subgroup_n,int,否,,子组大小,工艺质量归档,2,否
+MySQL,jac_paint_agent.jac_spc_limits,jac_spc_limits,window_start,datetime(3),是,,,工艺质量归档,2,否
+MySQL,jac_paint_agent.jac_spc_limits,jac_spc_limits,window_stop,datetime(3),是,,,工艺质量归档,2,否
+MySQL,jac_paint_agent.jac_spc_limits,jac_spc_limits,is_locked,tinyint(1),否,,1=现场确认过的固定控制限，重算不覆盖,工艺质量归档,2,否
+MySQL,jac_paint_agent.jac_spc_limits,jac_spc_limits,computed_at,datetime(3),否,,,工艺质量归档,2,否
+MySQL,jac_paint_agent.jac_spc_violation,jac_spc_violation,id,bigint,否,PRI,,工艺质量归档,2,否
+MySQL,jac_paint_agent.jac_spc_violation,jac_spc_violation,point_id,varchar(16),否,MUL,,工艺质量归档,2,否
+MySQL,jac_paint_agent.jac_spc_violation,jac_spc_violation,param_name,varchar(32),否,,,工艺质量归档,2,否
+MySQL,jac_paint_agent.jac_spc_violation,jac_spc_violation,rule_code,varchar(8),否,MUL,R1..R8（Nelson 八条判异）,工艺质量归档,2,否
+MySQL,jac_paint_agent.jac_spc_violation,jac_spc_violation,rule_name,varchar(64),否,,,工艺质量归档,2,否
+MySQL,jac_paint_agent.jac_spc_violation,jac_spc_violation,occurred_at,datetime(3),否,,触发点的时间,工艺质量归档,2,否
+MySQL,jac_paint_agent.jac_spc_violation,jac_spc_violation,sample_value,"decimal(12,4)",是,,,工艺质量归档,2,否
+MySQL,jac_paint_agent.jac_spc_violation,jac_spc_violation,severity,varchar(16),否,,warn / alarm,工艺质量归档,2,否
+MySQL,jac_paint_agent.jac_spc_violation,jac_spc_violation,detail,varchar(512),是,,,工艺质量归档,2,否
+MySQL,jac_paint_agent.jac_spc_violation,jac_spc_violation,detected_at,datetime(3),否,MUL,,工艺质量归档,2,否
+MySQL,jac_paint_agent.jac_supplier_alert,jac_supplier_alert,id,bigint,否,PRI,,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_alert,jac_supplier_alert,alert_id,varchar(64),否,UNI,业务键，如 SAL-20261109-NBJG,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_alert,jac_supplier_alert,target_dept,varchar(64),否,,推送目标部门（质量/采购）,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_alert,jac_supplier_alert,target_person,varchar(64),否,,推送目标责任人,供应商归档,3,个人信息-姓名
+MySQL,jac_paint_agent.jac_supplier_alert,jac_supplier_alert,supplier_code,varchar(32),否,MUL,,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_alert,jac_supplier_alert,supplier_name,varchar(128),否,,,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_alert,jac_supplier_alert,title,varchar(255),否,,,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_alert,jac_supplier_alert,content,varchar(2048),否,,预警正文（含触发指标与阈值）,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_alert,jac_supplier_alert,level,varchar(8),否,MUL,高/中/低,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_alert,jac_supplier_alert,action_rw,varchar(32),是,,联动生成的整改工单号,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_alert,jac_supplier_alert,snapshot_date,date,是,,来源 mes_supplier_profile.snapshot_date,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_alert,jac_supplier_alert,pushed_at,datetime(3),否,,,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_alert,jac_supplier_alert,grade,varchar(2),是,,画像评级 A/B/C/D/E,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_alert,jac_supplier_alert,risk_score,"decimal(6,2)",是,,风险分 0-100,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_alert,jac_supplier_alert,alarm_level,varchar(8),是,,红灯/判异/预警,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_alert,jac_supplier_alert,rule_code,varchar(32),是,,触发规则码,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_alert,jac_supplier_alert,rule_name,varchar(64),是,,触发规则中文名,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_alert,jac_supplier_alert,dim_code,varchar(16),是,,所属维度码,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_alert,jac_supplier_alert,metric_key,varchar(32),是,,触发指标键,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_alert,jac_supplier_alert,metric_value,"decimal(14,4)",是,,指标实际值,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_alert,jac_supplier_alert,threshold_value,"decimal(14,4)",是,,阈值,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_alert,jac_supplier_alert,score_delta,"decimal(6,2)",是,,较上快照的分差,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_alert,jac_supplier_alert,status,varchar(16),否,,open/acked/dispatched/closed,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_alert,jac_supplier_alert,fingerprint,varchar(48),是,,幂等指纹,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_alert,jac_supplier_alert,closed_at,datetime(3),是,,关闭时间,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_dim_score,jac_supplier_dim_score,id,bigint,否,PRI,,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_dim_score,jac_supplier_dim_score,scorecard_id,bigint,否,MUL,jac_supplier_scorecard.id,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_dim_score,jac_supplier_dim_score,snapshot_date,date,否,MUL,,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_dim_score,jac_supplier_dim_score,supplier_code,varchar(32),否,MUL,,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_dim_score,jac_supplier_dim_score,dim_code,varchar(16),否,,incoming / process / delivery / impact / rectify / system,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_dim_score,jac_supplier_dim_score,dim_name,varchar(32),否,,来料质量 / 过程能力 / 交付表现 / 异常影响 / 整改闭环 / 体系准入,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_dim_score,jac_supplier_dim_score,weight,"decimal(5,2)",否,,维度权重（百分比）,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_dim_score,jac_supplier_dim_score,score,"decimal(6,2)",否,,维度得分 0-100（指标缺失时按剩余权重归一）,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_dim_score,jac_supplier_dim_score,contribution,"decimal(6,2)",否,,对总分的贡献 = score * weight / 100,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_dim_score,jac_supplier_dim_score,indicators,json,是,,指标明细：key/name/unit/value/score/weight,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_scorecard,jac_supplier_scorecard,id,bigint,否,PRI,,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_scorecard,jac_supplier_scorecard,snapshot_date,date,否,MUL,快照日（MES 画像周期，周快照）,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_scorecard,jac_supplier_scorecard,supplier_code,varchar(32),否,MUL,,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_scorecard,jac_supplier_scorecard,supplier_name,varchar(128),否,,,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_scorecard,jac_supplier_scorecard,level_code,varchar(8),否,,T1 / T2 / T3,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_scorecard,jac_supplier_scorecard,access_level,varchar(16),否,,战略 / 优选 / 合格 / 观察 / 淘汰,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_scorecard,jac_supplier_scorecard,total_score,"decimal(6,2)",否,,六维加权总分 0-100,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_scorecard,jac_supplier_scorecard,own_score,"decimal(6,2)",否,,本家自身分（不含穿透）,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_scorecard,jac_supplier_scorecard,child_score_avg,"decimal(6,2)",是,,直接下级平均分，无下级为 NULL,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_scorecard,jac_supplier_scorecard,penetration_score,"decimal(6,2)",否,,穿透后有效分 0.75*自身+0.25*下级,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_scorecard,jac_supplier_scorecard,grade,varchar(2),否,MUL,A 优秀 / B 良好 / C 合格 / D 预警 / E 淘汰,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_scorecard,jac_supplier_scorecard,grade_label,varchar(16),否,,评级中文名,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_scorecard,jac_supplier_scorecard,risk_level,varchar(8),否,MUL,高 / 中 / 低，由评级派生,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_scorecard,jac_supplier_scorecard,risk_score,"decimal(6,2)",否,,风险分 0-100，越高越紧急,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_scorecard,jac_supplier_scorecard,veto_flag,tinyint(1),否,,1=触发一票否决,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_scorecard,jac_supplier_scorecard,veto_reason,varchar(255),否,,否决原因（人可读）,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_scorecard,jac_supplier_scorecard,open_red_cnt,int,否,,未关闭红灯数,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_scorecard,jac_supplier_scorecard,metrics,json,是,,参与算分的指标原值，便于复算与审计,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_scorecard,jac_supplier_scorecard,engine_version,varchar(16),否,,评分配置版本，配置改了要能看出来,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_scorecard,jac_supplier_scorecard,computed_at,datetime(3),否,,,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_spc_limit,jac_supplier_spc_limit,id,bigint,否,PRI,,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_spc_limit,jac_supplier_spc_limit,supplier_code,varchar(32),否,MUL,,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_spc_limit,jac_supplier_spc_limit,material_no,varchar(64),否,,,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_spc_limit,jac_supplier_spc_limit,metric_code,varchar(32),否,,,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_spc_limit,jac_supplier_spc_limit,chart_type,varchar(16),否,,I-MR / XBAR-R / P / U,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_spc_limit,jac_supplier_spc_limit,lsl,"decimal(12,4)",是,,规格下限（来自 mes_supplier_metric_spec）,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_spc_limit,jac_supplier_spc_limit,usl,"decimal(12,4)",是,,,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_spc_limit,jac_supplier_spc_limit,target,"decimal(12,4)",是,,,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_spc_limit,jac_supplier_spc_limit,cl,"decimal(12,4)",否,,中心线（基线均值）,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_spc_limit,jac_supplier_spc_limit,ucl,"decimal(12,4)",否,,控制上限,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_spc_limit,jac_supplier_spc_limit,lcl,"decimal(12,4)",否,,控制下限,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_spc_limit,jac_supplier_spc_limit,sigma,"decimal(12,6)",否,,过程标准差（组内或整体，见 sigma_method）,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_spc_limit,jac_supplier_spc_limit,sigma_method,varchar(16),否,,within=MR均值/d2，overall=样本标准差,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_spc_limit,jac_supplier_spc_limit,subgroup_n,int,否,,子组大小，I-MR 为 1,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_spc_limit,jac_supplier_spc_limit,baseline_start,date,否,,基线窗口起（含）,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_spc_limit,jac_supplier_spc_limit,baseline_end,date,否,,基线窗口止（含）,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_spc_limit,jac_supplier_spc_limit,sample_n,int,否,,基线样本点数,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_spc_limit,jac_supplier_spc_limit,is_locked,tinyint(1),否,MUL,1=已冻结，存在未关闭判异时不重算,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_spc_limit,jac_supplier_spc_limit,locked_at,datetime(3),是,,,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_spc_limit,jac_supplier_spc_limit,updated_at,datetime(3),否,,,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_spc_violation,jac_supplier_spc_violation,id,bigint,否,PRI,,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_spc_violation,jac_supplier_spc_violation,violation_id,varchar(48),否,UNI,指纹幂等键，如 SV-热点串,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_spc_violation,jac_supplier_spc_violation,supplier_code,varchar(32),否,MUL,,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_spc_violation,jac_supplier_spc_violation,material_no,varchar(64),否,,,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_spc_violation,jac_supplier_spc_violation,metric_code,varchar(32),否,,,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_spc_violation,jac_supplier_spc_violation,batch_no,varchar(64),否,,,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_spc_violation,jac_supplier_spc_violation,chart_type,varchar(16),否,,,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_spc_violation,jac_supplier_spc_violation,rule_code,varchar(8),否,,Nelson R1..R8,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_spc_violation,jac_supplier_spc_violation,rule_name,varchar(64),否,,判异规则中文名,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_spc_violation,jac_supplier_spc_violation,occurred_at,datetime,否,,越限点时刻,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_spc_violation,jac_supplier_spc_violation,actual_value,"decimal(14,4)",否,,,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_spc_violation,jac_supplier_spc_violation,cl,"decimal(12,4)",否,,,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_spc_violation,jac_supplier_spc_violation,ucl,"decimal(12,4)",否,,,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_spc_violation,jac_supplier_spc_violation,lcl,"decimal(12,4)",否,,,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_spc_violation,jac_supplier_spc_violation,alarm_level,varchar(8),否,MUL,红灯 / 判异 / 预警,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_spc_violation,jac_supplier_spc_violation,status,varchar(16),否,MUL,open / acked / dispatched / closed,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_spc_violation,jac_supplier_spc_violation,alarm_id,varchar(48),否,,派单后关联 jac_alarm_event.alarm_id,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_spc_violation,jac_supplier_spc_violation,created_at,datetime(3),否,,,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_t1_change_event,jac_supplier_t1_change_event,id,bigint,否,PRI,,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_t1_change_event,jac_supplier_t1_change_event,snapshot_date,date,否,MUL,,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_t1_change_event,jac_supplier_t1_change_event,supplier_code,varchar(32),否,MUL,,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_t1_change_event,jac_supplier_t1_change_event,event_no,varchar(64),否,,幂等指纹（来源 + 单号）,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_t1_change_event,jac_supplier_t1_change_event,source,varchar(24),否,,iqc = 让步接收批次 / rectify = 工程变更整改单,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_t1_change_event,jac_supplier_t1_change_event,ref_no,varchar(64),否,,批次号或整改单号,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_t1_change_event,jac_supplier_t1_change_event,material_no,varchar(64),否,,,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_t1_change_event,jac_supplier_t1_change_event,material_name,varchar(128),否,,,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_t1_change_event,jac_supplier_t1_change_event,occurred_on,date,是,,发生日期,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_t1_change_event,jac_supplier_t1_change_event,qty,"decimal(14,2)",否,,数量（不合格件数，未知为 0）,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_t1_change_event,jac_supplier_t1_change_event,reason,varchar(255),否,,变更原因 / 处置说明,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_t1_change_event,jac_supplier_t1_change_event,created_at,datetime(3),否,,,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_t1_claim_event,jac_supplier_t1_claim_event,id,bigint,否,PRI,,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_t1_claim_event,jac_supplier_t1_claim_event,snapshot_date,date,否,MUL,,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_t1_claim_event,jac_supplier_t1_claim_event,supplier_code,varchar(32),否,MUL,,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_t1_claim_event,jac_supplier_t1_claim_event,event_no,varchar(64),否,,幂等指纹（批次号 + 物料 + 缺陷等级）,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_t1_claim_event,jac_supplier_t1_claim_event,batch_no,varchar(64),否,,,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_t1_claim_event,jac_supplier_t1_claim_event,material_no,varchar(64),否,,,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_t1_claim_event,jac_supplier_t1_claim_event,material_name,varchar(128),否,,,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_t1_claim_event,jac_supplier_t1_claim_event,defect_level,varchar(16),否,,致命 / 严重 / 轻微,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_t1_claim_event,jac_supplier_t1_claim_event,defect_qty,"decimal(14,2)",否,,,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_t1_claim_event,jac_supplier_t1_claim_event,unit_amount,"decimal(12,2)",否,,单件索赔金额（元）,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_t1_claim_event,jac_supplier_t1_claim_event,amount,"decimal(14,2)",否,,索赔金额（元）,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_t1_claim_event,jac_supplier_t1_claim_event,occurred_on,date,是,,检验日期,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_t1_claim_event,jac_supplier_t1_claim_event,created_at,datetime(3),否,,,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_t1_profile,jac_supplier_t1_profile,id,bigint,否,PRI,,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_t1_profile,jac_supplier_t1_profile,snapshot_date,date,否,MUL,快照日（28 天窗口的截止日）,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_t1_profile,jac_supplier_t1_profile,supplier_code,varchar(32),否,MUL,,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_t1_profile,jac_supplier_t1_profile,supplier_name,varchar(128),否,,,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_t1_profile,jac_supplier_t1_profile,level_code,varchar(8),否,MUL,画像只覆盖 T1 级,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_t1_profile,jac_supplier_t1_profile,total_score,"decimal(6,2)",否,,六维加权总分 0-100,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_t1_profile,jac_supplier_t1_profile,grade,varchar(2),否,,A 优秀 / B 良好 / C 合格 / D 预警 / E 淘汰,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_t1_profile,jac_supplier_t1_profile,grade_label,varchar(16),否,,评级中文名,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_t1_profile,jac_supplier_t1_profile,band,varchar(8),否,MUL,"红 / 黄 / 绿 风险等级（A,B 绿 C 黄 D,E 红，一票否决强制红）",供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_t1_profile,jac_supplier_t1_profile,risk_level,varchar(8),否,MUL,高 / 中 / 低，继承既有 scorecard 口径，不被 band 覆盖,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_t1_profile,jac_supplier_t1_profile,risk_score,"decimal(6,2)",否,,风险分 0-100，越高越紧急,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_t1_profile,jac_supplier_t1_profile,veto_flag,tinyint(1),否,,1 = 触发一票否决,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_t1_profile,jac_supplier_t1_profile,veto_reason,varchar(255),否,,否决原因（人可读）,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_t1_profile,jac_supplier_t1_profile,dims,json,是,,六维明细：code/name/weight/score/contribution/indicators,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_t1_profile,jac_supplier_t1_profile,metrics,json,是,,参与算分的指标原值，便于复算与审计,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_t1_profile,jac_supplier_t1_profile,engine_version,varchar(16),否,,评分配置版本,供应商归档,2,否
+MySQL,jac_paint_agent.jac_supplier_t1_profile,jac_supplier_t1_profile,computed_at,datetime(3),否,,,供应商归档,2,否
+MySQL,jac_paint_agent.jac_ts_anomaly_segment,jac_ts_anomaly_segment,id,bigint,否,PRI,,设备归档,2,否
+MySQL,jac_paint_agent.jac_ts_anomaly_segment,jac_ts_anomaly_segment,segment_key,char(40),否,UNI,,设备归档,2,否
+MySQL,jac_paint_agent.jac_ts_anomaly_segment,jac_ts_anomaly_segment,snapshot_key,char(40),否,MUL,,设备归档,2,否
+MySQL,jac_paint_agent.jac_ts_anomaly_segment,jac_ts_anomaly_segment,run_id,varchar(48),是,MUL,,设备归档,2,否
+MySQL,jac_paint_agent.jac_ts_anomaly_segment,jac_ts_anomaly_segment,entity,varchar(96),否,MUL,,设备归档,2,否
+MySQL,jac_paint_agent.jac_ts_anomaly_segment,jac_ts_anomaly_segment,uid,varchar(160),否,,,设备归档,2,否
+MySQL,jac_paint_agent.jac_ts_anomaly_segment,jac_ts_anomaly_segment,param,varchar(32),否,,,设备归档,2,否
+MySQL,jac_paint_agent.jac_ts_anomaly_segment,jac_ts_anomaly_segment,metric_code,varchar(16),否,,,设备归档,2,否
+MySQL,jac_paint_agent.jac_ts_anomaly_segment,jac_ts_anomaly_segment,rule_code,varchar(32),否,,,设备归档,2,否
+MySQL,jac_paint_agent.jac_ts_anomaly_segment,jac_ts_anomaly_segment,rule_name,varchar(64),否,,,设备归档,2,否
+MySQL,jac_paint_agent.jac_ts_anomaly_segment,jac_ts_anomaly_segment,segment_type,varchar(24),否,,,设备归档,2,否
+MySQL,jac_paint_agent.jac_ts_anomaly_segment,jac_ts_anomaly_segment,level,varchar(8),否,MUL,,设备归档,2,否
+MySQL,jac_paint_agent.jac_ts_anomaly_segment,jac_ts_anomaly_segment,start_at,datetime(3),否,,,设备归档,2,否
+MySQL,jac_paint_agent.jac_ts_anomaly_segment,jac_ts_anomaly_segment,end_at,datetime(3),否,,,设备归档,2,否
+MySQL,jac_paint_agent.jac_ts_anomaly_segment,jac_ts_anomaly_segment,start_ms,bigint,否,,,设备归档,2,否
+MySQL,jac_paint_agent.jac_ts_anomaly_segment,jac_ts_anomaly_segment,end_ms,bigint,否,,,设备归档,2,否
+MySQL,jac_paint_agent.jac_ts_anomaly_segment,jac_ts_anomaly_segment,duration_min,"decimal(10,2)",是,,,设备归档,2,否
+MySQL,jac_paint_agent.jac_ts_anomaly_segment,jac_ts_anomaly_segment,n,int,否,,,设备归档,2,否
+MySQL,jac_paint_agent.jac_ts_anomaly_segment,jac_ts_anomaly_segment,peak,"decimal(14,4)",是,,,设备归档,2,否
+MySQL,jac_paint_agent.jac_ts_anomaly_segment,jac_ts_anomaly_segment,mean,"decimal(14,4)",是,,,设备归档,2,否
+MySQL,jac_paint_agent.jac_ts_anomaly_segment,jac_ts_anomaly_segment,sigma,"decimal(14,4)",是,,,设备归档,2,否
+MySQL,jac_paint_agent.jac_ts_anomaly_segment,jac_ts_anomaly_segment,detail,varchar(512),是,,,设备归档,2,否
+MySQL,jac_paint_agent.jac_ts_anomaly_segment,jac_ts_anomaly_segment,payload,json,是,,,设备归档,2,否
+MySQL,jac_paint_agent.jac_ts_anomaly_segment,jac_ts_anomaly_segment,created_at,datetime(3),否,,,设备归档,2,否
+MySQL,jac_paint_agent.jac_ts_anomaly_snapshot,jac_ts_anomaly_snapshot,id,bigint,否,PRI,,设备归档,2,否
+MySQL,jac_paint_agent.jac_ts_anomaly_snapshot,jac_ts_anomaly_snapshot,snapshot_key,char(40),否,UNI,窗口/系列/方法/版本指纹,设备归档,2,否
+MySQL,jac_paint_agent.jac_ts_anomaly_snapshot,jac_ts_anomaly_snapshot,run_id,varchar(48),是,MUL,jac_inspect_run.run_id,设备归档,2,否
+MySQL,jac_paint_agent.jac_ts_anomaly_snapshot,jac_ts_anomaly_snapshot,snapshot_at,datetime(3),否,MUL,本轮快照所属时间槽,设备归档,2,否
+MySQL,jac_paint_agent.jac_ts_anomaly_snapshot,jac_ts_anomaly_snapshot,snapshot_kind,varchar(16),否,,ts_snapshot,设备归档,2,否
+MySQL,jac_paint_agent.jac_ts_anomaly_snapshot,jac_ts_anomaly_snapshot,source,varchar(16),否,,cron / manual / backfill,设备归档,2,否
+MySQL,jac_paint_agent.jac_ts_anomaly_snapshot,jac_ts_anomaly_snapshot,entity,varchar(96),否,MUL,TDengine 子表名 tbname,设备归档,2,否
+MySQL,jac_paint_agent.jac_ts_anomaly_snapshot,jac_ts_anomaly_snapshot,uid,varchar(160),否,,区域/系统/设备 uid,设备归档,2,否
+MySQL,jac_paint_agent.jac_ts_anomaly_snapshot,jac_ts_anomaly_snapshot,device_code,varchar(64),是,,,设备归档,2,否
+MySQL,jac_paint_agent.jac_ts_anomaly_snapshot,jac_ts_anomaly_snapshot,device_name,varchar(128),是,,,设备归档,2,否
+MySQL,jac_paint_agent.jac_ts_anomaly_snapshot,jac_ts_anomaly_snapshot,area_name,varchar(64),是,,,设备归档,2,否
+MySQL,jac_paint_agent.jac_ts_anomaly_snapshot,jac_ts_anomaly_snapshot,param,varchar(32),否,,TDengine 列名,设备归档,2,否
+MySQL,jac_paint_agent.jac_ts_anomaly_snapshot,jac_ts_anomaly_snapshot,metric_code,varchar(16),否,,,设备归档,2,否
+MySQL,jac_paint_agent.jac_ts_anomaly_snapshot,jac_ts_anomaly_snapshot,unit,varchar(16),是,,,设备归档,2,否
+MySQL,jac_paint_agent.jac_ts_anomaly_snapshot,jac_ts_anomaly_snapshot,methods_key,varchar(128),否,,排序后的方法 CSV,设备归档,2,否
+MySQL,jac_paint_agent.jac_ts_anomaly_snapshot,jac_ts_anomaly_snapshot,run_state,tinyint,是,,,设备归档,2,否
+MySQL,jac_paint_agent.jac_ts_anomaly_snapshot,jac_ts_anomaly_snapshot,granularity,varchar(8),否,,,设备归档,2,否
+MySQL,jac_paint_agent.jac_ts_anomaly_snapshot,jac_ts_anomaly_snapshot,window_start,datetime(3),否,,,设备归档,2,否
+MySQL,jac_paint_agent.jac_ts_anomaly_snapshot,jac_ts_anomaly_snapshot,window_stop,datetime(3),否,,,设备归档,2,否
+MySQL,jac_paint_agent.jac_ts_anomaly_snapshot,jac_ts_anomaly_snapshot,window_start_ms,bigint,否,,,设备归档,2,否
+MySQL,jac_paint_agent.jac_ts_anomaly_snapshot,jac_ts_anomaly_snapshot,window_stop_ms,bigint,否,,,设备归档,2,否
+MySQL,jac_paint_agent.jac_ts_anomaly_snapshot,jac_ts_anomaly_snapshot,data_end,datetime(3),是,,TDengine 最后样本,设备归档,2,否
+MySQL,jac_paint_agent.jac_ts_anomaly_snapshot,jac_ts_anomaly_snapshot,data_end_run,datetime(3),是,,TDengine 最后运行样本,设备归档,2,否
+MySQL,jac_paint_agent.jac_ts_anomaly_snapshot,jac_ts_anomaly_snapshot,verdict,varchar(16),否,MUL,,设备归档,2,否
+MySQL,jac_paint_agent.jac_ts_anomaly_snapshot,jac_ts_anomaly_snapshot,insufficient,tinyint(1),否,,,设备归档,2,否
+MySQL,jac_paint_agent.jac_ts_anomaly_snapshot,jac_ts_anomaly_snapshot,sample_n,int,否,,,设备归档,2,否
+MySQL,jac_paint_agent.jac_ts_anomaly_snapshot,jac_ts_anomaly_snapshot,counts,json,是,,,设备归档,2,否
+MySQL,jac_paint_agent.jac_ts_anomaly_snapshot,jac_ts_anomaly_snapshot,summary,json,是,,,设备归档,2,否
+MySQL,jac_paint_agent.jac_ts_anomaly_snapshot,jac_ts_anomaly_snapshot,baseline,json,是,,,设备归档,2,否
+MySQL,jac_paint_agent.jac_ts_anomaly_snapshot,jac_ts_anomaly_snapshot,detectors,json,是,,,设备归档,2,否
+MySQL,jac_paint_agent.jac_ts_anomaly_snapshot,jac_ts_anomaly_snapshot,notes,varchar(512),是,,,设备归档,2,否
+MySQL,jac_paint_agent.jac_ts_anomaly_snapshot,jac_ts_anomaly_snapshot,algorithm_version,varchar(16),否,,,设备归档,2,否
+MySQL,jac_paint_agent.jac_ts_anomaly_snapshot,jac_ts_anomaly_snapshot,rules_version,varchar(16),否,,,设备归档,2,否
+MySQL,jac_paint_agent.jac_ts_anomaly_snapshot,jac_ts_anomaly_snapshot,rules_hash,char(64),是,,,设备归档,2,否
+MySQL,jac_paint_agent.jac_ts_anomaly_snapshot,jac_ts_anomaly_snapshot,generated_at,datetime(3),否,,,设备归档,2,否
+MySQL,jac_paint_agent.jac_ts_anomaly_snapshot,jac_ts_anomaly_snapshot,written_at,datetime(3),否,,,设备归档,2,否
+MySQL,jac_paint_agent.jac_ts_summary_snapshot,jac_ts_summary_snapshot,id,bigint,否,PRI,,设备归档,2,否
+MySQL,jac_paint_agent.jac_ts_summary_snapshot,jac_ts_summary_snapshot,snapshot_key,char(40),否,UNI,,设备归档,2,否
+MySQL,jac_paint_agent.jac_ts_summary_snapshot,jac_ts_summary_snapshot,run_id,varchar(48),是,MUL,,设备归档,2,否
+MySQL,jac_paint_agent.jac_ts_summary_snapshot,jac_ts_summary_snapshot,snapshot_at,datetime(3),否,MUL,,设备归档,2,否
+MySQL,jac_paint_agent.jac_ts_summary_snapshot,jac_ts_summary_snapshot,hours,int,否,,,设备归档,2,否
+MySQL,jac_paint_agent.jac_ts_summary_snapshot,jac_ts_summary_snapshot,window_start,datetime(3),否,,,设备归档,2,否
+MySQL,jac_paint_agent.jac_ts_summary_snapshot,jac_ts_summary_snapshot,window_stop,datetime(3),否,,,设备归档,2,否
+MySQL,jac_paint_agent.jac_ts_summary_snapshot,jac_ts_summary_snapshot,data_end,datetime(3),是,,,设备归档,2,否
+MySQL,jac_paint_agent.jac_ts_summary_snapshot,jac_ts_summary_snapshot,data_end_run,datetime(3),是,,,设备归档,2,否
+MySQL,jac_paint_agent.jac_ts_summary_snapshot,jac_ts_summary_snapshot,methods_key,varchar(128),否,,,设备归档,2,否
+MySQL,jac_paint_agent.jac_ts_summary_snapshot,jac_ts_summary_snapshot,algorithm_version,varchar(16),否,,,设备归档,2,否
+MySQL,jac_paint_agent.jac_ts_summary_snapshot,jac_ts_summary_snapshot,rules_version,varchar(16),否,,,设备归档,2,否
+MySQL,jac_paint_agent.jac_ts_summary_snapshot,jac_ts_summary_snapshot,payload,json,否,,,设备归档,2,否
+MySQL,jac_paint_agent.jac_ts_summary_snapshot,jac_ts_summary_snapshot,generated_at,datetime(3),否,,,设备归档,2,否
+MySQL,jac_paint_agent.jac_ts_summary_snapshot,jac_ts_summary_snapshot,written_at,datetime(3),否,,,设备归档,2,否
+MySQL,jac_paint_agent.jac_user,jac_user,id,bigint,否,PRI,,用户认证,4,否
+MySQL,jac_paint_agent.jac_user,jac_user,username,varchar(64),否,,用户名（展示用原始大小写）,用户认证,3,个人信息-账号
+MySQL,jac_paint_agent.jac_user,jac_user,username_norm,varchar(64),否,UNI,小写归一用户名（唯一键，兼容大小写敏感库）,用户认证,3,个人信息-账号
+MySQL,jac_paint_agent.jac_user,jac_user,password_hash,varchar(255),否,,PBKDF2-HMAC-SHA256 哈希,用户认证,4,认证凭据-口令哈希
+MySQL,jac_paint_agent.jac_user,jac_user,display_name,varchar(64),否,,显示名,用户认证,3,个人信息-姓名
+MySQL,jac_paint_agent.jac_user,jac_user,role,varchar(32),否,MUL,角色：admin/quality/process/engineer/supplier,用户认证,4,否
+MySQL,jac_paint_agent.jac_user,jac_user,status,tinyint,否,,1 启用 0 禁用,用户认证,4,否
+MySQL,jac_paint_agent.jac_user,jac_user,failed_attempts,int,否,,连续登录失败次数,用户认证,4,否
+MySQL,jac_paint_agent.jac_user,jac_user,locked_until,datetime,是,,锁定截止时间（UTC）,用户认证,4,否
+MySQL,jac_paint_agent.jac_user,jac_user,last_login_at,datetime,是,,最近登录时间（UTC）,用户认证,4,否
+MySQL,jac_paint_agent.jac_user,jac_user,created_at,datetime,否,MUL,,用户认证,4,否
+MySQL,jac_paint_agent.jac_user,jac_user,updated_at,datetime,否,,,用户认证,4,否
+MySQL,jac_paint_agent.jac_user_session,jac_user_session,id,bigint,否,PRI,,用户认证,4,否
+MySQL,jac_paint_agent.jac_user_session,jac_user_session,user_id,bigint,否,MUL,jac_user.id,用户认证,4,否
+MySQL,jac_paint_agent.jac_user_session,jac_user_session,token_hash,char(64),否,UNI,Bearer Token 的 SHA-256,用户认证,4,认证凭据-会话令牌
+MySQL,jac_paint_agent.jac_user_session,jac_user_session,expires_at,datetime,否,MUL,过期时间（UTC）,用户认证,4,否
+MySQL,jac_paint_agent.jac_user_session,jac_user_session,revoked_at,datetime,是,,吊销时间（UTC）,用户认证,4,否
+MySQL,jac_paint_agent.jac_user_session,jac_user_session,ip,varchar(64),否,,,用户认证,3,个人信息-登录IP
+MySQL,jac_paint_agent.jac_user_session,jac_user_session,user_agent,varchar(255),否,,,用户认证,3,个人信息-终端标识
+MySQL,jac_paint_agent.jac_user_session,jac_user_session,created_at,datetime,否,,,用户认证,4,否
+MySQL,jac_paint_agent.jac_user_session,jac_user_session,last_seen_at,datetime,是,,,用户认证,4,否
+MySQL,jac_paint_agent.jac_vision_blob,jac_vision_blob,id,bigint,否,PRI,,视觉检测,3,否
+MySQL,jac_paint_agent.jac_vision_blob,jac_vision_blob,owner_type,varchar(16),否,MUL,归属类型：task_image / sample,视觉检测,3,否
+MySQL,jac_paint_agent.jac_vision_blob,jac_vision_blob,owner_id,varchar(48),否,MUL,归属编号：image_id 或 sample_id,视觉检测,3,否
+MySQL,jac_paint_agent.jac_vision_blob,jac_vision_blob,kind,varchar(16),否,,内容类型：original/annotated/image/annotation,视觉检测,3,否
+MySQL,jac_paint_agent.jac_vision_blob,jac_vision_blob,mime,varchar(64),否,,MIME 类型,视觉检测,3,否
+MySQL,jac_paint_agent.jac_vision_blob,jac_vision_blob,bytes,bigint,否,,内容字节数,视觉检测,3,否
+MySQL,jac_paint_agent.jac_vision_blob,jac_vision_blob,sha256,char(64),是,,内容 SHA-256,视觉检测,3,否
+MySQL,jac_paint_agent.jac_vision_blob,jac_vision_blob,data,longblob,否,,二进制内容（GaussDB 为 BYTEA）,视觉检测,3,否
+MySQL,jac_paint_agent.jac_vision_blob,jac_vision_blob,created_at,datetime(3),否,,,视觉检测,3,否
+MySQL,jac_paint_agent.jac_vision_blob,jac_vision_blob,updated_at,datetime(3),否,,,视觉检测,3,否
+MySQL,jac_paint_agent.jac_vision_image,jac_vision_image,id,bigint,否,PRI,,视觉检测,2,否
+MySQL,jac_paint_agent.jac_vision_image,jac_vision_image,image_id,varchar(48),否,UNI,图片记录编号,视觉检测,2,否
+MySQL,jac_paint_agent.jac_vision_image,jac_vision_image,task_id,varchar(48),否,MUL,所属任务编号,视觉检测,2,否
+MySQL,jac_paint_agent.jac_vision_image,jac_vision_image,seq,int,否,,任务内序号,视觉检测,2,否
+MySQL,jac_paint_agent.jac_vision_image,jac_vision_image,filename,varchar(255),否,,原始文件名,视觉检测,2,否
+MySQL,jac_paint_agent.jac_vision_image,jac_vision_image,stored_path,varchar(512),否,,原图相对项目根路径,视觉检测,2,否
+MySQL,jac_paint_agent.jac_vision_image,jac_vision_image,annotated_path,varchar(512),是,,标注图相对项目根路径,视觉检测,2,否
+MySQL,jac_paint_agent.jac_vision_image,jac_vision_image,sha256,char(64),是,,原图 SHA-256,视觉检测,2,否
+MySQL,jac_paint_agent.jac_vision_image,jac_vision_image,bytes,bigint,否,,文件字节数,视觉检测,2,否
+MySQL,jac_paint_agent.jac_vision_image,jac_vision_image,width,int,是,,图片宽,视觉检测,2,否
+MySQL,jac_paint_agent.jac_vision_image,jac_vision_image,height,int,是,,图片高,视觉检测,2,否
+MySQL,jac_paint_agent.jac_vision_image,jac_vision_image,status,varchar(16),否,MUL,queued/running/success/failed,视觉检测,2,否
+MySQL,jac_paint_agent.jac_vision_image,jac_vision_image,verdict,varchar(8),是,MUL,OK / NG,视觉检测,2,否
+MySQL,jac_paint_agent.jac_vision_image,jac_vision_image,boxes_json,json,是,,检测框列表,视觉检测,2,否
+MySQL,jac_paint_agent.jac_vision_image,jac_vision_image,box_count,int,否,,检测框数,视觉检测,2,否
+MySQL,jac_paint_agent.jac_vision_image,jac_vision_image,max_score,"decimal(6,4)",是,,最高置信度,视觉检测,2,否
+MySQL,jac_paint_agent.jac_vision_image,jac_vision_image,labels,varchar(512),是,,标签 CSV,视觉检测,2,否
+MySQL,jac_paint_agent.jac_vision_image,jac_vision_image,cost_ms,int,是,,推理耗时毫秒,视觉检测,2,否
+MySQL,jac_paint_agent.jac_vision_image,jac_vision_image,error,varchar(512),是,,单图错误信息,视觉检测,2,否
+MySQL,jac_paint_agent.jac_vision_image,jac_vision_image,created_at,datetime(3),否,,,视觉检测,2,否
+MySQL,jac_paint_agent.jac_vision_image,jac_vision_image,finished_at,datetime(3),是,,,视觉检测,2,否
+MySQL,jac_paint_agent.jac_vision_image,jac_vision_image,annotated_error,varchar(512),是,,,视觉检测,2,否
+MySQL,jac_paint_agent.jac_vision_sample,jac_vision_sample,id,bigint,否,PRI,,视觉检测,2,否
+MySQL,jac_paint_agent.jac_vision_sample,jac_vision_sample,sample_id,varchar(48),否,UNI,样本编号,视觉检测,2,否
+MySQL,jac_paint_agent.jac_vision_sample,jac_vision_sample,sample_type,varchar(8),否,MUL,normal / abnormal,视觉检测,2,否
+MySQL,jac_paint_agent.jac_vision_sample,jac_vision_sample,label,varchar(128),是,MUL,缺陷或类别标签,视觉检测,2,否
+MySQL,jac_paint_agent.jac_vision_sample,jac_vision_sample,filename,varchar(255),否,,原始文件名,视觉检测,2,否
+MySQL,jac_paint_agent.jac_vision_sample,jac_vision_sample,stored_path,varchar(512),否,,图片相对项目根路径,视觉检测,2,否
+MySQL,jac_paint_agent.jac_vision_sample,jac_vision_sample,annotation_path,varchar(512),是,,标注文件相对项目根路径,视觉检测,2,否
+MySQL,jac_paint_agent.jac_vision_sample,jac_vision_sample,annotation_json,json,是,,归一化后的标注框,视觉检测,2,否
+MySQL,jac_paint_agent.jac_vision_sample,jac_vision_sample,box_count,int,否,,标注框数,视觉检测,2,否
+MySQL,jac_paint_agent.jac_vision_sample,jac_vision_sample,labels,varchar(512),是,,标签 CSV,视觉检测,2,否
+MySQL,jac_paint_agent.jac_vision_sample,jac_vision_sample,sha256,char(64),是,MUL,图片 SHA-256,视觉检测,2,否
+MySQL,jac_paint_agent.jac_vision_sample,jac_vision_sample,bytes,bigint,否,,图片字节数,视觉检测,2,否
+MySQL,jac_paint_agent.jac_vision_sample,jac_vision_sample,width,int,是,,图片宽,视觉检测,2,否
+MySQL,jac_paint_agent.jac_vision_sample,jac_vision_sample,height,int,是,,图片高,视觉检测,2,否
+MySQL,jac_paint_agent.jac_vision_sample,jac_vision_sample,batch_id,varchar(48),是,MUL,上传批次号,视觉检测,2,否
+MySQL,jac_paint_agent.jac_vision_sample,jac_vision_sample,source,varchar(32),否,,来源,视觉检测,2,否
+MySQL,jac_paint_agent.jac_vision_sample,jac_vision_sample,remark,varchar(512),是,,备注,视觉检测,2,否
+MySQL,jac_paint_agent.jac_vision_sample,jac_vision_sample,is_deleted,tinyint,否,,1 = 软删,视觉检测,2,否
+MySQL,jac_paint_agent.jac_vision_sample,jac_vision_sample,version,int,否,,乐观版本号,视觉检测,2,否
+MySQL,jac_paint_agent.jac_vision_sample,jac_vision_sample,created_by,varchar(64),是,,,视觉检测,3,个人信息-账号
+MySQL,jac_paint_agent.jac_vision_sample,jac_vision_sample,updated_by,varchar(64),是,,,视觉检测,3,个人信息-账号
+MySQL,jac_paint_agent.jac_vision_sample,jac_vision_sample,created_at,datetime(3),否,MUL,,视觉检测,2,否
+MySQL,jac_paint_agent.jac_vision_sample,jac_vision_sample,updated_at,datetime(3),否,,,视觉检测,2,否
+MySQL,jac_paint_agent.jac_vision_sample,jac_vision_sample,deleted_by,varchar(64),是,,,视觉检测,3,个人信息-账号
+MySQL,jac_paint_agent.jac_vision_sample,jac_vision_sample,deleted_at,datetime(3),是,,,视觉检测,2,否
+MySQL,jac_paint_agent.jac_vision_task,jac_vision_task,id,bigint,否,PRI,,视觉检测,2,否
+MySQL,jac_paint_agent.jac_vision_task,jac_vision_task,task_id,varchar(48),否,UNI,任务编号 VT-YYYYMMDD-NNNN,视觉检测,2,否
+MySQL,jac_paint_agent.jac_vision_task,jac_vision_task,status,varchar(16),否,MUL,queued/running/completed/partial/failed/cancelled,视觉检测,2,否
+MySQL,jac_paint_agent.jac_vision_task,jac_vision_task,total,int,否,,图片总数,视觉检测,2,否
+MySQL,jac_paint_agent.jac_vision_task,jac_vision_task,done,int,否,,已处理数,视觉检测,2,否
+MySQL,jac_paint_agent.jac_vision_task,jac_vision_task,ok_count,int,否,,判定 OK 数,视觉检测,2,否
+MySQL,jac_paint_agent.jac_vision_task,jac_vision_task,ng_count,int,否,,判定 NG 数,视觉检测,2,否
+MySQL,jac_paint_agent.jac_vision_task,jac_vision_task,failed_count,int,否,,失败数,视觉检测,2,否
+MySQL,jac_paint_agent.jac_vision_task,jac_vision_task,threshold,"decimal(5,4)",否,,置信度阈值,视觉检测,2,否
+MySQL,jac_paint_agent.jac_vision_task,jac_vision_task,operator,varchar(64),是,,操作人,视觉检测,3,个人信息-姓名
+MySQL,jac_paint_agent.jac_vision_task,jac_vision_task,error,varchar(512),是,,任务级错误信息,视觉检测,2,否
+MySQL,jac_paint_agent.jac_vision_task,jac_vision_task,created_at,datetime(3),否,MUL,,视觉检测,2,否
+MySQL,jac_paint_agent.jac_vision_task,jac_vision_task,started_at,datetime(3),是,,,视觉检测,2,否
+MySQL,jac_paint_agent.jac_vision_task,jac_vision_task,finished_at,datetime(3),是,,,视觉检测,2,否
+MySQL,jac_paint_mes.mes_defect_event,mes_defect_event,event_id,varchar(32),否,PRI,缺陷事件号,工艺质量,2,否
+MySQL,jac_paint_mes.mes_defect_event,mes_defect_event,vin,varchar(32),是,MUL,VIN,工艺质量,2,否
+MySQL,jac_paint_mes.mes_defect_event,mes_defect_event,station_code,varchar(32),是,,工位,工艺质量,2,否
+MySQL,jac_paint_mes.mes_defect_event,mes_defect_event,defect_part,varchar(64),是,,缺陷部位（工序/零件）,工艺质量,2,否
+MySQL,jac_paint_mes.mes_defect_event,mes_defect_event,defect_particle,varchar(64),是,,缺陷粒子/参数,工艺质量,2,否
+MySQL,jac_paint_mes.mes_defect_event,mes_defect_event,defect_code,varchar(16),是,MUL,缺陷码：D-PRT/D-ORO/D-SAG/D-COL/D-CRA/D-PIN/D-BLM/D-ADH/D-GLS/D-SEAL,工艺质量,2,否
+MySQL,jac_paint_mes.mes_defect_event,mes_defect_event,defect_desc,varchar(255),是,,缺陷描述,工艺质量,2,否
+MySQL,jac_paint_mes.mes_defect_event,mes_defect_event,detect_method,varchar(32),是,,检出方式,工艺质量,2,否
+MySQL,jac_paint_mes.mes_defect_event,mes_defect_event,severity,varchar(8),是,,严重度,工艺质量,2,否
+MySQL,jac_paint_mes.mes_defect_event,mes_defect_event,detect_time,datetime,是,MUL,检出时间,工艺质量,2,否
+MySQL,jac_paint_mes.mes_defect_event,mes_defect_event,disposition,varchar(32),是,,处置,工艺质量,2,否
+MySQL,jac_paint_mes.mes_defect_event,mes_defect_event,rework_order,varchar(32),是,,返修单号,工艺质量,2,否
+MySQL,jac_paint_mes.mes_defect_event,mes_defect_event,status,varchar(16),是,,状态,工艺质量,2,否
+MySQL,jac_paint_mes.mes_equipment,mes_equipment,equipment_id,varchar(160),否,PRI,设备唯一键：区域/系统/设备（手册2.6）,设备,2,否
+MySQL,jac_paint_mes.mes_equipment,mes_equipment,device_code,varchar(64),否,MUL,设备码（可跨区域复用，不能单独作主键）,设备,2,否
+MySQL,jac_paint_mes.mes_equipment,mes_equipment,device_name,varchar(128),是,,设备名称,设备,2,否
+MySQL,jac_paint_mes.mes_equipment,mes_equipment,area_code,varchar(24),是,MUL,区域代码，如 SPMT02,设备,2,否
+MySQL,jac_paint_mes.mes_equipment,mes_equipment,area_name,varchar(64),是,,区域名称,设备,2,否
+MySQL,jac_paint_mes.mes_equipment,mes_equipment,system_code,varchar(64),是,MUL,系统代码,设备,2,否
+MySQL,jac_paint_mes.mes_equipment,mes_equipment,system_kind,varchar(16),是,,系统类型：SUPPLY/EXHAUST/OVEN/PRETREAT/TREAT/PAINT/PROCESS,设备,2,否
+MySQL,jac_paint_mes.mes_equipment,mes_equipment,device_class,varchar(16),是,MUL,设备类型：ASU/EAU/ARU/EA/EW/OE/PE/M12/M16/BWD/STATION,设备,2,否
+MySQL,jac_paint_mes.mes_equipment,mes_equipment,resource_type,varchar(16),是,,资源类型：设备/工位,设备,2,否
+MySQL,jac_paint_mes.mes_equipment,mes_equipment,line_name,varchar(32),是,,产线,设备,2,否
+MySQL,jac_paint_mes.mes_equipment,mes_equipment,model,varchar(64),是,,型号,设备,2,否
+MySQL,jac_paint_mes.mes_equipment,mes_equipment,measure_range,varchar(64),是,,量程,设备,2,否
+MySQL,jac_paint_mes.mes_equipment,mes_equipment,commission_date,date,是,,投用日期,设备,2,否
+MySQL,jac_paint_mes.mes_equipment,mes_equipment,calib_cycle_days,int,是,,标定周期（天）,设备,2,否
+MySQL,jac_paint_mes.mes_equipment,mes_equipment,last_calib_date,date,是,,最近标定日期,设备,2,否
+MySQL,jac_paint_mes.mes_equipment,mes_equipment,status,varchar(16),是,,状态,设备,2,否
+MySQL,jac_paint_mes.mes_equipment_health,mes_equipment_health,id,bigint,否,PRI,,设备,2,否
+MySQL,jac_paint_mes.mes_equipment_health,mes_equipment_health,equipment_id,varchar(160),否,MUL,设备唯一键,设备,2,否
+MySQL,jac_paint_mes.mes_equipment_health,mes_equipment_health,health_score,"decimal(5,1)",是,,健康度评分,设备,2,否
+MySQL,jac_paint_mes.mes_equipment_health,mes_equipment_health,degrade_metric,varchar(32),是,,退化指标，如 轴承温度 ℃/振动 mm/s,设备,2,否
+MySQL,jac_paint_mes.mes_equipment_health,mes_equipment_health,current_value,"decimal(12,4)",是,,当前值,设备,2,否
+MySQL,jac_paint_mes.mes_equipment_health,mes_equipment_health,threshold_value,"decimal(12,4)",是,,阈值,设备,2,否
+MySQL,jac_paint_mes.mes_equipment_health,mes_equipment_health,failure_window,varchar(64),是,,故障窗口,设备,2,否
+MySQL,jac_paint_mes.mes_equipment_health,mes_equipment_health,maintain_window,varchar(64),是,,维护窗口,设备,2,否
+MySQL,jac_paint_mes.mes_equipment_health,mes_equipment_health,root_cause_cat,varchar(32),是,,根因分类：设备磨损/叶轮积漆/过滤器堵塞/润滑不良/电气故障/计划保养,设备,2,否
+MySQL,jac_paint_mes.mes_equipment_health,mes_equipment_health,confidence,"decimal(4,2)",是,,置信度,设备,2,否
+MySQL,jac_paint_mes.mes_equipment_health,mes_equipment_health,snapshot_date,date,是,,快照日期,设备,2,否
+MySQL,jac_paint_mes.mes_equipment_health,mes_equipment_health,score_legacy,"decimal(5,1)",是,,health-v1 之前的旧分（审计用）,设备,2,否
+MySQL,jac_paint_mes.mes_equipment_health,mes_equipment_health,score_margin,"decimal(5,1)",是,,阈值余量分（0-100，权重0.60）,设备,2,否
+MySQL,jac_paint_mes.mes_equipment_health,mes_equipment_health,score_trend,"decimal(5,1)",是,,趋势分（0-100，权重0.25）,设备,2,否
+MySQL,jac_paint_mes.mes_equipment_health,mes_equipment_health,score_version,varchar(16),是,,评分模型版本，如 health-v1,设备,2,否
+MySQL,jac_paint_mes.mes_equipment_health,mes_equipment_health,score_window,"decimal(5,1)",是,,故障窗口分（0-100，权重0.15）,设备,2,否
+MySQL,jac_paint_mes.mes_fmea_failure_mode,mes_fmea_failure_mode,fm_id,varchar(16),否,PRI,FMEA 编号,设备/工艺,2,否
+MySQL,jac_paint_mes.mes_fmea_failure_mode,mes_fmea_failure_mode,process_name,varchar(64),是,,工序名称,设备/工艺,2,否
+MySQL,jac_paint_mes.mes_fmea_failure_mode,mes_fmea_failure_mode,equipment_id,varchar(160),是,MUL,关联设备,设备/工艺,2,否
+MySQL,jac_paint_mes.mes_fmea_failure_mode,mes_fmea_failure_mode,failure_mode,varchar(128),是,,失效模式,设备/工艺,2,否
+MySQL,jac_paint_mes.mes_fmea_failure_mode,mes_fmea_failure_mode,failure_cause,varchar(255),是,,失效原因,设备/工艺,2,否
+MySQL,jac_paint_mes.mes_fmea_failure_mode,mes_fmea_failure_mode,dim_category,varchar(16),是,MUL,维度：参数层/硬件层/工况层/运维层,设备/工艺,2,否
+MySQL,jac_paint_mes.mes_fmea_failure_mode,mes_fmea_failure_mode,effect,varchar(255),是,,影响,设备/工艺,2,否
+MySQL,jac_paint_mes.mes_fmea_failure_mode,mes_fmea_failure_mode,severity_s,int,是,,严重度 S,设备/工艺,2,否
+MySQL,jac_paint_mes.mes_fmea_failure_mode,mes_fmea_failure_mode,occurrence_o,int,是,,发生度 O,设备/工艺,2,否
+MySQL,jac_paint_mes.mes_fmea_failure_mode,mes_fmea_failure_mode,detection_d,int,是,,探测度 D,设备/工艺,2,否
+MySQL,jac_paint_mes.mes_fmea_failure_mode,mes_fmea_failure_mode,rpn,int,是,,RPN,设备/工艺,2,否
+MySQL,jac_paint_mes.mes_fmea_failure_mode,mes_fmea_failure_mode,detect_method,varchar(128),是,,探测方法,设备/工艺,2,否
+MySQL,jac_paint_mes.mes_fmea_failure_mode,mes_fmea_failure_mode,control_measure,varchar(255),是,,控制措施,设备/工艺,2,否
+MySQL,jac_paint_mes.mes_fmea_failure_mode,mes_fmea_failure_mode,history_freq,int,是,,历史频次,设备/工艺,2,否
+MySQL,jac_paint_mes.mes_iqc_inspection,mes_iqc_inspection,inspect_no,varchar(32),否,PRI,检验单号,供应商,2,否
+MySQL,jac_paint_mes.mes_iqc_inspection,mes_iqc_inspection,supplier_code,varchar(32),是,MUL,供应商编码,供应商,2,否
+MySQL,jac_paint_mes.mes_iqc_inspection,mes_iqc_inspection,material_no,varchar(32),是,MUL,物料号,供应商,2,否
+MySQL,jac_paint_mes.mes_iqc_inspection,mes_iqc_inspection,material_name,varchar(128),是,,物料名称,供应商,2,否
+MySQL,jac_paint_mes.mes_iqc_inspection,mes_iqc_inspection,batch_no,varchar(32),是,MUL,批次号,供应商,2,否
+MySQL,jac_paint_mes.mes_iqc_inspection,mes_iqc_inspection,supplier_name,varchar(128),是,,供应商名称,供应商,2,否
+MySQL,jac_paint_mes.mes_iqc_inspection,mes_iqc_inspection,inspect_item,varchar(64),是,,检验项目,供应商,2,否
+MySQL,jac_paint_mes.mes_iqc_inspection,mes_iqc_inspection,inspect_type,varchar(16),是,,检验类型：来料/加严,供应商,2,否
+MySQL,jac_paint_mes.mes_iqc_inspection,mes_iqc_inspection,lot_size,int,是,,批量,供应商,2,否
+MySQL,jac_paint_mes.mes_iqc_inspection,mes_iqc_inspection,sample_size,int,是,,抽样数,供应商,2,否
+MySQL,jac_paint_mes.mes_iqc_inspection,mes_iqc_inspection,defect_qty,int,是,,不良数,供应商,2,否
+MySQL,jac_paint_mes.mes_iqc_inspection,mes_iqc_inspection,defect_level,varchar(8),是,,缺陷等级,供应商,2,否
+MySQL,jac_paint_mes.mes_iqc_inspection,mes_iqc_inspection,aql,varchar(32),是,,AQL,供应商,2,否
+MySQL,jac_paint_mes.mes_iqc_inspection,mes_iqc_inspection,standard_val,varchar(64),是,,标准值,供应商,2,否
+MySQL,jac_paint_mes.mes_iqc_inspection,mes_iqc_inspection,lower_limit,"decimal(12,4)",是,,下限,供应商,2,否
+MySQL,jac_paint_mes.mes_iqc_inspection,mes_iqc_inspection,upper_limit,"decimal(12,4)",是,,上限,供应商,2,否
+MySQL,jac_paint_mes.mes_iqc_inspection,mes_iqc_inspection,actual_val,varchar(64),是,,实测值,供应商,2,否
+MySQL,jac_paint_mes.mes_iqc_inspection,mes_iqc_inspection,judge_result,varchar(8),是,,判定：合格/不合格,供应商,2,否
+MySQL,jac_paint_mes.mes_iqc_inspection,mes_iqc_inspection,disposition,varchar(16),是,,处置：接收/退货/让步接收,供应商,2,否
+MySQL,jac_paint_mes.mes_iqc_inspection,mes_iqc_inspection,repeat_flag,tinyint,是,,是否重复不合格,供应商,2,否
+MySQL,jac_paint_mes.mes_iqc_inspection,mes_iqc_inspection,inspector,varchar(32),是,,检验员,供应商,3,个人信息-姓名
+MySQL,jac_paint_mes.mes_iqc_inspection,mes_iqc_inspection,inspect_date,date,是,,检验日期,供应商,2,否
+MySQL,jac_paint_mes.mes_material_bom,mes_material_bom,id,bigint,否,PRI,自增主键,供应商,2,否
+MySQL,jac_paint_mes.mes_material_bom,mes_material_bom,material_no,varchar(32),否,UNI,物料号，如 BOM-MQ-001,供应商,2,否
+MySQL,jac_paint_mes.mes_material_bom,mes_material_bom,material_name,varchar(128),否,,物料名称,供应商,2,否
+MySQL,jac_paint_mes.mes_material_bom,mes_material_bom,level_code,varchar(8),否,,层级：T1/T2/T3,供应商,2,否
+MySQL,jac_paint_mes.mes_material_bom,mes_material_bom,parent_no,varchar(32),是,MUL,上级物料号（根节点为 NULL）,供应商,2,否
+MySQL,jac_paint_mes.mes_material_bom,mes_material_bom,supplier_code,varchar(32),是,MUL,供应商编码,供应商,2,否
+MySQL,jac_paint_mes.mes_material_bom,mes_material_bom,supplier_name,varchar(128),是,,供应商名称,供应商,2,否
+MySQL,jac_paint_mes.mes_material_bom,mes_material_bom,usage_per_car,"decimal(10,4)",是,,单车用量,供应商,2,否
+MySQL,jac_paint_mes.mes_material_bom,mes_material_bom,version,varchar(16),是,,BOM 版本,供应商,2,否
+MySQL,jac_paint_mes.mes_material_bom,mes_material_bom,effective_date,date,是,,生效日期,供应商,2,否
+MySQL,jac_paint_mes.mes_paint_curve_feature,mes_paint_curve_feature,curve_id,varchar(48),否,PRI,曲线号,工艺质量,2,否
+MySQL,jac_paint_mes.mes_paint_curve_feature,mes_paint_curve_feature,record_id,varchar(32),否,MUL,参数记录号,工艺质量,2,否
+MySQL,jac_paint_mes.mes_paint_curve_feature,mes_paint_curve_feature,curve_type,varchar(24),是,MUL,曲线类型：OVEN_PMT/FILM_THICKNESS/VISCOSITY/PROCESS,工艺质量,2,否
+MySQL,jac_paint_mes.mes_paint_curve_feature,mes_paint_curve_feature,pmt_peak_c,"decimal(10,3)",是,,PMT 峰值 ℃,工艺质量,2,否
+MySQL,jac_paint_mes.mes_paint_curve_feature,mes_paint_curve_feature,pmt_soak_min,"decimal(10,3)",是,,保温时间 min,工艺质量,2,否
+MySQL,jac_paint_mes.mes_paint_curve_feature,mes_paint_curve_feature,heating_rate,"decimal(10,3)",是,,升温速率 ℃/min,工艺质量,2,否
+MySQL,jac_paint_mes.mes_paint_curve_feature,mes_paint_curve_feature,uniformity_c,"decimal(10,3)",是,,炉温均匀性 ±℃,工艺质量,2,否
+MySQL,jac_paint_mes.mes_paint_curve_feature,mes_paint_curve_feature,film_mean,"decimal(10,3)",是,,膜厚均值 μm,工艺质量,2,否
+MySQL,jac_paint_mes.mes_paint_curve_feature,mes_paint_curve_feature,film_range,"decimal(10,3)",是,,膜厚极差 μm,工艺质量,2,否
+MySQL,jac_paint_mes.mes_paint_curve_feature,mes_paint_curve_feature,duration_ms,bigint,是,,曲线时长 ms,工艺质量,2,否
+MySQL,jac_paint_mes.mes_paint_curve_feature,mes_paint_curve_feature,scatter_6sigma,"decimal(10,3)",是,,6σ 散布,工艺质量,2,否
+MySQL,jac_paint_mes.mes_paint_curve_feature,mes_paint_curve_feature,judge_result,varchar(32),是,,判定结果,工艺质量,2,否
+MySQL,jac_paint_mes.mes_paint_param_result,mes_paint_param_result,record_id,varchar(32),否,PRI,记录号,工艺质量,2,否
+MySQL,jac_paint_mes.mes_paint_param_result,mes_paint_param_result,vin,varchar(32),否,MUL,VIN,工艺质量,2,否
+MySQL,jac_paint_mes.mes_paint_param_result,mes_paint_param_result,order_no,varchar(32),是,,工单号,工艺质量,2,否
+MySQL,jac_paint_mes.mes_paint_param_result,mes_paint_param_result,process_code,varchar(8),否,MUL,工序代码,工艺质量,2,否
+MySQL,jac_paint_mes.mes_paint_param_result,mes_paint_param_result,process_name,varchar(32),是,,工序名称,工艺质量,2,否
+MySQL,jac_paint_mes.mes_paint_param_result,mes_paint_param_result,station_code,varchar(32),是,,工位代码,工艺质量,2,否
+MySQL,jac_paint_mes.mes_paint_param_result,mes_paint_param_result,point_id,varchar(16),否,MUL,参数点号,工艺质量,2,否
+MySQL,jac_paint_mes.mes_paint_param_result,mes_paint_param_result,param_name,varchar(64),是,,参数名称,工艺质量,2,否
+MySQL,jac_paint_mes.mes_paint_param_result,mes_paint_param_result,equipment_id,varchar(160),是,,责任设备/工位,工艺质量,2,否
+MySQL,jac_paint_mes.mes_paint_param_result,mes_paint_param_result,ts,datetime,否,MUL,测量时间,工艺质量,2,否
+MySQL,jac_paint_mes.mes_paint_param_result,mes_paint_param_result,measure_value,"decimal(12,4)",是,,实测值,工艺质量,2,否
+MySQL,jac_paint_mes.mes_paint_param_result,mes_paint_param_result,target_value,"decimal(12,4)",是,,目标值,工艺质量,2,否
+MySQL,jac_paint_mes.mes_paint_param_result,mes_paint_param_result,lower_limit,"decimal(12,4)",是,,下限 LSL,工艺质量,2,否
+MySQL,jac_paint_mes.mes_paint_param_result,mes_paint_param_result,upper_limit,"decimal(12,4)",是,,上限 USL,工艺质量,2,否
+MySQL,jac_paint_mes.mes_paint_param_result,mes_paint_param_result,unit,varchar(16),是,,单位,工艺质量,2,否
+MySQL,jac_paint_mes.mes_paint_param_result,mes_paint_param_result,status_code,varchar(8),否,MUL,判定 OK/NOK,工艺质量,2,否
+MySQL,jac_paint_mes.mes_paint_param_result,mes_paint_param_result,error_code,varchar(16),是,,异常码 E-LOW/E-HIGH/E-DEV/E-MISS,工艺质量,2,否
+MySQL,jac_paint_mes.mes_paint_param_result,mes_paint_param_result,sample_seq,int,是,,工序内采样序号,工艺质量,2,否
+MySQL,jac_paint_mes.mes_paint_param_result,mes_paint_param_result,operator_id,varchar(32),是,,操作员,工艺质量,3,个人信息-操作员工号
+MySQL,jac_paint_mes.mes_paint_param_result,mes_paint_param_result,shift,varchar(4),是,,班次,工艺质量,2,否
+MySQL,jac_paint_mes.mes_paint_param_result,mes_paint_param_result,curve_id,varchar(48),是,,曲线号（抽样子集）,工艺质量,2,否
+MySQL,jac_paint_mes.mes_paint_param_result,mes_paint_param_result,batch_no,varchar(32),是,MUL,涂料批次,工艺质量,2,否
+MySQL,jac_paint_mes.mes_paint_process_spec,mes_paint_process_spec,point_id,varchar(16),否,PRI,参数点号，如 MQ-03,工艺质量,2,否
+MySQL,jac_paint_mes.mes_paint_process_spec,mes_paint_process_spec,process_code,varchar(8),否,MUL,工序代码：PT/ED/OV/ZT/MQ/TS/RW/QC/SJ/SS,工艺质量,2,否
+MySQL,jac_paint_mes.mes_paint_process_spec,mes_paint_process_spec,process_name,varchar(32),否,,工序名称,工艺质量,2,否
+MySQL,jac_paint_mes.mes_paint_process_spec,mes_paint_process_spec,station_code,varchar(32),是,MUL,工位代码,工艺质量,2,否
+MySQL,jac_paint_mes.mes_paint_process_spec,mes_paint_process_spec,param_name,varchar(64),否,,参数名称，如 色差ΔE,工艺质量,2,否
+MySQL,jac_paint_mes.mes_paint_process_spec,mes_paint_process_spec,unit,varchar(16),是,,单位,工艺质量,2,否
+MySQL,jac_paint_mes.mes_paint_process_spec,mes_paint_process_spec,target_value,"decimal(12,4)",是,,目标值,工艺质量,2,否
+MySQL,jac_paint_mes.mes_paint_process_spec,mes_paint_process_spec,lower_limit,"decimal(12,4)",是,,下限 LSL,工艺质量,2,否
+MySQL,jac_paint_mes.mes_paint_process_spec,mes_paint_process_spec,upper_limit,"decimal(12,4)",是,,上限 USL,工艺质量,2,否
+MySQL,jac_paint_mes.mes_paint_process_spec,mes_paint_process_spec,criticality,varchar(4),是,,关键度 A/B/C,工艺质量,2,否
+MySQL,jac_paint_mes.mes_paint_process_spec,mes_paint_process_spec,nature,varchar(8),是,,指标性质：设计/建议/实测,工艺质量,2,否
+MySQL,jac_paint_mes.mes_paint_process_spec,mes_paint_process_spec,standard_ref,varchar(64),是,,标准出处，如 手册9.5,工艺质量,2,否
+MySQL,jac_paint_mes.mes_paint_process_spec,mes_paint_process_spec,equipment_id,varchar(160),是,,责任设备/工位,工艺质量,2,否
+MySQL,jac_paint_mes.mes_paint_process_spec,mes_paint_process_spec,remark,varchar(255),是,,备注,工艺质量,2,否
+MySQL,jac_paint_mes.mes_rectify_order,mes_rectify_order,rw_no,varchar(16),否,PRI,整改单号,整改闭环,2,否
+MySQL,jac_paint_mes.mes_rectify_order,mes_rectify_order,source,varchar(16),是,,来源：SPC判异/缺陷/预测维护/供应商,整改闭环,2,否
+MySQL,jac_paint_mes.mes_rectify_order,mes_rectify_order,problem_desc,varchar(512),是,,问题描述,整改闭环,2,否
+MySQL,jac_paint_mes.mes_rectify_order,mes_rectify_order,resp_dept,varchar(32),是,,责任部门,整改闭环,2,否
+MySQL,jac_paint_mes.mes_rectify_order,mes_rectify_order,resp_person,varchar(32),是,,责任人,整改闭环,3,个人信息-姓名
+MySQL,jac_paint_mes.mes_rectify_order,mes_rectify_order,supplier_code,varchar(32),是,MUL,供应商编码,整改闭环,2,否
+MySQL,jac_paint_mes.mes_rectify_order,mes_rectify_order,owner_type,varchar(16),是,,责任类型：内部/供应商,整改闭环,2,否
+MySQL,jac_paint_mes.mes_rectify_order,mes_rectify_order,d8_stage,varchar(8),是,,8D 阶段,整改闭环,2,否
+MySQL,jac_paint_mes.mes_rectify_order,mes_rectify_order,d8_due,date,是,,8D 到期日,整改闭环,2,否
+MySQL,jac_paint_mes.mes_rectify_order,mes_rectify_order,create_time,datetime,是,,创建时间,整改闭环,2,否
+MySQL,jac_paint_mes.mes_rectify_order,mes_rectify_order,measure,varchar(512),是,,措施,整改闭环,2,否
+MySQL,jac_paint_mes.mes_rectify_order,mes_rectify_order,plan_finish,date,是,,计划完成,整改闭环,2,否
+MySQL,jac_paint_mes.mes_rectify_order,mes_rectify_order,actual_finish,date,是,,实际完成,整改闭环,2,否
+MySQL,jac_paint_mes.mes_rectify_order,mes_rectify_order,status,varchar(16),是,MUL,状态,整改闭环,2,否
+MySQL,jac_paint_mes.mes_rectify_order,mes_rectify_order,verify_result,varchar(255),是,,验证结果,整改闭环,2,否
+MySQL,jac_paint_mes.mes_rectify_order,mes_rectify_order,feedback_kb,varchar(8),是,,是否回流知识库,整改闭环,2,否
+MySQL,jac_paint_mes.mes_spc_event,mes_spc_event,spc_id,varchar(32),否,PRI,SPC 事件号,工艺质量,2,否
+MySQL,jac_paint_mes.mes_spc_event,mes_spc_event,point_id,varchar(16),否,MUL,参数点号,工艺质量,2,否
+MySQL,jac_paint_mes.mes_spc_event,mes_spc_event,monitor_param,varchar(64),是,,监控参数，如 色差ΔE/膜厚/PMT,工艺质量,2,否
+MySQL,jac_paint_mes.mes_spc_event,mes_spc_event,chart_type,varchar(16),是,,控制图类型,工艺质量,2,否
+MySQL,jac_paint_mes.mes_spc_event,mes_spc_event,rule_name,varchar(64),是,,判异规则,工艺质量,2,否
+MySQL,jac_paint_mes.mes_spc_event,mes_spc_event,trigger_time,datetime,是,MUL,触发时间,工艺质量,2,否
+MySQL,jac_paint_mes.mes_spc_event,mes_spc_event,actual_value,"decimal(12,4)",是,,实际值,工艺质量,2,否
+MySQL,jac_paint_mes.mes_spc_event,mes_spc_event,lcl,"decimal(12,4)",是,,控制下限,工艺质量,2,否
+MySQL,jac_paint_mes.mes_spc_event,mes_spc_event,cl,"decimal(12,4)",是,,中心线,工艺质量,2,否
+MySQL,jac_paint_mes.mes_spc_event,mes_spc_event,ucl,"decimal(12,4)",是,,控制上限,工艺质量,2,否
+MySQL,jac_paint_mes.mes_spc_event,mes_spc_event,alarm_level,varchar(8),是,,等级：预警/红灯/判异,工艺质量,2,否
+MySQL,jac_paint_mes.mes_spc_event,mes_spc_event,vin,varchar(32),是,,关联 VIN,工艺质量,2,否
+MySQL,jac_paint_mes.mes_spc_event,mes_spc_event,disposition,varchar(64),是,,处置,工艺质量,2,否
+MySQL,jac_paint_mes.mes_supplier,mes_supplier,supplier_code,varchar(32),否,PRI,供应商编码,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier,mes_supplier,supplier_name,varchar(128),否,,供应商全称,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier,mes_supplier,short_name,varchar(64),是,,简称,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier,mes_supplier,level_code,varchar(8),否,MUL,层级：T1/T2/T3,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier,mes_supplier,parent_supplier_code,varchar(32),是,,上级供应商,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier,mes_supplier,supply_cat,varchar(64),是,MUL,供货类别：电泳漆/中涂漆/色漆/清漆/树脂/颜料/助剂/溶剂,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier,mes_supplier,material_scope,varchar(255),是,,供货范围,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier,mes_supplier,is_critical,tinyint,是,,是否关键供应商,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier,mes_supplier,location,varchar(64),是,,所在地,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier,mes_supplier,region,varchar(32),是,,区域,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier,mes_supplier,certification,varchar(64),是,,体系认证,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier,mes_supplier,cert_no,varchar(64),是,,证书编号,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier,mes_supplier,cert_expiry,date,是,,证书有效期,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier,mes_supplier,access_status,varchar(16),是,,准入状态,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier,mes_supplier,access_level,varchar(16),是,,准入级别,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier,mes_supplier,annual_score,"decimal(5,1)",是,,年度评分,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier,mes_supplier,audit_score,"decimal(5,1)",是,,最近审核得分,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier,mes_supplier,last_audit_date,date,是,,最近审核日期,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier,mes_supplier,cooperation_years,"decimal(4,1)",是,,合作年限,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier,mes_supplier,employee_count,int,是,,员工数,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier,mes_supplier,annual_capacity,varchar(64),是,,年产能,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier,mes_supplier,established_date,date,是,,成立日期,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier,mes_supplier,payment_terms,varchar(64),是,,账期,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier,mes_supplier,coop_status,varchar(16),是,,合作状态,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier,mes_supplier,credit_code,varchar(64),是,,统一社会信用代码,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier,mes_supplier,contact,varchar(32),是,,接口人,供应商,3,个人信息-姓名
+MySQL,jac_paint_mes.mes_supplier,mes_supplier,contact_phone,varchar(32),是,,联系电话,供应商,3,敏感个人信息-手机号
+MySQL,jac_paint_mes.mes_supplier,mes_supplier,buyer,varchar(32),是,,采购员,供应商,3,个人信息-姓名
+MySQL,jac_paint_mes.mes_supplier,mes_supplier,sqe,varchar(32),是,,SQE,供应商,3,个人信息-姓名
+MySQL,jac_paint_mes.mes_supplier,mes_supplier,created_at,datetime,是,,创建时间,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier,mes_supplier,updated_at,datetime,是,,更新时间,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier_audit,mes_supplier_audit,audit_id,varchar(32),否,PRI,审核编号,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier_audit,mes_supplier_audit,supplier_code,varchar(32),否,MUL,供应商编码,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier_audit,mes_supplier_audit,audit_type,varchar(16),是,,审核类型,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier_audit,mes_supplier_audit,audit_standard,varchar(32),是,,审核标准,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier_audit,mes_supplier_audit,audit_date,date,是,,审核日期,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier_audit,mes_supplier_audit,auditor,varchar(32),是,,审核员,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier_audit,mes_supplier_audit,score,"decimal(5,1)",是,,得分,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier_audit,mes_supplier_audit,grade,varchar(4),是,,等级,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier_audit,mes_supplier_audit,major_nc,int,是,,重大不符合项,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier_audit,mes_supplier_audit,minor_nc,int,是,,一般不符合项,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier_audit,mes_supplier_audit,finding_desc,varchar(512),是,,审核发现,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier_audit,mes_supplier_audit,conclusion,varchar(32),是,,结论,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier_audit,mes_supplier_audit,corrective_due,date,是,,纠正措施到期日,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier_delivery,mes_supplier_delivery,delivery_no,varchar(32),否,PRI,交付单号,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier_delivery,mes_supplier_delivery,supplier_code,varchar(32),否,MUL,供应商编码,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier_delivery,mes_supplier_delivery,material_no,varchar(32),否,,物料号,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier_delivery,mes_supplier_delivery,batch_no,varchar(32),是,,批次号,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier_delivery,mes_supplier_delivery,order_no,varchar(32),是,,订单号,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier_delivery,mes_supplier_delivery,order_qty,int,是,,订单数量,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier_delivery,mes_supplier_delivery,received_qty,int,是,,实收数量,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier_delivery,mes_supplier_delivery,promised_date,date,是,MUL,承诺日期,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier_delivery,mes_supplier_delivery,actual_date,date,是,,实际日期,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier_delivery,mes_supplier_delivery,delay_days,int,是,,延迟天数,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier_delivery,mes_supplier_delivery,shortage_qty,int,是,,短缺数量,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier_delivery,mes_supplier_delivery,transport_mode,varchar(16),是,,运输方式,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier_delivery,mes_supplier_delivery,premium_freight,"decimal(10,2)",是,,加急运费,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier_delivery,mes_supplier_delivery,status,varchar(16),是,,状态,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier_material,mes_supplier_material,id,bigint,否,PRI,,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier_material,mes_supplier_material,supplier_code,varchar(32),否,MUL,供应商编码,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier_material,mes_supplier_material,material_no,varchar(32),否,MUL,物料号,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier_material,mes_supplier_material,material_name,varchar(128),否,,物料名称,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier_material,mes_supplier_material,part_category,varchar(64),是,,物料类别,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier_material,mes_supplier_material,criticality,varchar(8),是,,关键度 A/B/C,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier_material,mes_supplier_material,parent_material_no,varchar(32),是,,上级物料号,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier_material,mes_supplier_material,share_pct,"decimal(5,2)",是,,供货份额 %,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier_material,mes_supplier_material,annual_usage_qty,"decimal(14,2)",是,,年用量,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier_material,mes_supplier_material,spec_no,varchar(32),是,,规格号,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier_material,mes_supplier_material,drawing_no,varchar(32),是,,图号,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier_material,mes_supplier_material,is_dual_source,tinyint,是,,是否双源,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier_material,mes_supplier_material,sop_date,date,是,,SOP 日期,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier_material,mes_supplier_material,eop_date,date,是,,EOP 日期,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier_metric_spec,mes_supplier_metric_spec,id,bigint,否,PRI,,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier_metric_spec,mes_supplier_metric_spec,material_no,varchar(32),否,MUL,物料号,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier_metric_spec,mes_supplier_metric_spec,metric_code,varchar(32),否,,特性代码：VISCOSITY/SOLID/FINENESS/...,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier_metric_spec,mes_supplier_metric_spec,metric_name,varchar(64),否,,特性名称,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier_metric_spec,mes_supplier_metric_spec,unit,varchar(16),是,,单位,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier_metric_spec,mes_supplier_metric_spec,chart_type,varchar(16),是,,控制图类型,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier_metric_spec,mes_supplier_metric_spec,lsl,"decimal(12,4)",是,,规格下限,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier_metric_spec,mes_supplier_metric_spec,usl,"decimal(12,4)",是,,规格上限,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier_metric_spec,mes_supplier_metric_spec,target,"decimal(12,4)",是,,目标值,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier_metric_spec,mes_supplier_metric_spec,criticality,varchar(8),是,,关键度,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier_metric_spec,mes_supplier_metric_spec,subgroup_n,int,是,,子组大小,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier_metric_spec,mes_supplier_metric_spec,sampling_freq,varchar(32),是,,抽样频次,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier_metric_spec,mes_supplier_metric_spec,valid_from,date,是,,,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier_metric_spec,mes_supplier_metric_spec,valid_to,date,是,,,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier_process_sample,mes_supplier_process_sample,sample_id,varchar(32),否,PRI,样本号,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier_process_sample,mes_supplier_process_sample,supplier_code,varchar(32),否,MUL,供应商编码,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier_process_sample,mes_supplier_process_sample,material_no,varchar(32),否,,物料号,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier_process_sample,mes_supplier_process_sample,batch_no,varchar(32),是,,批次号,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier_process_sample,mes_supplier_process_sample,metric_code,varchar(32),否,,特性代码,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier_process_sample,mes_supplier_process_sample,subgroup_no,int,是,,子组号,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier_process_sample,mes_supplier_process_sample,sample_seq,int,是,,样本序号,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier_process_sample,mes_supplier_process_sample,sample_value,"decimal(12,4)",是,,实测值,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier_process_sample,mes_supplier_process_sample,measured_at,datetime,是,MUL,测量时间,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier_process_sample,mes_supplier_process_sample,equipment_id,varchar(128),是,,测量设备,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier_process_sample,mes_supplier_process_sample,operator,varchar(32),是,,测量员,供应商,3,个人信息-姓名
+MySQL,jac_paint_mes.mes_supplier_process_sample,mes_supplier_process_sample,remark,varchar(255),是,,备注,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier_profile,mes_supplier_profile,id,bigint,否,PRI,,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier_profile,mes_supplier_profile,supplier_code,varchar(32),否,MUL,供应商编码,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier_profile,mes_supplier_profile,supplier_name,varchar(128),是,,供应商名称,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier_profile,mes_supplier_profile,level_code,varchar(8),是,,层级,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier_profile,mes_supplier_profile,abnormal_freq,int,是,,异常频次,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier_profile,mes_supplier_profile,spc_rel_count,int,是,,SPC 关联次数,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier_profile,mes_supplier_profile,vin_count,int,是,,影响车辆数,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier_profile,mes_supplier_profile,unplanned_stop_min,int,是,,非计划停机分钟,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier_profile,mes_supplier_profile,rpn_avg,"decimal(6,2)",是,,平均 RPN,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier_profile,mes_supplier_profile,quality_score,"decimal(5,1)",是,,质量评分,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier_profile,mes_supplier_profile,risk_level,varchar(8),是,,风险等级,供应商,2,否
+MySQL,jac_paint_mes.mes_supplier_profile,mes_supplier_profile,snapshot_date,date,是,,快照日期,供应商,2,否
+MySQL,jac_paint_mes.mes_trace_link,mes_trace_link,trace_id,varchar(32),否,PRI,追溯编号,质量追溯,2,否
+MySQL,jac_paint_mes.mes_trace_link,mes_trace_link,direction,varchar(8),是,,方向：正向/反向,质量追溯,2,否
+MySQL,jac_paint_mes.mes_trace_link,mes_trace_link,trace_start,varchar(64),是,,追溯起点（VIN 或现象）,质量追溯,2,否
+MySQL,jac_paint_mes.mes_trace_link,mes_trace_link,part_name,varchar(64),是,,零件/材料名称,质量追溯,2,否
+MySQL,jac_paint_mes.mes_trace_link,mes_trace_link,material_lot,varchar(32),是,,涂料批次,质量追溯,2,否
+MySQL,jac_paint_mes.mes_trace_link,mes_trace_link,t1_supplier,varchar(128),是,,T1 供应商,质量追溯,2,否
+MySQL,jac_paint_mes.mes_trace_link,mes_trace_link,t2_supplier,varchar(128),是,,T2 供应商,质量追溯,2,否
+MySQL,jac_paint_mes.mes_trace_link,mes_trace_link,t3_supplier,varchar(128),是,,T3 供应商,质量追溯,2,否
+MySQL,jac_paint_mes.mes_trace_link,mes_trace_link,rel_equipment,varchar(160),是,,关联设备,质量追溯,2,否
+MySQL,jac_paint_mes.mes_trace_link,mes_trace_link,rel_abnormal,varchar(128),是,,关联异常,质量追溯,2,否
+MySQL,jac_paint_mes.mes_trace_link,mes_trace_link,conclusion,varchar(512),是,,结论（验收答案，接口需脱敏）,质量追溯,2,否
+MySQL,jac_paint_mes.mes_trace_link,mes_trace_link,status,varchar(16),是,,状态,质量追溯,2,否
+MySQL,jac_paint_mes.mes_vehicle,mes_vehicle,vin,varchar(32),否,PRI,VIN,生产制造,2,否
+MySQL,jac_paint_mes.mes_vehicle,mes_vehicle,order_no,varchar(32),是,MUL,工单号,生产制造,2,否
+MySQL,jac_paint_mes.mes_vehicle,mes_vehicle,vehicle_model,varchar(32),是,,车型,生产制造,2,否
+MySQL,jac_paint_mes.mes_vehicle,mes_vehicle,config_name,varchar(32),是,,配置,生产制造,2,否
+MySQL,jac_paint_mes.mes_vehicle,mes_vehicle,color,varchar(32),是,,颜色,生产制造,2,否
+MySQL,jac_paint_mes.mes_vehicle,mes_vehicle,produce_date,date,是,MUL,生产日期,生产制造,2,否
+MySQL,jac_paint_mes.mes_vehicle,mes_vehicle,shift,varchar(4),是,,班次,生产制造,2,否
+MySQL,jac_paint_mes.mes_vehicle,mes_vehicle,paint_start_time,datetime,是,,涂装进线时间,生产制造,2,否
+MySQL,jac_paint_mes.mes_vehicle,mes_vehicle,paint_end_time,datetime,是,,涂装下线时间,生产制造,2,否
+MySQL,jac_paint_mes.mes_vehicle,mes_vehicle,vehicle_status,varchar(16),是,,状态,生产制造,2,否
+MySQL,jac_paint_mes.mes_work_order,mes_work_order,order_no,varchar(32),否,PRI,工单号,生产制造,2,否
+MySQL,jac_paint_mes.mes_work_order,mes_work_order,vehicle_model,varchar(32),是,,车型,生产制造,2,否
+MySQL,jac_paint_mes.mes_work_order,mes_work_order,plan_date,date,是,MUL,计划日期,生产制造,2,否
+MySQL,jac_paint_mes.mes_work_order,mes_work_order,plan_qty,int,是,,计划数量,生产制造,2,否
+MySQL,jac_paint_mes.mes_work_order,mes_work_order,shift,varchar(4),否,PRI,班次 A/B,生产制造,2,否
+MySQL,jac_paint_mes.mes_work_order,mes_work_order,line_name,varchar(32),是,,产线,生产制造,2,否
+MySQL,jac_paint_mes.mes_work_order,mes_work_order,status,varchar(16),是,,状态,生产制造,2,否
+MySQL,jac_paint_mes.poc_acceptance_metric,poc_acceptance_metric,metric_id,varchar(16),否,PRI,指标编号,POC验收,2,否
+MySQL,jac_paint_mes.poc_acceptance_metric,poc_acceptance_metric,domain,varchar(32),是,,能力域,POC验收,2,否
+MySQL,jac_paint_mes.poc_acceptance_metric,poc_acceptance_metric,metric_name,varchar(128),是,,指标名称,POC验收,2,否
+MySQL,jac_paint_mes.poc_acceptance_metric,poc_acceptance_metric,target_value,varchar(32),是,,目标值,POC验收,2,否
+MySQL,jac_paint_mes.poc_acceptance_metric,poc_acceptance_metric,actual_value,varchar(32),是,,实际值,POC验收,2,否
+MySQL,jac_paint_mes.poc_acceptance_metric,poc_acceptance_metric,pass_flag,varchar(8),是,,是否达标,POC验收,2,否
+MySQL,jac_paint_mes.poc_acceptance_metric,poc_acceptance_metric,remark,varchar(255),是,,备注,POC验收,2,否
+MySQL,jac_paint_mes.poc_ground_truth,poc_ground_truth,gt_id,varchar(16),否,PRI,真值编号,POC验收,2,否
+MySQL,jac_paint_mes.poc_ground_truth,poc_ground_truth,rel_record,text,是,,关联记录 ID,POC验收,2,否
+MySQL,jac_paint_mes.poc_ground_truth,poc_ground_truth,abnormal_desc,varchar(255),是,,异常现象,POC验收,2,否
+MySQL,jac_paint_mes.poc_ground_truth,poc_ground_truth,truth_dim,varchar(16),是,,真值维度：参数层/硬件层/工况层/运维层,POC验收,2,否
+MySQL,jac_paint_mes.poc_ground_truth,poc_ground_truth,truth_cause,varchar(512),是,,真值根因,POC验收,2,否
+MySQL,jac_paint_mes.poc_ground_truth,poc_ground_truth,resp_supplier,varchar(128),是,,责任供应商/部门,POC验收,2,否
+MySQL,jac_paint_mes.poc_ground_truth,poc_ground_truth,level_code,varchar(8),是,,层级：本厂/T2,POC验收,2,否
+MySQL,jac_paint_mes.poc_ground_truth,poc_ground_truth,certainty,varchar(8),是,,确定度,POC验收,2,否
+MySQL,jac_paint_mes.poc_ground_truth,poc_ground_truth,evidence,varchar(255),是,,证据,POC验收,2,否
+MySQL,jac_paint_mes.poc_test_case,poc_test_case,case_id,varchar(16),否,PRI,用例编号,POC验收,2,否
+MySQL,jac_paint_mes.poc_test_case,poc_test_case,domain,varchar(32),是,,能力域,POC验收,2,否
+MySQL,jac_paint_mes.poc_test_case,poc_test_case,scenario,varchar(128),是,,场景,POC验收,2,否
+MySQL,jac_paint_mes.poc_test_case,poc_test_case,input_action,varchar(255),是,,输入/操作,POC验收,2,否
+MySQL,jac_paint_mes.poc_test_case,poc_test_case,expected,varchar(255),是,,预期,POC验收,2,否
+MySQL,jac_paint_mes.poc_test_case,poc_test_case,criteria,varchar(255),是,,验收标准,POC验收,2,否
+MySQL,jac_paint_mes.poc_test_case,poc_test_case,rel_tables,varchar(64),是,,关联表/章节,POC验收,2,否
+MySQL,jac_paint_mes.poc_test_case,poc_test_case,priority,varchar(8),是,,优先级,POC验收,2,否
+TDengine字段,paint_ts.st_alarm_event,st_alarm_event,ts,,,,,设备时序,2,否
+TDengine字段,paint_ts.st_alarm_event,st_alarm_event,event_kind,,,,,设备时序,2,否
+TDengine字段,paint_ts.st_alarm_event,st_alarm_event,alarm_code,,,,,设备时序,2,否
+TDengine字段,paint_ts.st_alarm_event,st_alarm_event,alarm_level,,,,,设备时序,2,否
+TDengine字段,paint_ts.st_alarm_event,st_alarm_event,metric_code,,,,,设备时序,2,否
+TDengine字段,paint_ts.st_alarm_event,st_alarm_event,metric_value,,,,,设备时序,2,否
+TDengine字段,paint_ts.st_alarm_event,st_alarm_event,threshold,,,,,设备时序,2,否
+TDengine字段,paint_ts.st_alarm_event,st_alarm_event,duration_ms,,,,,设备时序,2,否
+TDengine字段,paint_ts.st_alarm_event,st_alarm_event,message,,,,,设备时序,2,否
+TDengine标签,paint_ts.st_alarm_event,st_alarm_event,area_code,,,TAG,,设备时序,2,否
+TDengine标签,paint_ts.st_alarm_event,st_alarm_event,area_name,,,TAG,,设备时序,2,否
+TDengine标签,paint_ts.st_alarm_event,st_alarm_event,system_code,,,TAG,,设备时序,2,否
+TDengine标签,paint_ts.st_alarm_event,st_alarm_event,device_code,,,TAG,,设备时序,2,否
+TDengine标签,paint_ts.st_alarm_event,st_alarm_event,device_name,,,TAG,,设备时序,2,否
+TDengine标签,paint_ts.st_alarm_event,st_alarm_event,device_type,,,TAG,,设备时序,2,否
+TDengine标签,paint_ts.st_alarm_event,st_alarm_event,alarm_rule_id,,,TAG,,设备时序,2,否
+TDengine字段,paint_ts.st_env_metric,st_env_metric,ts,,,,,设备时序,2,否
+TDengine字段,paint_ts.st_env_metric,st_env_metric,temp_c,,,,,设备时序,2,否
+TDengine字段,paint_ts.st_env_metric,st_env_metric,humidity_pct,,,,,设备时序,2,否
+TDengine字段,paint_ts.st_env_metric,st_env_metric,pressure_pa,,,,,设备时序,2,否
+TDengine字段,paint_ts.st_env_metric,st_env_metric,pm_pct,,,,,设备时序,2,否
+TDengine字段,paint_ts.st_env_metric,st_env_metric,dew_point_c,,,,,设备时序,2,否
+TDengine字段,paint_ts.st_env_metric,st_env_metric,quality,,,,,设备时序,2,否
+TDengine标签,paint_ts.st_env_metric,st_env_metric,area_code,,,TAG,,设备时序,2,否
+TDengine标签,paint_ts.st_env_metric,st_env_metric,area_name,,,TAG,,设备时序,2,否
+TDengine标签,paint_ts.st_env_metric,st_env_metric,system_code,,,TAG,,设备时序,2,否
+TDengine标签,paint_ts.st_env_metric,st_env_metric,device_code,,,TAG,,设备时序,2,否
+TDengine标签,paint_ts.st_env_metric,st_env_metric,device_name,,,TAG,,设备时序,2,否
+TDengine标签,paint_ts.st_env_metric,st_env_metric,point_position,,,TAG,,设备时序,2,否
+TDengine字段,paint_ts.st_equip_metric,st_equip_metric,ts,,,,,设备时序,2,否
+TDengine字段,paint_ts.st_equip_metric,st_equip_metric,temp_c,,,,,设备时序,2,否
+TDengine字段,paint_ts.st_equip_metric,st_equip_metric,bearing_index,,,,,设备时序,2,否
+TDengine字段,paint_ts.st_equip_metric,st_equip_metric,bearing_temp_c,,,,,设备时序,2,否
+TDengine字段,paint_ts.st_equip_metric,st_equip_metric,speed_rpm,,,,,设备时序,2,否
+TDengine字段,paint_ts.st_equip_metric,st_equip_metric,vib_mm_s,,,,,设备时序,2,否
+TDengine字段,paint_ts.st_equip_metric,st_equip_metric,unbalance_um,,,,,设备时序,2,否
+TDengine字段,paint_ts.st_equip_metric,st_equip_metric,current_a,,,,,设备时序,2,否
+TDengine字段,paint_ts.st_equip_metric,st_equip_metric,voltage_v,,,,,设备时序,2,否
+TDengine字段,paint_ts.st_equip_metric,st_equip_metric,run_state,,,,,设备时序,2,否
+TDengine字段,paint_ts.st_equip_metric,st_equip_metric,quality,,,,,设备时序,2,否
+TDengine标签,paint_ts.st_equip_metric,st_equip_metric,area_code,,,TAG,,设备时序,2,否
+TDengine标签,paint_ts.st_equip_metric,st_equip_metric,area_name,,,TAG,,设备时序,2,否
+TDengine标签,paint_ts.st_equip_metric,st_equip_metric,system_code,,,TAG,,设备时序,2,否
+TDengine标签,paint_ts.st_equip_metric,st_equip_metric,system_kind,,,TAG,,设备时序,2,否
+TDengine标签,paint_ts.st_equip_metric,st_equip_metric,device_code,,,TAG,,设备时序,2,否
+TDengine标签,paint_ts.st_equip_metric,st_equip_metric,device_name,,,TAG,,设备时序,2,否
+TDengine标签,paint_ts.st_equip_metric,st_equip_metric,device_type,,,TAG,,设备时序,2,否
+TDengine标签,paint_ts.st_equip_metric,st_equip_metric,device_class,,,TAG,,设备时序,2,否
+TDengine标签,paint_ts.st_equip_metric,st_equip_metric,src_level,,,TAG,,设备时序,2,否
+TDengine字段,paint_ts.st_src_quarantine,st_src_quarantine,ts,,,,,设备时序,2,否
+TDengine字段,paint_ts.st_src_quarantine,st_src_quarantine,raw_path,,,,,设备时序,2,否
+TDengine字段,paint_ts.st_src_quarantine,st_src_quarantine,reason,,,,,设备时序,2,否
+TDengine字段,paint_ts.st_src_quarantine,st_src_quarantine,raw_value,,,,,设备时序,2,否
+TDengine字段,paint_ts.st_src_quarantine,st_src_quarantine,raw_unit,,,,,设备时序,2,否
+TDengine标签,paint_ts.st_src_quarantine,st_src_quarantine,area_code,,,TAG,,设备时序,2,否
+TDengine标签,paint_ts.st_src_quarantine,st_src_quarantine,device_code,,,TAG,,设备时序,2,否
+TDengine字段,paint_ts_daily.st_equip_daily,st_equip_daily,ts,,,,,设备时序,2,否
+TDengine字段,paint_ts_daily.st_equip_daily,st_equip_daily,avg_val,,,,,设备时序,2,否
+TDengine字段,paint_ts_daily.st_equip_daily,st_equip_daily,max_val,,,,,设备时序,2,否
+TDengine字段,paint_ts_daily.st_equip_daily,st_equip_daily,min_val,,,,,设备时序,2,否
+TDengine字段,paint_ts_daily.st_equip_daily,st_equip_daily,std_val,,,,,设备时序,2,否
+TDengine字段,paint_ts_daily.st_equip_daily,st_equip_daily,p95_val,,,,,设备时序,2,否
+TDengine字段,paint_ts_daily.st_equip_daily,st_equip_daily,cnt,,,,,设备时序,2,否
+TDengine字段,paint_ts_daily.st_equip_daily,st_equip_daily,expect_cnt,,,,,设备时序,2,否
+TDengine字段,paint_ts_daily.st_equip_daily,st_equip_daily,run_hours,,,,,设备时序,2,否
+TDengine字段,paint_ts_daily.st_equip_daily,st_equip_daily,first_val,,,,,设备时序,2,否
+TDengine字段,paint_ts_daily.st_equip_daily,st_equip_daily,last_val,,,,,设备时序,2,否
+TDengine标签,paint_ts_daily.st_equip_daily,st_equip_daily,area_code,,,TAG,,设备时序,2,否
+TDengine标签,paint_ts_daily.st_equip_daily,st_equip_daily,area_name,,,TAG,,设备时序,2,否
+TDengine标签,paint_ts_daily.st_equip_daily,st_equip_daily,system_code,,,TAG,,设备时序,2,否
+TDengine标签,paint_ts_daily.st_equip_daily,st_equip_daily,device_code,,,TAG,,设备时序,2,否
+TDengine标签,paint_ts_daily.st_equip_daily,st_equip_daily,device_name,,,TAG,,设备时序,2,否
+TDengine标签,paint_ts_daily.st_equip_daily,st_equip_daily,device_type,,,TAG,,设备时序,2,否
+TDengine标签,paint_ts_daily.st_equip_daily,st_equip_daily,metric_code,,,TAG,,设备时序,2,否
+TDengine标签,paint_ts_daily.st_equip_daily,st_equip_daily,unit,,,TAG,,设备时序,2,否
+TDengine字段,paint_ts_hourly.st_equip_hourly,st_equip_hourly,ts,,,,,设备时序,2,否
+TDengine字段,paint_ts_hourly.st_equip_hourly,st_equip_hourly,avg_val,,,,,设备时序,2,否
+TDengine字段,paint_ts_hourly.st_equip_hourly,st_equip_hourly,max_val,,,,,设备时序,2,否
+TDengine字段,paint_ts_hourly.st_equip_hourly,st_equip_hourly,min_val,,,,,设备时序,2,否
+TDengine字段,paint_ts_hourly.st_equip_hourly,st_equip_hourly,std_val,,,,,设备时序,2,否
+TDengine字段,paint_ts_hourly.st_equip_hourly,st_equip_hourly,p95_val,,,,,设备时序,2,否
+TDengine字段,paint_ts_hourly.st_equip_hourly,st_equip_hourly,cnt,,,,,设备时序,2,否
+TDengine字段,paint_ts_hourly.st_equip_hourly,st_equip_hourly,expect_cnt,,,,,设备时序,2,否
+TDengine字段,paint_ts_hourly.st_equip_hourly,st_equip_hourly,run_ratio,,,,,设备时序,2,否
+TDengine标签,paint_ts_hourly.st_equip_hourly,st_equip_hourly,area_code,,,TAG,,设备时序,2,否
+TDengine标签,paint_ts_hourly.st_equip_hourly,st_equip_hourly,area_name,,,TAG,,设备时序,2,否
+TDengine标签,paint_ts_hourly.st_equip_hourly,st_equip_hourly,system_code,,,TAG,,设备时序,2,否
+TDengine标签,paint_ts_hourly.st_equip_hourly,st_equip_hourly,device_code,,,TAG,,设备时序,2,否
+TDengine标签,paint_ts_hourly.st_equip_hourly,st_equip_hourly,device_name,,,TAG,,设备时序,2,否
+TDengine标签,paint_ts_hourly.st_equip_hourly,st_equip_hourly,device_type,,,TAG,,设备时序,2,否
+TDengine标签,paint_ts_hourly.st_equip_hourly,st_equip_hourly,metric_code,,,TAG,,设备时序,2,否
+TDengine标签,paint_ts_hourly.st_equip_hourly,st_equip_hourly,unit,,,TAG,,设备时序,2,否
+Neo4j节点属性,neo4j:PaintArea,PaintArea,area_code,,,,,知识图谱,2,否
+Neo4j节点属性,neo4j:PaintArea,PaintArea,area_name,,,,,知识图谱,2,否
+Neo4j节点属性,neo4j:PaintBatch,PaintBatch,lot,,,,,知识图谱,2,否
+Neo4j节点属性,neo4j:PaintBatch,PaintBatch,material_no,,,,,知识图谱,2,否
+Neo4j节点属性,neo4j:PaintBatch,PaintBatch,quality_flag,,,,,知识图谱,2,否
+Neo4j节点属性,neo4j:PaintBatch,PaintBatch,supplier_code,,,,,知识图谱,2,否
+Neo4j节点属性,neo4j:PaintDefect,PaintDefect,code,,,,,知识图谱,2,否
+Neo4j节点属性,neo4j:PaintDefect,PaintDefect,desc,,,,,知识图谱,2,否
+Neo4j节点属性,neo4j:PaintDefect,PaintDefect,id,,,,,知识图谱,2,否
+Neo4j节点属性,neo4j:PaintDefect,PaintDefect,severity,,,,,知识图谱,2,否
+Neo4j节点属性,neo4j:PaintEquipment,PaintEquipment,area_code,,,,,知识图谱,2,否
+Neo4j节点属性,neo4j:PaintEquipment,PaintEquipment,class,,,,,知识图谱,2,否
+Neo4j节点属性,neo4j:PaintEquipment,PaintEquipment,code,,,,,知识图谱,2,否
+Neo4j节点属性,neo4j:PaintEquipment,PaintEquipment,name,,,,,知识图谱,2,否
+Neo4j节点属性,neo4j:PaintEquipment,PaintEquipment,type,,,,,知识图谱,2,否
+Neo4j节点属性,neo4j:PaintEquipment,PaintEquipment,uid,,,,,知识图谱,2,否
+Neo4j节点属性,neo4j:PaintFailureMode,PaintFailureMode,dim,,,,,知识图谱,2,否
+Neo4j节点属性,neo4j:PaintFailureMode,PaintFailureMode,id,,,,,知识图谱,2,否
+Neo4j节点属性,neo4j:PaintFailureMode,PaintFailureMode,mode,,,,,知识图谱,2,否
+Neo4j节点属性,neo4j:PaintFailureMode,PaintFailureMode,rpn,,,,,知识图谱,2,否
+Neo4j节点属性,neo4j:PaintMaterial,PaintMaterial,level,,,,,知识图谱,2,否
+Neo4j节点属性,neo4j:PaintMaterial,PaintMaterial,name,,,,,知识图谱,2,否
+Neo4j节点属性,neo4j:PaintMaterial,PaintMaterial,no,,,,,知识图谱,2,否
+Neo4j节点属性,neo4j:PaintPoint,PaintPoint,criticality,,,,,知识图谱,2,否
+Neo4j节点属性,neo4j:PaintPoint,PaintPoint,id,,,,,知识图谱,2,否
+Neo4j节点属性,neo4j:PaintPoint,PaintPoint,lsl,,,,,知识图谱,2,否
+Neo4j节点属性,neo4j:PaintPoint,PaintPoint,param,,,,,知识图谱,2,否
+Neo4j节点属性,neo4j:PaintPoint,PaintPoint,process,,,,,知识图谱,2,否
+Neo4j节点属性,neo4j:PaintPoint,PaintPoint,station,,,,,知识图谱,2,否
+Neo4j节点属性,neo4j:PaintPoint,PaintPoint,target,,,,,知识图谱,2,否
+Neo4j节点属性,neo4j:PaintPoint,PaintPoint,unit,,,,,知识图谱,2,否
+Neo4j节点属性,neo4j:PaintPoint,PaintPoint,usl,,,,,知识图谱,2,否
+Neo4j节点属性,neo4j:PaintProcess,PaintProcess,code,,,,,知识图谱,2,否
+Neo4j节点属性,neo4j:PaintProcess,PaintProcess,name,,,,,知识图谱,2,否
+Neo4j节点属性,neo4j:PaintProcess,PaintProcess,seq,,,,,知识图谱,2,否
+Neo4j节点属性,neo4j:PaintStation,PaintStation,area_code,,,,,知识图谱,2,否
+Neo4j节点属性,neo4j:PaintStation,PaintStation,code,,,,,知识图谱,2,否
+Neo4j节点属性,neo4j:PaintStation,PaintStation,name,,,,,知识图谱,2,否
+Neo4j节点属性,neo4j:PaintStation,PaintStation,process_code,,,,,知识图谱,2,否
+Neo4j节点属性,neo4j:PaintSupplier,PaintSupplier,code,,,,,知识图谱,2,否
+Neo4j节点属性,neo4j:PaintSupplier,PaintSupplier,level,,,,,知识图谱,2,否
+Neo4j节点属性,neo4j:PaintSupplier,PaintSupplier,name,,,,,知识图谱,2,否
+Neo4j节点属性,neo4j:PaintSystem,PaintSystem,area_code,,,,,知识图谱,2,否
+Neo4j节点属性,neo4j:PaintSystem,PaintSystem,system_code,,,,,知识图谱,2,否
+Neo4j节点属性,neo4j:PaintSystem,PaintSystem,system_kind,,,,,知识图谱,2,否
+Neo4j节点属性,neo4j:PaintVehicle,PaintVehicle,color,,,,,知识图谱,2,否
+Neo4j节点属性,neo4j:PaintVehicle,PaintVehicle,config,,,,,知识图谱,2,否
+Neo4j节点属性,neo4j:PaintVehicle,PaintVehicle,model,,,,,知识图谱,2,否
+Neo4j节点属性,neo4j:PaintVehicle,PaintVehicle,produce_date,,,,,知识图谱,2,否
+Neo4j节点属性,neo4j:PaintVehicle,PaintVehicle,vin,,,,,知识图谱,2,否
+ToolsNet列,ACDC.ErrorInformation,ErrorInformation,ID,bigint,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ErrorInformation,ErrorInformation,ErrorBit,int,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ErrorInformation,ErrorInformation,ShortDescription,nvarchar,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ErrorInformation,ErrorInformation,LanguageCOnstant,nvarchar,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ErrorInformation,ErrorInformation,SystemTypeID,bigint,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ErrorInformation,ErrorInformation,PropertyType,bigint,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.JobResult,JobResult,ID,bigint,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.JobResult,JobResult,ProgramID,bigint,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.JobResult,JobResult,SequenceNumber,bigint,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.JobResult,JobResult,JobStartTime,datetime,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.JobResult,JobResult,JobEndTime,datetime,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.JobResult,JobResult,JobResultStatusTypeID,bigint,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.JobResult,JobResult,UnitID,bigint,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.JobResult,JobResult,JobResultIdentifier,nvarchar,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.JobResult,JobResult,SequenceJobID,bigint,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.Position,Position,ID,bigint,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.Position,Position,Name,nvarchar,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.Position,Position,Identifier,nvarchar,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.Program,Program,ID,bigint,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.Program,Program,OriginalProgramVersionID,bigint,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.Program,Program,Number,int,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.Program,Program,Name,nvarchar,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.Program,Program,ProgramDateTime,datetime,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.Program,Program,Comment,nvarchar,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.Program,Program,HasParameters,bit,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.Program,Program,ProgramTypeID,bigint,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.Program,Program,ProgramIdentifier,nvarchar,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.Program,Program,ProgramVersion,nvarchar,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.Program,Program,ChangedBy,nvarchar,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.Program,Program,IsHidden,bit,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.Program,Program,Active,bit,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.Program,Program,DeletedDateTime,datetime,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.Program,Program,Strategy,nvarchar,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ProgramData,ProgramData,ProgramID,bigint,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ProgramData,ProgramData,ProgramConfiguration,nvarchar,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ProgramParameter,ProgramParameter,ID,bigint,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ProgramParameter,ProgramParameter,ProgramID,bigint,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ProgramParameter,ProgramParameter,ProgramParameterTypeID,bigint,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ProgramParameter,ProgramParameter,ParameterValue,float,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ProgramParameter,ProgramParameter,LimitHigh,float,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ProgramParameter,ProgramParameter,LimitLow,float,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ProgramParameter,ProgramParameter,ProgramParameterUnitTypeID,bigint,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ProgramParameterType,ProgramParameterType,ID,bigint,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ProgramParameterType,ProgramParameterType,ShortDescription,nvarchar,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ProgramParameterType,ProgramParameterType,Description,nvarchar,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ProgramParameterType,ProgramParameterType,LanguageConstant,nvarchar,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ProgramParameterType,ProgramParameterType,LanguageConstantLimitLow,nvarchar,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ProgramParameterType,ProgramParameterType,LanguageConstantLimitHigh,nvarchar,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ProgramType,ProgramType,ID,bigint,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ProgramType,ProgramType,ShortDescription,nvarchar,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ProgramType,ProgramType,LanguageConstant,varchar,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.Result,Result,ID,bigint,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.Result,Result,ResultStatusTypeID,bigint,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.Result,Result,ResultSequenceNumber,bigint,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.Result,Result,ResultDateTime,datetime,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.Result,Result,ResultInsertDateTime,datetime,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.Result,Result,ProgramID,bigint,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.Result,Result,UnitID,bigint,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.Result,Result,PositionID,bigint,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.Result,Result,JobResultID,bigint,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.Result,Result,UnifiedResultStatusTypeID,bigint,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.Result,Result,ChannelNumber,int,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.Result,Result,BatchManipulationTypeID,bigint,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.Result,Result,BoltNumber,int,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.Result,Result,BoltName,nvarchar,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ResultExtraInformation,ResultExtraInformation,ID,bigint,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ResultExtraInformation,ResultExtraInformation,Information,nvarchar,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ResultIdentification,ResultIdentification,ResultIdentificationCode,uniqueidentifier,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ResultIdentification,ResultIdentification,ResultID,bigint,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ResultIdentification,ResultIdentification,InsertDateTime,datetime,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ResultIdentification,ResultIdentification,BoltDetailResultID,bigint,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ResultStatusType,ResultStatusType,ID,bigint,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ResultStatusType,ResultStatusType,ShortDescription,nvarchar,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ResultStatusType,ResultStatusType,LanguageConstant,nvarchar,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ResultStep,ResultStep,ID,bigint,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ResultStep,ResultStep,StepIndex,int,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ResultStep,ResultStep,StepLevel,int,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ResultStep,ResultStep,LevelSequence,int,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ResultStep,ResultStep,ResultID,bigint,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ResultStep,ResultStep,ResultStepID,bigint,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ResultStepIndex,ResultStepIndex,ResultID,bigint,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ResultStepIndex,ResultStepIndex,StepIndex,int,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ResultStepValueFloat,ResultStepValueFloat,ID,bigint,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ResultStepValueFloat,ResultStepValueFloat,ResultStepID,bigint,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ResultStepValueFloat,ResultStepValueFloat,ResultStepValueTypeID,bigint,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ResultStepValueFloat,ResultStepValueFloat,StepItemValue,float,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ResultTightening,ResultTightening,ResultID,bigint,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ResultTightening,ResultTightening,FinalAngle,float,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ResultTightening,ResultTightening,FinalTorque,float,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ResultTightening,ResultTightening,FinalAngleStatusID,bigint,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ResultTightening,ResultTightening,FinalTorqueStatusID,bigint,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ResultTightening,ResultTightening,RundownAngle,float,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ResultTightening,ResultTightening,RundownAngleStatusID,bigint,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ResultTightening,ResultTightening,NumberOfPulses,int,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ResultToErrorInformation,ResultToErrorInformation,ResultID,bigint,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ResultToErrorInformation,ResultToErrorInformation,ErrorInformationID,bigint,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ResultToErrorInformation,ResultToErrorInformation,SortOrder,int,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ResultToJobResult,ResultToJobResult,ResultID,bigint,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ResultToJobResult,ResultToJobResult,JobResultID,bigint,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ResultToResultExtraInformation,ResultToResultExtraInformation,ResultID,bigint,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ResultToResultExtraInformation,ResultToResultExtraInformation,ExtraInformationTypeID,bigint,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ResultToResultExtraInformation,ResultToResultExtraInformation,ResultExtraInformationID,bigint,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ResultToResultIdentifier,ResultToResultIdentifier,ResultID,bigint,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ResultToResultIdentifier,ResultToResultIdentifier,ResultIdentifierID,bigint,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ResultToResultIdentifier,ResultToResultIdentifier,SortOrder,int,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ResultToShift,ResultToShift,ResultID,bigint,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ResultToShift,ResultToShift,ShiftID,bigint,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ResultToTool,ResultToTool,ResultID,bigint,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ResultToTool,ResultToTool,ToolID,bigint,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.Shift,Shift,ID,bigint,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.Shift,Shift,ShiftStartTime,datetime,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.Shift,Shift,ShiftEndTime,datetime,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.Shift,Shift,Name,nvarchar,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.Shift,Shift,Description,nvarchar,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ShiftGroup,ShiftGroup,ID,bigint,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ShiftGroup,ShiftGroup,Name,nvarchar,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ShiftGroup,ShiftGroup,Description,nvarchar,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ShiftGroup,ShiftGroup,IsHidden,bit,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ShiftGroupStructure,ShiftGroupStructure,ParentShiftGroupID,bigint,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ShiftGroupStructure,ShiftGroupStructure,ChildShiftGroupID,bigint,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ShiftToShiftGroup,ShiftToShiftGroup,ShiftID,bigint,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ShiftToShiftGroup,ShiftToShiftGroup,ShiftGroupID,bigint,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.Tool,Tool,ID,bigint,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.Tool,Tool,Identifier,nvarchar,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.Tool,Tool,CustomField,nvarchar,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.Tool,Tool,ModelType,nvarchar,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.Tool,Tool,SerialNumber,nvarchar,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.Tool,Tool,TighteningCount,int,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.Tool,Tool,ServiceDate,datetime,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.Tool,Tool,CalibrationDate,datetime,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.Tool,Tool,LatestUpdatedDate,datetime,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.Tool,Tool,ToolTypeID,smallint,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.Tool,Tool,IsManual,bit,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.Tool,Tool,ApplicationSWVersion,nvarchar,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.Tool,Tool,BootSWVersion,nvarchar,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.Tool,Tool,TighteningCountSinceService,int,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.Tool,Tool,PreviousIdentifier,nvarchar,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.Tool,Tool,NormalisationValue,float,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.Tool,Tool,CalibrationValue,float,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.Tool,Tool,GearRatio,float,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.Tool,Tool,MaxTorque,float,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.Tool,Tool,FullSpeed,float,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.Tool,Tool,ServiceInterval,int,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.Tool,Tool,MotorSize,int,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.Tool,Tool,ProductionDate,datetime,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.Tool,Tool,OrderingNumber,nvarchar,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.Tool,Tool,TighteningCountEst,int,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.Tool,Tool,TighteningCountSinceServiceEst,int,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.Tool,Tool,Sealing,nvarchar,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.Tool,Tool,Temperature,nvarchar,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.Tool,Tool,ToolGUID,nvarchar,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ToolToUnit,ToolToUnit,ID,bigint,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ToolToUnit,ToolToUnit,ToolID,bigint,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ToolToUnit,ToolToUnit,UnitID,bigint,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ToolToUnit,ToolToUnit,ValidFromDateTime,datetime,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ToolToUnit,ToolToUnit,ResultID,bigint,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ToolToUnit,ToolToUnit,ResultDateTime,datetime,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ToolToUnit,ToolToUnit,PositionID,bigint,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ToolToUnit,ToolToUnit,ValidTillDateTime,datetime,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ToolType,ToolType,ID,smallint,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ToolType,ToolType,ShortDescription,nvarchar,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ToolType,ToolType,LanguageConstant,nvarchar,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ToolType,ToolType,ManufacturerUri,nvarchar,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ToolType,ToolType,Manufacturer,nvarchar,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ToolType,ToolType,DesignType,int,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ToolType,ToolType,DriveMethod,int,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ToolType,ToolType,DriveType,int,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.ToolType,ToolType,Type,int,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.Unit,Unit,ID,bigint,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.Unit,Unit,SystemTypeID,bigint,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.Unit,Unit,Name,nvarchar,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.Unit,Unit,Identifier,nvarchar,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.Unit,Unit,OriginalUnitVersionID,bigint,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.Unit,Unit,Created,datetime,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.Unit,Unit,MasterUnitID,bigint,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.Unit,Unit,IsMaster,bit,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.Unit,Unit,Comment,nvarchar,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.Unit,Unit,UnitIdentifier,nvarchar,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.Unit,Unit,IPAddress,nvarchar,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.Unit,Unit,UnitSWVersion,nvarchar,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.Unit,Unit,Active,bit,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.Unit,Unit,PlacementOrder,int,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.Unit,Unit,UnitGUID,uniqueidentifier,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.Unit,Unit,ControllerType,nvarchar,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.UnitToProgram,UnitToProgram,ID,bigint,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.UnitToProgram,UnitToProgram,UnitID,bigint,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.UnitToProgram,UnitToProgram,ProgramID,bigint,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.UnitToProgram,UnitToProgram,UploadDateTime,datetime,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.UnitToProgram,UnitToProgram,Approved,smallint,否,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.UnitToProgram,UnitToProgram,Comment,nvarchar,是,,,拧紧质量数据,2,否
+ToolsNet列,ACDC.UnitToProgram,UnitToProgram,SafetyCritical,smallint,否,,,拧紧质量数据,2,否

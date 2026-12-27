@@ -1,0 +1,68 @@
+{
+  "_meta": {
+    "kind": "nonprod_mask_rules",
+    "version": "nonprod-mask-v1",
+    "description": "涂装设备非生产时段识别规则：规则层兜底 + 生产日历粗判 + 工艺缓冲降置信（不硬排除）",
+    "reviewed": false,
+    "nature": "建议"
+  },
+  "enabled": true,
+  "mode": "enforce",
+  "scope": {
+    "devices": [],
+    "areas": [],
+    "classes": []
+  },
+  "dwell_minutes": 5,
+  "exceeded_dwell_minutes": 10,
+  "exceedance_gap_minutes": 3,
+  "transition_confidence_cap": 0.75,
+  "stop_like": {
+    "dwell_minutes": 5,
+    "min_signals": 2,
+    "max_gap_minutes": 3,
+    "speed_rpm_max": 1.0,
+    "current_a_max": 1.5,
+    "vib_mm_s_max": 0.5,
+    "temp_ambient_c": 40.0,
+    "temp_ambient_margin_c": 1.5
+  },
+  "learning": {
+    "enabled": true,
+    "lookback_days": 30,
+    "min_confidence": 0.3,
+    "model_version": "nonprod-shadow-v1",
+    "weights": {
+      "reason_non_production": 0.35,
+      "repeat_false_positive": 0.25,
+      "manual_silence_overlap": 0.25,
+      "out_of_shift_pattern": 0.15
+    }
+  },
+  "calendar": {
+    "enabled": true,
+    "fail_open": true,
+    "cache_seconds": 300,
+    "valid_work_order_statuses": [
+      "已完成",
+      "进行中",
+      "已排产",
+      "生产中",
+      "执行中"
+    ],
+    "use_shift_windows": true,
+    "shift_windows": {
+      "A": { "start": "06:00", "end": "14:00" },
+      "B": { "start": "14:00", "end": "22:30" }
+    }
+  },
+  "transition_buffer_minutes": {
+    "default": { "pre": 0, "post": 0 },
+    "OVEN": { "pre": 30, "post": 30 },
+    "EXHAUST": { "pre": 15, "post": 15 },
+    "SUPPLY": { "pre": 15, "post": 15 },
+    "PRETREAT": { "pre": 20, "post": 20 },
+    "TREAT": { "pre": 20, "post": 20 },
+    "PAINT": { "pre": 15, "post": 15 }
+  }
+}

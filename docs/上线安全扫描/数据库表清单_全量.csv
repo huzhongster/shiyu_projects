@@ -1,0 +1,84 @@
+﻿数据库名,Schema名,表名,表注释,预估行数
+jac_paint_agent,jac_paint_mes,mes_defect_event,涂装缺陷事件（模拟）,190
+jac_paint_agent,jac_paint_mes,mes_equipment,涂装设备台账（模拟）,113
+jac_paint_agent,jac_paint_mes,mes_equipment_health,涂装设备健康度每日快照（模拟）,7942
+jac_paint_agent,jac_paint_mes,mes_fmea_failure_mode,涂装 FMEA 失效模式（模拟）,12
+jac_paint_agent,jac_paint_mes,mes_iqc_inspection,涂装物料来料检验（模拟）,2833
+jac_paint_agent,jac_paint_mes,mes_material_bom,涂装物料BOM与多级供货关系（模拟）,56
+jac_paint_agent,jac_paint_mes,mes_paint_curve_feature,涂装曲线特征（炉温/膜厚/黏度，模拟）,44450
+jac_paint_agent,jac_paint_mes,mes_paint_param_result,涂装工艺参数测量结果（模拟，230048 行）,226525
+jac_paint_agent,jac_paint_mes,mes_paint_process_spec,涂装工艺参数规格（模拟，阈值取自手册JH-PNT-STD-002）,56
+jac_paint_agent,jac_paint_mes,mes_rectify_order,涂装整改工单（模拟）,17
+jac_paint_agent,jac_paint_mes,mes_spc_event,涂装 SPC 判异事件（模拟）,30
+jac_paint_agent,jac_paint_mes,mes_supplier,涂装物料供应商主数据（模拟）,14
+jac_paint_agent,jac_paint_mes,mes_supplier_audit,供应商审核记录（模拟）,24
+jac_paint_agent,jac_paint_mes,mes_supplier_delivery,供应商交付记录（模拟）,182
+jac_paint_agent,jac_paint_mes,mes_supplier_material,供货物料关系（模拟）,56
+jac_paint_agent,jac_paint_mes,mes_supplier_metric_spec,供应商过程特性规格（模拟）,12
+jac_paint_agent,jac_paint_mes,mes_supplier_process_sample,供应商过程实测值（模拟）,2745
+jac_paint_agent,jac_paint_mes,mes_supplier_profile,涂装供应商质量画像周快照（模拟）,42
+jac_paint_agent,jac_paint_mes,mes_trace_link,涂装质量追溯链路（模拟）,5
+jac_paint_agent,jac_paint_mes,mes_vehicle,车身主数据（模拟）,3983
+jac_paint_agent,jac_paint_mes,mes_work_order,涂装工单（模拟）,158
+jac_paint_agent,jac_paint_mes,poc_acceptance_metric,POC 验收指标（模拟）,12
+jac_paint_agent,jac_paint_mes,poc_ground_truth,POC 真值标注（模拟，接口需脱敏）,5
+jac_paint_agent,jac_paint_mes,poc_test_case,POC 测试用例（模拟）,15
+jac_paint_agent,jac_paint_agent,jac_alarm_ack,报警确认/静默,0
+jac_paint_agent,jac_paint_agent,jac_alarm_event,告警/判异实例（巡检产出，可确认静默派单关闭）,48
+jac_paint_agent,jac_paint_agent,jac_attachment,问答附件（上传后解析，随会话分轮内联）,0
+jac_paint_agent,jac_paint_agent,jac_audit_anchor,审计日志哈希链锚点,6095
+jac_paint_agent,jac_paint_agent,jac_auth_action_token,短时一次性动作令牌,17
+jac_paint_agent,jac_paint_agent,jac_auth_audit,认证安全审计,0
+jac_paint_agent,jac_paint_agent,jac_auth_captcha,一次性图形验证码（摘要存储）,2
+jac_paint_agent,jac_paint_agent,jac_auth_config_state,认证安全配置基线（变更审计）,1
+jac_paint_agent,jac_paint_agent,jac_auth_device,用户设备公钥,7
+jac_paint_agent,jac_paint_agent,jac_auth_global_lock,会话全局并发容量锁,1
+jac_paint_agent,jac_paint_agent,jac_auth_nonce,请求防重放序号,0
+jac_paint_agent,jac_paint_agent,jac_auth_otp,一次性邮箱/短信验证码,34
+jac_paint_agent,jac_paint_agent,jac_auth_remember,自动登录轮换令牌,0
+jac_paint_agent,jac_paint_agent,jac_auth_session,服务端认证会话,0
+jac_paint_agent,jac_paint_agent,jac_auth_throttle,登录与签名失败限流,4
+jac_paint_agent,jac_paint_agent,jac_capability_index,过程能力指数（Cpk/Ppk）计算结果,0
+jac_paint_agent,jac_paint_agent,jac_captcha,一次性图形验证码,28
+jac_paint_agent,jac_paint_agent,jac_conversation,会话索引（一个 thread 一行）,308
+jac_paint_agent,jac_paint_agent,jac_evidence,存证哈希占位（docx 1.4.3.2）,134
+jac_paint_agent,jac_paint_agent,jac_file,服务端文件登记与白名单,1
+jac_paint_agent,jac_paint_agent,jac_file_chunk,数据库文件内容分块,1
+jac_paint_agent,jac_paint_agent,jac_fmea_audit,PFMEA 增删改与审核审计台账,97
+jac_paint_agent,jac_paint_agent,jac_fmea_extract_candidate,PFMEA 抽取候选草稿（待人工审核）,0
+jac_paint_agent,jac_paint_agent,jac_fmea_extract_job,PFMEA 文档抽取任务,0
+jac_paint_agent,jac_paint_agent,jac_fmea_graph_sync,PFMEA 到 Neo4j 的同步 outbox,2
+jac_paint_agent,jac_paint_agent,jac_health_score_snapshot,设备健康度 health-v1 日快照归档,7568
+jac_paint_agent,jac_paint_agent,jac_inspect_run,巡检批次（幂等键 task_id + scheduled_at，多 worker 不重复执行）,526
+jac_paint_agent,jac_paint_agent,jac_inspect_task,巡检计划（调度真源，前端可改 cron/enabled/params）,11
+jac_paint_agent,jac_paint_agent,jac_kb_chunk,知识库分片（docx 1.5.2.3）,0
+jac_paint_agent,jac_paint_agent,jac_kb_document,知识库文档元数据（docx 1.5.2.1）,0
+jac_paint_agent,jac_paint_agent,jac_llm_usage,LLM 单次调用用量,0
+jac_paint_agent,jac_paint_agent,jac_message,会话消息流水,527
+jac_paint_agent,jac_paint_agent,jac_pfmea_record,PFMEA 本体事实表（覆盖 MES 基线）,2
+jac_paint_agent,jac_paint_agent,jac_rectify_event,整改工单时间线,36
+jac_paint_agent,jac_paint_agent,jac_rectify_ticket,运行期整改工单（可写）,3
+jac_paint_agent,jac_paint_agent,jac_report,finalize_report 落盘登记,1
+jac_paint_agent,jac_paint_agent,jac_request_log,一次 /chat 请求的审计行,0
+jac_paint_agent,jac_paint_agent,jac_resource_quota,账号资源配额,0
+jac_paint_agent,jac_paint_agent,jac_resource_usage,账号每日资源用量,62
+jac_paint_agent,jac_paint_agent,jac_spc_limits,SPC 控制限（可锁定为固定控制限）,0
+jac_paint_agent,jac_paint_agent,jac_spc_violation,SPC 判异命中明细（可重复扫描，按 point+time+rule 幂等）,96
+jac_paint_agent,jac_paint_agent,jac_supplier_alert,供应商风险预警推送（docx 1.4.5.1）,3
+jac_paint_agent,jac_paint_agent,jac_supplier_dim_score,供应商画像六维明细（删卡同时删维，见 services/supplier_score.py）,84
+jac_paint_agent,jac_paint_agent,jac_supplier_scorecard,供应商质量画像算分结果（每快照每供应商一行，可重复复算覆盖）,14
+jac_paint_agent,jac_paint_agent,jac_supplier_spc_limit,供应商过程特性控制限（基线冻结，避免限界跟着异常点一起漂）,27
+jac_paint_agent,jac_paint_agent,jac_supplier_spc_violation,供应商过程特性判异明细（R1..R8，指纹幂等，可确认/派单/关闭）,13
+jac_paint_agent,jac_paint_agent,jac_supplier_t1_change_event,T1 画像变更事件明细（复算覆盖，同一指纹只留一行）,5
+jac_paint_agent,jac_paint_agent,jac_supplier_t1_claim_event,T1 画像索赔事件明细（退货批次 x 缺陷等级单价）,1
+jac_paint_agent,jac_paint_agent,jac_supplier_t1_profile,T1 供应商质量画像（六维含变更频次与索赔，红黄绿分级）,6
+jac_paint_agent,jac_paint_agent,jac_ts_anomaly_segment,设备时序异常段/野值点明细,3255
+jac_paint_agent,jac_paint_agent,jac_ts_anomaly_snapshot,设备时序检测系列快照（正常系列也落行）,247565
+jac_paint_agent,jac_paint_agent,jac_ts_summary_snapshot,PdM 24h 测点异常密度快照,1
+jac_paint_agent,jac_paint_agent,jac_user,用户账号,25
+jac_paint_agent,jac_paint_agent,jac_user_password_history,密码历史（禁止复用）,74
+jac_paint_agent,jac_paint_agent,jac_user_session,用户登录会话,34
+jac_paint_agent,jac_paint_agent,jac_vision_blob,视觉检测图片/附件二进制存储,10
+jac_paint_agent,jac_paint_agent,jac_vision_image,视觉检测单图结果,4
+jac_paint_agent,jac_paint_agent,jac_vision_sample,视觉异常检测训练样本,5
+jac_paint_agent,jac_paint_agent,jac_vision_task,视觉检测批量任务,4

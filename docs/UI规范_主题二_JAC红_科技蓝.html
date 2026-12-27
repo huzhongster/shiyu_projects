@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<title>江淮集团 应用系统 UI 设计规范 · 主题二 JAC红 + 科技蓝</title>
+<style>
+:root{
+  --color-text:#111111;
+  --fs-body:14px;
+  --ff-body:"阿里巴巴普惠体 3.0","Alibaba PuHuiTi 3.0","PingFang SC","Microsoft YaHei",sans-serif;
+  --ff-mono:"JetBrains Mono","Consolas","Courier New",monospace;
+  --fs-xs:10px;
+  --fs-sm:12px;
+  --fs-md:16px;
+  --fs-lg:20px;
+  --fs-xl:24px;
+  --fs-2xl:40px;
+  --lh-tight:1.35;
+  --lh-body:1.75;
+  --c-bg:#FFFFFF;
+  --c-canvas:#F7F5F5;
+  --c-bg-fill:#F3F3F3;
+  --c-line:#F2F2F2;
+  --c-line-strong:#E6E6E6;
+  --c-text-1:#111111;
+  --c-text-2:#666666;
+  --c-text-3:#999999;
+  --c-brand:#CC000C;
+  --c-success:#1BA86E;
+  --c-warning:#EB6100;
+  --r-sm:4px;
+  --r-md:8px;
+  --r-lg:12px;
+}
+body{margin:0;background:var(--c-canvas);font-family:var(--ff-body);color:var(--color-text);}
+.page{max-width:920px;margin:0 auto;background:var(--c-bg);}
+.brandbar{height:6px;background:var(--c-brand);}
+.cover{padding:56px 56px 28px;}
+.kicker{font-size:var(--fs-sm);letter-spacing:2px;color:var(--c-text-3);margin:0 0 18px;}
+.doctitle{font-size:var(--fs-2xl);line-height:var(--lh-tight);font-weight:700;color:var(--c-text-1);margin:0 0 10px;}
+.lead{font-size:var(--fs-lg);line-height:1.6;color:var(--c-text-2);margin:0 0 26px;}
+.body{padding:0 56px;}
+h2{font-size:var(--fs-xl);line-height:var(--lh-tight);font-weight:700;color:var(--c-text-1);
+   border-bottom:2px solid var(--c-primary);padding-bottom:10px;margin:52px 0 14px;}
+h3{font-size:var(--fs-md);line-height:var(--lh-tight);font-weight:700;color:var(--c-text-1);margin:30px 0 8px;}
+p{font-size:var(--fs-body);line-height:var(--lh-body);color:var(--c-text-2);margin:0 0 12px;text-align:justify;}
+strong{color:var(--c-text-1);font-weight:700;}
+table{width:100%;border-collapse:collapse;margin:10px 0 18px;}
+th{background:var(--c-bg-fill);color:var(--c-text-1);font-size:var(--fs-sm);font-weight:700;
+   text-align:left;padding:10px 12px;border-bottom:1px solid var(--c-line-strong);}
+td{padding:10px 12px;border-bottom:1px solid var(--c-line);color:var(--c-text-2);
+   font-size:var(--fs-sm);line-height:1.7;vertical-align:top;}
+td.k{color:var(--c-text-1);font-weight:700;}
+td.hex{font-family:var(--ff-mono);color:var(--c-text-1);font-size:var(--fs-sm);}
+td.sw{padding:0;height:40px;}
+td.band{padding:0;height:56px;}
+.note{width:100%;border-collapse:collapse;margin:14px 0 20px;}
+.note td{background:var(--c-primary-050);border-bottom:0;border-left:3px solid var(--c-primary);
+         padding:14px 16px;color:var(--c-text-1);font-size:var(--fs-sm);line-height:1.8;}
+.tagline{font-size:var(--fs-sm);color:var(--c-text-3);margin:0 0 6px;}
+.foot{margin-top:44px;padding-top:14px;border-top:1px solid var(--c-line);
+      font-size:var(--fs-xs);color:var(--c-text-3);line-height:1.8;}
+:root{--c-primary:#478FDC;--c-primary-dark:#4386CD;--c-primary-light:#DDEAF9;--c-primary-100:#EDF4FC;--c-primary-050:#F5F9FE;--c-accent:#2380FC;--c-accent-soft:#35A2FC;--c-on-primary:#FFFFFF;--sw-1:#478FDC;--sw-2:#4386CD;--sw-3:#DDEAF9;--sw-4:#EDF4FC;--sw-5:#F5F9FE;--sw-6:#2380FC;--sw-7:#35A2FC;--sw-8:#CC000C;--n-1:#111111;--n-2:#333333;--n-3:#666666;--n-4:#999999;--n-5:#F7F5F5;--n-6:#F2F2F2;--n-7:#F3F3F3;--s-1:#CC000C;--s-2:#1BA86E;--s-3:#EB6100;}</style></head>
+<body><div class="page">
+<div class="brandbar"></div>
+<div class="cover">
+<p class="kicker">江淮集团 · 数字化管理中心 · 应用系统部</p>
+<h1 class="doctitle" style="text-align:left">应用系统 UI 设计规范</h1>
+<p class="lead">主题二　JAC红 + 科技蓝　—　业务作战主题</p>
+<table><thead><tr><th style="width:30%">项目</th><th style="width:70%">内容</th></tr></thead><tbody><tr><td class="k">方案编号</td><td>主题二（共五套）</td></tr><tr><td class="k">配色构成</td><td>JAC红 #CC000C ＋ 科技蓝</td></tr><tr><td class="k">核心关键词</td><td>通透 / 未来 / 敏捷 / 数字化</td></tr><tr><td class="k">规范基线</td><td>组件类型与尺寸五套主题共用，仅色彩与气质不同</td></tr><tr><td class="k">字体</td><td>阿里巴巴普惠体 3.0</td></tr><tr><td class="k">版本</td><td>V1.0　｜　2026-11</td></tr></tbody></table>
+<table><tbody><tr>
+<td class="band" style="background:var(--sw-1);width:12.5%"></td>
+<td class="band" style="background:var(--sw-2);width:12.5%"></td>
+<td class="band" style="background:var(--sw-3);width:12.5%"></td>
+<td class="band" style="background:var(--sw-4);width:12.5%"></td>
+<td class="band" style="background:var(--sw-5);width:12.5%"></td>
+<td class="band" style="background:var(--sw-6);width:12.5%"></td>
+<td class="band" style="background:var(--sw-7);width:12.5%"></td>
+<td class="band" style="background:var(--sw-8);width:12.5%"></td>
+</tr></tbody></table>
+</div>
+<div class="body">
+<h2>01　方案定位</h2>
+<p>面向供应链、研发与制造执行等业务线的高频作战系统。主色比默认主题更亮、饱和度更高，目的是让看板里的数字与状态在长时间盯屏时依然「跳得出来」，代价是页面更耗注意力，因此只适合短周期、强目标的场景。</p>
+<table><thead><tr><th style="width:22%">关键词</th><th style="width:78%">设计含义</th></tr></thead><tbody><tr><td class="k">通透</td><td>整体感受的第一层，决定系统给人的第一印象</td></tr><tr><td class="k">未来</td><td>信息组织的秩序感，决定页面是否「读得下去」</td></tr><tr><td class="k">敏捷</td><td>交互密度的控制，决定操作是否「用得顺手」</td></tr><tr><td class="k">数字化</td><td>跨系统的一致性，决定它能不能当基线推广</td></tr></tbody></table>
+<h3>适用系统</h3>
+<p>下列四类系统可以直接采用本主题，不需要再做配色论证。</p>
+<table><thead><tr><th style="width:32%">系统类型</th><th style="width:68%">典型模块</th></tr></thead><tbody><tr><td class="k">供应链协同</td><td>寻源比价、定点申请、订单协同、交付跟踪</td></tr><tr><td class="k">研发与项目</td><td>研发项目管理、BOM 变更、样件跟踪</td></tr><tr><td class="k">制造执行与物联</td><td>MES 看板、设备状态、IoT 实时监控</td></tr><tr><td class="k">数据密集型看板</td><td>多指标并列的业务驾驶舱</td></tr></tbody></table>
+<h3>不建议使用的场景</h3>
+<table><thead><tr><th style="width:32%">场景</th><th style="width:68%">原因</th></tr></thead><tbody><tr><td class="k">长时间表单录入</td><td>亮蓝在 2 小时以上的录入场景会造成视觉疲劳</td></tr><tr><td class="k">财务合规与审计</td><td>需要沉稳克制的语气，亮蓝显得轻</td></tr></tbody></table>
+<h3>与其它四套方案的关系</h3>
+<p>五套主题共用同一套组件规范与栅格，切换主题相当于换一层皮。选型时按「系统性格」对号入座，不要按个人偏好。</p>
+<table><thead><tr><th style="width:22%">对比</th><th style="width:78%">差异与取舍</th></tr></thead><tbody><tr><td class="k">vs 主题一</td><td>同色相不同性格：主题一是「稳」，主题二是「快」，按系统节奏选</td></tr><tr><td class="k">vs 主题三</td><td>主题二偏冷、主题三偏暖；对外演示选三，内部作战选二</td></tr><tr><td class="k">vs 主题四</td><td>主题四的绿带达标语义，主题二的蓝中性，业务过程数据优先用主题二</td></tr><tr><td class="k">vs 主题五</td><td>主题五强调探索与可能，主题二强调执行与结果</td></tr></tbody></table>
+<h2>02　色彩系统</h2>
+<p>本主题色彩分三层：<strong>主色阶</strong>承担结构与操作，<strong>中性灰阶</strong>承担文字与分区，<strong>语义色</strong>承担状态。三层职责不交叉，任何颜色越界使用都会让页面的意思变模糊。</p>
+<h3>2.1　主色阶</h3>
+<p>主色阶共 7 级，加上品牌红构成完整色板。深色写信息、浅色划区域，中间两级只做过渡，不要拿来写字。</p>
+<table><thead><tr><th style="width:16%">色块</th><th style="width:20%">名称</th><th style="width:15%">色值</th><th style="width:21%">Token</th><th style="width:28%">用途</th></tr></thead><tbody><tr><td class="sw" style="background:var(--sw-1)"></td><td class="k">主色 Primary</td><td class="hex">#478FDC</td><td class="hex">--c-primary</td><td>主按钮、选中态、进度、链接</td></tr><tr><td class="sw" style="background:var(--sw-2)"></td><td class="k">主色深 Primary Dark</td><td class="hex">#4386CD</td><td class="hex">--c-primary-dark</td><td>标题图标、hover、图表主序列</td></tr><tr><td class="sw" style="background:var(--sw-3)"></td><td class="k">主色浅 Primary Light</td><td class="hex">#DDEAF9</td><td class="hex">--c-primary-light</td><td>选中标签底、禁用描边</td></tr><tr><td class="sw" style="background:var(--sw-4)"></td><td class="k">主色 100</td><td class="hex">#EDF4FC</td><td class="hex">--c-primary-100</td><td>卡片分区底、表头淡染</td></tr><tr><td class="sw" style="background:var(--sw-5)"></td><td class="k">主色 050</td><td class="hex">#F5F9FE</td><td class="hex">--c-primary-050</td><td>提示条底、极浅分区</td></tr><tr><td class="sw" style="background:var(--sw-6)"></td><td class="k">强调辅色 Accent</td><td class="hex">#2380FC</td><td class="hex">--c-accent</td><td>Banner 渐变高光、图表第二色</td></tr><tr><td class="sw" style="background:var(--sw-7)"></td><td class="k">辅色浅 Accent Soft</td><td class="hex">#35A2FC</td><td class="hex">--c-accent-soft</td><td>Banner 过渡、装饰线</td></tr><tr><td class="sw" style="background:var(--sw-8)"></td><td class="k">品牌红 Brand Red</td><td class="hex">#CC000C</td><td class="hex">--c-brand</td><td>品牌标识、主行动按钮、紧急标记</td></tr></tbody></table>
+<h3>2.2　中性灰阶与背景</h3>
+<p>中性灰是页面的地基。文字只用前三档，背景只用后三档，中间不设模棱两可的灰。</p>
+<table><thead><tr><th style="width:18%">色块</th><th style="width:22%">名称</th><th style="width:16%">色值</th><th style="width:44%">用途</th></tr></thead><tbody><tr><td class="sw" style="background:var(--n-1)"></td><td class="k">Text 1</td><td class="hex">#111111</td><td>主文字、标题、图标</td></tr><tr><td class="sw" style="background:var(--n-2)"></td><td class="k">Text 1 Hover</td><td class="hex">#333333</td><td>悬停态文字、强调正文</td></tr><tr><td class="sw" style="background:var(--n-3)"></td><td class="k">Text 2</td><td class="hex">#666666</td><td>二级文字、说明、表头</td></tr><tr><td class="sw" style="background:var(--n-4)"></td><td class="k">Text 3</td><td class="hex">#999999</td><td>辅助文字、占位、禁用</td></tr><tr><td class="sw" style="background:var(--n-5)"></td><td class="k">Background</td><td class="hex">#F7F5F5</td><td>页面画布底色</td></tr><tr><td class="sw" style="background:var(--n-6)"></td><td class="k">Divider</td><td class="hex">#F2F2F2</td><td>分割线、描边</td></tr><tr><td class="sw" style="background:var(--n-7)"></td><td class="k">Background Light</td><td class="hex">#F3F3F3</td><td>表头、卡片内分区</td></tr></tbody></table>
+<h3>2.3　语义色</h3>
+<p>语义色只表达状态，不表达品牌。三个值全集团统一，不随主题变化——这是五套主题能被同时维护的前提。</p>
+<table><thead><tr><th style="width:18%">色块</th><th style="width:24%">语义</th><th style="width:16%">色值</th><th style="width:42%">使用场景</th></tr></thead><tbody><tr><td class="sw" style="background:var(--s-1)"></td><td class="k">失败 / 删除</td><td class="hex">#CC000C</td><td>校验错误、删除、终止</td></tr><tr><td class="sw" style="background:var(--s-2)"></td><td class="k">成功 / 通过</td><td class="hex">#1BA86E</td><td>审批通过、校验成功、已达标</td></tr><tr><td class="sw" style="background:var(--s-3)"></td><td class="k">警示</td><td class="hex">#EB6100</td><td>风险提醒、待处理超期、二次确认</td></tr></tbody></table>
+<h3>2.4　用色比例</h3>
+<p>配色失控通常不是颜色选错，而是面积失控。本主题按 65 / 30 / 5 控制：</p>
+<table><thead><tr><th style="width:40%">层级</th><th style="width:20%">建议占比</th><th style="width:40%">承载内容</th></tr></thead><tbody><tr><td class="k">中性（白 / 浅灰 / 深灰文字）</td><td>约 65%</td><td>画布、卡片、表格、全部正文</td></tr><tr><td class="k">主色系</td><td>约 30%</td><td>导航、表头、按钮、选中态、图表</td></tr><tr><td class="k">品牌红与强调色</td><td>不超过 5%</td><td>品牌标识、主行动、紧急与异常</td></tr></tbody></table>
+<table class="note"><tbody><tr><td>面积红线：品牌红在单屏内的可见面积不超过 5%。超过这个比例，红色从「强调」变成「底色」，页面的专业感会立刻塌掉。</td></tr></tbody></table>
+<h3>2.5　对比度校验</h3>
+<p>下列比值为实测值（WCAG 2.1 相对亮度算法），落地时不得低于标注结论。</p>
+<table><thead><tr><th style="width:52%">前景 / 背景</th><th style="width:18%">对比度</th><th style="width:30%">结论</th></tr></thead><tbody><tr><td class="k">白色文字 / 主色 #478FDC</td><td>3.37 : 1</td><td>AA · 仅限 18px 以上大字</td></tr><tr><td class="k">主色文字 / 白色底</td><td>3.37 : 1</td><td>AA · 仅限 18px 以上大字</td></tr><tr><td class="k">主色深文字 / 白色底</td><td>3.80 : 1</td><td>AA · 仅限 18px 以上大字</td></tr><tr><td class="k">白色文字 / 品牌红 #CC000C</td><td>5.88 : 1</td><td>AA · 可作正文</td></tr><tr><td class="k">主文字 #111111 / 白色底</td><td>18.88 : 1</td><td>AAA · 可作正文</td></tr><tr><td class="k">二级文字 #666666 / 白色底</td><td>5.74 : 1</td><td>AA · 可作正文</td></tr><tr><td class="k">辅助文字 #999999 / 白色底</td><td>2.85 : 1</td><td>不达标 · 仅限装饰元素</td></tr></tbody></table>
+<h2>03　字体系统</h2>
+<p>全集团统一使用阿里巴巴普惠体 3.0。字阶基于「动态秩序」原则设计：字号与行高成对定义，不再单独调行高，避免同一个字号在不同页面出现两种行距。</p>
+<table><thead><tr><th style="width:16%">层级</th><th style="width:16%">英文名</th><th style="width:16%">字号 / 行高</th><th style="width:12%">字重</th><th style="width:40%">使用位置</th></tr></thead><tbody><tr><td class="k">大标题</td><td>Display</td><td>40 / 48</td><td>Regular</td><td>封面与章节扉页主标题</td></tr><tr><td class="k">页面大标题</td><td>Page Title</td><td>24 / 28</td><td>Regular</td><td>页面顶部唯一主标题</td></tr><tr><td class="k">一级标题</td><td>Title 1</td><td>20 / 28</td><td>Bold</td><td>卡片标题、弹窗标题</td></tr><tr><td class="k">二级标题</td><td>Title 2</td><td>16 / 24</td><td>Bold</td><td>模块标题、表单分组</td></tr><tr><td class="k">三级标题</td><td>Title 3</td><td>14 / 22</td><td>Medium</td><td>按钮文字、表头、字段标签</td></tr><tr><td class="k">四级标题</td><td>Title 4</td><td>12 / 20</td><td>Medium</td><td>标签、徽章、次级说明</td></tr><tr><td class="k">一级正文</td><td>Text 1</td><td>14 / 22</td><td>Regular</td><td>正文、表格单元格、输入内容</td></tr><tr><td class="k">二级正文</td><td>Text 2</td><td>12 / 20</td><td>Regular</td><td>辅助说明、时间戳</td></tr><tr><td class="k">注释</td><td>Annotation</td><td>10 / 14</td><td>Regular</td><td>版权、水印、极次要信息</td></tr></tbody></table>
+<p>三条落地规则：</p>
+<ul>
+<li>一个页面只有一个「页面大标题」（24 / 28），出现在内容区左上角，不重复。</li>
+<li>表格单元格一律用「一级正文」（14 / 22），不使用 12px 正文，避免长时间阅读吃力。</li>
+<li>数字单独使用 Number 字重（Bold），单位与数字之间留 2px 空隙，单位降为「二级正文」。</li>
+</ul>
+<h2>04　布局与栅格</h2>
+<p>页面骨架固定为三段式：顶部标签栏 + 左侧边栏 + 内容区。这个结构不随主题变化，也是所有系统能共享组件库的基础。</p>
+<table><thead><tr><th style="width:20%">区域</th><th style="width:42%">尺寸与规则</th><th style="width:38%">说明</th></tr></thead><tbody><tr><td class="k">顶部标签栏</td><td>高 48px，白底，底部 1px 分割线</td><td>多页签、右侧全局操作与用户区</td></tr><tr><td class="k">左侧边栏</td><td>宽 200px，白底，一级菜单 44px 行高</td><td>支持二级展开，选中项用浅主色底</td></tr><tr><td class="k">内容区留白</td><td>左右各 24px，模块之间 12px</td><td>内容不再嵌套第二层留白</td></tr><tr><td class="k">模块卡片</td><td>白底 + 1px 描边 + 8px 圆角</td><td>不使用投影，靠描边分层</td></tr><tr><td class="k">筛选区高度</td><td>固定两行，每行 32px 控件 + 12px 间距</td><td>超过两行收进「更多筛选」</td></tr><tr><td class="k">栅格基准</td><td>4px 的倍数</td><td>所有间距取 4 的倍数，保证响应式对齐</td></tr></tbody></table>
+<h3>4.1　间距标尺</h3>
+<p>间距只从下面九档里取值，不出现 6px、10px、14px 这类中间值。</p>
+<table><thead><tr><th style="width:18%">档位</th><th style="width:82%">用途</th></tr></thead><tbody><tr><td class="k">4px</td><td>图标与文字的最小间隙</td></tr><tr><td class="k">8px</td><td>同级元素内部间距</td></tr><tr><td class="k">12px</td><td>内容模块之间的间距</td></tr><tr><td class="k">16px</td><td>卡片内边距（紧凑型）</td></tr><tr><td class="k">20px</td><td>模块标题左间距 / 上下间距</td></tr><tr><td class="k">24px</td><td>卡片内边距（标准型）</td></tr><tr><td class="k">32px</td><td>页面内容区左右留白</td></tr><tr><td class="k">44px</td><td>页面级按钮高度 / 区块间距</td></tr><tr><td class="k">60px</td><td>章节之间的间距</td></tr></tbody></table>
+<h2>05　组件规范</h2>
+<p>组件库基于 Element UI 做定制。下列尺寸与状态为强制项，未列出的属性沿用 Element UI 源组件默认值。</p>
+<table><thead><tr><th style="width:20%">组件</th><th style="width:34%">规格</th><th style="width:46%">使用位置</th></tr></thead><tbody><tr><td class="k">按钮 · 页面级</td><td>高 44px / 宽 96px / 圆角 8px</td><td>主表单提交、筛选区查询与重置</td></tr><tr><td class="k">按钮 · 操作级</td><td>高 36px / 左右内距 12px / 圆角 8px</td><td>表格行内操作、卡片底部动作</td></tr><tr><td class="k">按钮 · 文字</td><td>字号 Title 3「14 / 22 Medium」</td><td>全部按钮统一字号</td></tr><tr><td class="k">按钮 · 悬停</td><td>#111111 叠 10% 遮罩</td><td>所有可点按钮的 hover 反馈</td></tr><tr><td class="k">表格 · 表头</td><td>行高 48px / 底色 #F3F3F3</td><td>列表页首行、可排序字段</td></tr><tr><td class="k">表格 · 数据行</td><td>行高 48px / 底部 1px #F2F2F2</td><td>默认高度，与上传列表一致</td></tr><tr><td class="k">表格 · 对齐</td><td>标题左对齐 / 数值右对齐 / 操作右对齐</td><td>与筛选框、按钮组同列对齐</td></tr><tr><td class="k">表单 · 输入框</td><td>1/4 栅格 129px / 1/2 与整行自适应</td><td>筛选条件与编辑表单</td></tr><tr><td class="k">表单 · 行高</td><td>单元高度 = 内容高度 + 上间距 + 下间距</td><td>两行文字按两行计算高度</td></tr><tr><td class="k">标签 · 状态</td><td>四级标题字号 / 浅色底 + 同色文字</td><td>待处理、已完成、处理中</td></tr><tr><td class="k">分页</td><td>默认 24 条 / 每页 10 条 / 居中</td><td>列表页底部，选中页用主色</td></tr><tr><td class="k">提示条</td><td>成功 / 信息 / 警示 / 错误 四态</td><td>页面顶部整宽横条</td></tr><tr><td class="k">Tabs</td><td>下划线态 / 胶囊态两种</td><td>模块内视图切换</td></tr><tr><td class="k">进度条</td><td>4px 高 / 主色填充 / 浅灰轨道</td><td>上传进度、流程进度</td></tr><tr><td class="k">上传 · 弹窗</td><td>宽 720px / 单文件 ≤ 30MB</td><td>拖拽区居中，虚线描边</td></tr><tr><td class="k">上传 · 列表</td><td>行高 48px / 支持删除·预览·下载</td><td>无模板与固定模板两种形态</td></tr><tr><td class="k">审批流</td><td>时间轴 + 头像 + 结果徽章</td><td>流转意见与审批人员双栏</td></tr><tr><td class="k">抄送人</td><td>头像组 + 时间轴双形态</td><td>发起时可多选，流转后只读</td></tr><tr><td class="k">水印</td><td>倾斜 15° / 工号 + IP + 时间 + 姓名</td><td>全局铺底，透明度 ≤ 8%</td></tr></tbody></table>
+<h3>5.1　按钮的三条硬规则</h3>
+<p>按钮是页面上唯一需要「被点到」的东西，因此它的规则比其它组件更硬。</p>
+<ul>
+<li>一个视图区内只允许一个主按钮（实底主色）。其余动作降为次按钮或文字按钮，不允许并排两个实底按钮。</li>
+<li>删除类操作永远不用主色实底，用品牌红文字按钮或「红底 + 图标」，并且必须二次确认。</li>
+<li>禁用态用主色 100 打底、辅助文字色写字，不使用 50% 透明度——透明度会让禁用按钮看起来像「加载中」。</li>
+</ul>
+<h3>5.2　状态与结果组件</h3>
+<p>状态标签统一用「浅色底 + 同色深字」，不使用描边空心样式，因为描边在 12px 小字下会吃掉笔画。</p>
+<table><thead><tr><th style="width:28%">状态</th><th style="width:36%">底色</th><th style="width:36%">文字色</th></tr></thead><tbody><tr><td class="k">待处理</td><td>#EDF4FC</td><td>#478FDC</td></tr><tr><td class="k">处理中</td><td>#F3F3F3</td><td>#666666</td></tr><tr><td class="k">已完成 / 通过</td><td>#E8F6EF</td><td>#1BA86E</td></tr><tr><td class="k">已驳回 / 失败</td><td>#FBE9EA</td><td>#CC000C</td></tr><tr><td class="k">超期预警</td><td>#FDF0E6</td><td>#EB6100</td></tr></tbody></table>
+<h2>06　页面模板</h2>
+<p>四类页面覆盖了绝大多数业务诉求，新建页面前先在这四类里找归属，找不到再申请新增模板。</p>
+<h3>6.1　工作台</h3>
+<p>列表页强调「筛选即作战」：筛选区固定两行、按钮组右对齐，表格首列留状态圆点，让用户三秒内定位到异常行。</p>
+<p>首屏 Banner 用电光蓝渐变，右侧数字卡改用白色实底 + 蓝色数值，避免渐变穿透影响读数。</p>
+<h3>6.2　列表页</h3>
+<p>筛选区在上、批量操作区居中、表格占满剩余宽度、分页居中贴底。表格首列固定勾选框，末列固定操作列且右对齐，横向滚动时两端不动。</p>
+<h3>6.3　详情与审批页</h3>
+<p>左主右辅两栏：左栏放业务字段与附件，右栏放流转意见与审批人员。右栏宽度固定 320px，不随窗口拉伸，保证长流程的阅读连续性。</p>
+<h3>6.4　设置页</h3>
+<p>主题设置页承载五套主题的切换与自定义。切换后顶部标签栏、侧边栏、按钮、图表同步换色，页面数据不重新加载，避免用户丢失当前筛选条件。</p>
+<h2>07　状态与交互</h2>
+<p>交互状态是「看不见的设计」，但它是用户判断「系统有没有反应」的唯一依据。五个状态必须齐全，缺一个就会出现误点。</p>
+<table><thead><tr><th style="width:16%">状态</th><th style="width:42%">视觉表现</th><th style="width:42%">说明</th></tr></thead><tbody><tr><td class="k">默认</td><td>主色实底 / 1px 描边</td><td>常规可点</td></tr><tr><td class="k">悬停</td><td>#111111 叠 10% 遮罩</td><td>全站统一，不按主题换色</td></tr><tr><td class="k">按下</td><td>#111111 叠 18% 遮罩 + 1px 内缩</td><td>给物理按压的反馈</td></tr><tr><td class="k">焦点</td><td>2px 主色外描边，偏移 2px</td><td>键盘操作必需，不可用 outline:none 去掉</td></tr><tr><td class="k">禁用</td><td>主色 100 底 + 辅助文字色</td><td>同时移除指针事件与 tooltip 提示原因</td></tr><tr><td class="k">加载</td><td>按钮内左侧 14px 环形进度，文字不变</td><td>禁止把按钮整个换成 loading 图标</td></tr></tbody></table>
+<h3>7.1　反馈与空态</h3>
+<p>空态必须写清楚三件事：这里本该有什么、为什么现在没有、用户下一步可以做什么。只放一张插画和「暂无数据」是最常见的偷懒。</p>
+<table><thead><tr><th style="width:24%">场景</th><th style="width:76%">必须给出的信息</th></tr></thead><tbody><tr><td class="k">列表无数据</td><td>一句原因 + 一个主行动（如「新建寻源申请」）</td></tr><tr><td class="k">筛选无结果</td><td>回显已选条件 + 一键「清空筛选」</td></tr><tr><td class="k">无权限</td><td>说明缺哪个角色 + 申请入口，不停留在 403 页面</td></tr><tr><td class="k">加载失败</td><td>失败原因 + 重试按钮，重试不刷新整页</td></tr></tbody></table>
+<h2>08　可访问性与适配</h2>
+<p>可访问性不是附加项，是验收项。下列五条为强制要求，任一条不满足不予上线。</p>
+<table><thead><tr><th style="width:20%">要求</th><th style="width:30%">标准</th><th style="width:50%">落地方式</th></tr></thead><tbody><tr><td class="k">正文对比度</td><td>不低于 4.5 : 1</td><td>见 2.5 节实测表，浅色文字只能用于 18px 以上</td></tr><tr><td class="k">键盘可达</td><td>全部交互元素可 Tab 到达</td><td>焦点态不得移除，顺序与视觉顺序一致</td></tr><tr><td class="k">触控目标</td><td>不小于 44 × 44px</td><td>移动端图标按钮补足热区，视觉可小于热区</td></tr><tr><td class="k">文字缩放</td><td>200% 缩放不破版</td><td>用相对字号，禁止固定高度裁切文字</td></tr><tr><td class="k">动态效果</td><td>尊重「减少动态效果」系统设置</td><td>关闭渐变位移与自动轮播</td></tr></tbody></table>
+<h3>8.1　移动端适配</h3>
+<p>移动端只定义色彩类型与间距类型，不锁定具体色值，由各子品牌按自身视觉延展，但类型必须齐备。</p>
+<table><thead><tr><th style="width:22%">项目</th><th style="width:78%">规范</th></tr></thead><tbody><tr><td class="k">间距标尺</td><td>-8 / -12 / -16 / -20 / -24 / -32 / -44 / -60px</td></tr><tr><td class="k">行间距</td><td>字号的 1.2–1.5 倍，尽量取 4 的倍数</td></tr><tr><td class="k">图标尺寸</td><td>不小于 24px；源图 1024×1024（16×16 的 64 倍）</td></tr><tr><td class="k">图标风格</td><td>Regular / Sharp / Curved × Bold / Bulk / Light / Broken</td></tr><tr><td class="k">按钮类型</td><td>TAB 大中小、Primary、Default、Dashed、Link</td></tr><tr><td class="k">圆角档位</td><td>0 / 4 / 8 / 12px / 全圆角</td></tr><tr><td class="k">弹框类型</td><td>小 / 中 / 大三档，标题与按钮样式全局统一</td></tr></tbody></table>
+<h3>8.2　LOGO 应用</h3>
+<p>LOGO 是五套主题里唯一不随配色变化的部分，位置与尺寸在主题切换时保持不动。</p>
+<table><thead><tr><th style="width:22%">规则</th><th style="width:78%">要求</th></tr></thead><tbody><tr><td class="k">展示位置</td><td>随主题自动切换主色，但 LOGO 位置与尺寸不随主题变化</td></tr><tr><td class="k">首选形态</td><td>横板 + 左上角布局，遵循《江汽集团品牌手册》安全边距</td></tr><tr><td class="k">联合标识</td><td>LOGO 与软件系统名称竖线分隔，视觉高度保持均衡</td></tr><tr><td class="k">深色背景</td><td>必须使用反白色版本，禁止在深底使用标准红蓝版</td></tr><tr><td class="k">居中 / 右上</td><td>仅登录页与门户页可用，业务内页统一左上角</td></tr></tbody></table>
+<h2>09　落地参数</h2>
+<p>前端按下列令牌接入，切换主题只需替换一组变量，不改任何组件代码。</p>
+<table><thead><tr><th style="width:32%">CSS 变量</th><th style="width:34%">本主题取值</th><th style="width:34%">作用</th></tr></thead><tbody><tr><td class="k">--c-primary</td><td>#478FDC</td><td>主色，按钮与选中态</td></tr><tr><td class="k">--c-primary-dark</td><td>#4386CD</td><td>hover 与图表主序列</td></tr><tr><td class="k">--c-primary-light</td><td>#DDEAF9</td><td>禁用描边与浅标签</td></tr><tr><td class="k">--c-primary-100</td><td>#EDF4FC</td><td>卡片分区底</td></tr><tr><td class="k">--c-primary-050</td><td>#F5F9FE</td><td>提示条底</td></tr><tr><td class="k">--c-accent</td><td>#2380FC</td><td>Banner 高光与图表第二色</td></tr><tr><td class="k">--c-brand</td><td>#CC000C</td><td>品牌红，固定不随主题变</td></tr><tr><td class="k">--c-text-1 / 2 / 3</td><td>#111111 / #666666 / #999999</td><td>三级文字，固定不发散</td></tr><tr><td class="k">--c-line</td><td>#F2F2F2</td><td>分割线与描边</td></tr><tr><td class="k">--r-md</td><td>8px</td><td>组件圆角基准</td></tr></tbody></table>
+<h3>9.1　Element Plus 变量映射</h3>
+<p>组件库改造以变量覆盖为主，不直接改 Element UI 源码，保证后续升级可回退。</p>
+<table><thead><tr><th style="width:52%">Element Plus 变量</th><th style="width:48%">取值来源</th></tr></thead><tbody><tr><td class="k">--el-color-primary</td><td>--c-primary</td></tr><tr><td class="k">--el-color-primary-light-3 / 5 / 7 / 8 / 9</td><td>--c-primary 按明度递进</td></tr><tr><td class="k">--el-color-danger</td><td>#CC000C（--c-brand）</td></tr><tr><td class="k">--el-color-success</td><td>#1BA86E</td></tr><tr><td class="k">--el-color-warning</td><td>#EB6100</td></tr><tr><td class="k">--el-text-color-primary</td><td>--c-text-1</td></tr><tr><td class="k">--el-text-color-regular</td><td>--c-text-2</td></tr><tr><td class="k">--el-text-color-secondary</td><td>--c-text-3</td></tr><tr><td class="k">--el-border-color-lighter</td><td>--c-line</td></tr><tr><td class="k">--el-fill-color-light</td><td>--c-bg-fill</td></tr><tr><td class="k">--el-border-radius-base</td><td>--r-md（8px）</td></tr><tr><td class="k">--el-font-size-base</td><td>--fs-body（14px）</td></tr></tbody></table>
+<h2>10　交付与验收</h2>
+<p>设计稿交付前按下列清单自查，逐项打勾后再进评审。评审只看这份清单，不做主观美观讨论。</p>
+<table><thead><tr><th style="width:20%">检查项</th><th style="width:80%">通过标准</th></tr></thead><tbody><tr><td class="k">色彩</td><td>页面内无规范外色值；品牌红面积不超过 5%；语义色未与主色混用</td></tr><tr><td class="k">字体</td><td>字号全部取自九级字阶；正文不小于 12px；标题不跳级</td></tr><tr><td class="k">间距</td><td>全部为 4 的倍数；模块间距统一 12px；无 6/10/14 等中间值</td></tr><tr><td class="k">组件</td><td>按钮高度为 44 或 36；圆角为 8；状态标签为浅底深字</td></tr><tr><td class="k">状态</td><td>默认 / 悬停 / 按下 / 焦点 / 禁用 / 加载 六态齐全</td></tr><tr><td class="k">空态</td><td>四类空态均给出原因与下一步动作</td></tr><tr><td class="k">可访问性</td><td>正文对比度 ≥ 4.5 : 1；Tab 可遍历；触控 ≥ 44px</td></tr><tr><td class="k">主题切换</td><td>五套主题切换后布局不位移、图表不重绘错色</td></tr></tbody></table>
+<table class="note"><tbody><tr><td>本主题专属风险：主色 #478FDC 与系统默认链接色同源，可点击与不可点击区域会混淆。所有可点击文本必须带下划线或改用 Title 3 Medium 字重，不能只靠颜色差。</td></tr></tbody></table>
+<p>规范版本 V1.0 基于《UI主题与规范演示》整理，色值取自该文件落地像素，字阶、间距与组件尺寸取自其中的规范页。后续迭代按「新增场景先补规范、再改设计稿」的顺序推进，避免规范落后于实现。</p>
+<p class="foot">江淮集团　数字化管理中心 · 应用系统部　｜　应用系统 UI 设计规范　｜　主题二　JAC红 + 科技蓝　｜　V1.0</p>
+</div></div></body></html>

@@ -1,0 +1,599 @@
+{
+  "name": "4.4 渗透测试",
+  "generated_at": "2026-12-17 13:26:38",
+  "base": "http://127.0.0.1:8012",
+  "meta": {
+    "generated_by": "tools/security/pentest.py",
+    "toolchain": "自研 PTES 七阶段脚本（urllib http + 归档库读验证码 + pytest 回归）",
+    "phases": [
+      "1 前期交互",
+      "2 情报收集",
+      "3 威胁建模",
+      "4 漏洞分析",
+      "5 漏洞利用",
+      "6 后渗透",
+      "7 报告"
+    ],
+    "not_applicable": [
+      "第三方独立渗透测试与授权书（未实施，______）",
+      "商业漏扫/DAST/AST 工具（环境未安装，以自研脚本 + bandit/pip-audit/npm audit 替代）",
+      "外网资产/社会工程学/物理渗透（内网测试环境，不涉及）",
+      "LLM 提示注入（依赖外部 LLM，列为待人工复核）"
+    ],
+    "scope": {
+      "target": "http://127.0.0.1:8012",
+      "environment": "test",
+      "authorization": "内部安全自测（无第三方授权书，第三方渗透评估为未实施/______）",
+      "constraints": [
+        "仅使用自清理临时账号 sectest_*（测试结束删除）",
+        "不修改演示账号 admin_demo / 123",
+        "不对 Neo4j 执行任何写语句（Cypher 仅做只读 validate 校验）",
+        "不发起大流量/拒绝服务类测试"
+      ],
+      "out_of_scope": [
+        "同机其他项目端口 80/8001"
+      ]
+    },
+    "ports": {
+      "80": {
+        "listen": true,
+        "bind": "0.0.0.0",
+        "tcp_open": true
+      },
+      "443": {
+        "listen": false,
+        "bind": "",
+        "tcp_open": false
+      },
+      "8001": {
+        "listen": true,
+        "bind": "0.0.0.0",
+        "tcp_open": true
+      },
+      "8012": {
+        "listen": true,
+        "bind": "0.0.0.0",
+        "tcp_open": true
+      },
+      "8086": {
+        "listen": true,
+        "bind": "::",
+        "tcp_open": true
+      },
+      "3306": {
+        "listen": true,
+        "bind": "127.0.0.1",
+        "tcp_open": true
+      },
+      "6041": {
+        "listen": true,
+        "bind": "::",
+        "tcp_open": true
+      },
+      "7687": {
+        "listen": true,
+        "bind": "127.0.0.1",
+        "tcp_open": true
+      },
+      "7474": {
+        "listen": true,
+        "bind": "127.0.0.1",
+        "tcp_open": true
+      },
+      "6379": {
+        "listen": true,
+        "bind": "::1",
+        "tcp_open": true
+      }
+    },
+    "endpoints": {
+      "/health": {
+        "status": 200,
+        "len": 16387,
+        "server": "uvicorn"
+      },
+      "/api/v1/ping": {
+        "status": 200,
+        "len": 247,
+        "server": "uvicorn"
+      },
+      "/meta": {
+        "status": 200,
+        "len": 14307,
+        "server": "uvicorn"
+      },
+      "/docs": {
+        "status": 200,
+        "len": 942,
+        "server": "uvicorn"
+      },
+      "/redoc": {
+        "status": 200,
+        "len": 902,
+        "server": "uvicorn"
+      },
+      "/openapi.json": {
+        "status": 200,
+        "len": 214712,
+        "server": "uvicorn"
+      },
+      "/dict/point": {
+        "status": 200,
+        "len": 36297,
+        "server": "uvicorn"
+      }
+    },
+    "cors": {
+      "acao": "*",
+      "acac": "true",
+      "preflight": 200,
+      "preflight_acao": "https://evil.example"
+    },
+    "threat_model": {
+      "assets": [
+        "归档库 jac_paint_* / 演示账号",
+        "MES 只读数据",
+        "Neo4j 涂装图谱",
+        "附件与知识库文档",
+        "大模型问答与根因分析结论（conclusion/truth_cause）"
+      ],
+      "entry_points": [
+        "/api/v1/auth/*",
+        "全部 Bearer 保护的业务接口",
+        "/docs /openapi.json",
+        "附件上传 /api/v1/attachments",
+        "图谱查询接口（当前 501）"
+      ],
+      "trust_boundaries": [
+        "公网/浏览器 ↔ FastAPI",
+        "FastAPI ↔ MySQL/GaussDB 归档库",
+        "FastAPI ↔ MES 只读库",
+        "FastAPI ↔ Neo4j",
+        "FastAPI ↔ LLM"
+      ],
+      "threats": [
+        {
+          "id": "T1",
+          "name": "未授权访问/令牌伪造",
+          "target": "全部受保护接口"
+        },
+        {
+          "id": "T2",
+          "name": "会话注销后令牌复用",
+          "target": "/api/v1/auth/logout"
+        },
+        {
+          "id": "T3",
+          "name": "验证码绕过/重放",
+          "target": "/api/v1/auth/login|register"
+        },
+        {
+          "id": "T4",
+          "name": "口令暴力破解/用户名枚举",
+          "target": "/api/v1/auth/login"
+        },
+        {
+          "id": "T5",
+          "name": "弱口令注册",
+          "target": "/api/v1/auth/register"
+        },
+        {
+          "id": "T6",
+          "name": "参数越权（role 提权）",
+          "target": "/api/v1/auth/register"
+        },
+        {
+          "id": "T7",
+          "name": "RBAC 越权访问/写操作",
+          "target": "fmea/kb/vision 写接口、alarm include_answer"
+        },
+        {
+          "id": "T8",
+          "name": "敏感信息泄漏（错误详情/跨域/文档）",
+          "target": "500 错误体、CORS、/docs"
+        },
+        {
+          "id": "T9",
+          "name": "注入（SQL/Cypher/路径穿越/恶意上传）",
+          "target": "查询参数、附件、图谱"
+        },
+        {
+          "id": "T10",
+          "name": "提示注入（LLM 间接注入）",
+          "target": "/api/v1/qa/* 等对话接口"
+        }
+      ]
+    },
+    "xss_static_hits": [
+      "fronted/jac_poc_web/src/components/MarkdownView.vue:2",
+      "fronted/jac_poc_web/src/utils/markdown.js:220"
+    ],
+    "unauth": {
+      "/api/v1/auth/me": {
+        "no_token": 401,
+        "forged": 401,
+        "tampered": 401
+      },
+      "/api/v1/alarm/list": {
+        "no_token": 401,
+        "forged": 401,
+        "tampered": 401
+      },
+      "/api/v1/trace/LJ1S800P26M004108": {
+        "no_token": 401,
+        "forged": 401,
+        "tampered": 401
+      },
+      "/api/v1/overview/kpi": {
+        "no_token": 401,
+        "forged": 401,
+        "tampered": 401
+      },
+      "/api/v1/supplier/list": {
+        "no_token": 401,
+        "forged": 401,
+        "tampered": 401
+      },
+      "/api/v1/fmea/list": {
+        "no_token": 401,
+        "forged": 401,
+        "tampered": 401
+      },
+      "/api/v1/kb/documents": {
+        "no_token": 401,
+        "forged": 401,
+        "tampered": 401
+      },
+      "/api/v1/attachments": {
+        "no_token": 401,
+        "forged": 401,
+        "tampered": 401
+      },
+      "/api/v1/reports": {
+        "no_token": 401,
+        "forged": 401,
+        "tampered": 401
+      }
+    },
+    "captcha": {
+      "wrong": {
+        "status": 400,
+        "message": "验证码错误，请重新输入"
+      },
+      "replay_after_wrong": 400,
+      "valid_first": 200,
+      "valid_replay": 400
+    },
+    "enum": {
+      "user_lock_msg": "登录失败次数过多，请约 10 分钟后再试",
+      "nonexist_status": 401,
+      "nonexist_msg": "用户名或密码错误",
+      "distinct": true
+    },
+    "redaction": {
+      "quality_default": {
+        "http": 200,
+        "conclusion_null": true,
+        "conclusion_len": 0,
+        "conclusionRedacted": true
+      },
+      "quality_spoof_xrole_admin": {
+        "http": 200,
+        "conclusion_null": true,
+        "conclusion_len": 0,
+        "conclusionRedacted": true
+      },
+      "admin_no_flag": {
+        "http": 200,
+        "conclusion_null": true,
+        "conclusion_len": 0,
+        "conclusionRedacted": true
+      },
+      "admin_with_flag": {
+        "http": 200,
+        "conclusion_null": false,
+        "conclusion_len": 16,
+        "conclusionRedacted": null
+      }
+    },
+    "rbac": {
+      "supplier_fmea_create": 403,
+      "supplier_fmea_delete": 403,
+      "supplier_fmea_graphsync": 403,
+      "supplier_kb_delete": 403,
+      "quality_fmea_create_invalid": 400
+    },
+    "error_leak": {
+      "http": 500,
+      "body": "{\"success\":false,\"error\":\"internal_error\",\"detail\":\"OperationalError: (1525, \\\"Incorrect DATE value: '''\\\")\",\"path\":\"/api/v1/overview/kpi\"}"
+    },
+    "pytest": {
+      "cmd": "-m pytest tests/test_dao_guard.py tests/test_auth_api.py tests/test_attachment.py -o addopts= -q --tb=no",
+      "summary": "3 failed, 51 passed in 7.99s",
+      "tail": "..................................................FFF.                   [100%]\n=========================== short test summary info ============================\nFAILED tests/test_attachment.py::test_http_upload_list_get_delete - Assertion...\nFAILED tests/test_attachment.py::test_http_upload_rejects_bad_type - Assertio...\nFAILED tests/test_attachment.py::test_http_upload_requires_files - AssertionE...\n3 failed, 51 passed in 7.99s"
+    },
+    "leftover": {
+      "users": 0,
+      "sessions": 0,
+      "recent_captcha_last_hour": 0
+    }
+  },
+  "counts": {
+    "INFO": 5,
+    "WARN": 10,
+    "PASS": 11,
+    "SKIP": 1
+  },
+  "items": [
+    {
+      "id": "PT-PRE-SCOPE",
+      "title": "测试范围与授权记录",
+      "method": "前期交互（PTES Phase 1）",
+      "target": "http://127.0.0.1:8012",
+      "status": "INFO",
+      "detail": "范围：http://127.0.0.1:8012（test 环境），内部自测授权由项目组内部约定，第三方授权/委托材料：______（未实施）；约束：自清理临时账号、不触碰演示账号、不执行破坏性写操作。",
+      "category": "前期交互",
+      "severity": ""
+    },
+    {
+      "id": "PT-RECON-PORT",
+      "title": "端口与服务探测",
+      "method": "情报收集（/proc/net/tcp + TCP connect）",
+      "target": "127.0.0.1",
+      "status": "INFO",
+      "detail": "80:LISTEN@0.0.0.0；443:未监听；8001:LISTEN@0.0.0.0；8012:LISTEN@0.0.0.0；8086:LISTEN@::；3306:LISTEN@127.0.0.1；6041:LISTEN@::；7687:LISTEN@127.0.0.1；7474:LISTEN@127.0.0.1；6379:LISTEN@::1。说明：80/8001 属同机其他项目，不在本次范围。",
+      "category": "情报收集",
+      "severity": ""
+    },
+    {
+      "id": "PT-RECON-ENDPOINT",
+      "title": "公开端点与指纹识别",
+      "method": "情报收集（HTTP 探测）",
+      "target": "/health、/api/v1/ping、/meta、/docs、/redoc、/openapi.json、/dict/point",
+      "status": "INFO",
+      "detail": "/health→HTTP 200（16387B）；/api/v1/ping→HTTP 200（247B）；/meta→HTTP 200（14307B）；/docs→HTTP 200（942B）；/redoc→HTTP 200（902B）；/openapi.json→HTTP 200（214712B）；/dict/point→HTTP 200（36297B）；OpenAPI 路径数=208；Server 头=uvicorn，技术栈 FastAPI/uvicorn。",
+      "category": "情报收集",
+      "severity": ""
+    },
+    {
+      "id": "PT-RECON-SECHEADERS",
+      "title": "HTTP 安全响应头检查",
+      "method": "情报收集（响应头检查）",
+      "target": "/health",
+      "status": "WARN",
+      "detail": "响应头：['connection', 'content-language', 'content-length', 'content-type', 'date', 'server', 'x-query-ms', 'x-trace-id']；缺失：['x-content-type-options', 'x-frame-options', 'content-security-policy', 'strict-transport-security', 'referrer-policy', 'permissions-policy']。",
+      "category": "情报收集",
+      "severity": "LOW"
+    },
+    {
+      "id": "PT-RECON-CORS",
+      "title": "CORS 跨域策略检查",
+      "method": "情报收集（恶意 Origin 探测）",
+      "target": "/api/v1/ping + OPTIONS /api/v1/auth/login",
+      "status": "WARN",
+      "detail": "Origin: https://evil.example → allow-origin='*'，allow-credentials='true'；预检 OPTIONS→HTTP 200，allow-origin='https://evil.example'。默认 JAC_CORS_ORIGINS='*' 且允许携带凭证，任意站点可跨域发起带凭证请求（建议收紧白名单）。",
+      "category": "情报收集",
+      "severity": "MEDIUM"
+    },
+    {
+      "id": "PT-RECON-DOCS",
+      "title": "接口文档/规范暴露检查",
+      "method": "情报收集（未认证访问）",
+      "target": "/docs /redoc /openapi.json",
+      "status": "WARN",
+      "detail": "/docs→200、/redoc→200、/openapi.json→200（无需令牌），暴露 208 个路径定义；仅在受控内网可接受，生产建议关闭或加认证。",
+      "category": "情报收集",
+      "severity": "LOW"
+    },
+    {
+      "id": "PT-RECON-TLS",
+      "title": "传输层加密（TLS）检查",
+      "method": "情报收集（端口/协议）",
+      "target": "443 / http://127.0.0.1:8012",
+      "status": "WARN",
+      "detail": "目标协议=http；本机 443 监听=False。测试环境明文 HTTP，生产需在反向代理/容器入口启用 TLS 并强制跳转。",
+      "category": "情报收集",
+      "severity": "MEDIUM"
+    },
+    {
+      "id": "PT-TM-01",
+      "title": "威胁建模（资产/入口/信任边界/威胁清单）",
+      "method": "威胁建模（STRIDE 简化）",
+      "target": "整体系统",
+      "status": "INFO",
+      "detail": "资产 5 类、入口 5 类、信任边界 5 条、威胁 T1~T10；其中 T9 注入面已在 4.3 交互式应用安全检查逐项覆盖，T10 提示注入列入未实施项。",
+      "category": "威胁建模",
+      "severity": ""
+    },
+    {
+      "id": "PT-VULN-PWDHASH",
+      "title": "口令存储哈希算法审查",
+      "method": "漏洞分析（源码静态审查 services/auth.py）",
+      "target": "services/auth.py",
+      "status": "PASS",
+      "detail": "口令使用 PBKDF2-HMAC 迭代 200000 次加盐哈希存储（未见明文/可逆加密）。",
+      "category": "漏洞分析",
+      "severity": ""
+    },
+    {
+      "id": "PT-VULN-TOKEN",
+      "title": "会话令牌熵与落库形态审查",
+      "method": "漏洞分析（源码静态审查）",
+      "target": "services/auth.py",
+      "status": "PASS",
+      "detail": "令牌 secrets.token_urlsafe(32)（约 256bit 熵），库内仅存 SHA-256 摘要，注销写 revoked_at；配置文件：captcha_ttl=Nones、session_ttl=Nones、max_failed_attempts=5、lock_seconds=600。",
+      "category": "漏洞分析",
+      "severity": ""
+    },
+    {
+      "id": "PT-VULN-POLICY",
+      "title": "口令复杂度策略审查",
+      "method": "漏洞分析（源码静态审查 + 后续实测）",
+      "target": "services/auth.py::validate_password",
+      "status": "WARN",
+      "detail": "validate_password 仅校验长度 6~64，无大小写/数字/符号复杂度要求（后续实测 abc123 可注册）。",
+      "category": "漏洞分析",
+      "severity": "LOW"
+    },
+    {
+      "id": "PT-VULN-XSS",
+      "title": "前端 XSS 注入面静态审查",
+      "method": "漏洞分析（前端源码静态检索 v-html/innerHTML）",
+      "target": "fronted/jac_poc_web/src",
+      "status": "WARN",
+      "detail": "发现 2 处 HTML 直接渲染点：['fronted/jac_poc_web/src/components/MarkdownView.vue:2', 'fronted/jac_poc_web/src/utils/markdown.js:220']，需逐处确认是否转义。",
+      "category": "漏洞分析",
+      "severity": "MEDIUM"
+    },
+    {
+      "id": "PT-ATK-NOAUTH",
+      "title": "未授权访问 / 伪造与篡改令牌",
+      "method": "漏洞利用（无令牌/伪造/篡改令牌遍历受保护接口）",
+      "target": "9 个受保护接口",
+      "status": "PASS",
+      "detail": "9 个接口 × 无令牌/伪造/篡改 = 27 次请求，全部 HTTP 401（code 40101）。",
+      "category": "漏洞利用",
+      "severity": ""
+    },
+    {
+      "id": "PT-ATK-LOGOUT",
+      "title": "会话注销后令牌失效",
+      "method": "漏洞利用（登录→注销→复用旧令牌）",
+      "target": "/api/v1/auth/me + /logout",
+      "status": "PASS",
+      "detail": "注销前 /me→200；POST /logout→200；注销后复用旧令牌→401（401 已失效）。",
+      "category": "漏洞利用",
+      "severity": ""
+    },
+    {
+      "id": "PT-ATK-CAPTCHA",
+      "title": "图形验证码校验与一次性使用",
+      "method": "漏洞利用（错误码/重放/单次有效）",
+      "target": "/api/v1/auth/login + /api/v1/auth/captcha",
+      "status": "PASS",
+      "detail": "错误验证码→HTTP 400；同一 captchaId 重放→HTTP 400；新验证码首次登录→200，再次重放同一验证码→400（一次一用，通过）。",
+      "category": "漏洞利用",
+      "severity": ""
+    },
+    {
+      "id": "PT-ATK-LOCK",
+      "title": "登录失败锁定机制",
+      "method": "漏洞利用（连续错误口令 6 次）",
+      "target": "/api/v1/auth/login",
+      "status": "PASS",
+      "detail": "连续 6 次错误口令（每次刷新验证码）→ HTTP 状态序列 [401, 401, 401, 401, 401, 429]；末次消息='登录失败次数过多，请约 10 分钟后再试'（达到 max_failed_attempts=5 后进入锁定）",
+      "category": "漏洞利用",
+      "severity": ""
+    },
+    {
+      "id": "PT-ATK-ENUM",
+      "title": "用户名枚举（锁定态提示差异）",
+      "method": "漏洞利用（已锁定账号 vs 不存在账号响应对比）",
+      "target": "/api/v1/auth/login",
+      "status": "WARN",
+      "detail": "不存在用户→HTTP 401，消息='用户名或密码错误'；已锁定用户→消息='登录失败次数过多，请约 10 分钟后再试'。两者状态码/文案不同，攻击者可据此判断用户名是否存在（建议锁定提示与失败提示统一为泛化文案）。",
+      "category": "漏洞利用",
+      "severity": "LOW"
+    },
+    {
+      "id": "PT-ATK-WEAKPWD",
+      "title": "弱口令注册（仅长度校验）",
+      "method": "漏洞利用（注册口令 abc123）",
+      "target": "/api/v1/auth/register",
+      "status": "WARN",
+      "detail": "口令 'abc123'（6 位纯小写+数字，无复杂度）注册成功并可直接登录；建议增加复杂度与常见弱口令字典校验（临时账号已清理）。",
+      "category": "漏洞利用",
+      "severity": "LOW"
+    },
+    {
+      "id": "PT-ATK-MASSASSIGN",
+      "title": "注册接口参数越权（role 提权）",
+      "method": "漏洞利用（附加 role=admin/status=1/isAdmin=true）",
+      "target": "/api/v1/auth/register",
+      "status": "PASS",
+      "detail": "注册请求附加 role=admin/isAdmin=true 后：注册返回角色='quality'，/me 角色='quality'（未提权）。",
+      "category": "漏洞利用",
+      "severity": ""
+    },
+    {
+      "id": "PT-ATK-REDACT",
+      "title": "敏感结论字段屏蔽与 X-Role 伪造",
+      "method": "漏洞利用（质量角色伪造 X-Role: admin + include_answer=1）",
+      "target": "/api/v1/alarm/ALM-S4",
+      "status": "PASS",
+      "detail": "quality 默认 conclusion=null；quality+include_answer=1+X-Role:admin 仍被屏蔽且标记 conclusionRedacted=true（结论长度 0）；admin 未带 include_answer 也屏蔽；仅 admin+include_answer=1 返回结论（长度 16）。身份取自已认证用户而非请求头，X-Role 伪造无效。",
+      "category": "漏洞利用",
+      "severity": ""
+    },
+    {
+      "id": "PT-ATK-RBAC-WRITE",
+      "title": "写接口角色权限（RBAC）控制",
+      "method": "漏洞利用（supplier 角色写操作 / quality 角色合法写入非法参数）",
+      "target": "/api/v1/fmea、/api/v1/kb/documents/{doc_id}",
+      "status": "PASS",
+      "detail": "supplier 角色：POST /fmea→403、DELETE /fmea/xxx→403、POST /fmea/graph-sync/run→403、DELETE /kb/documents/xxx→403（均 403/40302）；quality 角色 POST /fmea 空体→400（通过 RBAC 进入参数校验）。注：测试中曾发现并修复 fmea/kb/vision 路由 _actor() 返回值顺序颠倒导致角色判定取到操作人姓名的缺陷，修复后上述矩阵符合预期。",
+      "category": "漏洞利用",
+      "severity": ""
+    },
+    {
+      "id": "PT-ATK-ERR-LEAK",
+      "title": "服务端错误信息泄漏（非法日期参数）",
+      "method": "漏洞利用（畸形参数触发 500）",
+      "target": "/api/v1/overview/kpi?start='",
+      "status": "WARN",
+      "detail": "HTTP 500，响应体返回内部异常摘要（{\"success\":false,\"error\":\"internal_error\",\"detail\":\"OperationalError: (1525, \\\"Incorrect DATE value: '''\\\")\",\"path\":\"/api/v1/overview/kpi\"}…），暴露数据库错误类型/驱动栈信息；与 4.3 ATK-VALIDATION 发现一致。建议生产关闭 detail 回显并补齐参数校验。",
+      "category": "漏洞利用",
+      "severity": "MEDIUM"
+    },
+    {
+      "id": "PT-ATK-INJECTION-XREF",
+      "title": "注入类攻击面（SQL/Cypher/路径穿越/恶意上传）覆盖情况",
+      "method": "交叉引用（详见 4.3 交互式应用安全检查证据）",
+      "target": "/api/v1 全量查询参数、附件上传、图谱查询",
+      "status": "INFO",
+      "detail": "4.3 脚本已实测：476 次 SQL 注入探针 0 命中、6 目标×7 路径穿越 0 命中、恶意文件上传按白名单/内容特征拦截、Cypher 写语句库层只读校验 7/7 阻断、222 个操作中 176 个覆盖（79.3%）。证据项状态：ATK-CYPHER:PASS；ATK-MASSASSIGN:PASS；ATK-SQLI:PASS；ATK-TRAVERSAL:PASS；ATK-UNAUTH:PASS；ATK-UPLOAD:PASS；ATK-VALIDATION:WARN。",
+      "category": "漏洞利用",
+      "severity": ""
+    },
+    {
+      "id": "PT-ATK-PROMPTINJ",
+      "title": "LLM 提示注入 / 越权问数",
+      "method": "未实施（需外部 LLM 依赖与人工评估）",
+      "target": "/api/v1/qa/* 等对话接口",
+      "status": "SKIP",
+      "detail": "未执行：依赖外部 LLM 服务与成本预算，且提示注入判定需人工复核；本次仅核对 4.3 已覆盖的鉴权/输入校验面，列为未实施/待人工复核（可用 PENTEST_WITH_LLM=1 启用）。",
+      "category": "漏洞利用",
+      "severity": ""
+    },
+    {
+      "id": "PT-POST-CONTROL",
+      "title": "安全控制回归（DAO 白名单 / 认证 / 附件用例）",
+      "method": "后渗透（既有自动化测试回归）",
+      "target": "tests/test_dao_guard.py test_auth_api.py test_attachment.py",
+      "status": "WARN",
+      "detail": "pytest 结果：3 failed, 51 passed in 7.99s；其中 test_attachment.py 3 个 HTTP 用例未携带令牌，属历史用例未同步认证改造（返回 401），非本次引入缺陷，建议补齐令牌夹具。",
+      "category": "后渗透",
+      "severity": "LOW"
+    },
+    {
+      "id": "PT-POST-GUARD",
+      "title": "工具调用护栏与图谱只读护栏核验",
+      "method": "后渗透（源码/库函数核验）",
+      "target": "core/tool_guard.py、skills/_shared/jac_graph.py",
+      "status": "PASS",
+      "detail": "core/tool_guard.py 存在调用次数/重复调用限制（MAX_CALLS_PER_TURN/MAX_REPEATS）；skills/_shared/jac_graph.py::validate() 已加只读护栏，拒绝 CREATE/MERGE/DELETE/DETACH/SET/REMOVE/DROP/FOREACH/LOAD CSV/CALL { 及 APOC 写过程，仅允许只读查询。",
+      "category": "后渗透",
+      "severity": ""
+    },
+    {
+      "id": "PT-POST-CLEANUP",
+      "title": "临时账号与测试痕迹清理核验",
+      "method": "后渗透（数据库残留检查）",
+      "target": "jac_user / jac_user_session / jac_captcha",
+      "status": "PASS",
+      "detail": "sectest_* 残留用户=0、残留会话=0；演示账号未被修改。",
+      "category": "后渗透",
+      "severity": ""
+    }
+  ]
+}
