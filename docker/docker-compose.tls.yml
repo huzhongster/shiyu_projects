@@ -1,0 +1,23 @@
+# 在基础编排之上启用容器内 TLS（在离线包根目录执行）：
+#   docker compose --env-file .env.prod \
+#     -f docker-compose.yml -f docker-compose.tls.yml up -d
+# 仓库内则使用 -f docker/docker-compose.yml -f docker/docker-compose.tls.yml，
+# 并把 .env.prod 放到 docker/ 下。
+# 证书目录放在 compose 同级 ./certs（仓库内为 docker/certs），包含
+# fullchain.pem 与 privkey.pem（SAN 需包含访问地址）。
+#
+# 端口：基础编排的 5176→8080 保留为 HTTP 跳转入口；
+#       本文件新增 5443→443 提供 HTTPS（访问 https://<IP>:5443/）。
+services:
+  app:
+    environment:
+      JAC_TLS_ENABLED: "1"
+      # 公网/浏览器实际使用的 HTTPS 端口，用于生成 5176 的跳转 Location
+      JAC_HTTPS_PORT: "${HTTPS_PORT:-5443}"
+      # 必须与浏览器地址栏完全一致（含非默认端口），否则 Origin 校验失败
+      JAC_AUTH_PUBLIC_ORIGIN: "${JAC_PUBLIC_ORIGIN:?请在 .env.prod 设置 JAC_PUBLIC_ORIGIN，例如 https://10.120.35.223:5443}"
+      JAC_AUTH_TRUSTED_PROXIES: "127.0.0.1,::1"
+    ports:
+      - "${HTTPS_PORT:-5443}:443"
+    volumes:
+      - ./certs:/etc/nginx/tls:ro

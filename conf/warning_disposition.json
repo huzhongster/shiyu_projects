@@ -1,0 +1,44 @@
+{
+  "closeTypes": [
+    {
+      "code": "已处置",
+      "label": "已处置",
+      "requiresReason": false,
+      "reasonCodes": [
+        { "code": "temporary_action", "label": "临时措施" },
+        { "code": "replace_part", "label": "更换备件" },
+        { "code": "parameter_tuned", "label": "参数调整" },
+        { "code": "cleaning", "label": "清洁保养" },
+        { "code": "other", "label": "其他" }
+      ]
+    },
+    {
+      "code": "误报",
+      "label": "误报",
+      "requiresReason": true,
+      "reasonCodes": [
+        { "code": "non_production", "label": "非生产时段" },
+        { "code": "maintenance", "label": "设备检修/停机" },
+        { "code": "sensor_fault", "label": "传感器或通讯异常" },
+        { "code": "rule_threshold", "label": "阈值或规则配置问题" },
+        { "code": "duplicate", "label": "重复报警" },
+        { "code": "test_data", "label": "测试数据" },
+        { "code": "other", "label": "其他" }
+      ]
+    }
+  ],
+  "duePresets": [
+    { "minutes": 30, "label": "30 分钟" },
+    { "minutes": 120, "label": "2 小时" },
+    { "minutes": 240, "label": "4 小时" },
+    { "minutes": 480, "label": "8 小时" },
+    { "minutes": 1440, "label": "24 小时" }
+  ],
+  "reopenWindowMinutes": 1440,
+  "reopenGraceMinutes": 60,
+  "silenceRestoreGraceMinutes": 30,
+  "maxSilenceDays": 31,
+  "maxBatch": 100,
+  "maxDueDays": 7,
+  "defaultDueMinutes": 120
+}

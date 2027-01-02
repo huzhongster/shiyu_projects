@@ -1,0 +1,67 @@
+# ─────────────────────────────────────────────────────────────
+# 构建上下文白名单式排除（上下文 = 项目根）
+#
+# 目标：把上下文压到 60MB 以内。任何一条漏掉都可能让 docker build 先把
+# 几百 MB 传给 daemon（麒麟现场常见的是 log/ 与 large_tool_results/）。
+# 注意：.dockerignore 的 *.tar 只匹配根目录，子目录必须写 **/*.tar*
+# ─────────────────────────────────────────────────────────────
+
+# 版本控制与编辑器
+.git
+.gitignore
+.zcode
+.vscode
+.idea
+
+# Python 缓存
+**/__pycache__
+**/*.py[cod]
+.pytest_cache
+.mypy_cache
+.ruff_cache
+*.egg-info
+.venv
+venv
+
+# 前端依赖与产物（镜像内由 node 阶段重新构建）
+**/node_modules
+fronted/jac_poc_web/dist
+fronted/jac_poc_web/dist_e2e
+fronted/jac_poc_web/.vite
+
+# 运行时产物：数据、报告、日志（运行期用 volume 挂载，不进镜像）
+data
+log
+logs
+db_dump
+upstream_etl/logs
+upstream_etl/out
+upstream_etl/tests
+
+# 构建/导出产生的包（防止上一次的镜像 tar 再次进入上下文）
+**/*.tar
+**/*.tar.gz
+**/*.tgz
+**/*.zip
+out
+build
+dist
+
+# 现场调试用的临时目录
+large_tool_results
+.tmp
+tmp
+
+# 口令文件绝不进镜像
+.env.prod
+.env.test
+.env
+.env.*.local
+
+# 非运行期内容
+docs
+tests
+poc_demo_data
+poc_demo_data.zip
+start_mysql_docker.sh
+start_neo4j_docker.sh

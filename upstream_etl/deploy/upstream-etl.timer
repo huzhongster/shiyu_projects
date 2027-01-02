@@ -1,0 +1,11 @@
+[Unit]
+Description=Run upstream ETL every 20 minutes
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=20min
+AccuracySec=30s
+Unit=upstream-etl.service
+
+[Install]
+WantedBy=timers.target

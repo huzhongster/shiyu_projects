@@ -1,0 +1,21 @@
+# TDengine taosAdapter 安全配置
+#
+# 部署时挂载到容器：
+#   -v /path/to/taosadapter.toml:/etc/taos/taosadapter.toml:ro
+#
+# 作用：
+#   debug = false                 → /debug/pprof/ 返回 404
+#   cors.allowAllOrigins = false  → 不再返回 Access-Control-Allow-Origin: *
+#   monitor.disable = true        → 关闭监控采集
+#   prometheus.enable = false     → 关闭 Prometheus 协议插件
+
+debug = false
+
+[monitor]
+disable = true
+
+[prometheus]
+enable = false
+
+[cors]
+allowAllOrigins = false

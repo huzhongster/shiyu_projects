@@ -1,0 +1,9 @@
+# 每 20 分钟执行一次上下游 8 接口采集
+# 安装：crontab -e 后加入下面一行（路径按实际部署目录调整）
+# 注意：需要先配置 upstream_etl/.env（参考 .env.example），并确保已建表
+
+*/20 * * * * cd /opt/upstream_etl && /usr/bin/python3 upstream_etl.py --once >> /opt/upstream_etl/logs/cron.log 2>&1
+
+# 每日计算并落库全量供应商五维画像（Web「全量供应商画像」读取 jac_supplier_profile_snapshot）
+# 依赖主项目 db_schema 已创建结果表；如未启用持久化可注释本行
+30 2 * * * cd /opt/upstream_etl && /usr/bin/python3 profile_compute.py --persist >> /opt/upstream_etl/logs/cron.log 2>&1

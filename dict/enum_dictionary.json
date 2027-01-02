@@ -1,0 +1,889 @@
+{
+  "_meta": {
+    "kind": "enum_dictionary",
+    "probe_version": "1",
+    "probed_at": "2026-12-03 20:22:45",
+    "source": "车门拧紧：conf/door_tightening_fmea.json + conf/door_tightening_graph.json（静态基线，非实库抽样）；设备预测性维护：历史实测（原 jac_poc_mes）",
+    "n_enums": 51,
+    "skipped": []
+  },
+  "_doc": "业务枚举清单。车门拧紧相关枚举来自 conf/door_tightening_fmea.json / conf/door_tightening_graph.json 的静态基线；设备预测性维护枚举保留历史实测。写 SQL 时用这里的字面量，不要凭印象写。``null_rows`` 表示该列存在 NULL 的行数。各条目的 count 若为 0 表示常量清单而非实库抽样，不得当作数据分布。",
+  "enums": {
+    "process_code": {
+      "table": "jac_pfmea_record",
+      "column": "process_code",
+      "doc": "车门拧紧工序代码（基线 conf/door_tightening_fmea.json；count 为 12 条 PFMEA 的工序分布）",
+      "values": [
+        {"value": "DT-P1", "count": 3},
+        {"value": "DT-P2", "count": 2},
+        {"value": "DT-P3", "count": 3},
+        {"value": "DT-P4", "count": 1},
+        {"value": "DT-P5", "count": 1},
+        {"value": "DT-P6", "count": 2}
+      ],
+      "null_rows": 0
+    },
+    "process_name": {
+      "table": "jac_pfmea_record",
+      "column": "process_name",
+      "doc": "车门拧紧工序名称（12 条 PFMEA 基线）",
+      "values": [
+        {"value": "前门铰链拧紧", "count": 3},
+        {"value": "后门铰链拧紧", "count": 2},
+        {"value": "门锁锁扣拧紧", "count": 3},
+        {"value": "前门限位器拧紧", "count": 1},
+        {"value": "后门限位器拧紧", "count": 1},
+        {"value": "车门终检复紧", "count": 2}
+      ],
+      "null_rows": 0
+    },
+    "point_criticality": {
+      "table": "conf/door_tightening_graph.json",
+      "column": "拧紧点",
+      "doc": "8 个车门拧紧点编号（图谱未定义 A/B/C 关键度；count=1）",
+      "values": [
+        {"value": "DT-FH-01", "count": 1},
+        {"value": "DT-FH-02", "count": 1},
+        {"value": "DT-RH-01", "count": 1},
+        {"value": "DT-RH-02", "count": 1},
+        {"value": "DT-FL-01", "count": 1},
+        {"value": "DT-RL-01", "count": 1},
+        {"value": "DT-FC-01", "count": 1},
+        {"value": "DT-RC-01", "count": 1}
+      ],
+      "null_rows": 0
+    },
+    "point_nature": {
+      "table": "conf/door_tightening_graph.json",
+      "column": "性质",
+      "doc": "车门拧紧静态基线指标性质：设计（count 为 6 个工艺参数）",
+      "values": [
+        {"value": "设计", "count": 6}
+      ],
+      "null_rows": 0
+    },
+    "param_unit": {
+      "table": "conf/door_tightening_graph.json",
+      "column": "工艺参数",
+      "doc": "车门拧紧工艺参数单位",
+      "values": [
+        {"value": "Nm", "count": 1},
+        {"value": "°", "count": 3},
+        {"value": "rpm", "count": 1},
+        {"value": "—", "count": 1}
+      ],
+      "null_rows": 0
+    },
+    "equipment_class": {
+      "table": "mes_equipment",
+      "column": "device_class",
+      "doc": "设备类型 ASU/EAU/ARU/EA/EW/OE/PE/M12/M16/BWD/STATION",
+      "values": [
+        {
+          "value": "EAU",
+          "count": 32
+        },
+        {
+          "value": "ASU",
+          "count": 27
+        },
+        {
+          "value": "STATION",
+          "count": 13
+        },
+        {
+          "value": "EA",
+          "count": 9
+        },
+        {
+          "value": "ARU",
+          "count": 8
+        },
+        {
+          "value": "OTHER",
+          "count": 8
+        },
+        {
+          "value": "PE",
+          "count": 6
+        },
+        {
+          "value": "OE",
+          "count": 4
+        },
+        {
+          "value": "EW",
+          "count": 3
+        },
+        {
+          "value": "M12",
+          "count": 2
+        },
+        {
+          "value": "M16",
+          "count": 1
+        }
+      ],
+      "null_rows": 0
+    },
+    "system_kind": {
+      "table": "mes_equipment",
+      "column": "system_kind",
+      "doc": "系统类型 SUPPLY/EXHAUST/OVEN/PRETREAT/TREAT/PAINT/PROCESS",
+      "values": [
+        {
+          "value": "EXHAUST",
+          "count": 49
+        },
+        {
+          "value": "OVEN",
+          "count": 25
+        },
+        {
+          "value": "PROCESS",
+          "count": 13
+        },
+        {
+          "value": "SUPPLY",
+          "count": 13
+        },
+        {
+          "value": "PRETREAT",
+          "count": 8
+        },
+        {
+          "value": "TREAT",
+          "count": 3
+        },
+        {
+          "value": "PAINT",
+          "count": 2
+        }
+      ],
+      "null_rows": 0
+    },
+    "resource_type": {
+      "table": "mes_equipment",
+      "column": "resource_type",
+      "doc": "资源类型 设备/工位",
+      "values": [
+        {
+          "value": "设备",
+          "count": 100
+        },
+        {
+          "value": "工位",
+          "count": 13
+        }
+      ],
+      "null_rows": 0
+    },
+    "param_status": {
+      "table": "ACDC.Result",
+      "column": "ResultStatusType.LanguageConstant",
+      "doc": "拧紧结果状态白名单（按 LanguageConstant 判定，禁止写死 ID；count=0 表示常量清单）",
+      "values": [
+        {"value": "OK", "count": 0},
+        {"value": "NOK", "count": 0},
+        {"value": "OTHER", "count": 0}
+      ],
+      "null_rows": 0
+    },
+    "param_error": {
+      "table": "conf/tightening_limits.json",
+      "column": "status",
+      "doc": "状态白名单外的有效常量（BATCH_INCREMENT/FREE_RUNNING/ITEM/NOT_USED 等为非真实拧紧动作，从良品率分母剔除）",
+      "values": [
+        {"value": "BATCH_INCREMENT", "count": 0},
+        {"value": "FREE_RUNNING", "count": 0},
+        {"value": "ITEM", "count": 0},
+        {"value": "NOT_USED", "count": 0}
+      ],
+      "null_rows": 0
+    },
+    "curve_type": {
+      "table": "ACDC.ResultTightening",
+      "column": "metric",
+      "doc": "车门拧紧三项检测指标（不再使用旧曲线特征分类；count=0 表示指标目录）",
+      "values": [
+        {"value": "torque", "count": 0},
+        {"value": "angle", "count": 0},
+        {"value": "rundown", "count": 0}
+      ],
+      "null_rows": 0
+    },
+    "defect_code": {
+      "table": "jac_pfmea_record",
+      "column": "fm_id",
+      "doc": "车门拧紧 PFMEA 失效模式 ID（基线 FM-001–FM-012）",
+      "values": [
+        {"value": "FM-001", "count": 1},
+        {"value": "FM-002", "count": 1},
+        {"value": "FM-003", "count": 1},
+        {"value": "FM-004", "count": 1},
+        {"value": "FM-005", "count": 1},
+        {"value": "FM-006", "count": 1},
+        {"value": "FM-007", "count": 1},
+        {"value": "FM-008", "count": 1},
+        {"value": "FM-009", "count": 1},
+        {"value": "FM-010", "count": 1},
+        {"value": "FM-011", "count": 1},
+        {"value": "FM-012", "count": 1}
+      ],
+      "null_rows": 0
+    },
+    "defect_severity": {
+      "table": "jac_pfmea_record",
+      "column": "severity_s",
+      "doc": "车门拧紧 PFMEA 严重度 S 分布（12 条基线）",
+      "values": [
+        {"value": "S=6", "count": 1},
+        {"value": "S=7", "count": 3},
+        {"value": "S=8", "count": 5},
+        {"value": "S=9", "count": 3}
+      ],
+      "null_rows": 0
+    },
+    "detect_method": {
+      "table": "jac_pfmea_record",
+      "column": "detect_method",
+      "doc": "车门拧紧 PFMEA 探测方式（基线 12 条，每条 1 项）",
+      "values": [
+        {"value": "终拧扭矩 + 扭矩-角度曲线判定", "count": 1},
+        {"value": "扭矩超上限 + 角度异常判定", "count": 1},
+        {"value": "拧紧计数/程序防错与 PLC 完成信号互锁", "count": 1},
+        {"value": "扭矩-角度曲线与终拧扭矩判定", "count": 1},
+        {"value": "贴合角 + 拧入角度监控", "count": 1},
+        {"value": "扭矩监控与返修复检", "count": 1},
+        {"value": "拧紧枪完成信号与工位互锁", "count": 1},
+        {"value": "拧紧结果序列与追溯码校验", "count": 1},
+        {"value": "每日标准件标定与设备点检", "count": 1},
+        {"value": "扭矩-角度曲线斜率异常、套筒寿命计数", "count": 1},
+        {"value": "程序号与工位/枪序列绑定校验", "count": 1},
+        {"value": "扭矩-角度曲线 + 工位视觉检查", "count": 1}
+      ],
+      "null_rows": 0
+    },
+    "disposition": {
+      "table": "jac_pfmea_record",
+      "column": "处置方式",
+      "doc": "车门拧紧不合格处置枚举（待业务确认；count=0 表示常量清单，非实测计数）",
+      "values": [
+        {"value": "复拧", "count": 0},
+        {"value": "返修", "count": 0},
+        {"value": "报废", "count": 0},
+        {"value": "让步", "count": 0}
+      ],
+      "null_rows": 0
+    },
+    "supplier_level": {
+      "table": "mes_supplier",
+      "column": "level_code",
+      "doc": "供应商层级 T1/T2/T3",
+      "values": [
+        {
+          "value": "T1",
+          "count": 6
+        },
+        {
+          "value": "T2",
+          "count": 4
+        },
+        {
+          "value": "T3",
+          "count": 4
+        }
+      ],
+      "null_rows": 0
+    },
+    "supply_category": {
+      "table": "mes_supplier",
+      "column": "supply_cat",
+      "doc": "供货类别（旧批次枚举已移除；当前为通用占位，count=0，需按车门拧紧供应链重新抽样）",
+      "values": [
+        {"value": "紧固件", "count": 0},
+        {"value": "拧紧工具", "count": 0},
+        {"value": "备件", "count": 0},
+        {"value": "包装材料", "count": 0},
+        {"value": "其他", "count": 0}
+      ],
+      "null_rows": 0
+    },
+    "access_status": {
+      "table": "mes_supplier",
+      "column": "access_status",
+      "doc": "准入状态",
+      "values": [
+        {
+          "value": "合格",
+          "count": 12
+        },
+        {
+          "value": "观察",
+          "count": 2
+        }
+      ],
+      "null_rows": 0
+    },
+    "risk_level": {
+      "table": "mes_supplier_profile",
+      "column": "risk_level",
+      "doc": "画像风险等级 低/中/高",
+      "values": [
+        {
+          "value": "低",
+          "count": 30
+        },
+        {
+          "value": "中",
+          "count": 6
+        },
+        {
+          "value": "高",
+          "count": 6
+        }
+      ],
+      "null_rows": 0
+    },
+    "shift": {
+      "table": "mes_work_order",
+      "column": "shift",
+      "doc": "班次 A/B",
+      "values": [
+        {
+          "value": "A",
+          "count": 79
+        },
+        {
+          "value": "B",
+          "count": 79
+        }
+      ],
+      "null_rows": 0
+    },
+    "vehicle_model": {
+      "table": "mes_vehicle",
+      "column": "vehicle_model",
+      "doc": "车型",
+      "values": [
+        {
+          "value": "S800",
+          "count": 4108
+        }
+      ],
+      "null_rows": 0
+    },
+    "vehicle_status": {
+      "table": "mes_vehicle",
+      "column": "vehicle_status",
+      "doc": "整车状态",
+      "values": [
+        {
+          "value": "已下线",
+          "count": 4108
+        }
+      ],
+      "null_rows": 0
+    },
+    "fmea_dim": {
+      "table": "jac_pfmea_record",
+      "column": "dim_category",
+      "doc": "车门拧紧 PFMEA 失效四维分类（基线 conf/door_tightening_fmea.json 12 条）",
+      "values": [
+        {"value": "参数层", "count": 2},
+        {"value": "硬件层", "count": 3},
+        {"value": "工况层", "count": 4},
+        {"value": "运维层", "count": 3}
+      ],
+      "null_rows": 0
+    },
+    "rectify_source": {
+      "table": "mes_rectify_order",
+      "column": "source",
+      "doc": "整改来源",
+      "values": [
+        {
+          "value": "供应商",
+          "count": 9
+        },
+        {
+          "value": "SPC判异",
+          "count": 4
+        },
+        {
+          "value": "缺陷",
+          "count": 3
+        },
+        {
+          "value": "预测维护",
+          "count": 1
+        }
+      ],
+      "null_rows": 0
+    },
+    "rectify_status": {
+      "table": "mes_rectify_order",
+      "column": "status",
+      "doc": "整改状态",
+      "values": [
+        {
+          "value": "已闭环",
+          "count": 14
+        },
+        {
+          "value": "进行中",
+          "count": 3
+        }
+      ],
+      "null_rows": 0
+    },
+    "truth_dim": {
+      "table": "poc_ground_truth",
+      "column": "truth_dim",
+      "doc": "真值维度",
+      "values": [
+        {
+          "value": "硬件层",
+          "count": 3
+        },
+        {
+          "value": "参数层",
+          "count": 1
+        },
+        {
+          "value": "运维层",
+          "count": 1
+        }
+      ],
+      "null_rows": 0
+    },
+    "gt_level": {
+      "table": "poc_ground_truth",
+      "column": "level_code",
+      "doc": "真值责任层级",
+      "values": [
+        {
+          "value": "本厂",
+          "count": 4
+        },
+        {
+          "value": "T2",
+          "count": 1
+        }
+      ],
+      "null_rows": 0
+    },
+    "gt_certainty": {
+      "table": "poc_ground_truth",
+      "column": "certainty",
+      "doc": "真值确定性",
+      "values": [
+        {
+          "value": "100%",
+          "count": 4
+        },
+        {
+          "value": "90%",
+          "count": 1
+        }
+      ],
+      "null_rows": 0
+    },
+    "iqc_judge": {
+      "table": "mes_iqc_inspection",
+      "column": "judge_result",
+      "doc": "IQC 判定",
+      "values": [
+        {
+          "value": "合格",
+          "count": 2776
+        },
+        {
+          "value": "不合格",
+          "count": 147
+        }
+      ],
+      "null_rows": 0
+    },
+    "iqc_inspect_type": {
+      "table": "mes_iqc_inspection",
+      "column": "inspect_type",
+      "doc": "IQC 检验类型 来料/加严",
+      "values": [
+        {
+          "value": "来料",
+          "count": 2906
+        },
+        {
+          "value": "加严",
+          "count": 17
+        }
+      ],
+      "null_rows": 0
+    },
+    "iqc_defect_level": {
+      "table": "mes_iqc_inspection",
+      "column": "defect_level",
+      "doc": "IQC 缺陷等级 致命/严重/轻微",
+      "values": [
+        {
+          "value": "轻微",
+          "count": 253
+        },
+        {
+          "value": "严重",
+          "count": 78
+        },
+        {
+          "value": "致命",
+          "count": 1
+        }
+      ],
+      "null_rows": 2591
+    },
+    "iqc_disposition": {
+      "table": "mes_iqc_inspection",
+      "column": "disposition",
+      "doc": "IQC 处置 接收/让步接收/退货",
+      "values": [
+        {
+          "value": "接收",
+          "count": 2776
+        },
+        {
+          "value": "让步接收",
+          "count": 142
+        },
+        {
+          "value": "退货",
+          "count": 5
+        }
+      ],
+      "null_rows": 0
+    },
+    "supplier_access_level": {
+      "table": "mes_supplier",
+      "column": "access_level",
+      "doc": "供应商准入等级 战略/优选/合格/观察/淘汰",
+      "values": [
+        {
+          "value": "合格",
+          "count": 6
+        },
+        {
+          "value": "优选",
+          "count": 4
+        },
+        {
+          "value": "战略",
+          "count": 2
+        },
+        {
+          "value": "观察",
+          "count": 2
+        }
+      ],
+      "null_rows": 0
+    },
+    "supplier_coop_status": {
+      "table": "mes_supplier",
+      "column": "coop_status",
+      "doc": "供应商合作状态",
+      "values": [
+        {
+          "value": "在供",
+          "count": 14
+        }
+      ],
+      "null_rows": 0
+    },
+    "supplier_certification": {
+      "table": "mes_supplier",
+      "column": "certification",
+      "doc": "供应商体系认证",
+      "values": [
+        {
+          "value": "IATF 16949",
+          "count": 10
+        },
+        {
+          "value": "ISO 9001",
+          "count": 4
+        }
+      ],
+      "null_rows": 0
+    },
+    "material_criticality": {
+      "table": "mes_supplier_material",
+      "column": "criticality",
+      "doc": "供货物料关键度 A/B/C",
+      "values": [
+        {
+          "value": "B",
+          "count": 35
+        },
+        {
+          "value": "A",
+          "count": 17
+        },
+        {
+          "value": "C",
+          "count": 4
+        }
+      ],
+      "null_rows": 0
+    },
+    "material_part_category": {
+      "table": "mes_supplier_material",
+      "column": "part_category",
+      "doc": "供货物料类别（旧批次枚举已移除；当前为通用占位，count=0，需按车门拧紧供应链重新抽样）",
+      "values": [
+        {"value": "螺栓", "count": 0},
+        {"value": "螺母", "count": 0},
+        {"value": "工具备件", "count": 0},
+        {"value": "包装材料", "count": 0},
+        {"value": "其他", "count": 0}
+      ],
+      "null_rows": 0
+    },
+    "supplier_chart_type": {
+      "table": "mes_supplier_metric_spec",
+      "column": "chart_type",
+      "doc": "供应商过程特性控制图类型",
+      "values": [
+        {
+          "value": "I-MR",
+          "count": 12
+        }
+      ],
+      "null_rows": 0
+    },
+    "audit_type": {
+      "table": "mes_supplier_audit",
+      "column": "audit_type",
+      "doc": "二方审核类型 体系/过程/产品/飞行检查",
+      "values": [
+        {
+          "value": "体系",
+          "count": 17
+        },
+        {
+          "value": "过程",
+          "count": 7
+        }
+      ],
+      "null_rows": 0
+    },
+    "audit_conclusion": {
+      "table": "mes_supplier_audit",
+      "column": "conclusion",
+      "doc": "审核结论",
+      "values": [
+        {
+          "value": "通过",
+          "count": 20
+        },
+        {
+          "value": "有条件通过",
+          "count": 4
+        }
+      ],
+      "null_rows": 0
+    },
+    "audit_grade": {
+      "table": "mes_supplier_audit",
+      "column": "grade",
+      "doc": "审核评级 A/B/C",
+      "values": [
+        {
+          "value": "B",
+          "count": 15
+        },
+        {
+          "value": "A",
+          "count": 7
+        },
+        {
+          "value": "C",
+          "count": 2
+        }
+      ],
+      "null_rows": 0
+    },
+    "rw_owner_type": {
+      "table": "mes_rectify_order",
+      "column": "owner_type",
+      "doc": "整改责任方 内部/供应商",
+      "values": [
+        {
+          "value": "供应商",
+          "count": 10
+        },
+        {
+          "value": "内部",
+          "count": 7
+        }
+      ],
+      "null_rows": 0
+    },
+    "rw_d8_stage": {
+      "table": "mes_rectify_order",
+      "column": "d8_stage",
+      "doc": "8D 当前阶段 D1-D8",
+      "values": [
+        {
+          "value": "D8",
+          "count": 7
+        },
+        {
+          "value": "D4",
+          "count": 1
+        },
+        {
+          "value": "D5",
+          "count": 1
+        },
+        {
+          "value": "D3",
+          "count": 1
+        }
+      ],
+      "null_rows": 7
+    },
+    "delivery_status": {
+      "table": "mes_supplier_delivery",
+      "column": "status",
+      "doc": "交付状态",
+      "values": [
+        {
+          "value": "已收货",
+          "count": 182
+        }
+      ],
+      "null_rows": 0
+    },
+    "transport_mode": {
+      "table": "mes_supplier_delivery",
+      "column": "transport_mode",
+      "doc": "运输方式",
+      "values": [
+        {
+          "value": "汽运",
+          "count": 110
+        },
+        {
+          "value": "铁路",
+          "count": 72
+        }
+      ],
+      "null_rows": 0
+    },
+    "health_root_cause": {
+      "table": "mes_equipment_health",
+      "column": "root_cause_cat",
+      "doc": "设备退化根因分类（设备预测性维护/PdM 历史实测，允许出现涂装设备介质类根因）",
+      "values": [
+        {
+          "value": "计划保养",
+          "count": 7742
+        },
+        {
+          "value": "设备磨损",
+          "count": 79
+        },
+        {
+          "value": "叶轮积漆",
+          "count": 79
+        }
+      ],
+      "null_rows": 0
+    },
+    "trace_direction": {
+      "table": "mes_trace_link",
+      "column": "direction",
+      "doc": "追溯方向 正向/反向",
+      "values": [
+        {
+          "value": "反向",
+          "count": 3
+        },
+        {
+          "value": "正向",
+          "count": 2
+        }
+      ],
+      "null_rows": 0
+    },
+    "spc_chart_type": {
+      "table": "mes_spc_event",
+      "column": "chart_type",
+      "doc": "SPC 控制图类型",
+      "values": [
+        {
+          "value": "I-MR",
+          "count": 30
+        }
+      ],
+      "null_rows": 0
+    },
+    "spc_alarm_level": {
+      "table": "mes_spc_event",
+      "column": "alarm_level",
+      "doc": "SPC 报警等级",
+      "values": [
+        {
+          "value": "预警",
+          "count": 14
+        },
+        {
+          "value": "红灯",
+          "count": 12
+        },
+        {
+          "value": "判异",
+          "count": 4
+        }
+      ],
+      "null_rows": 0
+    },
+    "spc_rule_name": {
+      "table": "mes_spc_event",
+      "column": "rule_name",
+      "doc": "SPC 判异规则名",
+      "values": [
+        {
+          "value": "单点超上限",
+          "count": 12
+        },
+        {
+          "value": "2/3点接近控制限",
+          "count": 9
+        },
+        {
+          "value": "连续5点同侧",
+          "count": 5
+        },
+        {
+          "value": "连续7点位于中心线同侧",
+          "count": 3
+        },
+        {
+          "value": "连续7点上升",
+          "count": 1
+        }
+      ],
+      "null_rows": 0
+    },
+    "spc_monitor_param": {
+      "table": "conf/tightening_limits.json",
+      "column": "metrics",
+      "doc": "车门拧紧 SPC 监控参数（终拧扭矩/终拧角度/拧入角度；count=0 表示指标目录）",
+      "values": [
+        {"value": "终拧扭矩", "count": 0},
+        {"value": "终拧角度", "count": 0},
+        {"value": "拧入角度", "count": 0}
+      ],
+      "null_rows": 0
+    }
+  }
+}

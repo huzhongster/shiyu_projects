@@ -1,0 +1,843 @@
+{
+  "_meta": {
+    "kind": "ts_dictionary",
+    "scope": "equipment_predictive_maintenance",
+    "scope_note": "设备预测性维护（PdM）专用时序字典：paint_ts/_hourly/_daily 为涂装设备时序库；已知 paint_ts.st_src_quarantine 超级表尚未覆盖且存在 3 处标签漂移，见 findings。不得作为车门拧紧业务数据源。",
+    "engine": "tdengine",
+    "probe_version": "2",
+    "probed_at": "2026-12-03 14:54:36",
+    "source": "poc_demo_data/docs/tdengine_design.md §4/§5/§7.3 + poc_demo_data/generate_data.py 的 POC 参数表",
+    "basis": "列/单位来自设计文档与设备元信息 md；P-TMP 均值来自生成器标称值（该数据集为模拟数据，标称值即总体均值）。**已连库实测**：2026-12-03 在本机 TDengine 上按 §4.2/§5 的 DDL 建了 3 库 5 超级表，灌入 generate_data.py 产出的 1,008,000 行（7 天）/ 100 张子表，03_verify_counts.sql 的六项核对全部通过；findings 的 F1（P-TMP 双语义）与 F2（device_code 非唯一键）已由实库数据复现。",
+    "verified": {
+      "engine_version": "3.4.2.8.community",
+      "verified_at": "2026-12-03",
+      "checks": [
+        "SHOW CREATE DATABASE：paint_ts / _hourly / _daily 的 KEEP ≥ 3×DURATION 且 SS_KEEPLOCAL ≥ 3×DURATION（聚合库必须显式抬高 SS_KEEPLOCAL）",
+        "子表数 100、总行数 1,008,000（7×144,000）、每张子表恰好 10,080 行",
+        "st_equip_metric 的 device_code 有 16 个跨实例复用，对应 27 张冗余子表",
+        "按 system_kind 分组 temp_c 均值 ≈ OVEN 150 / PRETREAT 42.7（比值 3.5），按 device_class 分组则被拉平 —— 双语义确实会发生"
+      ]
+    },
+    "n_databases": 3,
+    "n_super_tables": 5,
+    "n_columns": 48,
+    "n_tags": 38,
+    "n_physical_instances": 100,
+    "n_findings": 5,
+    "poc_params_total": 11,
+    "poc_params_mappable": 4
+  },
+  "_doc": "TDengine 侧没有 measurement 概念：宽表 st_equip_metric 一行装一台设备一个时刻的全部测点，所以「一个测点一条记录、靠 param_code 标识」的窄表口径在这里变成**列名**。最容易错的是把 param_code 当 tag 继续用——那等于放弃了宽表的全部优势。",
+  "_doc_narrow": "hourly/daily 是**窄表**（一行一测点），因为降采样后每测点一行更省空间且便于跨测点对齐；窄表必须带 metric_code + unit 两个 tag，否则跨测点聚合会串量纲。",
+  "databases": {
+    "paint_ts": {
+      "precision": "ms",
+      "duration_days": 10,
+      "keep_days": 365,
+      "vgroups": 8,
+      "buffer_mb": 128,
+      "cachemodel": "last_row",
+      "cachesize_mb": 2,
+      "comp": 2,
+      "wal_level": 1,
+      "maxrows": 4096,
+      "minrows": 100,
+      "stt_trigger": 4,
+      "role": "明细库（1 min 原始数据）"
+    },
+    "paint_ts_hourly": {
+      "precision": "ms",
+      "duration_days": 365,
+      "keep_days": 730,
+      "vgroups": 4,
+      "buffer_mb": 64,
+      "cachemodel": "last_row",
+      "cachesize_mb": 2,
+      "comp": 2,
+      "wal_level": 1,
+      "maxrows": 4096,
+      "minrows": 100,
+      "stt_trigger": 4,
+      "role": "小时降采样库（窄表，按 metric_code 一行一测点）"
+    },
+    "paint_ts_daily": {
+      "precision": "ms",
+      "duration_days": 3650,
+      "keep_days": 3650,
+      "vgroups": 2,
+      "buffer_mb": 32,
+      "cachemodel": "last_row",
+      "cachesize_mb": 2,
+      "comp": 2,
+      "wal_level": 1,
+      "maxrows": 4096,
+      "minrows": 100,
+      "stt_trigger": 4,
+      "role": "日降采样库（窄表，长留存）"
+    }
+  },
+  "super_tables": {
+    "paint_ts.st_equip_metric": {
+      "database": "paint_ts",
+      "name": "st_equip_metric",
+      "shape": "wide",
+      "subtable_prefix": "d_",
+      "purpose": "设备六测点宽表：一行 = 一台设备一个时刻的全部测点",
+      "columns": [
+        {
+          "name": "ts",
+          "type": "TIMESTAMP",
+          "unit": "",
+          "note": "行时间戳（主键第一列）"
+        },
+        {
+          "name": "temp_c",
+          "type": "FLOAT",
+          "unit": "℃",
+          "note": "温度（轴承/烘箱同列，靠 device_class 区分语义）"
+        },
+        {
+          "name": "bearing_index",
+          "type": "FLOAT",
+          "unit": "无量纲",
+          "note": "轴承指标；语义待现场确认，入库置 quality=2"
+        },
+        {
+          "name": "bearing_temp_c",
+          "type": "FLOAT",
+          "unit": "℃",
+          "note": "轴承温度（本项目为 FAN/PUMP 合成补充，用于 BRG 检测）"
+        },
+        {
+          "name": "speed_rpm",
+          "type": "FLOAT",
+          "unit": "rpm",
+          "note": "转速"
+        },
+        {
+          "name": "vib_mm_s",
+          "type": "FLOAT",
+          "unit": "mm/s",
+          "note": "振动（RMS/峰值待确认，记入 unit_map）"
+        },
+        {
+          "name": "unbalance_um",
+          "type": "FLOAT",
+          "unit": "μm",
+          "note": "不平衡"
+        },
+        {
+          "name": "current_a",
+          "type": "FLOAT",
+          "unit": "A",
+          "note": "电流"
+        },
+        {
+          "name": "voltage_v",
+          "type": "FLOAT",
+          "unit": "V",
+          "note": "供电电压（源清单无此测点，预留）"
+        },
+        {
+          "name": "run_state",
+          "type": "TINYINT",
+          "unit": "",
+          "note": "0 停机 / 1 运行 / 2 待机 / 3 故障"
+        },
+        {
+          "name": "quality",
+          "type": "TINYINT",
+          "unit": "",
+          "note": "0 正常 / 1 插值 / 2 可疑 / 3 坏值"
+        }
+      ],
+      "tags": [
+        {
+          "name": "area_code",
+          "type": "BINARY(24)",
+          "note": "工段码，如 SPMT01"
+        },
+        {
+          "name": "area_name",
+          "type": "NCHAR(32)",
+          "note": "工段中文名"
+        },
+        {
+          "name": "system_code",
+          "type": "BINARY(48)",
+          "note": "系统编码；D2 情况下为 sys1/sys2"
+        },
+        {
+          "name": "system_kind",
+          "type": "BINARY(16)",
+          "note": "SUPPLY/EXHAUST/OVEN/PRETREAT/TREAT/PAINT"
+        },
+        {
+          "name": "device_code",
+          "type": "BINARY(48)",
+          "note": "设备编码（**不唯一**，73 个码对应 100 个实例）"
+        },
+        {
+          "name": "device_name",
+          "type": "NCHAR(64)",
+          "note": "设备中文名（源清单没有，落地时由台账补）"
+        },
+        {
+          "name": "device_type",
+          "type": "BINARY(16)",
+          "note": "FAN/PUMP/ROBOT/ENV"
+        },
+        {
+          "name": "device_class",
+          "type": "BINARY(16)",
+          "note": "ASU/EAU/ARU/EA/EW/OE/PE/M12/M16"
+        },
+        {
+          "name": "src_level",
+          "type": "TINYINT",
+          "note": "源路径层级：0=D3 缺设备级 1=D2 双系统 2=标准"
+        }
+      ],
+      "n_columns": 11,
+      "n_tags": 9,
+      "est_subtables": 100
+    },
+    "paint_ts.st_env_metric": {
+      "database": "paint_ts",
+      "name": "st_env_metric",
+      "shape": "wide",
+      "subtable_prefix": "e_",
+      "purpose": "环境测点（温湿度/压差/PM/露点）",
+      "columns": [
+        {
+          "name": "ts",
+          "type": "TIMESTAMP",
+          "unit": "",
+          "note": "行时间戳"
+        },
+        {
+          "name": "temp_c",
+          "type": "FLOAT",
+          "unit": "℃",
+          "note": "环境温度"
+        },
+        {
+          "name": "humidity_pct",
+          "type": "FLOAT",
+          "unit": "%RH",
+          "note": "环境相对湿度"
+        },
+        {
+          "name": "pressure_pa",
+          "type": "FLOAT",
+          "unit": "Pa",
+          "note": "压差"
+        },
+        {
+          "name": "pm_pct",
+          "type": "FLOAT",
+          "unit": "%",
+          "note": "PM 过滤效率/浓度比"
+        },
+        {
+          "name": "dew_point_c",
+          "type": "FLOAT",
+          "unit": "℃",
+          "note": "露点"
+        },
+        {
+          "name": "quality",
+          "type": "TINYINT",
+          "unit": "",
+          "note": "0 正常 / 1 插值 / 2 可疑 / 3 坏值"
+        }
+      ],
+      "tags": [
+        {
+          "name": "area_code",
+          "type": "BINARY(24)",
+          "note": "工段码"
+        },
+        {
+          "name": "area_name",
+          "type": "NCHAR(32)",
+          "note": "工段中文名"
+        },
+        {
+          "name": "system_code",
+          "type": "BINARY(48)",
+          "note": "系统编码"
+        },
+        {
+          "name": "device_code",
+          "type": "BINARY(48)",
+          "note": "设备编码"
+        },
+        {
+          "name": "device_name",
+          "type": "NCHAR(64)",
+          "note": "设备中文名"
+        },
+        {
+          "name": "point_position",
+          "type": "BINARY(16)",
+          "note": "测点位置（INLET/OUTLET/ROOM）"
+        }
+      ],
+      "n_columns": 7,
+      "n_tags": 6,
+      "est_subtables": null
+    },
+    "paint_ts.st_alarm_event": {
+      "database": "paint_ts",
+      "name": "st_alarm_event",
+      "shape": "event",
+      "subtable_prefix": "a_",
+      "purpose": "告警事件表；**不要**再把 alarm_code 塞进测量行（稀疏列反模式）",
+      "columns": [
+        {
+          "name": "ts",
+          "type": "TIMESTAMP",
+          "unit": "",
+          "note": "事件时间"
+        },
+        {
+          "name": "event_type",
+          "type": "TINYINT",
+          "unit": "",
+          "note": "1 越限 / 2 恢复 / 3 变位 / 4 通讯中断"
+        },
+        {
+          "name": "alarm_code",
+          "type": "BINARY(32)",
+          "unit": "",
+          "note": "告警码，如 A-TMP-H"
+        },
+        {
+          "name": "alarm_level",
+          "type": "TINYINT",
+          "unit": "",
+          "note": "1 提示 / 2 警告 / 3 严重"
+        },
+        {
+          "name": "metric_code",
+          "type": "BINARY(24)",
+          "unit": "",
+          "note": "触发测点列名"
+        },
+        {
+          "name": "metric_value",
+          "type": "FLOAT",
+          "unit": "",
+          "note": "触发值"
+        },
+        {
+          "name": "threshold",
+          "type": "FLOAT",
+          "unit": "",
+          "note": "阈值"
+        },
+        {
+          "name": "duration_ms",
+          "type": "INT",
+          "unit": "ms",
+          "note": "持续时长（恢复事件回填）"
+        },
+        {
+          "name": "message",
+          "type": "NCHAR(128)",
+          "unit": "",
+          "note": "文本描述"
+        }
+      ],
+      "tags": [
+        {
+          "name": "area_code",
+          "type": "BINARY(24)",
+          "note": "工段码"
+        },
+        {
+          "name": "area_name",
+          "type": "NCHAR(32)",
+          "note": "工段中文名"
+        },
+        {
+          "name": "system_code",
+          "type": "BINARY(48)",
+          "note": "系统编码"
+        },
+        {
+          "name": "device_code",
+          "type": "BINARY(48)",
+          "note": "设备编码"
+        },
+        {
+          "name": "device_name",
+          "type": "NCHAR(64)",
+          "note": "设备中文名"
+        },
+        {
+          "name": "device_type",
+          "type": "BINARY(16)",
+          "note": "设备类型"
+        },
+        {
+          "name": "alarm_rule_id",
+          "type": "BINARY(24)",
+          "note": "规则 ID（conf/supplier_alert_rules.json 同源思路）"
+        }
+      ],
+      "n_columns": 9,
+      "n_tags": 7,
+      "est_subtables": null
+    },
+    "paint_ts_hourly.st_equip_hourly": {
+      "database": "paint_ts_hourly",
+      "name": "st_equip_hourly",
+      "shape": "narrow",
+      "subtable_prefix": "h_",
+      "purpose": "小时降采样窄表：行 = (设备, 测点, 小时)",
+      "columns": [
+        {
+          "name": "ts",
+          "type": "TIMESTAMP",
+          "unit": "",
+          "note": "窗口起始"
+        },
+        {
+          "name": "avg_val",
+          "type": "FLOAT",
+          "unit": "",
+          "note": "均值"
+        },
+        {
+          "name": "max_val",
+          "type": "FLOAT",
+          "unit": "",
+          "note": "最大"
+        },
+        {
+          "name": "min_val",
+          "type": "FLOAT",
+          "unit": "",
+          "note": "最小"
+        },
+        {
+          "name": "std_val",
+          "type": "FLOAT",
+          "unit": "",
+          "note": "标准差"
+        },
+        {
+          "name": "p95_val",
+          "type": "FLOAT",
+          "unit": "",
+          "note": "P95"
+        },
+        {
+          "name": "cnt",
+          "type": "INT",
+          "unit": "",
+          "note": "实际样本数"
+        },
+        {
+          "name": "expect_cnt",
+          "type": "INT",
+          "unit": "",
+          "note": "应到样本数（算完整率用）"
+        },
+        {
+          "name": "run_ratio",
+          "type": "FLOAT",
+          "unit": "",
+          "note": "运行时长占比"
+        }
+      ],
+      "tags": [
+        {
+          "name": "area_code",
+          "type": "BINARY(24)",
+          "note": "工段码"
+        },
+        {
+          "name": "area_name",
+          "type": "NCHAR(32)",
+          "note": "工段中文名"
+        },
+        {
+          "name": "system_code",
+          "type": "BINARY(48)",
+          "note": "系统编码"
+        },
+        {
+          "name": "system_kind",
+          "type": "BINARY(16)",
+          "note": "系统类型"
+        },
+        {
+          "name": "device_code",
+          "type": "BINARY(48)",
+          "note": "设备编码"
+        },
+        {
+          "name": "device_type",
+          "type": "BINARY(16)",
+          "note": "设备类型"
+        },
+        {
+          "name": "metric_code",
+          "type": "BINARY(24)",
+          "note": "测点列名，如 vib_mm_s"
+        },
+        {
+          "name": "unit",
+          "type": "BINARY(16)",
+          "note": "单位（窄表必须带，否则跨测点聚合会串量纲）"
+        }
+      ],
+      "n_columns": 9,
+      "n_tags": 8,
+      "est_subtables": null
+    },
+    "paint_ts_daily.st_equip_daily": {
+      "database": "paint_ts_daily",
+      "name": "st_equip_daily",
+      "shape": "narrow",
+      "subtable_prefix": "y_",
+      "purpose": "日降采样窄表：行 = (设备, 测点, 天)",
+      "columns": [
+        {
+          "name": "ts",
+          "type": "TIMESTAMP",
+          "unit": "",
+          "note": "窗口起始"
+        },
+        {
+          "name": "avg_val",
+          "type": "FLOAT",
+          "unit": "",
+          "note": "均值"
+        },
+        {
+          "name": "max_val",
+          "type": "FLOAT",
+          "unit": "",
+          "note": "最大"
+        },
+        {
+          "name": "min_val",
+          "type": "FLOAT",
+          "unit": "",
+          "note": "最小"
+        },
+        {
+          "name": "std_val",
+          "type": "FLOAT",
+          "unit": "",
+          "note": "标准差"
+        },
+        {
+          "name": "p95_val",
+          "type": "FLOAT",
+          "unit": "",
+          "note": "P95"
+        },
+        {
+          "name": "cnt",
+          "type": "INT",
+          "unit": "",
+          "note": "实际样本数"
+        },
+        {
+          "name": "expect_cnt",
+          "type": "INT",
+          "unit": "",
+          "note": "应到样本数（算完整率用）"
+        },
+        {
+          "name": "run_ratio",
+          "type": "FLOAT",
+          "unit": "",
+          "note": "运行时长占比"
+        },
+        {
+          "name": "run_hours",
+          "type": "FLOAT",
+          "unit": "h",
+          "note": "当日运行小时数"
+        },
+        {
+          "name": "first_val",
+          "type": "FLOAT",
+          "unit": "",
+          "note": "当日首个值"
+        },
+        {
+          "name": "last_val",
+          "type": "FLOAT",
+          "unit": "",
+          "note": "当日末值"
+        }
+      ],
+      "tags": [
+        {
+          "name": "area_code",
+          "type": "BINARY(24)",
+          "note": "工段码"
+        },
+        {
+          "name": "area_name",
+          "type": "NCHAR(32)",
+          "note": "工段中文名"
+        },
+        {
+          "name": "system_code",
+          "type": "BINARY(48)",
+          "note": "系统编码"
+        },
+        {
+          "name": "system_kind",
+          "type": "BINARY(16)",
+          "note": "系统类型"
+        },
+        {
+          "name": "device_code",
+          "type": "BINARY(48)",
+          "note": "设备编码"
+        },
+        {
+          "name": "device_type",
+          "type": "BINARY(16)",
+          "note": "设备类型"
+        },
+        {
+          "name": "metric_code",
+          "type": "BINARY(24)",
+          "note": "测点列名，如 vib_mm_s"
+        },
+        {
+          "name": "unit",
+          "type": "BINARY(16)",
+          "note": "单位（窄表必须带，否则跨测点聚合会串量纲）"
+        }
+      ],
+      "n_columns": 12,
+      "n_tags": 8,
+      "est_subtables": null
+    }
+  },
+  "metric_columns": {
+    "temp_c": {
+      "column": "temp_c",
+      "unit": "℃",
+      "source_params": [
+        "温度"
+      ],
+      "super_table": "st_equip_metric",
+      "present_in": 87
+    },
+    "speed_rpm": {
+      "column": "speed_rpm",
+      "unit": "rpm",
+      "source_params": [
+        "转速"
+      ],
+      "super_table": "st_equip_metric",
+      "present_in": 89
+    },
+    "vib_mm_s": {
+      "column": "vib_mm_s",
+      "unit": "mm/s",
+      "source_params": [
+        "振动"
+      ],
+      "super_table": "st_equip_metric",
+      "present_in": 91
+    },
+    "current_a": {
+      "column": "current_a",
+      "unit": "A",
+      "source_params": [
+        "电流"
+      ],
+      "super_table": "st_equip_metric",
+      "present_in": 86
+    },
+    "unbalance_um": {
+      "column": "unbalance_um",
+      "unit": "μm",
+      "source_params": [
+        "不平衡"
+      ],
+      "super_table": "st_equip_metric",
+      "present_in": 91
+    },
+    "bearing_index": {
+      "column": "bearing_index",
+      "unit": "无量纲",
+      "source_params": [
+        "轴承"
+      ],
+      "super_table": "st_equip_metric",
+      "present_in": 93
+    }
+  },
+  "poc_mapping": {
+    "_doc": "POC param_code → TDengine 列。verdict=no_column 的 7 个参数在本方案里**没有落点**：它们是焊装/涂装工艺参数，不属于这套涂装六测点。硬塞进现有列（如把静电电压塞 voltage_v）会造出第二个 P-TMP 坑。",
+    "params": {
+      "P-SPD": {
+        "column": "speed_rpm",
+        "table": "st_equip_metric",
+        "unit": "rpm",
+        "verdict": "ok"
+      },
+      "P-CUR": {
+        "column": "current_a",
+        "table": "st_equip_metric",
+        "unit": "A",
+        "verdict": "ok"
+      },
+      "P-TMP": {
+        "column": "temp_c",
+        "table": "st_equip_metric",
+        "unit": "℃",
+        "verdict": "dual_semantics"
+      },
+      "P-CURW": {
+        "column": "current_a",
+        "table": "st_equip_metric",
+        "unit": "kA",
+        "verdict": "unit_convert",
+        "note": "POC 用 kA，列定义是 A → 写入前必须 ×1000，否则数值差 3 个数量级"
+      },
+      "P-FORC": {
+        "column": null,
+        "table": null,
+        "unit": "kN",
+        "verdict": "no_column",
+        "note": "电极压力属于焊装工艺参数，不在这套涂装六测点里"
+      },
+      "P-CYC": {
+        "column": null,
+        "table": null,
+        "unit": "cyc",
+        "verdict": "no_column",
+        "note": "焊接周波同上"
+      },
+      "P-HUM": {
+        "column": null,
+        "table": null,
+        "unit": "%RH",
+        "verdict": "no_column",
+        "note": "烘箱湿度 ≠ 环境湿度，禁止灌进 st_env_metric.humidity_pct"
+      },
+      "P-FLOW": {
+        "column": null,
+        "table": null,
+        "unit": "mL/min",
+        "verdict": "no_column",
+        "note": "涂料流量是流量计测点，要迁需给 st_equip_metric 加列（§5.8 演进规则）"
+      },
+      "P-HV": {
+        "column": null,
+        "table": null,
+        "unit": "kV",
+        "verdict": "no_column",
+        "note": "静电电压 ≠ 供电电压，不能占用 voltage_v"
+      },
+      "P-TMT": {
+        "column": "temp_c",
+        "table": "st_env_metric",
+        "unit": "℃",
+        "verdict": "ok"
+      },
+      "P-HMT": {
+        "column": "humidity_pct",
+        "table": "st_env_metric",
+        "unit": "%RH",
+        "verdict": "ok"
+      }
+    },
+    "coverage": {
+      "total": 11,
+      "ok": 4,
+      "ratio": 0.364
+    }
+  },
+  "capacity": {
+    "_doc": "1 min 主口径；行数 = 实例数 × 每日分钟数（宽表下一台设备一天只有 1440 行）",
+    "interval_sec": 60,
+    "rows_per_table_per_day": 1440,
+    "rows_per_day": 144000,
+    "rows_per_year": 52560000,
+    "demo_days": 7,
+    "demo_rows": 1008000,
+    "note": "演示数据为 7 天：100 × 10,080 = 1,008,000 行。若按「一测点一记录」的窄表存，540 测点 × 1440 = 777,600 行/天；宽表把它压到 144,000 行/天（一台设备一行装 5~6 个测点），这是本方案的第一个容量收益。"
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "kind": "dual_semantics",
+      "severity": "high",
+      "column": "temp_c",
+      "poc_param": "P-TMP",
+      "basis": "generator_nominal",
+      "ranges": [
+        {
+          "equipment": "EW101FAN001_MA1",
+          "physical": "烘箱温度",
+          "mean": 145.0,
+          "idle": 40.0,
+          "n_series": 3
+        },
+        {
+          "equipment": "PE201PP101",
+          "physical": "槽液温度",
+          "mean": 38.0,
+          "idle": 25.0,
+          "n_series": 6
+        }
+      ],
+      "mean_ratio": 3.82,
+      "impact": "同一个列名承载两个物理量（槽液温度 38 ℃ 与烘箱温度 145 ℃），混算出的均值 / 极值没有物理意义。TDengine 侧两处都落 temp_c，但 device_class / area_code 是 tag：任何聚合都必须 GROUP BY device_class，否则同一个坑原样复现。",
+      "mitigation": "§13.2 判据：量程跨一个数量级才拆列。比值 3.82 未触发，故保持单列 temp_c + GROUP BY device_class；若后续接入烘干炉（>300 ℃）必须新增 oven_temp_c 列。",
+      "verify_sql": "SELECT device_class, AVG(temp_c), MIN(temp_c), MAX(temp_c) FROM paint_ts.st_equip_metric WHERE ts >= NOW - 1d GROUP BY device_class;"
+    },
+    {
+      "id": "F2",
+      "kind": "non_unique_key",
+      "severity": "high",
+      "column": "device_code",
+      "impact": "100 个物理实例只有 73 个 device_code，16 个编码跨实例复用（涉及 27 个冗余实例）。GROUP BY device_code 会把不同工段的设备合成一条曲线。",
+      "mitigation": "设备级聚合一律 PARTITION BY tbname；主键用 (area, system, device) 三元组。",
+      "verify_sql": "SELECT area_code, device_code, COUNT(*) FROM (SELECT DISTINCT tbname, area_code, device_code FROM paint_ts.st_equip_metric) GROUP BY area_code, device_code HAVING COUNT(*) > 1;"
+    },
+    {
+      "id": "F3",
+      "kind": "unit_mismatch",
+      "severity": "medium",
+      "column": "current_a",
+      "poc_param": "P-CURW",
+      "impact": "POC 焊装电流单位是 kA（9.5 量级），列定义是 A。直接灌会让焊装电流比电机电流小 1000 倍。",
+      "mitigation": "写入前 ×1000；或给 st_equip_metric 加 weld_current_ka 列（§5.8）。"
+    },
+    {
+      "id": "F4",
+      "kind": "quarantined_metric",
+      "severity": "medium",
+      "column": null,
+      "poc_param": null,
+      "impact": "D1 异常 2 条：``轴承/温度``、``不平衡/振动`` 自嵌套测点，分别与 temp_c、vib_mm_s 撞列。强并入会让同一列混两种物理量。",
+      "mitigation": "源 D1 数据仍落隔离池人工确认；本项目为异常检测在 FAN/PUMP 上合成 bearing_temp_c（见 equipment_dictionary.synthetic_columns），不回灌原始 D1。"
+    },
+    {
+      "id": "F5",
+      "kind": "semantic_unknown",
+      "severity": "low",
+      "column": "bearing_index",
+      "poc_param": null,
+      "impact": "源测点名只有「轴承」两个字，无法确定是轴承加速度包络值 / 冲击脉冲值 / 温度。影响 93 台设备。",
+      "mitigation": "先按 bearing_index 入库并置 quality=2（可疑），把原始路径与样例值发设备方确认。"
+    }
+  ]
+}

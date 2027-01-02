@@ -1,0 +1,27 @@
+[200~[2026-12-02 17:30:51.914] YUCE/bf577ea6-7c5b-45c8-89d9-8a5a983b1066/objectresult  qos=0  489B  #1
+    {
+      "version": "1.0",
+      "data": [
+        {
+          "processDataUnit": "rpm",
+          "tid": "bf577ea6-7c5b-45c8-89d9-8a5a983b1066",
+          "psid": "objectresult",
+          "devicePath": "Windows/VSE150/172.22.174.184:3321/External/External Input 01/UpperMonitor/Object-ID 11/objectresult",
+          "sourcePath": "江淮涂装车间 / 前处理电泳 / ED01-RCP02-VSE03 / 超滤循环泵1 / 转速 / objectresult",
+          "values": [
+            {
+              "timestamp": 1796203727231,
+              "value": 1428.0
+            },
+            {
+              "timestamp": 1796203727328,
+              "value": 1428.0
+            },
+            {
+              "timestamp": 1796203727808,
+              "value": 1428.0
+            }
+          ]
+        }
+      ]
+ }

@@ -1,0 +1,235 @@
+{
+  "version": "1.0",
+  "_comment": "供应商多维画像评分口径（基于 upstream_etl 的 8 张 ODS 表 + MES 交付表）。维度/指标权重与 anchors 取自 conf/supplier_t1_weights.json；下方 profile 段为数据源口径与派生规则。anchors 为升序 [[x, y], ...]，段间线性插值，两端 clamp。",
+  "window": {
+    "snapshot_days": 28
+  },
+  "dims": [
+    {
+      "code": "incoming",
+      "name": "来料合格率",
+      "weight": 28,
+      "indicators": [
+        {
+          "key": "iqc_pass_rate",
+          "name": "批次合格率",
+          "weight": 40,
+          "unit": "%",
+          "anchors": [[80, 0], [85, 40], [90, 60], [95, 80], [98, 95], [99.5, 100], [100, 100]]
+        },
+        {
+          "key": "iqc_ppm",
+          "name": "不合格 PPM",
+          "weight": 30,
+          "unit": "ppm",
+          "anchors": [[0, 100], [500, 100], [2000, 80], [5000, 50], [10000, 0]]
+        },
+        {
+          "key": "iqc_critical_cnt",
+          "name": "致命缺陷数",
+          "weight": 20,
+          "unit": "件",
+          "anchors": [[0, 100], [1, 0]]
+        },
+        {
+          "key": "iqc_repeat_rate",
+          "name": "重复不合格率",
+          "weight": 10,
+          "unit": "%",
+          "anchors": [[0, 100], [5, 80], [10, 60], [20, 30], [30, 0]]
+        }
+      ]
+    },
+    {
+      "code": "process",
+      "name": "过程能力",
+      "weight": 28,
+      "indicators": [
+        {
+          "key": "cpk_min",
+          "name": "最小 Cpk",
+          "weight": 40,
+          "unit": "",
+          "anchors": [[0, 0], [0.5, 0], [0.67, 40], [1.0, 70], [1.33, 90], [1.67, 100], [2.0, 100]]
+        },
+        {
+          "key": "spc_red",
+          "name": "SPC 红灯数",
+          "weight": 30,
+          "unit": "次",
+          "anchors": [[0, 100], [1, 85], [2, 70], [3, 50], [5, 20], [10, 0]]
+        },
+        {
+          "key": "spc_judge",
+          "name": "判异次数",
+          "weight": 20,
+          "unit": "次",
+          "anchors": [[0, 100], [1, 90], [3, 70], [6, 40], [10, 0]]
+        },
+        {
+          "key": "cpk_ok_pct",
+          "name": "Cpk 达标特性占比",
+          "weight": 10,
+          "unit": "%",
+          "anchors": [[0, 0], [50, 40], [80, 70], [90, 85], [95, 95], [100, 100]]
+        }
+      ]
+    },
+    {
+      "code": "delivery",
+      "name": "交付履约",
+      "weight": 14,
+      "indicators": [
+        {
+          "key": "otd_rate",
+          "name": "准时交付率",
+          "weight": 60,
+          "unit": "%",
+          "anchors": [[70, 0], [80, 35], [90, 65], [95, 85], [99, 100], [100, 100]]
+        },
+        {
+          "key": "avg_delay_days",
+          "name": "平均延迟天数",
+          "weight": 25,
+          "unit": "天",
+          "anchors": [[0, 100], [1, 85], [2, 70], [3, 50], [5, 20], [7, 0]]
+        },
+        {
+          "key": "shortage_rate",
+          "name": "缺件率",
+          "weight": 15,
+          "unit": "%",
+          "anchors": [[0, 100], [1, 85], [3, 60], [5, 40], [10, 0]]
+        }
+      ]
+    },
+    {
+      "code": "rectify",
+      "name": "整改及时率",
+      "weight": 10,
+      "indicators": [
+        {
+          "key": "rw_close_rate",
+          "name": "闭环率",
+          "weight": 35,
+          "unit": "%",
+          "anchors": [[40, 0], [60, 55], [80, 80], [95, 95], [100, 100]]
+        },
+        {
+          "key": "rw_overdue",
+          "name": "超期工单数",
+          "weight": 30,
+          "unit": "张",
+          "anchors": [[0, 100], [1, 80], [3, 50], [5, 20], [8, 0]]
+        },
+        {
+          "key": "rw_8d_ontime_rate",
+          "name": "8D 及时率",
+          "weight": 20,
+          "unit": "%",
+          "anchors": [[50, 45], [70, 75], [90, 95], [95, 100], [100, 100]]
+        },
+        {
+          "key": "rw_recurrence",
+          "name": "复发次数",
+          "weight": 15,
+          "unit": "次",
+          "anchors": [[0, 100], [1, 85], [2, 70], [3, 50], [5, 20]]
+        }
+      ]
+    },
+    {
+      "code": "change",
+      "name": "变更频次",
+      "weight": 10,
+      "indicators": [
+        {
+          "key": "chg_cnt",
+          "name": "变更/让步接收批次",
+          "weight": 70,
+          "unit": "批",
+          "anchors": [[0, 100], [1, 90], [2, 78], [3, 62], [5, 40], [8, 0]]
+        },
+        {
+          "key": "chg_material_cnt",
+          "name": "涉及物料种类",
+          "weight": 30,
+          "unit": "种",
+          "anchors": [[0, 100], [1, 90], [2, 72], [3, 50], [5, 0]]
+        }
+      ]
+    },
+    {
+      "code": "claim",
+      "name": "索赔",
+      "weight": 10,
+      "indicators": [
+        {
+          "key": "claim_cnt",
+          "name": "退货批次",
+          "weight": 60,
+          "unit": "批",
+          "anchors": [[0, 100], [1, 85], [2, 70], [4, 45], [8, 0]]
+        },
+        {
+          "key": "claim_amount",
+          "name": "质量损失金额",
+          "weight": 40,
+          "unit": "万元",
+          "anchors": [[0, 100], [0.5, 90], [1, 80], [2, 65], [4, 40], [8, 0]]
+        }
+      ]
+    }
+  ],
+  "grades": [
+    { "grade": "A", "label": "优秀", "min": 90 },
+    { "grade": "B", "label": "良好", "min": 80 },
+    { "grade": "C", "label": "合格", "min": 70 },
+    { "grade": "D", "label": "预警", "min": 60 },
+    { "grade": "E", "label": "淘汰", "min": 0 }
+  ],
+  "risk_by_grade": { "A": "低", "B": "低", "C": "中", "D": "高", "E": "高" },
+  "profile": {
+    "_comment": "ODS 数据源口径与派生规则；修改此段即可调整关键词/映射/阈值，无需改代码。",
+    "incoming": {
+      "ok_keywords": ["合格", "通过", "OK", "PASS", "Y"],
+      "ng_keywords": ["不合格", "不通过", "NG", "FAIL", "N"],
+      "defect_level_map": {
+        "致命": "致命", "A": "致命", "S": "致命", "严重": "严重", "B": "严重", "M": "严重",
+        "轻微": "轻微", "C": "轻微", "N": "轻微", "一般": "轻微"
+      },
+      "critical_level": "致命",
+      "repeat_min_lots": 2,
+      "use_aog_when_zero": true
+    },
+    "process": {
+      "min_points": 5,
+      "cpk_ok_threshold": 1.33,
+      "ng_conclusion_keywords": ["不合格", "NG", "FAIL"],
+      "require_both_limits_for_cpk": true
+    },
+    "delivery": {
+      "table": "mes_supplier_delivery"
+    },
+    "rectify": {
+      "closed_status_values": ["2", "已完成", "已关闭", "已闭环", "已解决", "关闭"],
+      "recurrence_min_count": 2
+    },
+    "change": {
+      "keywords": ["让步"],
+      "change_issue_keywords": ["变更", "ECN", "ECR"],
+      "fields": ["final_mode", "decision_opinion", "disposal_opinion"]
+    },
+    "claim": {
+      "keywords": ["退货", "退运"],
+      "fields": ["final_mode", "decision_opinion", "disposal_opinion"],
+      "unit_amount_by_level": { "致命": 800, "严重": 200, "轻微": 50 },
+      "default_unit_amount": 50,
+      "currency_unit": "元"
+    },
+    "limits": {
+      "max_rows_per_table": 200000,
+      "max_in_query_ids": 500
+    }
+  }
+}

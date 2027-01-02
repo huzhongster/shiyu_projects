@@ -1,0 +1,85 @@
+{
+  "_comment": "【生产环境】数据源连接配置模板。JAC_ENV=prod 时本文件覆盖 config/db_config.json 的同名段落。所有 PROD_CHANGE_ME 必须替换为现场真实值；口令建议改用环境变量（JAC_DB_PASSWORD / JAC_TDENGINE_PASSWORD / JAC_NEO4J_PASSWORD）注入，不要提交真实口令。",
+  "_doc_gauss_runtime": "GaussDB 现场连接值通过 .env.prod 注入（JAC_DB_DIALECT=gaussdb、JAC_DB_HOST/PORT/USER/PASSWORD、JAC_GAUSS_DB_NAME、JAC_DB_SCHEMA、JAC_ARCHIVE_DB_SCHEMA）。本模板保留 PROD_CHANGE_ME，避免把生产地址/口令提交到仓库；validate_environment 会按“环境变量 > JSON”计算有效值。",
+  "_doc_placeholder": "server.py 与 tools/preflight.py 会校验本文件：残留 PROD_CHANGE_ME、空口令、演示口令（123456 / taosdata / root）都会让生产启动失败。演练可临时设 JAC_ALLOW_PLACEHOLDER=1 放行。",
+  "_doc_isolation": "涂装业务库与 Agent 归档库必须物理隔离：mysql 只放业务事实（只读），archive_mysql 放会话/用量/工单（可写）。",
+  "mysql": {
+    "dialect": "gaussdb",
+    "host": "10.120.35.2",
+    "port": 8000,
+    "user": "root",
+    "password": "PROD_CHANGE_ME",
+    "database": "jac_paint_agent",
+    "schema": "jac_paint_mes",
+    "charset": "utf8mb4",
+    "connect_timeout": 10,
+    "read_timeout": 60
+  },
+  "archive_mysql": {
+    "dialect": "gaussdb",
+    "host": "10.120.35.2",
+    "port": 8000,
+    "user": "root",
+    "password": "PROD_CHANGE_ME",
+    "database": "jac_paint_agent",
+    "schema": "jac_paint_agent",
+    "charset": "utf8mb4",
+    "connect_timeout": 10,
+    "read_timeout": 60
+  },
+  "etl_mysql": {
+    "_comment": "health_daily_etl 专用写账号。现场先创建 jac_etl 并只授予 mes_equipment_health 的 SELECT/INSERT/DELETE；口令走 JAC_ETL_DB_PASSWORD，不要提交。",
+    "dialect": "gaussdb",
+    "host": "10.120.35.2",
+    "port": 8000,
+    "user": "jac_etl",
+    "password": "PROD_CHANGE_ME",
+    "database": "jac_paint_agent",
+    "schema": "jac_paint_mes",
+    "charset": "utf8mb4",
+    "connect_timeout": 10,
+    "read_timeout": 60
+  },
+  "legacy_mysql": {
+    "_comment": "旧业务域库，服务层不连接；仅作对照参考。",
+    "host": "PROD_CHANGE_ME",
+    "port": 3306,
+    "user": "PROD_CHANGE_ME",
+    "password": "PROD_CHANGE_ME",
+    "database": "jac_poc_mes",
+    "charset": "utf8mb4",
+    "connect_timeout": 10,
+    "read_timeout": 60
+  },
+  "toolsnet": {
+    "_comment": "ToolsNet（Atlas Copco 拧紧机）SQL Server 只读库。现场实例 172.22.186.240:1433 / 只读账号 AtlasTN8Report；数据库名与测试环境一致。.env.prod 里的 JAC_TOOLSNET_* 优先级更高（可临时改指向）；未配置或连不上时拧紧质量分析页显示 STORE_UNAVAILABLE，不影响其它模块启动。",
+    "dialect": "mssql",
+    "host": "172.22.186.240",
+    "port": 1433,
+    "user": "AtlasTN8Report",
+    "password": "Atlas@12345",
+    "database": "AtlasCopco_ToolsNet_Database",
+    "schema": "ACDC",
+    "driver": "ODBC Driver 18 for SQL Server",
+    "encrypt": "no"
+  },
+  "tdengine": {
+    "url": "http://10.120.35.182:6041",
+    "user": "root",
+    "password": "PROD_CHANGE_ME",
+    "token": "",
+    "database": "paint_ts",
+    "timeout_ms": 30000
+  },
+  "neo4j": {
+    "_comment": "与 start_neo4j_docker.sh 一致：user=neo4j / password=poc123456 / bolt 7687 / http 7474 / TZ=Asia/Shanghai。",
+    "uri": "bolt://10.120.35.182:7687",
+    "user": "neo4j",
+    "password": "poc123456",
+    "database": "neo4j",
+    "bolt_port": 7687,
+    "http_port": 7474,
+    "timezone": "Asia/Shanghai",
+    "max_connection_pool_size": 64
+  }
+}

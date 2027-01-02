@@ -1,0 +1,181 @@
+{
+  "case_id": "12.2.3.2_C01",
+  "title": "安全测试用例",
+  "test_date": "2026-12-30",
+  "target": {
+    "system": "江淮车门拧紧工艺质量分析 Agent v1.0.0",
+    "test_env": "http://127.0.0.1:8012（后端测试实例）",
+    "production_env": "http://10.120.35.50:5176/",
+    "production_reachable": false,
+    "note": "当前网段访问生产 10.120.35.50 的 22/5176/8012 等端口均超时，服务器基线项以测试机实测和部署包/配置审查为准。"
+  },
+  "summary": {
+    "total": 18,
+    "passed": 7,
+    "failed": 11
+  },
+  "checks": [
+    {
+      "id": 1,
+      "category": "环境安全检查",
+      "item": "关闭非必要端口",
+      "passed": false,
+      "severity": "中",
+      "evidence": "测试机 ss -ltnp：0.0.0.0:22（sshd）、127.0.0.1:3306（mysqld）处于监听状态；21/23/3389 无监听。生产 10.120.35.50 的 21/22/23/3306/3389/5176/8012 从当前网段全部超时，无法区分防火墙拦截与网络隔离。",
+      "issue": "测试机 SSH 22 端口向所有地址开放；生产宿主端口与防火墙策略未能在当前网段确认。"
+    },
+    {
+      "id": 2,
+      "category": "环境安全检查",
+      "item": "关闭非必要服务，禁用默认管理页面",
+      "passed": true,
+      "severity": "",
+      "evidence": "生产编排仅发布 5176 到宿主，后端 8012 仅在容器内；镜像只安装 nginx、应用依赖和 ToolsNet ODBC 驱动，无 telnet/FTP 等非必要服务。应用根路径返回 401，未发现 nginx 默认欢迎页。",
+      "issue": ""
+    },
+    {
+      "id": 3,
+      "category": "环境安全检查",
+      "item": "禁用不安全协议（如 Telnet、FTP）",
+      "passed": true,
+      "severity": "",
+      "evidence": "测试机 21/23 端口无监听；生产镜像包未安装 telnet/ftp 服务。",
+      "issue": ""
+    },
+    {
+      "id": 4,
+      "category": "环境安全检查",
+      "item": "禁用不必要的远程登录权限",
+      "passed": false,
+      "severity": "中",
+      "evidence": "测试机 /etc/ssh/sshd_config：PermitRootLogin yes（第 125 行）、PasswordAuthentication yes（第 126 行）。生产宿主 SSH 配置未在生产网段复核。",
+      "issue": "root 用户可直接 SSH 登录且启用了口令认证，不符合仅允许受控用户和密钥登录的要求。"
+    },
+    {
+      "id": 5,
+      "category": "环境安全检查",
+      "item": "确保系统时间同步（NTP 配置）",
+      "passed": true,
+      "severity": "",
+      "evidence": "chronyd 为 active；chronyc tracking 显示 Reference ID 100.100.3.2、Stratum 3、System time 偏慢 0.000229 秒、RMS offset 0.000133 秒。",
+      "issue": ""
+    },
+    {
+      "id": 6,
+      "category": "权限与身份验证检查",
+      "item": "验证角色和权限配置遵循最小权限原则",
+      "passed": false,
+      "severity": "中",
+      "evidence": "core/permissions.py 中 sysadmin 拥有 rectify:write、vision:write、data:sensitive；quality 拥有 ops:execute。与 docs/账号与密码安全.md 中“sysadmin 不默认拥有业务写/运维执行”“quality 为业务读写和按权限导出”的预设不一致。",
+      "issue": "部分角色授予了超出职责说明的写权限或运维执行权限，最小权限边界不清晰。"
+    },
+    {
+      "id": 7,
+      "category": "权限与身份验证检查",
+      "item": "确保数据库权限配置遵循最小权限原则",
+      "passed": false,
+      "severity": "高",
+      "evidence": "config/env/prod/db_config.json 与 .env.prod 中 GaussDB/归档库使用 root，TDengine 使用 root；本机 SHOW GRANTS 显示当前账号具备 SUPER、CREATE USER、DROP、FILE 等全部权限。",
+      "issue": "应用生产配置使用数据库 root/超级权限账号，存在凭据泄露后全库被读取、修改或删除的风险。"
+    },
+    {
+      "id": 8,
+      "category": "权限与身份验证检查",
+      "item": "确保强密码策略",
+      "passed": false,
+      "severity": "中",
+      "evidence": "services.password_policy.validate_password 对 quality 角色测试：123456789 被拒绝（提示至少两类字符）；123fsaQAZ 被接受。",
+      "issue": "密码策略只要求四类字符中的两类，未要求特殊字符或足够复杂度，测试用例中的 123fsaQAZ 可以通过。"
+    },
+    {
+      "id": 9,
+      "category": "权限与身份验证检查",
+      "item": "检查生产服务器账户，移除开发、测试账户；确认没有默认账户",
+      "passed": false,
+      "severity": "高",
+      "evidence": "当前库共 37 个账号，启用状态中包含 jac_stability_user、fan、yang、exp_943d29bb、sysreset_593f9810、sysreg_4551ac86、expire_a6b2876d、ops_f1a7fce6 等测试/临时账号；初始化脚本还固定创建 sysadmin、sysadmin0~10 和 11 个质量账号。",
+      "issue": "存在可用的开发/测试/临时账号，且部署脚本会创建固定默认账号，未满足生产环境仅保留必要业务账号的要求。"
+    },
+    {
+      "id": 10,
+      "category": "权限与身份验证检查",
+      "item": "检查敏感资源文件的权限配置",
+      "passed": false,
+      "severity": "中",
+      "evidence": ".env.prod 权限为 600、日志为 640，符合要求；但 config/env/prod/db_config.json 为 644 且含非占位符密码，db_dump 目录为 755、备份文件为 644。",
+      "issue": "含数据库连接凭据的 JSON 配置和含业务数据的备份文件权限过宽，任意本机用户可读取。"
+    },
+    {
+      "id": 11,
+      "category": "权限与身份验证检查",
+      "item": "确保 Swagger-UI 等配置了正确的身份验证和访问控制",
+      "passed": true,
+      "severity": "",
+      "evidence": "未登录访问 /docs、/redoc、/openapi.json，均返回 HTTP 401，响应为统一未认证错误，未返回页面或 OpenAPI 内容。",
+      "issue": ""
+    },
+    {
+      "id": 12,
+      "category": "数据与加密安全检查",
+      "item": "验证三级、四级数据传输是否使用 HTTPS",
+      "passed": false,
+      "severity": "高",
+      "evidence": "生产访问地址为 http://10.120.35.50:5176/；docs/上线安全扫描/服务器IP与访问地址.txt 明确当前未启用 HTTPS，为 HTTP 明文；测试实例 8012 同样为 HTTP。",
+      "issue": "三级、四级数据在传输过程中未使用 TLS/HTTPS，账号口令、业务数据和接口令牌存在被链路窃听的风险。"
+    },
+    {
+      "id": 13,
+      "category": "数据与加密安全检查",
+      "item": "验证配置文件是否包含敏感信息，敏感配置是否加密存储",
+      "passed": false,
+      "severity": "高",
+      "evidence": ".env.prod 中 11 类密码/密钥/令牌变量均设置为非占位符值（数据库、TDengine、Neo4j、EMQX、MQTT、ToolsNet、ETL、LLM、MM、日志 HMAC 等）；config/env/prod/db_config.json 中 toolsnet.password、neo4j.password 为非占位符明文。",
+      "issue": "生产敏感配置以明文存储，未加密或接入密钥管理；文件权限不能替代加密存储要求。"
+    },
+    {
+      "id": 14,
+      "category": "数据与加密安全检查",
+      "item": "验证日志中是否泄露敏感信息",
+      "passed": true,
+      "severity": "",
+      "evidence": "扫描 129 个 log/logs 文件，使用 .env/.env.prod/.env.test 中 14 个敏感值做精确比对，命中 0；未检索到 18 位身份证号及 password=/password 字段；启动配置日志中口令显示为 ***。",
+      "issue": ""
+    },
+    {
+      "id": 15,
+      "category": "数据与加密安全检查",
+      "item": "验证代码中是否已移除调试功能、后门和测试接口",
+      "passed": false,
+      "severity": "高",
+      "evidence": "生产代码未发现 debug=True 或 console.log；/test、/debug、/api/v1/dev 未登录均返回 401。但 tools/init_auth_gaussdb.py:162 与 tools/init_features_gaussdb.py:87 硬编码 sysadmin 固定 PBKDF2 哈希并由 12 个账号共用；init_features_gaussdb.py:93 还硬编码 11 个质量账号哈希，init_features_gaussdb_data.py 内含测试账号和密码哈希。",
+      "issue": "虽然调试开关已关闭，但存在固定默认管理员和业务账号凭据以及快照中的测试账号，属于硬编码默认账号风险。"
+    },
+    {
+      "id": 16,
+      "category": "资源与日志审计检查",
+      "item": "日志记录是否覆盖关键操作",
+      "passed": true,
+      "severity": "",
+      "evidence": "审计日志最近 7 天包含 auth.login_success 131、auth.login_failed 192、auth.login_blocked 36、auth.logout 19、authz.denied 18，以及 account.account_created/account_updated/account_password_* 等事件；记录含 actor、route、outcome、ts、hash 等字段并采用哈希链。",
+      "issue": ""
+    },
+    {
+      "id": 17,
+      "category": "资源与日志审计检查",
+      "item": "确保日志存储、数据库存储、内存、CPU 等资源空间充足",
+      "passed": false,
+      "severity": "中",
+      "evidence": "测试机根分区 197G，已用 181G，可用 7.5G（97%）；内存 31170MB，可用 2723MB；CPU 4 核、负载 0.46/0.17/0.11；归档库约 0.70GB。部署前体检脚本要求磁盘至少 20GB、内存至少 8GB。",
+      "issue": "测试机磁盘仅余 7.5GB、可用内存 2.7GB，低于部署前体检阈值；生产环境需按同一口径复核。"
+    },
+    {
+      "id": 18,
+      "category": "备份与恢复机制检查",
+      "item": "确认在进行数据备份后，备份数据的完整性",
+      "passed": true,
+      "severity": "",
+      "evidence": "db_dump/jac_dump_20261209 与 db_dump/recent_20261228 的 SHA256SUMS 全部校验 OK；准入测试报告记录了备份导入临时库并逐表核对行数通过。未发现自动周期备份 cron 配置。",
+      "issue": ""
+    }
+  ]
+}

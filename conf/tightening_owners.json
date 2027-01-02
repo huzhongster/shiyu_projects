@@ -1,0 +1,34 @@
+{
+  "description": "拧紧责任人映射。优先级：serial > ip > unit > default。uid 为平台账号 user_uid；openId 可直接指定飞书 open_id；group 用于群 Webhook 兜底。",
+  "owners": [
+    {
+      "serial": "A6830172",
+      "uid": "",
+      "name": "沈梦雪",
+      "openId": "ou_3cd59cd5b080d21941c1a5060d665d59",
+      "group": "ops"
+    },
+    {
+      "serial": "A7391531",
+      "uid": "",
+      "name": "沈梦雪",
+      "openId": "ou_3cd59cd5b080d21941c1a5060d665d59",
+      "group": "ops"
+    },
+    {
+      "serial": "A6800193",
+      "uid": "",
+      "name": "沈梦雪",
+      "openId": "ou_3cd59cd5b080d21941c1a5060d665d59",
+      "group": "ops"
+    }
+  ],
+  "byIp": {},
+  "byUnit": {},
+  "default": {
+    "uid": "",
+    "name": "沈梦雪",
+    "openId": "ou_3cd59cd5b080d21941c1a5060d665d59",
+    "group": "ops"
+  }
+}

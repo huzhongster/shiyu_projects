@@ -1,0 +1,76 @@
+{
+  "_comment": "【测试环境】数据源连接配置。JAC_ENV=test 时本文件覆盖 config/db_config.json 的同名段落。本文件可入库（演示库，不含真实生产口令）；生产请用 config/env/prod/db_config.json。",
+  "_doc_isolation": "涂装域与旧业务域物理隔离：mysql=jac_paint_mes（涂装业务，24 表），archive_mysql=jac_paint_agent（Agent 归档）；旧库 jac_poc_mes / jac_agent 保留在 legacy_mysql 仅作参考，服务不读写。",
+  "_doc_archive": "archive_* 指向 Agent 自身归档库 jac_paint_agent，与 MES 库物理隔离：poc_demo_data/sql/01_mysql_ddl.sql 含 DROP TABLE IF EXISTS，重灌 MES 数据会把同库的会话历史一起清掉。",
+  "mysql": {
+    "host": "127.0.0.1",
+    "port": 3306,
+    "user": "root",
+    "password": "123456",
+    "database": "jac_paint_mes",
+    "charset": "utf8mb4",
+    "connect_timeout": 10,
+    "read_timeout": 60
+  },
+  "archive_mysql": {
+    "host": "127.0.0.1",
+    "port": 3306,
+    "user": "root",
+    "password": "123456",
+    "database": "jac_paint_agent",
+    "charset": "utf8mb4",
+    "connect_timeout": 10,
+    "read_timeout": 60
+  },
+  "etl_mysql": {
+    "_comment": "测试环境 ETL 写通道；默认 JAC_HEALTH_ETL_ENABLED=0，不会被调度器自动写 MES。",
+    "dialect": "mysql",
+    "host": "127.0.0.1",
+    "port": 3306,
+    "user": "root",
+    "password": "123456",
+    "database": "jac_paint_mes",
+    "schema": "",
+    "charset": "utf8mb4",
+    "connect_timeout": 10,
+    "read_timeout": 60
+  },
+  "legacy_mysql": {
+    "_comment": "旧业务域库，只读保留用于对照/回滚；服务层不连接。",
+    "host": "127.0.0.1",
+    "port": 3306,
+    "user": "root",
+    "password": "123456",
+    "database": "jac_poc_mes",
+    "charset": "utf8mb4",
+    "connect_timeout": 10,
+    "read_timeout": 60
+  },
+  "toolsnet": {
+    "_comment": "ToolsNet（Atlas Copco 拧紧机）SQL Server 只读通道，仅拧紧质量分析使用；pyodbc + ODBC Driver 18，与 mysql/gauss 通道独立。本地容器为 docker mssql-linux（127.0.0.1:1433，sa 账号）。**数据库名与生产一致**（AtlasCopco_ToolsNet_Database），只是主机换成 localhost。口令走 JAC_TOOLSNET_PASSWORD（.env.test 注入），本文件不写口令。",
+    "dialect": "mssql",
+    "host": "127.0.0.1",
+    "port": 1433,
+    "user": "sa",
+    "password": "",
+    "database": "AtlasCopco_ToolsNet_Database",
+    "schema": "ACDC",
+    "driver": "ODBC Driver 18 for SQL Server",
+    "encrypt": "no"
+  },
+  "tdengine": {
+    "url": "http://127.0.0.1:6041",
+    "user": "root",
+    "password": "taosdata",
+    "token": "",
+    "database": "paint_ts",
+    "timeout_ms": 30000
+  },
+  "neo4j": {
+    "uri": "bolt://127.0.0.1:7687",
+    "user": "neo4j",
+    "password": "poc123456",
+    "database": "neo4j",
+    "max_connection_pool_size": 32
+  }
+}

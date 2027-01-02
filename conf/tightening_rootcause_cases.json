@@ -1,0 +1,85 @@
+{
+  "description": "现有拧紧根因报告案例元数据（首期仅纳入不依赖紧固件 BOM/供应商穿透的条目）。",
+  "cases": [
+    {
+      "caseId": "RC-JMES-002",
+      "legacyId": "ALM-JMES-002",
+      "report": "m",
+      "section": "s5",
+      "title": "复拧/返修程序规格缺失（0/0 限值）导致判异漏判",
+      "layer": "参数层",
+      "status": "待闭环",
+      "metrics": [
+        "torque",
+        "angle"
+      ],
+      "ruleCodes": [
+        "SUP-SPC-R1",
+        "SUP-SPC-R3",
+        "SUP-SPC-R5"
+      ],
+      "keywords": [
+        "0/0",
+        "规格",
+        "限值",
+        "复拧",
+        "返修"
+      ],
+      "summary": "复拧/返修程序扭矩—角度上下限缺失或为 0/0，系统无法按规格判异，属于程序/主数据治理问题，不依赖供应商穿透数据。",
+      "bomDependent": false
+    },
+    {
+      "caseId": "RC-JMES-001",
+      "legacyId": "ALM-JMES-001",
+      "report": "m",
+      "section": "s5",
+      "title": "复拧程序与放行规则导致首拧失效被覆盖",
+      "layer": "参数层/工艺",
+      "status": "处理中",
+      "metrics": [
+        "torque",
+        "angle"
+      ],
+      "ruleCodes": [
+        "SUP-SPC-R1",
+        "SUP-SPC-R2"
+      ],
+      "keywords": [
+        "复拧",
+        "程序",
+        "放行",
+        "首拧"
+      ],
+      "summary": "首拧扭矩/角度偏低后在 1–2 个拧紧号内被复拧覆盖；本条目只关联复拧程序、参数窗口与放行规则部分，不包含来料供应商穿透结论。",
+      "bomDependent": false
+    },
+    {
+      "caseId": "RC-TS-PARAM",
+      "legacyId": "",
+      "report": "m",
+      "section": "s5",
+      "title": "拧紧工艺参数超出规格窗口（程序/工艺设定复核）",
+      "layer": "参数层",
+      "status": "待复核",
+      "metrics": [
+        "torque",
+        "angle",
+        "rundown"
+      ],
+      "ruleCodes": [
+        "SUP-SPEC-HIGH",
+        "SUP-SPEC-LOW",
+        "SUP-SPC-R1"
+      ],
+      "keywords": [
+        "规格上限",
+        "规格下限",
+        "超出规格",
+        "参数",
+        "程序"
+      ],
+      "summary": "实测扭矩/角度/旋入角超出当前规格窗口，优先复核对应程序参数、枪标定与工艺设定；不依赖紧固件 BOM/供应商数据。",
+      "bomDependent": false
+    }
+  ]
+}

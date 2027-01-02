@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "enabled": true,
+  "timezone": "Asia/Shanghai",
+  "publicBaseUrl": "",
+  "ticketLinkPath": "/#/maintenance/warnings?ticket={ticketNo}",
+  "defaultGroup": "area_ops",
+  "supervisorGroup": "quality_supervisor",
+  "dueSoonMinutes": 30,
+  "maxScanAgeDays": 30,
+  "unclaimedEscalationMinutes": {
+    "红灯": [15, 30],
+    "判异": [30, 120],
+    "预警": [60, 240]
+  },
+  "dispatchedOverdueEscalationMinutes": {
+    "红灯": [0, 120],
+    "判异": [0, 240],
+    "预警": [0, 480]
+  },
+  "quietHours": {
+    "start": "22:00",
+    "end": "07:00",
+    "bypassLevels": ["红灯"]
+  },
+  "digest": {
+    "enabled": true,
+    "ownerTime": "08:30",
+    "managerTime": "09:00",
+    "windowMinutes": 10
+  },
+  "levels": {
+    "红灯": {
+      "severity": "critical",
+      "assignment": ["feishu", "sms", "email"],
+      "dueSoon": ["feishu", "sms"],
+      "escalation": ["feishu", "sms", "email"],
+      "digest": ["feishu", "email"],
+      "fallback": ["email", "sms"]
+    },
+    "判异": {
+      "severity": "major",
+      "assignment": ["feishu", "email"],
+      "dueSoon": ["feishu", "email"],
+      "escalation": ["feishu", "email", "sms"],
+      "digest": ["feishu", "email"],
+      "fallback": ["email", "sms"]
+    },
+    "预警": {
+      "severity": "warning",
+      "assignment": ["feishu"],
+      "dueSoon": ["feishu"],
+      "escalation": ["feishu", "email"],
+      "digest": ["feishu", "email"],
+      "fallback": ["email"]
+    }
+  },
+  "channels": {
+    "feishu": {
+      "enabled": true
+    },
+    "email": {
+      "enabled": true
+    },
+    "sms": {
+      "enabled": true,
+      "templateCode": "",
+      "signName": "",
+      "templateParams": ["ticketNo", "level", "device", "dueTime"]
+    }
+  },
+  "groups": {
+    "area_ops": {
+      "name": "涂装设备派单组",
+      "feishuChatId": "",
+      "webhookGroup": "ops",
+      "emails": [],
+      "dutyUid": ""
+    },
+    "quality_supervisor": {
+      "name": "质量主管组",
+      "feishuChatId": "",
+      "webhookGroup": "quality",
+      "emails": [],
+      "dutyUid": ""
+    }
+  },
+  "legacyTighteningKinds": ["tightening_spc"]
+}

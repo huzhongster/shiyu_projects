@@ -1,0 +1,11 @@
+[Unit]
+Description=Upstream 8 APIs ETL (one shot)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/upstream_etl
+ExecStart=/usr/bin/python3 /opt/upstream_etl/upstream_etl.py --once
+TimeoutStartSec=15min
+Nice=10

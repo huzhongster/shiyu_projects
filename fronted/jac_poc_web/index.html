@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>产业链协同制造与质量管控平台 · 尊界 V800 POC</title>
+  <style>
+    /* 首屏加载底色与 JAC 基础规范画布一致（#F7F5F5），避免白闪 */
+    html, body { margin: 0; background: #F7F5F5; color-scheme: light; }
+    #boot-loading {
+      height: 100vh; display: flex; align-items: center; justify-content: center;
+      color: #666666; letter-spacing: 2px;
+      font: 14px/1.6 "Alibaba PuHuiTi 3.0", "PingFang SC", "Microsoft YaHei",
+        "Noto Sans SC", system-ui, sans-serif;
+    }
+  </style>
+</head>
+<body>
+  <div id="app"><div id="boot-loading" data-zh="产业链协同制造与质量管控平台加载中…"
+    data-en="Loading Industrial Chain Platform…">产业链协同制造与质量管控平台加载中…</div></div>
+  <script src="./boot.js"></script>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

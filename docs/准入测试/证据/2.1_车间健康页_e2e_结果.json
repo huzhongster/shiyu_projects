@@ -1,0 +1,81 @@
+{
+  "started_at": "2026-12-17T06:33:02.198Z",
+  "api_base": "http://127.0.0.1:8012",
+  "out_dir": "/root/projects/jac_tuzhuang_project/data/log/regression/e2e/http",
+  "build": {
+    "cmd": "/usr/local/node/bin/node /root/projects/jac_tuzhuang_project/fronted/jac_poc_web/node_modules/vite/bin/vite.js build --outDir dist_e2e --emptyOutDir",
+    "exit": 0,
+    "stdout": "       4.12 kB │ gzip:   2.09 kB\ndist_e2e/assets/RootCause-DBcVZMzX.js            4.13 kB │ gzip:   2.57 kB\ndist_e2e/assets/DataHub-lxnhFGNm.js              4.21 kB │ gzip:   1.88 kB\ndist_e2e/assets/Rectify-kKJ5lo7S.js              4.74 kB │ gzip:   2.19 kB\ndist_e2e/assets/AlarmCenter-C52ugpcM.js          5.02 kB │ gzip:   2.63 kB\ndist_e2e/assets/Detail-CH5u5wY9.js               5.64 kB │ gzip:   2.53 kB\ndist_e2e/assets/Login-DUCc6dTZ.js                5.67 kB │ gzip:   1.87 kB\ndist_e2e/assets/Realtime-CLnuVC2N.js             6.07 kB │ gzip:   2.77 kB\ndist_e2e/assets/SpcChart-BDrmlQ7y.js             7.03 kB │ gzip:   3.28 kB\ndist_e2e/assets/Stats-BXAJ9z1W.js                7.18 kB │ gzip:   3.07 kB\ndist_e2e/assets/Spc-BholGFEU.js                  7.52 kB │ gzip:   4.22 kB\ndist_e2e/assets/Trace-BKrI3ZxG.js                8.62 kB │ gzip:   3.33 kB\ndist_e2e/assets/TightRangeBar-Bz7ZOWbf.js       11.81 kB │ gzip:   4.89 kB\ndist_e2e/assets/EvidenceLedger-CZ_bY-9T.js      13.00 kB │ gzip:   4.48 kB\ndist_e2e/assets/Overview-DP8JZoBp.js            14.28 kB │ gzip:   5.15 kB\ndist_e2e/assets/WorkshopHealth-nIZbiDBj.js      23.58 kB │ gzip:   8.90 kB\ndist_e2e/assets/Inspect-DC5jSJe3.js             27.18 kB │ gzip:   8.97 kB\ndist_e2e/assets/HealthScore-wjljt7-t.js         28.13 kB │ gzip:   9.91 kB\ndist_e2e/assets/Knowledge-vvDm5OM4.js           39.43 kB │ gzip:  11.12 kB\ndist_e2e/assets/Vision-nkGiYgUP.js              40.10 kB │ gzip:  11.95 kB\ndist_e2e/assets/DataFoundation-DGTS9oKR.js      40.78 kB │ gzip:  14.79 kB\ndist_e2e/assets/TsAnomaly-Cr3WRNSk.js           56.92 kB │ gzip:  20.50 kB\ndist_e2e/assets/Ask-Be4cg0cr.js                 63.43 kB │ gzip:  27.65 kB\ndist_e2e/assets/vendor-BinejWtU.js             107.82 kB │ gzip:  41.90 kB\ndist_e2e/assets/index-Bj0Vtbio.js              190.67 kB │ gzip:  80.95 kB\ndist_e2e/assets/Supplier-DHyZmv0u.js           470.43 kB │ gzip: 119.70 kB\ndist_e2e/assets/echarts-DfyD2RhD.js          1,034.92 kB │ gzip: 343.42 kB\n✓ built in 5.93s\n",
+    "stderr": "",
+    "ms": 6187,
+    "env": {
+      "VITE_API_BASE": "http://127.0.0.1:8012"
+    },
+    "dist_index_mtime": "2026-12-17T06:33:08.312Z",
+    "fresh": true
+  },
+  "browser": {
+    "bin": "/root/.cache/ms-playwright/chromium-1223/chrome-linux64/chrome",
+    "source": "playwright-cache"
+  },
+  "base": "http://127.0.0.1:18082",
+  "pages": [
+    {
+      "name": "maintenance-workshop-area",
+      "route": "/#/maintenance/workshop?area=%E9%9D%A2%E6%BC%86%E5%96%B7%E6%88%BF%E6%8E%92%E9%A3%8E",
+      "status": "PASS",
+      "console_errors": [],
+      "expected_phase_errors": [],
+      "ignored_errors": [
+        "network: Failed to load resource: the server responded with a status of 404 (File not found) http://127.0.0.1:18082/favicon.ico"
+      ],
+      "page_errors": [],
+      "net_errors": [],
+      "dom": {
+        "missing": [],
+        "counts": {
+          ".pdm-matrix-cell.active": 1,
+          ".pdm-matrix-cell": 17,
+          ".pdm-risk-table tbody tr": 8,
+          ".pdm-density canvas": 1
+        },
+        "textHit": {
+          "面漆喷房排风": true,
+          "共 14 台设备": true
+        },
+        "textLen": 4279,
+        "title": "产业链协同制造与质量管控平台 · 尊界 S800 POC",
+        "canvases": 1,
+        "blankCanvases": 0,
+        "descLens": [],
+        "route": "#/maintenance/workshop?area=%E9%9D%A2%E6%BC%86%E5%96%B7%E6%88%BF%E6%8E%92%E9%A3%8E",
+        "pageHeight": 1000,
+        "topbar": "涂装工艺设备预测性维护\n车间健康总览"
+      },
+      "missing": [],
+      "click": {
+        "clicked": true,
+        "tries": 1,
+        "wantMin": 1,
+        "done": -1,
+        "found": 1,
+        "textHit": {},
+        "forbidHit": {}
+      },
+      "screenshot": "data/log/regression/e2e/http/maintenance-workshop-area.png",
+      "ms": 2962
+    }
+  ],
+  "finished_at": "2026-12-17T06:33:12.362Z",
+  "totals": {
+    "pages_total": 1,
+    "pages_ok": 1,
+    "pages_pending": 0,
+    "pages_fail": 0,
+    "console_errors": 0,
+    "expected_phase_errors": 0,
+    "duration_ms": 10164
+  },
+  "ok": true,
+  "strict": false
+}

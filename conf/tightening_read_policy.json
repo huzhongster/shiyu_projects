@@ -1,0 +1,20 @@
+{
+  "description": "ToolsNet 读取安全策略。生产阈值须与阿特拉斯系统负责人评审后调整；修改本文件不需要改代码。",
+  "maxConcurrent": 2,
+  "maxQps": 2,
+  "queryTimeoutSeconds": 10,
+  "maxRows": 20000,
+  "maxWindowHours": 8784,
+  "singleFlightTtlSeconds": 15,
+  "circuitFailureThreshold": 5,
+  "circuitOpenSeconds": 120,
+  "syncEnabled": true,
+  "snapshotDays": 30,
+  "syncIntervalSeconds": 300,
+  "syncBatchRows": 5000,
+  "snapshotMode": "auto",
+  "_snapshotMode_note": "auto=有本地快照就优先快照，缺失回退源库；snapshot=只用快照；live=只走受控源库查询",
+  "liveFallback": true,
+  "audit": true,
+  "globalBudgetTable": true
+}

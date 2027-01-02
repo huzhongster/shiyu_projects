@@ -1,0 +1,89 @@
+/* ============================================================================
+   JAC SRM 基础设计规范 —— 设计令牌（唯一来源）
+   参考：docs/JAC-基础设计规范.md
+   结构尺寸 > 色彩 > 字阶 > 装饰；禁止在页面里新增中性灰或非规范字号。
+   ============================================================================ */
+
+:root {
+  /* ---- 壳层与主色 ---- */
+  --c-shell: #DAE6F4;
+  --c-shell-active: #CBD9E9;
+  --c-primary: #52779E;
+  --c-primary-10: rgba(82, 119, 158, 0.10);
+  --c-primary-20: rgba(82, 119, 158, 0.20);
+  --c-primary-05: rgba(82, 119, 158, 0.05);
+  --c-on-primary: #FFFFFF;
+
+  /* ---- 背景与中性色（闭集） ---- */
+  --c-canvas: #F7F5F5;
+  --c-surface: #FFFFFF;
+  --c-line: #F3F3F3;
+  --c-control-line: rgba(17, 17, 17, 0.12);
+  --c-text-1: #111111;
+  --c-text-2: #666666;
+  --c-text-3: #999999;
+  --c-text-tool: #333333;
+
+  /* ---- 语义色 ---- */
+  --c-brand: #CC000C;
+  --c-danger: #CC000C;
+  --c-success: #1BA86E;
+  --c-warning: #EB6100;
+  --c-help: #1388F4;
+  --c-danger-bg: rgba(204, 0, 12, 0.10);
+  --c-success-bg: rgba(27, 168, 110, 0.10);
+  --c-warning-bg: rgba(235, 97, 0, 0.10);
+
+  /* ---- 字体 ---- */
+  --ff-body: "Alibaba PuHuiTi 3.0", "Alibaba PuHuiTi", "PingFang SC",
+             "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --ff-mono: "Bahnschrift", "DIN Alternate", "Consolas", monospace;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-bold: 700;
+
+  /* ---- 字阶（闭集：40/24/20/16/14/12/10） ---- */
+  --fs-hero: 40px;
+  --fs-page: 24px;
+  --fs-title: 20px;
+  --fs-subtitle: 16px;
+  --fs-body: 14px;
+  --fs-aux: 12px;
+  --fs-note: 10px;
+  /* 兼容别名：新代码优先使用上面的语义名 */
+  --fs-xs: var(--fs-note);
+  --fs-sm: var(--fs-aux);
+  --fs-md: var(--fs-subtitle);
+  --fs-lg: var(--fs-title);
+  --fs-xl: var(--fs-page);
+
+  --lh-hero: 48px;
+  --lh-page: 32px;
+  --lh-title: 28px;
+  --lh-subtitle: 24px;
+  --lh-body: 22px;
+  --lh-aux: 20px;
+  --lh-note: 14px;
+
+  /* ---- 骨架尺寸 ---- */
+  --h-topbar: 48px;
+  /* 侧栏宽度：按 14px 菜单字号可容纳 12 个汉字（含图标/箭头/内边距），超长菜单自动换行 */
+  --w-sidebar: 250px;
+  --w-content: 1329px;
+  --gap: 12px;
+  --space-20: 20px;
+
+  /* ---- 圆角（仅两档） ---- */
+  --r-small: 4px;
+  --r-card: 8px;
+  --r-sm: var(--r-small);
+  --r-md: var(--r-card);
+  --r-lg: var(--r-card);
+
+  /* ---- 层级 ---- */
+  --z-sidebar: 40;
+  --z-topbar: 50;
+  --z-mask: 90;
+  --z-modal: 91;
+  --z-watermark: 1;
+}

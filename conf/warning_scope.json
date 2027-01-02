@@ -1,0 +1,7 @@
+{
+  "paintKinds": ["spc", "cpk", "equipment", "ts_limit", "ts_anomaly"],
+  "excludeTestSources": ["测试通知"],
+  "excludeLegacy": true,
+  "requireSourceAlarmRun": true,
+  "excludeTestRunError": true
+}
